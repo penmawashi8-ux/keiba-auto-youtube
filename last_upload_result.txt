@@ -1,9 +1,10 @@
-date: 2026-11-28T10:08:33.575411Z
+date: 2026-11-29T01:10:25.981340Z
 projects_loaded: 2
-uploaded: 2
+uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=uWpAPqZ845E title=【ジャパンC・土曜気配】ゴリアット陣営は17番枠に「複雑なところ…」　決戦前日の
-OK project=1 video_id=rxWPhoZXNLE title=【ジャパンC・土曜気配】オンブズマンの4枠8番にTゴスデン調教師は“吉兆”の予感
+OK project=1 video_id=z25n20mHd7Q title=【29日の注目・東京9R】砂で2戦2勝の“大物候補”ウィンターブリーズはここも通
+OK project=1 video_id=YbjOlKfLL_0 title=【29日の注目・京都6R】兄コントレイル、母ヴィブロス、セレクト2億円馬…　ジャ
+OK project=1 video_id=p1tW51zq8gQ title=【29日の注目・京都11R】永島まなみ騎手が名付け親のスリールミニョンがダート初
