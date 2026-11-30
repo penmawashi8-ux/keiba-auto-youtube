@@ -1,10 +1,9 @@
-date: 2026-11-30T07:11:28.351805Z
+date: 2026-11-30T10:08:50.142075Z
 projects_loaded: 2
-uploaded: 3
+uploaded: 2
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=FRWDi5eg9vs title=【メイクデビュー東京6Rレース後コメント】イチネンハナグミ M.デムーロ騎手ら
-OK project=1 video_id=WZTBFUzECaA title=【東京9R・ベゴニア賞】モレイラ騎手騎乗のトルタパスカリーナが道中先頭から押し切
-OK project=1 video_id=WSvOo15Nomc title=【メイクデビュー東京5Rレース後コメント】シーアンドパールズ A.プーシャン騎手
+OK project=1 video_id=QkcOgdcf-Xc title=【チャンピオンズC】武豊騎手と初コンビのペリエールは1800メートルも問題なし　
+OK project=1 video_id=1_ykxOVAMDQ title=10月開業の三樹祐輔調教師がJRA初勝利「順番はいつか回ってくるだろうと」再編競
