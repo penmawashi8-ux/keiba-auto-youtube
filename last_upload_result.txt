@@ -1,10 +1,10 @@
-date: 2026-12-01T01:10:45.357175Z
+date: 2026-12-01T04:16:34.569907Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=38ob5CaJiEM title=【鳴尾記念展望】クラシック戦線で好走歴光るサトノシャイニングは中間の動き抜群　3
-OK project=1 video_id=07Eab472fB4 title=【競走伝】無敗の3冠牝馬にとって最大の「壁」だったかも? 秋華賞除外のうっ憤晴ら
-OK project=1 video_id=xn1imNDuOOs title=秋のダート王決定戦・チャンピオンズCなど3重賞/今週の競馬界の見どころ
+OK project=1 video_id=umYQ0DeMKl0 title=【注目馬動向】オフトレイルが香港マイルでビュイック騎手と強力タッグ結成　ジャパン
+OK project=1 video_id=wL79Gzzl-KY title=【鳴尾記念想定騎手】サトノシャイニングは西村淳也騎手、レディネスは横山典弘騎手
+OK project=1 video_id=S7tWMaoRSpg title=【ステイヤーズS想定騎手】ホーエリートは戸崎圭太騎手、ミラージュナイトは丹内祐次
