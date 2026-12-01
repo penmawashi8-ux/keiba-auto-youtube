@@ -1,9 +1,10 @@
-date: 2026-12-01T07:06:59.486233Z
+date: 2026-12-01T10:12:12.476662Z
 projects_loaded: 2
-uploaded: 2
+uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=YxOyqnRCXPs title=ディープインパクトの兄ブラックタイドが種牡馬引退　子のキタサンブラック、孫のイク
-OK project=1 video_id=MxCEPdmYyiE title=【注目馬動向・2歳】京都で新馬勝ちのケンシオンは引き続き、斎藤新騎手とのコンビで
+OK project=1 video_id=mRLC9hL3D1I title=【チャンピオンズC】JRA出走は約1年8カ月ぶり ミッキーファイトがGI初制覇狙
+OK project=1 video_id=_fCi22jl8W0 title=【AI予想・チャンピオンズC】人工知能はミッキーファイトを軽視!? 実績十分で配
+OK project=1 video_id=fspaQ1HyJGs title=【チャンピオンズC予想オッズ】ミッキーファイトが予想1番人気
