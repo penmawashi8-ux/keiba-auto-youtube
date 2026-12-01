@@ -1,9 +1,10 @@
-date: 2026-11-30T10:08:50.142075Z
+date: 2026-12-01T01:10:45.357175Z
 projects_loaded: 2
-uploaded: 2
+uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=QkcOgdcf-Xc title=【チャンピオンズC】武豊騎手と初コンビのペリエールは1800メートルも問題なし　
-OK project=1 video_id=1_ykxOVAMDQ title=10月開業の三樹祐輔調教師がJRA初勝利「順番はいつか回ってくるだろうと」再編競
+OK project=1 video_id=38ob5CaJiEM title=【鳴尾記念展望】クラシック戦線で好走歴光るサトノシャイニングは中間の動き抜群　3
+OK project=1 video_id=07Eab472fB4 title=【競走伝】無敗の3冠牝馬にとって最大の「壁」だったかも? 秋華賞除外のうっ憤晴ら
+OK project=1 video_id=xn1imNDuOOs title=秋のダート王決定戦・チャンピオンズCなど3重賞/今週の競馬界の見どころ
