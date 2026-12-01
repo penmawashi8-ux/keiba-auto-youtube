@@ -1,10 +1,9 @@
-date: 2026-12-01T04:16:34.569907Z
+date: 2026-12-01T07:06:59.486233Z
 projects_loaded: 2
-uploaded: 3
+uploaded: 2
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=umYQ0DeMKl0 title=【注目馬動向】オフトレイルが香港マイルでビュイック騎手と強力タッグ結成　ジャパン
-OK project=1 video_id=wL79Gzzl-KY title=【鳴尾記念想定騎手】サトノシャイニングは西村淳也騎手、レディネスは横山典弘騎手
-OK project=1 video_id=S7tWMaoRSpg title=【ステイヤーズS想定騎手】ホーエリートは戸崎圭太騎手、ミラージュナイトは丹内祐次
+OK project=1 video_id=YxOyqnRCXPs title=ディープインパクトの兄ブラックタイドが種牡馬引退　子のキタサンブラック、孫のイク
+OK project=1 video_id=MxCEPdmYyiE title=【注目馬動向・2歳】京都で新馬勝ちのケンシオンは引き続き、斎藤新騎手とのコンビで
