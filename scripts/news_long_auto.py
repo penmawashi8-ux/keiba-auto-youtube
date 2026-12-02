@@ -52,7 +52,7 @@ def articles(done: set[str], n: int = 25) -> list[dict]:
             a.encoding = a.apparent_encoding if a.encoding in (None, "ISO-8859-1") else a.encoding
         except Exception:  # noqa: BLE001
             continue
-        m = re.search(r'class="NewsArticle_Body[^"]*">(.*?)(?:いま読まれています|<div class="ArticleImage|NewsNewsRankList)',
+        m = re.search(r'class="NewsArticle_Body[^"]*">(.*?)(?:いま読まれています|Nk_NewsArticle_Share|NewsNewsRankList|ArticleChumoku)',
                       a.text, re.S)
         body = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip() if m else ""
         body = re.sub(r"\$\(function.*", "", body)
