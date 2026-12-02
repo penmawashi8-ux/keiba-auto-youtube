@@ -120,24 +120,31 @@ def mix_audio(silent: Path, voices: list, total: float, out: Path, tmp: Path):
 
 
 def thumbnail(data: dict, photos: Path, out: Path, font_heavy: str):
+    """サムネ（1280×720）: 左6割に写真、右に紺のパネル（金の縦線）。発言を大きく白で、馬名を金で。
+    th = {"photo", "crop", "label": 小見出し, "quote": 発言の一言, "lines": [[文字, 大きさ, 色], ...]}"""
     th = data["thumb"]
     tmp = out.parent / "work_thumb"
     tmp.mkdir(parents=True, exist_ok=True)
     src = pick(th["photo"], photos)
-    for k, v in (("b1", th["badge"][0]), ("b2", th["badge"][1]), ("l1", th["band"][0]), ("l2", th["band"][1])):
-        (tmp / f"{k}.txt").write_text(v, encoding="utf-8")
-
-    def d(k, size, color, x, y, extra=""):
-        return (f"drawtext=textfile='{tmp / (k + '.txt')}':fontfile='{font_heavy}':fontsize={size}:fontcolor={color}:"
-                f"x={x}:y={y}:expansion=none{extra}")
+    px = 1280 - 500
+    items = [("label", th["label"], 40, "0x0B1A2E", px + 50, 70, ":box=1:boxcolor=0xE8C547:boxborderw=14"),
+             ("qm", "“", 150, "0xE8C547", px + 34, 150, ""),
+             ("quote", th["quote"], th.get("quote_size", 84), "white", px + 50, 250, "")]
+    y = 400
+    for j, (txt, size, col) in enumerate(th["lines"]):
+        items.append((f"l{j}", txt, size, {"gold": "0xE8C547", "white": "white", "sub": "0xC9D1D9"}.get(col, col),
+                      px + 50, y, ""))
+        y += int(size * 1.25)
+    dt = []
+    for k, txt, size, col, x, yy, extra in items:
+        (tmp / f"{k}.txt").write_text(txt, encoding="utf-8")
+        dt.append(f"drawtext=textfile='{tmp / (k + '.txt')}':fontfile='{font_heavy}':fontsize={size}:fontcolor={col}:"
+                  f"x={x}:y={yy}:expansion=none{extra}")
     crop = th.get("crop", "iw:ih:0:0")
-    fc = (f"[0]crop={crop},scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,eq=saturation=1.3:contrast=1.08[p];"
-          "color=0xFFE14D:s=1280x250[band];[p][band]overlay=0:470,format=yuv420p," + ",".join([
-              d("b1", 56, "0xD7141A", "48", "60", ":box=1:boxcolor=white:boxborderw=16"),
-              d("b2", 64, "0x111111", "48", "150", ":box=1:boxcolor=white:boxborderw=16"),
-              d("l1", 92, "0x111111", "(w-text_w)/2", "492"),
-              d("l2", 92, "0xD7141A", "(w-text_w)/2", "600"),
-          ]))
+    fc = (f"[0]crop={crop},scale={px}:720:force_original_aspect_ratio=increase,crop={px}:720,"
+          f"eq=saturation=1.25:contrast=1.08[p];"
+          f"color=0x0B1A2E:s=1280x720[bg];[bg][p]overlay=0:0[a];"
+          f"color=0xE8C547:s=10x720[g];[a][g]overlay={px}:0,format=yuv420p," + ",".join(dt))
     fi.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", fc, "-frames:v", "1", "-q:v", "2", str(out)])
 
 
