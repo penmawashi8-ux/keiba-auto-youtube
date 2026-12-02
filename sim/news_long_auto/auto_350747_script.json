@@ -1,0 +1,194 @@
+{
+ "name": "auto_350747",
+ "title": "ダブルハートボンドと坂井瑠星が挑む前例のない連覇",
+ "thumb": {
+  "label": "チャンピオンズC",
+  "quote": "内容は良かった",
+  "name": "坂井瑠星",
+  "sub": "4連覇へ",
+  "photo": "data/foreign/cg_tokyo_stand.jpg",
+  "style": "C"
+ },
+ "photo_note": "画像：イメージ（CG）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "チャンピオンズカップを控えるダブルハートボンドと坂井瑠星騎手に、JRA最多タイとなる4連覇と前人未到の牝馬連覇の記録がかかっています。",
+   "card": {
+    "type": "headline",
+    "badge": "チャンピオンズC",
+    "lines": [
+     "坂井瑠星が3週連続騎乗",
+     "JRA最多タイの4連覇へ"
+    ],
+    "sub": "12月6日 中京競馬場"
+   },
+   "photo": "data/foreign/cg_tokyo_stand.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "栗東トレセンの坂路で行われた追い切りでは、坂井瑠星騎手が騎乗して単走で駆け上がりました。序盤からゆったり入り、ラストで気合を注入されています。",
+   "card": {
+    "type": "points",
+    "title": "追い切りの動き",
+    "lines": [
+     "坂井瑠星騎手が3週連続で騎乗",
+     "序盤はゆったり入りバランスを維持",
+     "ラスト100m過ぎで左手綱を4回動かして気合注入",
+     "時計は54秒7、終い13秒0をマーク"
+    ]
+   },
+   "photo": "data/foreign/images/cg_ombudsman.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "追い切りを終えた坂井瑠星騎手は、こう話しました。「馬場も重たいので、時計は出なかったですが、内容は良かったと思います」",
+   "card": {
+    "type": "quote",
+    "who": "坂井瑠星騎手",
+    "lines": [
+     "馬場も重たいので",
+     "時計は出なかったですが",
+     "内容は良かったと思います"
+    ]
+   },
+   "photo": "data/foreign/images/cg_ethicaldiamond.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "これまでのキャリア10戦で、追い切りを3週連続で騎手に託したのは初めてのことです。調整過程について、大久保龍志調教師は次のように説明しています。",
+   "card": {
+    "type": "table",
+    "title": "今回の調整のポイント",
+    "cols": [
+     300,
+     700
+    ],
+    "rows": [
+     [
+      "理由",
+      "ちょっとズブくなってきたため"
+     ],
+     [
+      "ねらい",
+      "ジョッキーに乗ってもらいピリッとさせる"
+     ]
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "photo": "data/foreign/images/cg_teao.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "大久保龍志調教師は、前身のジャパンCダートを含めて過去26回で牝馬の勝利が2度だけというデータについて、こう話しました。「やっぱり、チャレンジ精神がかきたてられますね」",
+   "card": {
+    "type": "quote",
+    "who": "大久保龍志調教師",
+    "lines": [
+     "やっぱり",
+     "チャレンジ精神が",
+     "かきたてられますね"
+    ]
+   },
+   "photo": "data/foreign/cg_tokyo_stand.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "坂井瑠星騎手には、武豊騎手の天皇賞・春やエリザベス女王杯に並ぶ、JRA最多の同一平地G14連覇がかかっています。",
+   "card": {
+    "type": "table",
+    "title": "JRA同一平地G1連覇の記録",
+    "cols": [
+     400,
+     600
+    ],
+    "rows": [
+     [
+      "武豊騎手",
+      "天皇賞・春(1989〜1992年)"
+     ],
+     [
+      "武豊騎手",
+      "エリザベス女王杯(01〜04年)"
+     ],
+     [
+      "坂井瑠星騎手",
+      "チャンピオンズC(今回挑戦)"
+     ]
+    ],
+    "highlight": [
+     2
+    ]
+   },
+   "photo": "data/foreign/images/cg_ombudsman.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "これから",
+   "narration": "坂井瑠星騎手は「チャンスのある馬だと思いますし、僕自身も4連覇ということで、一緒に記録を作れたらいいなと思っています」と前を向いています。",
+   "card": {
+    "type": "quote",
+    "who": "坂井瑠星騎手",
+    "lines": [
+     "チャンスのある馬だと思いますし",
+     "一緒に記録を作れたら",
+     "いいなと思っています"
+    ]
+   },
+   "photo": "data/foreign/images/cg_ethicaldiamond.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "コメント募集",
+    "lines": [
+     "あなたはどう思いますか？",
+     "コメントで教えてください"
+    ],
+    "sub": "第27回チャンピオンズC"
+   },
+   "photo": "data/foreign/images/cg_teao.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "left",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "【チャンピオンズC】武豊騎手に並ぶJRA最多タイの4連覇へ　坂井瑠星騎手が異例の3週連続騎乗　ダブルハートボンドに「内容は良かったと思います」",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=350747",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "【チャンピオンズC】武豊騎手に並ぶJRA最多タイの4連覇へ　坂井瑠星騎手が異例の3週連続騎乗　ダブルハートボンドに「内容は良かったと思います」",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=350747",
+   "date": ""
+  }
+ ],
+ "photo_credit": "",
+ "style": "C"
+}
