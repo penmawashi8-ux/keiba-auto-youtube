@@ -1,9 +1,10 @@
-date: 2026-12-02T04:07:45.253313Z
+date: 2026-12-02T07:07:46.963649Z
 projects_loaded: 2
-uploaded: 2
+uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=XTmMtNaundc title=ダノンキングリーがイーストスタッドに移動 安田記念など重賞4勝
-OK project=1 video_id=pda9y2pFWPk title=【チャンピオンズC】ラストランのウィルソンテソーロは併せ馬で意欲的な追い切り　高
+OK project=1 video_id=hQDNzGZLQiA title=【阪神アーバン競馬】入垣大輔調教師が初出走初勝利「ドキドキしました」園田8Rのラ
+OK project=1 video_id=2mtIdesjH58 title=【阪神アーバン競馬】小牧太騎手が園田2Rで2年連続の年間200勝達成　武豊騎手の
+OK project=1 video_id=eB-OiYY1mR0 title=【注目馬動向】3億円馬ダノンカンタービレはホープフルSでG1挑戦　鞍上は引き続き
