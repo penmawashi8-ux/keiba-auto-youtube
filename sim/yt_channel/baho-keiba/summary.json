@@ -1,0 +1,877 @@
+{
+ "channel": "馬報【競馬ニュース×みんなの反応】",
+ "handle": "@baho-keiba",
+ "created": "2026-11-01T13:27:35.330696Z",
+ "description": "競馬のニュースと、みんなの反応を毎日お届けするチャンネルです。\n\nG1・重賞の結果、引退・種牡馬入り、乗り替わり、海外遠征、騎手の記録など、いま話題の競馬ニュースを2〜3分でまとめます。\nJRA の公式データや成績をもとにした図と、ずんだもんの独自の解説つき。X に投稿されたファンの声も紹介します。\n\n・事実は複数の報道で確かめています。出典は毎回の概要欄に載せています\n・X の投稿はアカウント名を伏せて引用しています\n・レースの映像や報道写真は使っていません\n・予想や馬券の購入をすすめるチャンネルではありません\n\n有馬記念・ジャパンカップ・春のG1まで、毎日更新中。チャンネル登録・通知オンで見逃さない！\n",
+ "subscribers": 433,
+ "total_views": 511481,
+ "video_count": 84,
+ "fetched": 84,
+ "first_upload": "2026-11-24",
+ "last_upload": "2026-12-02",
+ "posts_per_day_last30": 2.8,
+ "all": {
+  "n": 84,
+  "median": 996.0,
+  "mean": 6643,
+  "p90": 15446,
+  "max": 184356,
+  "median_duration": 105.0,
+  "like_rate": 0.0046
+ },
+ "shorts": {
+  "n": 54,
+  "median": 1000.5,
+  "mean": 2665,
+  "p90": 1313,
+  "max": 51386,
+  "median_duration": 40.0,
+  "like_rate": 0.0052
+ },
+ "long": {
+  "n": 30,
+  "median": 862.0,
+  "mean": 13803,
+  "p90": 27358,
+  "max": 184356,
+  "median_duration": 195.0,
+  "like_rate": 0.0044
+ },
+ "views_over_subs_median": 2.3,
+ "hours": [
+  [
+   11,
+   14
+  ],
+  [
+   15,
+   13
+  ],
+  [
+   19,
+   10
+  ],
+  [
+   20,
+   10
+  ],
+  [
+   18,
+   9
+  ],
+  [
+   22,
+   8
+  ],
+  [
+   23,
+   8
+  ],
+  [
+   16,
+   6
+  ],
+  [
+   10,
+   2
+  ],
+  [
+   9,
+   1
+  ],
+  [
+   8,
+   1
+  ],
+  [
+   17,
+   1
+  ],
+  [
+   14,
+   1
+  ]
+ ],
+ "weekdays": [
+  [
+   "水",
+   16
+  ],
+  [
+   "火",
+   16
+  ],
+  [
+   "日",
+   14
+  ],
+  [
+   "月",
+   10
+  ],
+  [
+   "金",
+   10
+  ],
+  [
+   "木",
+   10
+  ],
+  [
+   "土",
+   8
+  ]
+ ],
+ "title_len_median": 25.0,
+ "title_words": [
+  [
+   "Shorts",
+   42
+  ],
+  [
+   "武豊",
+   13
+  ],
+  [
+   "C",
+   12
+  ],
+  [
+   "ジャパン",
+   8
+  ],
+  [
+   "1",
+   8
+  ],
+  [
+   "JC",
+   7
+  ],
+  [
+   "最後",
+   6
+  ],
+  [
+   "調教師",
+   6
+  ],
+  [
+   "理由",
+   5
+  ],
+  [
+   "陣営",
+   5
+  ],
+  [
+   "矢作師",
+   4
+  ],
+  [
+   "デムーロ",
+   4
+  ],
+  [
+   "馬主",
+   4
+  ],
+  [
+   "古川奈穂",
+   4
+  ],
+  [
+   "3",
+   3
+  ],
+  [
+   "言葉",
+   3
+  ],
+  [
+   "ビュイック",
+   3
+  ],
+  [
+   "メイショウタバル",
+   3
+  ],
+  [
+   "大久保師",
+   2
+  ],
+  [
+   "週連続",
+   2
+  ],
+  [
+   "ジョッキー",
+   2
+  ],
+  [
+   "仏紙",
+   2
+  ],
+  [
+   "大胆",
+   2
+  ],
+  [
+   "キタサンブラック",
+   2
+  ],
+  [
+   "最高時速",
+   2
+  ],
+  [
+   "オンブズマン",
+   2
+  ],
+  [
+   "日本語",
+   2
+  ],
+  [
+   "サトノダイヤモンド",
+   2
+  ],
+  [
+   "石橋師",
+   2
+  ],
+  [
+   "日本",
+   2
+  ],
+  [
+   "再編競馬",
+   2
+  ],
+  [
+   "課題",
+   2
+  ],
+  [
+   "一言",
+   2
+  ],
+  [
+   "カランダガン連覇",
+   2
+  ],
+  [
+   "オンブズマン来日",
+   2
+  ],
+  [
+   "10",
+   2
+  ],
+  [
+   "一瞬",
+   2
+  ],
+  [
+   "クロワデュノール",
+   2
+  ],
+  [
+   "絶対言",
+   2
+  ],
+  [
+   "戸崎",
+   2
+  ],
+  [
+   "中身",
+   2
+  ],
+  [
+   "ダノンデサイル",
+   2
+  ],
+  [
+   "ゲート",
+   2
+  ],
+  [
+   "助手",
+   2
+  ],
+  [
+   "ルメール",
+   2
+  ],
+  [
+   "吉岡師",
+   2
+  ],
+  [
+   "不振",
+   2
+  ],
+  [
+   "ホリエモン",
+   2
+  ],
+  [
+   "名指",
+   2
+  ],
+  [
+   "一手",
+   2
+  ],
+  [
+   "弟シュガークン",
+   2
+  ],
+  [
+   "決断",
+   2
+  ],
+  [
+   "作戦",
+   2
+  ],
+  [
+   "騎手",
+   2
+  ],
+  [
+   "16",
+   2
+  ],
+  [
+   "アーモンドアイ",
+   2
+  ],
+  [
+   "運命的",
+   2
+  ],
+  [
+   "横山典弘",
+   2
+  ],
+  [
+   "有馬記念ファン投票",
+   2
+  ],
+  [
+   "試練",
+   2
+  ]
+ ],
+ "top": [
+  {
+   "id": "Tj0UpCJvM8s",
+   "title": "南米最強馬テアオ、有馬回避で帰国へ 陣営が残した言葉",
+   "views": 184356,
+   "views_per_day": 82405.8,
+   "duration": 182,
+   "published": "2026-11-30T15:25:32+09:00",
+   "likes": 879,
+   "comments": 269
+  },
+  {
+   "id": "-DXLM8Z4OFw",
+   "title": "ヴェルテンベルクに横山典弘、調教師が伝えた“ひと言”",
+   "views": 57057,
+   "views_per_day": 9493.4,
+   "duration": 189,
+   "published": "2026-11-26T20:52:23+09:00",
+   "likes": 143,
+   "comments": 60
+  },
+  {
+   "id": "6dMdWeIZMxg",
+   "title": "メイショウタバルJC11着、武豊と石橋師が挙げた“同じ理由”",
+   "views": 55320,
+   "views_per_day": 39292.2,
+   "duration": 194,
+   "published": "2026-12-01T11:19:40+09:00",
+   "likes": 219,
+   "comments": 125
+  },
+  {
+   "id": "_bLxWmp8vbY",
+   "title": "ビュイック、最後のゲートでかけた“ひと言”",
+   "views": 51386,
+   "views_per_day": 16192.4,
+   "duration": 167,
+   "published": "2026-11-29T16:57:17+09:00",
+   "likes": 259,
+   "comments": 28
+  },
+  {
+   "id": "oVJDWkGfMIo",
+   "title": "オンブズマンより速かった、JC最高時速を出した“あの馬”",
+   "views": 27358,
+   "views_per_day": 27358.0,
+   "duration": 221,
+   "published": "2026-12-01T22:24:23+09:00",
+   "likes": 105,
+   "comments": 34
+  },
+  {
+   "id": "cOZs-fOwbeM",
+   "title": "イチローが熱弁、武豊が“絶対言わない”ひと言",
+   "views": 25995,
+   "views_per_day": 8637.3,
+   "duration": 182,
+   "published": "2026-11-29T20:53:13+09:00",
+   "likes": 104,
+   "comments": 11
+  },
+  {
+   "id": "EDEa_xjPPQs",
+   "title": "6着ゴリアットの馬主が残した、ファンへの“ひと言”",
+   "views": 23450,
+   "views_per_day": 7491.6,
+   "duration": 172,
+   "published": "2026-11-29T17:59:38+09:00",
+   "likes": 211,
+   "comments": 55
+  },
+  {
+   "id": "LsN6I_XTKrY",
+   "title": "宝塚連覇メイショウタバル、調教師が明かした武豊との関係",
+   "views": 19558,
+   "views_per_day": 2829.7,
+   "duration": 201,
+   "published": "2026-11-25T23:14:20+09:00",
+   "likes": 95,
+   "comments": 15
+  },
+  {
+   "id": "RT3Pz5APT6M",
+   "title": "ダノンデサイル3着、戸崎が明かした“悔しさの中身”",
+   "views": 16728,
+   "views_per_day": 5446.0,
+   "duration": 154,
+   "published": "2026-11-29T19:23:58+09:00",
+   "likes": 67,
+   "comments": 19
+  },
+  {
+   "id": "ZRnRyvflDJU",
+   "title": "カランダガン連覇ならず、グラファール師が負けて残した一言",
+   "views": 15446,
+   "views_per_day": 6422.0,
+   "duration": 193,
+   "published": "2026-11-30T11:23:38+09:00",
+   "likes": 80,
+   "comments": 13
+  },
+  {
+   "id": "OrWNL2pf4L8",
+   "title": "クロワデュノール5着、Cデムーロが明かした“一瞬”",
+   "views": 10459,
+   "views_per_day": 3547.6,
+   "duration": 176,
+   "published": "2026-11-29T22:21:40+09:00",
+   "likes": 24,
+   "comments": 7
+  },
+  {
+   "id": "pPw3y7Ku5Gw",
+   "title": "クロワデュノール、斉藤崇師がCデムーロに頼んだ異例の一手",
+   "views": 8002,
+   "views_per_day": 1595.9,
+   "duration": 204,
+   "published": "2026-11-27T20:46:36+09:00",
+   "likes": 32,
+   "comments": 9
+  },
+  {
+   "id": "wXhWO92BzGc",
+   "title": "アーモンドアイの娘、デビューの日付が“運命的”すぎる",
+   "views": 5654,
+   "views_per_day": 955.9,
+   "duration": 189,
+   "published": "2026-11-26T23:09:44+09:00",
+   "likes": 32,
+   "comments": 3
+  },
+  {
+   "id": "MezfEiRqMbE",
+   "title": "オンブズマン来日は10％、ゴスデン師の“間違い”とは",
+   "views": 2806,
+   "views_per_day": 1120.1,
+   "duration": 196,
+   "published": "2026-11-30T08:59:48+09:00",
+   "likes": 21,
+   "comments": 2
+  },
+  {
+   "id": "Q4sX82pmy9E",
+   "title": "矢作師がJC後に訴えた「絶対に作るべき」日本に足りないもの",
+   "views": 2789,
+   "views_per_day": 1432.6,
+   "duration": 200,
+   "published": "2026-11-30T22:23:40+09:00",
+   "likes": 25,
+   "comments": 21
+  },
+  {
+   "id": "JMzRwPCfMsE",
+   "title": "武豊57歳、とんでもない記録に到達してしまう",
+   "views": 2098,
+   "views_per_day": 255.5,
+   "duration": 178,
+   "published": "2026-11-24T16:02:45+09:00",
+   "likes": 16,
+   "comments": 3
+  },
+  {
+   "id": "thvdKlZ3zgk",
+   "title": "マスカレードボール、助手がルメールに託した“ひと言”",
+   "views": 1783,
+   "views_per_day": 524.0,
+   "duration": 197,
+   "published": "2026-11-29T11:26:54+09:00",
+   "likes": 6,
+   "comments": 1
+  },
+  {
+   "id": "N38rNk-VY4M",
+   "title": "ジャパンC決着、東京競馬場がどよめいた“最後の走り”",
+   "views": 1381,
+   "views_per_day": 430.3,
+   "duration": 174,
+   "published": "2026-11-29T16:05:51+09:00",
+   "likes": 8,
+   "comments": 1
+  },
+  {
+   "id": "bX1i1n8QbuU",
+   "title": "古川奈穂が騎乗停止…福島1Rで何が #Shorts",
+   "views": 1313,
+   "views_per_day": 162.3,
+   "duration": 55,
+   "published": "2026-11-24T18:57:45+09:00",
+   "likes": 7,
+   "comments": 3
+  },
+  {
+   "id": "WNH_o11SOag",
+   "title": "ジャパンC、外国馬がすごいことに #Shorts",
+   "views": 1214,
+   "views_per_day": 151.6,
+   "duration": 35,
+   "published": "2026-11-24T20:53:36+09:00",
+   "likes": 4,
+   "comments": 3
+  },
+  {
+   "id": "jbssFP5zrkA",
+   "title": "アーモンドアイの娘、デビュー日が運命的 #Shorts",
+   "views": 1177,
+   "views_per_day": 199.1,
+   "duration": 38,
+   "published": "2026-11-26T23:14:09+09:00",
+   "likes": 4,
+   "comments": 1
+  },
+  {
+   "id": "S_m9-RRQfWs",
+   "title": "武豊57歳、とんでもない記録に到達 #Shorts",
+   "views": 1168,
+   "views_per_day": 142.3,
+   "duration": 39,
+   "published": "2026-11-24T16:05:09+09:00",
+   "likes": 4,
+   "comments": 1
+  },
+  {
+   "id": "uICF8RItPjo",
+   "title": "サトノダイヤモンド、トルコ行きで明かされた“願い”",
+   "views": 1143,
+   "views_per_day": 922.0,
+   "duration": 189,
+   "published": "2026-12-01T15:21:49+09:00",
+   "likes": 13,
+   "comments": 10
+  },
+  {
+   "id": "F6mbc4cV1HA",
+   "title": "古川奈穂、謝罪翌日の“たった1鞍” #Shorts",
+   "views": 1113,
+   "views_per_day": 262.5,
+   "duration": 36,
+   "published": "2026-11-28T15:21:00+09:00",
+   "likes": 5,
+   "comments": 1
+  },
+  {
+   "id": "OQ9k1FFr_0Q",
+   "title": "武豊が“絶対言わない”ひと言 #Shorts",
+   "views": 1058,
+   "views_per_day": 351.7,
+   "duration": 43,
+   "published": "2026-11-29T20:55:27+09:00",
+   "likes": 1,
+   "comments": 1
+  },
+  {
+   "id": "mvU01wZWOwU",
+   "title": "クロワ陣営がCデムーロに頼んだ一手 #Shorts",
+   "views": 1052,
+   "views_per_day": 209.9,
+   "duration": 39,
+   "published": "2026-11-27T20:50:11+09:00",
+   "likes": 2,
+   "comments": 3
+  },
+  {
+   "id": "TF5XpTRwaq0",
+   "title": "武豊、先輩と挑む“最後の1つ” #Shorts",
+   "views": 1049,
+   "views_per_day": 213.5,
+   "duration": 38,
+   "published": "2026-11-27T23:12:47+09:00",
+   "likes": 3,
+   "comments": 1
+  },
+  {
+   "id": "4bp7LoGkKYk",
+   "title": "武豊がJC前に明かしたタバルの“作戦” #Shorts",
+   "views": 1045,
+   "views_per_day": 199.0,
+   "duration": 39,
+   "published": "2026-11-27T15:04:15+09:00",
+   "likes": 1,
+   "comments": 1
+  },
+  {
+   "id": "wtkx04rT0lQ",
+   "title": "キタサンの弟シュガークン、陣営の決断 #Shorts",
+   "views": 1024,
+   "views_per_day": 201.0,
+   "duration": 34,
+   "published": "2026-11-27T18:49:19+09:00",
+   "likes": 6,
+   "comments": 1
+  },
+  {
+   "id": "POtsVafx60A",
+   "title": "武豊と石橋師が挙げた“同じ理由” #Shorts",
+   "views": 1023,
+   "views_per_day": 727.9,
+   "duration": 38,
+   "published": "2026-12-01T11:23:24+09:00",
+   "likes": 9,
+   "comments": 1
+  },
+  {
+   "id": "4zig6LXf_Ro",
+   "title": "横山典弘に調教師が伝えた“ひと言” #Shorts",
+   "views": 1022,
+   "views_per_day": 170.1,
+   "duration": 35,
+   "published": "2026-11-26T20:56:17+09:00",
+   "likes": 2,
+   "comments": 1
+  },
+  {
+   "id": "Ng82uz1-n6E",
+   "title": "ゴリアットの馬主が残した“ひと言” #Shorts",
+   "views": 1019,
+   "views_per_day": 325.7,
+   "duration": 44,
+   "published": "2026-11-29T18:02:21+09:00",
+   "likes": 2,
+   "comments": 1
+  },
+  {
+   "id": "KfZddFKqDtA",
+   "title": "テアオ陣営が日本に残した言葉 #Shorts",
+   "views": 1016,
+   "views_per_day": 454.7,
+   "duration": 34,
+   "published": "2026-11-30T15:29:29+09:00",
+   "likes": 5,
+   "comments": 1
+  },
+  {
+   "id": "m_VF4dDnnVE",
+   "title": "矢作師が“何よりうれしい”と語った1勝 #Shorts",
+   "views": 1015,
+   "views_per_day": 249.5,
+   "duration": 52,
+   "published": "2026-11-28T19:28:00+09:00",
+   "likes": 6,
+   "comments": 1
+  },
+  {
+   "id": "fqe-lHUlNRA",
+   "title": "矢作師がJC後に訴えた足りないもの #Shorts",
+   "views": 1014,
+   "views_per_day": 521.3,
+   "duration": 42,
+   "published": "2026-11-30T22:26:08+09:00",
+   "likes": 5,
+   "comments": 3
+  },
+  {
+   "id": "F-FP4AZVenM",
+   "title": "ダノンデサイル、ジャパンCで引いた“試練の枠” #Shorts",
+   "views": 1011,
+   "views_per_day": 161.7,
+   "duration": 33,
+   "published": "2026-11-26T15:03:45+09:00",
+   "likes": 0,
+   "comments": 1
+  },
+  {
+   "id": "m43qNZbQx-4",
+   "title": "助手がルメールに託した“ひと言” #Shorts",
+   "views": 1007,
+   "views_per_day": 296.1,
+   "duration": 42,
+   "published": "2026-11-29T11:29:44+09:00",
+   "likes": 3,
+   "comments": 1
+  },
+  {
+   "id": "gbuiEXlXqrE",
+   "title": "再編競馬 武豊騎手が口にした課題 #Shorts",
+   "views": 1004,
+   "views_per_day": 485.0,
+   "duration": 35,
+   "published": "2026-11-30T19:26:06+09:00",
+   "likes": 7,
+   "comments": 1
+  },
+  {
+   "id": "0YPp-CUd7rw",
+   "title": "ジャパンC、どよめいた“最後の走り” #Shorts",
+   "views": 1003,
+   "views_per_day": 312.7,
+   "duration": 36,
+   "published": "2026-11-29T16:08:27+09:00",
+   "likes": 3,
+   "comments": 1
+  },
+  {
+   "id": "5Nwj5hUwxII",
+   "title": "戸崎が明かした“悔しさの中身” #Shorts",
+   "views": 1002,
+   "views_per_day": 326.5,
+   "duration": 36,
+   "published": "2026-11-29T19:27:29+09:00",
+   "likes": 6,
+   "comments": 3
+  }
+ ],
+ "bottom": [
+  {
+   "id": "ikCasnhzVhs",
+   "title": "ジャパンC、今年の外国馬がすごいことに",
+   "views": 4,
+   "duration": 187,
+   "published": "2026-11-24T20:51:29+09:00"
+  },
+  {
+   "id": "0UwcV4qFebE",
+   "title": "Cデムーロが明かした“一瞬” #Shorts",
+   "views": 17,
+   "duration": 36,
+   "published": "2026-11-29T22:24:48+09:00"
+  },
+  {
+   "id": "3AmA5kbD854",
+   "title": "ダブルハートボンド、大久保師が明かした“3週連続”の狙い",
+   "views": 33,
+   "duration": 168,
+   "published": "2026-12-02T19:18:50+09:00"
+  },
+  {
+   "id": "p-YVlcjmzNQ",
+   "title": "カランダガン連覇へ、ジャパンC「前年覇者」の意外な成績",
+   "views": 54,
+   "duration": 196,
+   "published": "2026-11-26T11:04:43+09:00"
+  },
+  {
+   "id": "KC69wZTyGHE",
+   "title": "今村聖奈、“やっとジョッキーになれた”に隠れた本当の言葉",
+   "views": 74,
+   "duration": 227,
+   "published": "2026-12-02T15:30:22+09:00"
+  },
+  {
+   "id": "zhsRd9dTEIs",
+   "title": "大久保師が明かした“3週連続”の狙い #Shorts",
+   "views": 82,
+   "duration": 37,
+   "published": "2026-12-02T19:22:05+09:00"
+  },
+  {
+   "id": "ThSNOSB2MlU",
+   "title": "ホリエモン、愛馬の初勝利で名指しした“あの馬主”",
+   "views": 90,
+   "duration": 182,
+   "published": "2026-11-28T11:23:33+09:00"
+  },
+  {
+   "id": "tl15EOCOUug",
+   "title": "エフフォーリアの種付け料、来年はとんでもない額に",
+   "views": 106,
+   "duration": 225,
+   "published": "2026-11-25T18:49:34+09:00"
+  },
+  {
+   "id": "pgS-46aKzNI",
+   "title": "天皇賞馬ダノンデサイル、ジャパンCで引いた“試練の枠”",
+   "views": 139,
+   "duration": 201,
+   "published": "2026-11-26T15:00:07+09:00"
+  },
+  {
+   "id": "PCyMrTcmVxc",
+   "title": "ダービーで負けた相手が相棒に…戸崎圭太とJCへ",
+   "views": 237,
+   "duration": 177,
+   "published": "2026-11-25T10:57:44+09:00"
+  },
+  {
+   "id": "hmgAphbUNO0",
+   "title": "矢作師が“何よりうれしい”と語った京都2歳Sの1勝",
+   "views": 244,
+   "duration": 200,
+   "published": "2026-11-28T19:26:48+09:00"
+  },
+  {
+   "id": "tifPqId3iNU",
+   "title": "菊花賞馬ゴーイントゥスカイ、香港を前に残念な知らせ",
+   "views": 248,
+   "duration": 175,
+   "published": "2026-11-25T20:49:28+09:00"
+  },
+  {
+   "id": "IyfoYxHhKWQ",
+   "title": "有馬記念ファン投票、中間発表で1位に立ったのは…",
+   "views": 271,
+   "duration": 199,
+   "published": "2026-11-26T18:46:12+09:00"
+  },
+  {
+   "id": "F2hABNJEEL0",
+   "title": "仏紙が書いた「大胆な賭け」 #Shorts",
+   "views": 272,
+   "duration": 46,
+   "published": "2026-12-02T11:22:27+09:00"
+  },
+  {
+   "id": "4BcExrEPwRM",
+   "title": "有馬記念ファン投票、中間1位に立ったのは… #Shorts",
+   "views": 323,
+   "duration": 50,
+   "published": "2026-11-26T18:50:33+09:00"
+  }
+ ]
+}
