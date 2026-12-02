@@ -119,33 +119,48 @@ def mix_audio(silent: Path, voices: list, total: float, out: Path, tmp: Path):
             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.2f}", "-movflags", "+faststart", str(out)])
 
 
-def thumbnail(data: dict, photos: Path, out: Path, font_heavy: str):
-    """サムネ（1280×720）: 左6割に写真、右に紺のパネル（金の縦線）。発言を大きく白で、馬名を金で。
-    th = {"photo", "crop", "label": 小見出し, "quote": 発言の一言, "lines": [[文字, 大きさ, 色], ...]}"""
+def thumbnail(data: dict, photos: Path, out: Path, font_heavy: str, style: str | None = None):
+    """サムネ（1280×720）。写真は全面。型は2つ（再生数を比べるため）:
+      A … スポーツ新聞風: 白い極太文字＋黒い太縁、馬名は黄、左上に赤い札
+      C … 新聞の見出しの切り抜き風: 白い紙の帯に黒い太字（少し傾ける）、馬名は赤、左上に黒い札
+    th = {"photo", "crop", "label": 札, "quote": 発言の一言, "name": 馬名など, "sub": 補足}"""
     th = data["thumb"]
-    tmp = out.parent / "work_thumb"
+    style = style or th.get("style", "A")
+    tmp = out.parent / f"work_thumb_{style}"
     tmp.mkdir(parents=True, exist_ok=True)
     src = pick(th["photo"], photos)
-    px = 1280 - 500
-    items = [("label", th["label"], 40, "0x0B1A2E", px + 50, 70, ":box=1:boxcolor=0xE8C547:boxborderw=14"),
-             ("qm", "“", 150, "0xE8C547", px + 34, 150, ""),
-             ("quote", th["quote"], th.get("quote_size", 84), "white", px + 50, 250, "")]
-    y = 400
-    for j, (txt, size, col) in enumerate(th["lines"]):
-        items.append((f"l{j}", txt, size, {"gold": "0xE8C547", "white": "white", "sub": "0xC9D1D9"}.get(col, col),
-                      px + 50, y, ""))
-        y += int(size * 1.25)
-    dt = []
-    for k, txt, size, col, x, yy, extra in items:
-        (tmp / f"{k}.txt").write_text(txt, encoding="utf-8")
-        dt.append(f"drawtext=textfile='{tmp / (k + '.txt')}':fontfile='{font_heavy}':fontsize={size}:fontcolor={col}:"
-                  f"x={x}:y={yy}:expansion=none{extra}")
-    crop = th.get("crop", "iw:ih:0:0")
-    fc = (f"[0]crop={crop},scale={px}:720:force_original_aspect_ratio=increase,crop={px}:720,"
-          f"eq=saturation=1.25:contrast=1.08[p];"
-          f"color=0x0B1A2E:s=1280x720[bg];[bg][p]overlay=0:0[a];"
-          f"color=0xE8C547:s=10x720[g];[a][g]overlay={px}:0,format=yuv420p," + ",".join(dt))
-    fi.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", fc, "-frames:v", "1", "-q:v", "2", str(out)])
+    fonts = Path(font_heavy).parent
+    black = fonts / "ZenKakuGothicNew-Black.ttf"
+    black = black if black.exists() else Path(font_heavy)
+    for k in ("label", "quote", "name", "sub"):
+        (tmp / f"{k}.txt").write_text(("「" + th[k] + "」") if (k == "quote" and style == "A") else
+                                      (f"{th['name']} {th['sub']}" if k == "name" and style == "C" else th[k]),
+                                      encoding="utf-8")
+
+    def d(k, font, size, color, x, y, extra=""):
+        return (f"drawtext=textfile='{tmp / (k + '.txt')}':fontfile='{font}':fontsize={size}:fontcolor={color}:"
+                f"x={x}:y={y}:expansion=none{extra}")
+    base = (f"[0]crop={th.get('crop', 'iw:ih:0:0')},scale=1280:720:force_original_aspect_ratio=increase,"
+            f"crop=1280:720,eq=saturation=1.15:contrast=1.05")
+    qsize = min(118, int(1150 / max(1, len(th["quote"]) + 2)))
+    if style == "A":
+        fc = base + "," + ",".join([
+            d("label", font_heavy, 46, "white", 40, 40, ":box=1:boxcolor=0xC8102E:boxborderw=14"),
+            d("quote", font_heavy, qsize, "white", 30, 330, ":borderw=12:bordercolor=black"),
+            d("name", font_heavy, 96, "0xFFE600", 40, 500, ":borderw=10:bordercolor=black"),
+            d("sub", font_heavy, 56, "white", 46, 620, ":borderw=8:bordercolor=black")])
+        args = ["-i", str(src)]
+    else:
+        qsize = min(118, int(820 / max(1, len(th["quote"]))))
+        fc = (base + "[p];"
+              f"[1]format=rgba,{d('quote', black, qsize, 'black', '(w-text_w)/2', 10)},"
+              "rotate=-0.04:c=none:ow=rotw(-0.04):oh=roth(-0.04)[s1];"
+              f"[2]format=rgba,{d('name', black, 56, '0xC8102E', '(w-text_w)/2', 14)},"
+              "rotate=0.03:c=none:ow=rotw(0.03):oh=roth(0.03)[s2];"
+              "[p][s1]overlay=40:420[q];[q][s2]overlay=60:585," +
+              d("label", black, 40, "white", 44, 40, ":box=1:boxcolor=black:boxborderw=12"))
+        args = ["-i", str(src), "-f", "lavfi", "-i", "color=white:s=860x150", "-f", "lavfi", "-i", "color=white:s=680x90"]
+    fi.run(["ffmpeg", "-v", "error", "-y", *args, "-filter_complex", fc, "-frames:v", "1", "-q:v", "2", str(out)])
 
 
 def pick(f, photos: Path) -> Path:
@@ -189,7 +204,8 @@ def main():
         mix_audio(silent, voices, total, final, tmp)
     else:
         fi.run(["cp", str(silent), str(final)])
-    thumbnail(data, photos, out / f"{data['name']}_thumb.jpg", heavy)
+    for st in ("A", "C"):                  # 2つの型を両方作る（どちらを使うかは投稿のときに選ぶ）
+        thumbnail(data, photos, out / f"{data['name']}_thumb_{st}.jpg", heavy, st)
     (out / f"{data['name']}_chapters.txt").write_text(
         "\n".join(f"{int(a // 60)}:{int(a % 60):02d} {b}" for a, b in chapters) + "\n", encoding="utf-8")
     print(f"{final}: {total:.1f}秒")
