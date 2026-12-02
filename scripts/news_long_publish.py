@@ -15,6 +15,7 @@ def main():
     chapters = (d / f"{name}_chapters.txt").read_text(encoding="utf-8").strip()
     src = sc["source"]
     lead = sc["segments"][0]["narration"]
+    srcs = "\n".join(f"・netkeiba「{a['title']}」{a['date']} {a['url']}" for a in sc.get("sources", [src]))
     photo = (f"・{sc['photo_credit']}\n" if sc.get("photo_credit") else "") + "・CGの画像はイメージです（馬の3Dモデル：Quaternius, CC0）\n・BGM：オリジナル"
     desc = f"""{lead}
 記事をもとに、関係者の言葉とデータで振り返ります。予想・買い目の動画ではありません。
@@ -23,7 +24,7 @@ def main():
 {chapters}
 
 ▼出典
-・netkeiba「{src['title']}」{src['date']} {src['url']}
+{srcs}
 
 ▼写真・素材
 {photo}
@@ -40,7 +41,7 @@ def main():
                  "posted": datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="minutes")})
     rec_f.write_text(json.dumps(recs, ensure_ascii=False, indent=1), encoding="utf-8")
     done = set(done_f.read_text().split()) if done_f.exists() else set()
-    done.add(name.split("_")[-1])
+    done.update(a["url"].split("no=")[-1] for a in sc.get("sources", [src]))
     done_f.write_text("\n".join(sorted(done)) + "\n")
     print("投稿:", url, "型", style)
 

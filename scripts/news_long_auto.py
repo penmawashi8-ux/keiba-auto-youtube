@@ -59,7 +59,8 @@ def articles(done: set[str], n: int = 25) -> list[dict]:
         date = re.search(r'class="ArticleNewsData[^"]*">(.*?)</', a.text, re.S)
         t = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", title.group(1))).strip()
         print(f"  {no.group(1)} 本文 {len(body)}文字 {html.unescape(title.group(1))[:40]}")
-        if len(body) >= 250:
+        skip = re.search(r"地方競馬|大井|船橋|川崎|浦和|園田|名古屋|笠松|金沢|高知|佐賀|門別|盛岡|水沢|調教|追い切り|1週前|週末情報|つぶやき", t)
+        if len(body) >= 350 and "「" in body and not skip:
             out.append({"no": no.group(1), "title": t, "url": url, "body": body[:2500],
                         "date": re.sub(r"<[^>]+>|\s+", " ", date.group(1)).strip() if date else ""})
         time.sleep(0.5)
@@ -109,22 +110,29 @@ SCHEMA = """{
 }"""
 
 
-def write_script(cands: list[dict]) -> dict:
-    listing = "\n\n".join(f"[{i}] {c['title']}（{c['date']}）\n{c['body'][:1500]}" for i, c in enumerate(cands))
-    prompt = f"""あなたは競馬ニュースの YouTube チャンネルの構成作家です。下の記事から、横動画（2〜3分）にする記事を1つ選び、台本を JSON で書いてください。
+def choose_topic(cands: list[dict]) -> dict:
+    listing = "\n".join(f"[{i}] {c['title']}" for i, c in enumerate(cands))
+    prompt = f"""競馬ニュースの YouTube チャンネルで、横動画（2分ほど）にする話題を1つ選んでください。
+騎手・調教師・馬主など「人の言葉」があり、G1馬や有名な騎手が出てきて、気持ちが動く話（引退・雪辱・敗戦の弁・異例の決断・記録・海外挑戦など）を優先。
+同じ馬・人について書いた記事が他にもあれば related にすべて入れてください。
+JSON で答えてください: {{"pick": 番号, "subject": "主役の名前", "related": [番号, ...], "reason": "選んだ理由"}}
+{listing}"""
+    return json.loads(gemini(prompt, temp=0.3))
 
-選び方: 騎手・調教師・馬主など「人の言葉」がはっきり載っていて、G1馬や有名な騎手が出てきて、気持ちが動く話（引退・雪辱・敗戦の弁・異例の決断・記録・海外挑戦など）を優先。
-調教・追い切りの様子だけの記事、地方の重賞の結果だけの記事、出走予定だけの記事は選ばない。本文が短く、話が広がらない記事も選ばない。
+
+def write_script(arts: list[dict]) -> dict:
+    listing = "\n\n".join(f"【記事{i + 1}】{c['title']}（{c['date']}）\n{c['body']}" for i, c in enumerate(arts))
+    prompt = f"""あなたは競馬ニュースの YouTube チャンネルの構成作家です。下の記事（同じ話題）だけをもとに、横動画（約2分）の台本を JSON で書いてください。
 
 台本の決まり:
-- 事実・数字・発言は記事に書いてあることだけ。推測や記事にない情報は書かない。発言は記事の言葉を短く切ってよいが変えない
+- 事実・数字・発言は記事に書いてあることだけ。推測や記事にない情報（血統・年齢・過去の成績なども記事に無ければ書かない）は書かない。発言は記事の言葉を短く切ってよいが変えない
 - 「人気」という言葉（1番人気など）は使わない。オッズ・馬券の話もしない
-- 8〜10個の segments。narration の合計は 800〜1000 文字（必ず守る）。最初の segment で結論（何が起きたか）を言う
-- quote（発言）は2つ以上。quote の segment の narration では、その発言そのものを「〇〇は、こう話しました。」に続けて読み上げる
-- points や table で、記事にある数字・経歴・成績を整理する場面を2つ以上入れる
+- 7〜9個の segments。narration の合計は 600〜850 文字。最初の segment で結論（何が起きたか）を言う
+- 記事に発言があれば、quote の segment を作り、その narration では「〇〇は、こう話しました。」に続けて発言そのものを読み上げる
+- points や table で、記事にある数字・経緯を整理する場面を2つ以上入れる
 - 「〜と語られています」「期待が寄せられています」のような中身のない文、記事にない評価や予想（新星・主役になる 等）は書かない
 - 最後は「あなたはどう思いますか。コメントで教えてください。」で終える
-- 読み上げるので、記号や英字は少なく、数字は算用数字でよい
+- "pick" は 0 にする。読み上げるので、記号や英字は少なく、数字は算用数字でよい
 
 出力の形（JSON のみ）:
 {SCHEMA}
@@ -134,12 +142,12 @@ def write_script(cands: list[dict]) -> dict:
     return json.loads(gemini(prompt))
 
 
-def fact_check(script: dict, art: dict) -> tuple[bool, str]:
+def fact_check(script: dict, arts: list[dict]) -> tuple[bool, str]:
     text = "\n".join(s["narration"] for s in script["segments"])
     cards = json.dumps([s["card"] for s in script["segments"]], ensure_ascii=False)
     prompt = f"""次の【記事】と【台本】を照らし合わせ、台本に記事にない事実（固有名詞・数字・着順・発言）が含まれていないか確かめてください。
 問題がなければ {{"ok": true}}、あれば {{"ok": false, "problems": ["..."]}} を JSON で答えてください。
-【記事】{art['title']}\n{art['body']}\n【台本】{script['title']}\n{text}\n{cards}\n{json.dumps(script['thumb'], ensure_ascii=False)}"""
+【記事】{chr(10).join(a['title'] + chr(10) + a['body'] for a in arts)}\n【台本】{script['title']}\n{text}\n{cards}\n{json.dumps(script['thumb'], ensure_ascii=False)}"""
     try:
         r = json.loads(gemini(prompt, temp=0.1))
         return bool(r.get("ok")), "; ".join(r.get("problems", []))
@@ -181,19 +189,31 @@ def main():
     print(f"候補 {len(cands)} 件")
     if not cands:
         sys.exit("記事が取れない")
+    tried = set()
     for attempt in range(4):
-        sc = write_script(cands)
-        art = cands[int(sc["pick"])]
-        bad = [w for w in ("人気",) if w in json.dumps(sc, ensure_ascii=False)]
-        n_chars = sum(len(x["narration"]) for x in sc["segments"])
-        if n_chars < 700 or len(sc["segments"]) < 7:
-            bad.append(f"短すぎる（{len(sc['segments'])}場面・{n_chars}文字）")
-        ok, why = fact_check(sc, art)
-        print(f"案{attempt + 1}: [{sc['pick']}] {sc['title']} / 事実確認 {'OK' if ok else 'NG ' + why} / 禁止語 {bad}")
+        pool = [c for c in cands if c["no"] not in tried]
+        if not pool:
+            break
+        tp = choose_topic(pool)
+        art = pool[int(tp["pick"])]
+        arts = [art] + [pool[int(i)] for i in tp.get("related", []) if 0 <= int(i) < len(pool) and pool[int(i)] is not art]
+        print(f"話題{attempt + 1}: {tp.get('subject')} / 記事 {len(arts)} 本 / {tp.get('reason', '')[:60]}")
+        for k in range(2):
+            sc = write_script(arts)
+            bad = [w for w in ("人気",) if w in json.dumps(sc, ensure_ascii=False)]
+            n_chars = sum(len(x["narration"]) for x in sc["segments"])
+            if n_chars < 500 or len(sc["segments"]) < 6:
+                bad.append(f"短すぎる（{len(sc['segments'])}場面・{n_chars}文字）")
+            ok, why = fact_check(sc, arts)
+            print(f"  案{k + 1}: {sc['title']} / {n_chars}文字 / 事実確認 {'OK' if ok else 'NG ' + why} / {bad}")
+            if ok and not bad:
+                break
         if ok and not bad:
             break
-        cands = [c for c in cands if c is not art] if not ok else cands
+        tried.update(a["no"] for a in arts)
     else:
+        sys.exit("台本が事実確認を通らなかった")
+    if not (ok and not bad):
         sys.exit("台本が事実確認を通らなかった")
 
     # 写真（主役の馬・人）。無ければ CG
@@ -217,7 +237,8 @@ def main():
     name = f"auto_{art['no']}"
     sc["thumb"].update({"photo": photo or CG_FALLBACK[0], "style": style})
     data = {"name": name, "title": sc["title"], "thumb": sc["thumb"], "photo_note": note, "segments": sc["segments"],
-            "source": {"title": art["title"], "url": art["url"], "date": art["date"]}, "photo_credit": credit,
+            "source": {"title": art["title"], "url": art["url"], "date": art["date"]},
+            "sources": [{"title": a["title"], "url": a["url"], "date": a["date"]} for a in arts], "photo_credit": credit,
             "style": style}
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"台本: {out}（型 {style}、写真 {'あり' if photo else 'なし（CG）'}）")
