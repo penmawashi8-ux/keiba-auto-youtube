@@ -1,10 +1,9 @@
-date: 2026-12-02T01:12:02.158858Z
+date: 2026-12-02T04:07:45.253313Z
 projects_loaded: 2
-uploaded: 3
+uploaded: 2
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=J5y27szOl4M title=【阪神アーバン競馬・人気ジョッキーは語る】ラブユーサクラ(園田1R)に自信を見せ
-OK project=1 video_id=hIWHtagQ-aU title=【チャンピオンズC】二人三脚でJpn1を3勝　ミッキーファイトが芳野厩務員と初G
-OK project=1 video_id=9pVR71l-V2I title=【ステイヤーズS展望】4歳馬ミラージュナイトが重賞初制覇へ
+OK project=1 video_id=XTmMtNaundc title=ダノンキングリーがイーストスタッドに移動 安田記念など重賞4勝
+OK project=1 video_id=pda9y2pFWPk title=【チャンピオンズC】ラストランのウィルソンテソーロは併せ馬で意欲的な追い切り　高
