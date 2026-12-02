@@ -113,13 +113,16 @@ def write_script(cands: list[dict]) -> dict:
     listing = "\n\n".join(f"[{i}] {c['title']}（{c['date']}）\n{c['body'][:1500]}" for i, c in enumerate(cands))
     prompt = f"""あなたは競馬ニュースの YouTube チャンネルの構成作家です。下の記事から、横動画（2〜3分）にする記事を1つ選び、台本を JSON で書いてください。
 
-選び方: 騎手・調教師・馬主など「人の言葉」がはっきり載っていて、有名な馬や騎手が出てきて、気持ちが動く話（引退・雪辱・敗戦の弁・異例の決断・記録など）を優先。単なる出走予定や調教タイムだけの記事は選ばない。
+選び方: 騎手・調教師・馬主など「人の言葉」がはっきり載っていて、G1馬や有名な騎手が出てきて、気持ちが動く話（引退・雪辱・敗戦の弁・異例の決断・記録・海外挑戦など）を優先。
+調教・追い切りの様子だけの記事、地方の重賞の結果だけの記事、出走予定だけの記事は選ばない。本文が短く、話が広がらない記事も選ばない。
 
 台本の決まり:
 - 事実・数字・発言は記事に書いてあることだけ。推測や記事にない情報は書かない。発言は記事の言葉を短く切ってよいが変えない
 - 「人気」という言葉（1番人気など）は使わない。オッズ・馬券の話もしない
-- 7〜10個の segments。narration の合計は 750〜1000 文字。最初の segment で結論（何が起きたか）を言う
-- 2つめか3つめに quote（発言）を入れる。points や table で情報を整理する場面を2つ以上入れる
+- 8〜10個の segments。narration の合計は 800〜1000 文字（必ず守る）。最初の segment で結論（何が起きたか）を言う
+- quote（発言）は2つ以上。quote の segment の narration では、その発言そのものを「〇〇は、こう話しました。」に続けて読み上げる
+- points や table で、記事にある数字・経歴・成績を整理する場面を2つ以上入れる
+- 「〜と語られています」「期待が寄せられています」のような中身のない文、記事にない評価や予想（新星・主役になる 等）は書かない
 - 最後は「あなたはどう思いますか。コメントで教えてください。」で終える
 - 読み上げるので、記号や英字は少なく、数字は算用数字でよい
 
@@ -178,10 +181,13 @@ def main():
     print(f"候補 {len(cands)} 件")
     if not cands:
         sys.exit("記事が取れない")
-    for attempt in range(3):
+    for attempt in range(4):
         sc = write_script(cands)
         art = cands[int(sc["pick"])]
         bad = [w for w in ("人気",) if w in json.dumps(sc, ensure_ascii=False)]
+        n_chars = sum(len(x["narration"]) for x in sc["segments"])
+        if n_chars < 700 or len(sc["segments"]) < 7:
+            bad.append(f"短すぎる（{len(sc['segments'])}場面・{n_chars}文字）")
         ok, why = fact_check(sc, art)
         print(f"案{attempt + 1}: [{sc['pick']}] {sc['title']} / 事実確認 {'OK' if ok else 'NG ' + why} / 禁止語 {bad}")
         if ok and not bad:
