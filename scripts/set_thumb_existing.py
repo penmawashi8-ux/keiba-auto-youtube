@@ -47,6 +47,14 @@ def main():
             th = youtube.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]["thumbnails"]
             print(f"{vid}: {', '.join(sorted(th))}" + (f"  9:16 → {th['shortsAspectRatio']}" if "shortsAspectRatio" in th else "  （9:16 なし）"))
             continue
+        if it.get("privacy"):                         # 公開設定の変更（public / unlisted / private）
+            v = youtube.videos().list(part="status", id=vid).execute()["items"][0]
+            st = v["status"]
+            st["privacyStatus"] = it["privacy"]
+            youtube.videos().update(part="status", body={"id": vid, "status": st}).execute()
+            print(f"公開設定 {vid} → {it['privacy']}")
+            if not it.get("thumbnail") and not it.get("frame_at"):
+                continue
         thumb = it.get("thumbnail")
         if not thumb:                                 # 画像が残っていない動画: 投稿済みの動画を落としてフレームを抜く
             thumb = frame_from_youtube(vid, float(it.get("frame_at", 0.5)))
