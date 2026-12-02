@@ -1,0 +1,72 @@
+name: News long video auto (topic → script → video → upload)
+
+# ニュースの横動画を1本自動で作って投稿する。data/news_long_auto/run.json を更新すると動く。
+# 記録（済みの記事・投稿した動画とサムネの型）は research-output の sim/news_long_auto/ に残す。
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/news_long_auto/**
+
+concurrency:
+  group: news-long-auto
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      GOOGLE_CLIENT_ID:       ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET:   ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN:   ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      GOOGLE_CLIENT_ID_2:     ${{ secrets.GOOGLE_CLIENT_ID2 }}
+      GOOGLE_CLIENT_SECRET_2: ${{ secrets.GOOGLE_CLIENT_SECRET2 }}
+      GOOGLE_REFRESH_TOKEN_2: ${{ secrets.GOOGLE_REFRESH_TOKEN_2 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -q requests edge-tts certifi google-api-python-client google-auth google-auth-oauthlib
+          mkdir -p fonts
+          for f in bizudpgothic/BIZUDPGothic-Bold.ttf delagothicone/DelaGothicOne-Regular.ttf zenkakugothicnew/ZenKakuGothicNew-Black.ttf; do
+            curl -sfL -o "fonts/$(basename $f)" "https://raw.githubusercontent.com/google/fonts/main/ofl/$f"
+          done
+          ls -la fonts
+      - name: Restore state
+        run: |
+          git fetch -q origin research-output
+          mkdir -p state photos out
+          git show FETCH_HEAD:sim/news_long_auto/done.txt > state/done.txt 2>/dev/null || true
+          git show FETCH_HEAD:sim/news_long_auto/records.json > state/records.json 2>/dev/null || rm -f state/records.json
+      - name: Topic and script
+        run: python scripts/news_long_auto.py out/script.json photos state/done.txt state/records.json
+      - name: Video
+        run: python scripts/news_long.py out/script.json photos out fonts/BIZUDPGothic-Bold.ttf fonts/DelaGothicOne-Regular.ttf
+      - name: Upload
+        run: |
+          n=$(python -c "import json;print(json.load(open('out/script.json'))['name'])")
+          cp out/script.json "out/${n}_script.json"
+          python scripts/news_long_publish.py out/script.json out state/done.txt state/records.json public
+      - name: Save
+        if: always()
+        run: |
+          rm -rf out/work_* out/work_thumb_*
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            mkdir -p sim/news_long_auto && cp -r out/* sim/news_long_auto/ 2>/dev/null || true
+            cp state/done.txt state/records.json sim/news_long_auto/ 2>/dev/null || true
+            git add -A -f sim/news_long_auto && git commit -qm "ニュース横動画 自動 (run ${GITHUB_RUN_ID}) [skip ci]" && git push -q origin ro:research-output && break
+            sleep $((n*3))
+          done
