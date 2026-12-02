@@ -34,7 +34,11 @@ def articles(done: set[str], n: int = 25) -> list[dict]:
     r = requests.get(RSS, headers=UA, timeout=30)
     r.encoding = "utf-8"
     out = []
-    for item in re.findall(r"<item>(.*?)</item>", r.text, re.S)[:n * 2]:
+    items = re.findall(r"<item[^>]*>(.*?)</item>", r.text, re.S)
+    print(f"RSS: HTTP {r.status_code} {len(r.text)}文字 / 記事 {len(items)} 件")
+    if not items:
+        print(r.text[:500])
+    for item in items[:n * 2]:
         link = re.search(r"<link>(.*?)</link>", item, re.S)
         title = re.search(r"<title>(.*?)</title>", item, re.S)
         if not link or not title:
@@ -54,6 +58,7 @@ def articles(done: set[str], n: int = 25) -> list[dict]:
         body = re.sub(r"\$\(function.*", "", body)
         date = re.search(r'class="ArticleNewsData[^"]*">(.*?)</', a.text, re.S)
         t = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", title.group(1))).strip()
+        print(f"  {no.group(1)} 本文 {len(body)}文字 {html.unescape(title.group(1))[:40]}")
         if len(body) >= 250:
             out.append({"no": no.group(1), "title": t, "url": url, "body": body[:2500],
                         "date": re.sub(r"<[^>]+>|\s+", " ", date.group(1)).strip() if date else ""})
