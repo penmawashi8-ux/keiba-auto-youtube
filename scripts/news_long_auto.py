@@ -115,7 +115,7 @@ def choose_topic(cands: list[dict]) -> dict:
     prompt = f"""競馬ニュースの YouTube チャンネルで、横動画（2分ほど）にする話題を1つ選んでください。
 騎手・調教師・馬主など「人の言葉」があり、G1馬や有名な騎手が出てきて、気持ちが動く話（引退・雪辱・敗戦の弁・異例の決断・記録・海外挑戦など）を優先。
 同じ馬・人について書いた記事が他にもあれば related にすべて入れてください。
-JSON で答えてください: {{"pick": 番号, "subject": "主役の名前", "related": [番号, ...], "reason": "選んだ理由"}}
+JSON で答えてください: {{"pick": 番号, "subject": "主役の名前", "subject_en": "主役の英語表記（馬名のローマ字・アルファベット表記。写真検索用）", "related": [番号, ...], "reason": "選んだ理由"}}
 {listing}"""
     return json.loads(gemini(prompt, temp=0.3))
 
@@ -190,14 +190,21 @@ def main():
     if not cands:
         sys.exit("記事が取れない")
     tried = set()
-    for attempt in range(4):
+    for attempt in range(8):
         pool = [c for c in cands if c["no"] not in tried]
         if not pool:
             break
         tp = choose_topic(pool)
         art = pool[int(tp["pick"])]
         arts = [art] + [pool[int(i)] for i in tp.get("related", []) if 0 <= int(i) < len(pool) and pool[int(i)] is not art]
-        print(f"話題{attempt + 1}: {tp.get('subject')} / 記事 {len(arts)} 本 / {tp.get('reason', '')[:60]}")
+        print(f"話題{attempt + 1}: {tp.get('subject')}（{tp.get('subject_en')}） / 記事 {len(arts)} 本 / {tp.get('reason', '')[:60]}")
+        # サムネに CG は使わない: 主役の自由ライセンスの写真が無い話題は見送る
+        photo, credit = find_photo(tp.get("subject_en", ""), tp.get("subject", ""), photos)
+        if not photo:
+            print("  → 自由ライセンスの写真が見つからないので見送り")
+            tried.update(a["no"] for a in arts)
+            ok, bad = False, ["写真なし"]
+            continue
         for k in range(2):
             sc = write_script(arts)
             bad = [w for w in ("人気",) if w in json.dumps(sc, ensure_ascii=False)]
@@ -216,8 +223,7 @@ def main():
     if not (ok and not bad):
         sys.exit("台本が事実確認を通らなかった")
 
-    # 写真（主役の馬・人）。無ければ CG
-    photo, credit = find_photo(sc.get("main_en", ""), sc.get("main_ja", ""), photos)
+    # 写真（主役の馬・人）は話題を選んだときに見つけてある
     note = "写真：Wikimedia Commons（作者・ライセンスは概要欄）" if photo else "画像：イメージ（CG）"
     pool = [photo] if photo else []
     n_cg = 0
@@ -235,7 +241,7 @@ def main():
     used = [r.get("style") for r in recs]
     style = "A" if used.count("A") <= used.count("C") else "C"
     name = f"auto_{art['no']}"
-    sc["thumb"].update({"photo": photo or CG_FALLBACK[0], "style": style})
+    sc["thumb"].update({"photo": photo, "style": style})          # サムネは必ず実写
     data = {"name": name, "title": sc["title"], "thumb": sc["thumb"], "photo_note": note, "segments": sc["segments"],
             "source": {"title": art["title"], "url": art["url"], "date": art["date"]},
             "sources": [{"title": a["title"], "url": a["url"], "date": a["date"]} for a in arts], "photo_credit": credit,
