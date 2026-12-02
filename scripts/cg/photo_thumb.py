@@ -97,7 +97,16 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         src = tmp / "src.jpg"
-        src.write_bytes(requests.get(pick["thumb"], headers=cs.UA, timeout=60).content)
+        for k in range(5):                     # 画像サーバーが混んでいると画像以外が返るので、待って取り直す
+            r = requests.get(pick["thumb"], headers=cs.UA, timeout=60)
+            if r.status_code == 200 and r.headers.get("content-type", "").startswith("image/"):
+                src.write_bytes(r.content)
+                break
+            print(f"  画像の取得に失敗（HTTP {r.status_code}）。待って再試行")
+            import time
+            time.sleep(15 * (k + 1))
+        else:
+            sys.exit("画像を取得できない")
         texts = {"banner": "1万回シミュレーション", "name": name, "year": year, "q": "勝つのは…？",
                  "who": f"写真：{who}"}
         for k, v in texts.items():
