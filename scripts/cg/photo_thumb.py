@@ -33,13 +33,34 @@ def usable(x, need: str | None = None) -> bool:
     return not need or need.lower() in (x["title"] + x["desc"]).lower()
 
 
+def horse_page(title: str):
+    """日本語版ウィキペディアの記事が競走馬の記事なら (画像ファイル一覧, wikidata の ID)。違えば None"""
+    try:
+        r = requests.get("https://ja.wikipedia.org/w/api.php", params={
+            "action": "query", "format": "json", "titles": title, "prop": "images|pageprops|categories",
+            "imlimit": 50, "cllimit": 100, "redirects": 1}, headers=cs.UA, timeout=30)
+        pages = r.json().get("query", {}).get("pages", {})
+    except Exception as e:  # noqa: BLE001
+        print("  wiki 失敗", title, e)
+        return None
+    for pg in pages.values():
+        cats = " ".join(c["title"] for c in pg.get("categories", []))
+        if "missing" in pg or not re.search(r"競走馬|サラブレッド", cats):
+            return None
+        files = [x["title"].replace("ファイル:", "File:") for x in pg.get("images", [])]
+        return files, pg.get("pageprops", {}).get("wikibase_item")
+    return None
+
+
 def horse_photo(name: str):
     files = []
-    for title in (name, f"{name} (競走馬)"):
-        f, qid = cs.wiki_page_images("ja", title)
-        files += f
-        if qid:
-            files += cs.wikidata_image(qid)
+    for title in (f"{name} (競走馬)", name):      # 同じ名前の別の記事（例: オンブズマン）を避けるため、競走馬の記事だけ使う
+        got = horse_page(title)
+        if got:
+            files, qid = got
+            if qid:
+                files += cs.wikidata_image(qid)
+            break
     files = list(dict.fromkeys(x for x in files if x.lower().endswith((".jpg", ".jpeg"))))
     return [x for x in cs.info(files[:20]) if usable(x)] if files else []
 
