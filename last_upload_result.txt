@@ -1,10 +1,10 @@
-date: 2026-12-01T10:12:12.476662Z
+date: 2026-12-02T01:12:02.158858Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=mRLC9hL3D1I title=【チャンピオンズC】JRA出走は約1年8カ月ぶり ミッキーファイトがGI初制覇狙
-OK project=1 video_id=_fCi22jl8W0 title=【AI予想・チャンピオンズC】人工知能はミッキーファイトを軽視!? 実績十分で配
-OK project=1 video_id=fspaQ1HyJGs title=【チャンピオンズC予想オッズ】ミッキーファイトが予想1番人気
+OK project=1 video_id=J5y27szOl4M title=【阪神アーバン競馬・人気ジョッキーは語る】ラブユーサクラ(園田1R)に自信を見せ
+OK project=1 video_id=hIWHtagQ-aU title=【チャンピオンズC】二人三脚でJpn1を3勝　ミッキーファイトが芳野厩務員と初G
+OK project=1 video_id=9pVR71l-V2I title=【ステイヤーズS展望】4歳馬ミラージュナイトが重賞初制覇へ
