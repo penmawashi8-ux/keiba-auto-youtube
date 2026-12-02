@@ -1,0 +1,140 @@
+{
+ "name": "auto_350759",
+ "title": "ローシャムパークがステイヤーズSで異例の挑戦、陣営が明かした意図とは",
+ "thumb": {
+  "label": "ステイヤーズS",
+  "quote": "上手に走れていた",
+  "name": "ローシャムパーク",
+  "sub": "異例の芝追い",
+  "photo": "data/foreign/cg_tokyo_stand.jpg",
+  "style": "A"
+ },
+ "photo_note": "画像：イメージ（CG）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "ステイヤーズステークスに出走するローシャムパークが、美浦の芝コースで異例の最終追い切りを行いました。3年2か月ぶりの勝利を目指し、一気の距離延長で新味を求めます。",
+   "card": {
+    "type": "headline",
+    "badge": "ステイヤーズS",
+    "lines": [
+     "ローシャムパークが異例の芝追い",
+     "3年2か月ぶりの勝利を目指す"
+    ],
+    "sub": "美浦トレセン"
+   },
+   "photo": "data/foreign/cg_tokyo_stand.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "7歳秋を迎え、以前のような動きの迫力や前進気勢が影を潜めていたローシャムパーク。長距離に対応させるため、この中間は操作性を重視した調整を進めてきました。",
+   "card": {
+    "type": "points",
+    "title": "調整のポイント",
+    "lines": [
+     "7歳秋を迎え動きや迫力が変化",
+     "長距離に対応させるため操作性を重視",
+     "レースと同じ芝コースで動きを確認"
+    ]
+   },
+   "photo": "data/foreign/images/cg_ombudsman.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "コンビを組む陣営からは、実際の動きに対する手応えと、今回の舞台選択への見通しが語られています。",
+   "card": {
+    "type": "quote",
+    "who": "山崎助手",
+    "lines": [
+     "騎乗者の感触も悪くなく、",
+     "上手に走れていたと思います。",
+     "中身は少し上がったと思います。"
+    ]
+   },
+   "photo": "data/foreign/images/cg_ethicaldiamond.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "これまでの戦歴や血統的背景からも、今回の舞台設定には期待が寄せられています。",
+   "card": {
+    "type": "table",
+    "title": "ローシャムパークの歩み",
+    "cols": [
+     400,
+     900
+    ],
+    "rows": [
+     [
+      "父",
+      "ハービンジャー"
+     ],
+     [
+      "主な実績",
+      "24年米BCターフ2着"
+     ],
+     [
+      "前走",
+      "ステイヤーズSに向け調整"
+     ]
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "photo": "data/foreign/images/cg_teao.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "これから",
+   "narration": "ハービンジャー産駒らしい強いエンジンと、コーナーでの加速力を生かせる中山コース。陣営は東京よりも競馬がしやすいとみています。",
+   "card": {
+    "type": "points",
+    "title": "舞台適性の見立て",
+    "lines": [
+     "強いエンジンでずっといい脚を使う",
+     "コーナーで加速できる特性",
+     "東京より中山の方が競馬しやすい"
+    ]
+   },
+   "photo": "data/foreign/cg_tokyo_stand.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "ここで結果を残すことができれば、長距離界の新星となる可能性は十分にあります。あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "新星誕生へ",
+    "lines": [
+     "長距離界の新たな主役へ",
+     "注目の大一番を迎える"
+    ],
+    "sub": "中山競馬場・芝3600メートル"
+   },
+   "photo": "data/foreign/images/cg_ombudsman.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "left",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "【ステイヤーズS】一気の距離延長ローシャムパークが異例の芝コース追い　陣営「上手に走れていたと思います」",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=350759",
+  "date": ""
+ },
+ "photo_credit": "",
+ "style": "A"
+}
