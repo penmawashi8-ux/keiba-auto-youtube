@@ -1,10 +1,10 @@
-date: 2026-12-02T07:07:46.963649Z
+date: 2026-12-02T10:08:07.863646Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=hQDNzGZLQiA title=【阪神アーバン競馬】入垣大輔調教師が初出走初勝利「ドキドキしました」園田8Rのラ
-OK project=1 video_id=2mtIdesjH58 title=【阪神アーバン競馬】小牧太騎手が園田2Rで2年連続の年間200勝達成　武豊騎手の
-OK project=1 video_id=eB-OiYY1mR0 title=【注目馬動向】3億円馬ダノンカンタービレはホープフルSでG1挑戦　鞍上は引き続き
+OK project=1 video_id=R5so7n7tR6U title=【ステイヤーズS】牝馬初の連覇なるか ホーエリートが史上6頭目の偉業に挑む
+OK project=1 video_id=0tq3ugj8psw title=【チャンピオンズC】武豊騎手に並ぶJRA最多タイの4連覇へ　坂井瑠星騎手が異例の
+OK project=1 video_id=b023D1YWtwM title=【注目馬動向】京都2歳S2着のノヴァヴェローチェは状態に問題がなければホープフル
