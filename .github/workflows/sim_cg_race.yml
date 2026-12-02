@@ -199,11 +199,19 @@ jobs:
           mkdir -p save
           cp out.mp4 "save/${P}.mp4"
           cp cgwork/plan.json "save/${P}_plan.json"
-          if [ "${{ needs.prep.outputs.suffix }}" = "_cg" ]; then
-            # 本編: テロップのない CG のコマに、レース名を大きく入れる
-            python scripts/cg/thumb.py frames cgwork/plan.json "save/${P}_thumb.jpg" fonts/DelaGothicOne-Regular.ttf
+          # サムネは実写（勝率上位の馬の自由ライセンスの写真。無ければ競馬場の写真）。CG のコマは使わない
+          V=""; [ "${{ needs.prep.outputs.suffix }}" = "_cg" ] || V="--vertical"
+          if python scripts/cg/photo_thumb.py cgwork/plan.json "save/${P}_thumb.jpg" fonts/DelaGothicOne-Regular.ttf $V; then
+            python - "$P" <<'PY'
+          import json, sys
+          p = sys.argv[1]
+          plan = json.load(open(f"save/{p}_plan.json"))
+          plan["thumb_credit"] = open(f"save/{p}_thumb.jpg.credit.txt").read().strip()
+          json.dump(plan, open(f"save/{p}_plan.json", "w"), ensure_ascii=False)
+          PY
+            rm -f "save/${P}_thumb.jpg.credit.txt"
           else
-            ffmpeg -v error -y -ss 0.5 -i out.mp4 -vframes 1 -q:v 2 "save/${P}_thumb.jpg"   # 縮小しない（縦長はそのまま）
+            echo "::warning::実写のサムネが作れなかった（CG のサムネは使わないので、サムネなしで投稿される）"
           fi
           for t in 5 20 40 60 80 100 115 125; do
             ffmpeg -v error -y -ss $t -i out.mp4 -vframes 1 -q:v 3 "save/${P}_frame_${t}.jpg" || true

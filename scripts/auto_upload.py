@@ -40,6 +40,16 @@ def main():
     tags = ",".join(dict.fromkeys(["競馬", "競馬予想", short, full, f"{short}{year}", "シミュレーション", "3DCG",
                                    fav["name"], race["venue"] + "競馬場", "G1"]))
 
+    credit = ("\n" + plan["thumb_credit"]) if plan.get("thumb_credit") else ""
+    sp = d / f"{prefix}_cg_short_plan.json"
+    if not sp.exists():           # g1_auto.yml は短い方の plan を取ってこないので、research-output から取る
+        r = subprocess.run(["git", "show", f"FETCH_HEAD:sim/{prefix}_cg_short_plan.json"], capture_output=True)
+        if r.returncode == 0:
+            sp.write_bytes(r.stdout)
+    s_credit = ""
+    if sp.exists():
+        c = json.loads(sp.read_text(encoding="utf-8")).get("thumb_credit")
+        s_credit = ("\n" + c) if c else ""
     long_file = d / f"uploaded_{prefix}cg.txt"
     if long_file.exists():
         long_url = long_file.read_text().strip()
@@ -67,7 +77,7 @@ def main():
 
 ■ 使用素材
 馬の3Dモデル：Quaternius「Ultimate Animated Animal Pack」（CC0）
-BGM：オリジナル
+BGM：オリジナル{credit}
 
 {hashtag} #競馬 #競馬予想 #シミュレーション #3DCG #{fav['name']}"""
         long_url = upload(d / f"{prefix}_cg.mp4", title, desc, tags, d / f"{prefix}_cg_thumb.jpg", privacy, long_file)
@@ -84,7 +94,7 @@ BGM：オリジナル
 {long_url}
 
 ※データによるシミュレーションです。馬券の購入を勧めるものではありません
-馬の3Dモデル：Quaternius（CC0）／BGM：オリジナル
+馬の3Dモデル：Quaternius（CC0）／BGM：オリジナル{s_credit}
 
 #Shorts {hashtag} #競馬 #競馬予想 #シミュレーション"""
     url = upload(d / f"{prefix}_cg_short.mp4", title, desc, tags + ",Shorts", d / f"{prefix}_cg_short_thumb.jpg",

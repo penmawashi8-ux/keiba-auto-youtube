@@ -1,0 +1,44 @@
+name: Photo thumbnail test
+
+# CG シミュレーション動画の実写サムネ（scripts/cg/photo_thumb.py）を、保存済みの plan.json で試す。結果は research-output の sim/photo_thumb_test/
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/photo_thumb_test/**
+      - scripts/cg/photo_thumb.py
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -q requests
+          mkdir -p fonts out
+          curl -sfL -o fonts/DelaGothicOne-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf
+          git fetch -q origin research-output
+          for p in $(python -c "import json;print(' '.join(json.load(open('data/photo_thumb_test/run.json'))['plans']))"); do
+            git show "FETCH_HEAD:sim/$p" > "out/$p" || continue
+            V=""; case "$p" in *short*) V="--vertical";; esac
+            python scripts/cg/photo_thumb.py "out/$p" "out/${p%_plan.json}_photo_thumb.jpg" fonts/DelaGothicOne-Regular.ttf $V || echo "失敗 $p"
+          done
+          ls -la out
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            rm -rf sim/photo_thumb_test && mkdir -p sim/photo_thumb_test && cp out/*.jpg out/*.txt sim/photo_thumb_test/ 2>/dev/null
+            git add -A -f sim/photo_thumb_test && git commit -qm "実写サムネの試し (run ${GITHUB_RUN_ID}) [skip ci]" && git push -q origin ro:research-output && break
+            sleep $((n*3))
+          done
