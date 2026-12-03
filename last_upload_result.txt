@@ -1,10 +1,10 @@
-date: 2026-12-03T07:09:35.534226Z
+date: 2026-12-03T10:11:01.344875Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=a5kOBbDIPIY title=【鳴尾記念出走馬・騎手確定】ゾロアストロ＆岩田望来騎手、サトノシャイニング＆西村
-OK project=1 video_id=cG36XUsKNb4 title=【ステイヤーズS出走馬・騎手確定】ホーエリート＆戸崎圭太騎手、ローシャムパーク＆
-OK project=1 video_id=R9Hm5rrVv5g title=【チャンピオンズC】ダブルハートボンドは7枠13番　これまで勝ち馬ゼロも…陣営「
+OK project=1 video_id=eVNGjn7nhhg title=名牝カレンブーケドールの2番仔 堀厩舎のサンリットブーケがデビュー勝ち狙う
+OK project=1 video_id=CfWiCI3MynI title=【JRA新馬戦】千葉サラブレッドセール2億2000万円のドラゴンファントムなどが
+OK project=1 video_id=PGThrcc5EJk title=中内田厩舎の2.2億円キタサンブラック産駒 ドラゴンファントムがデビュー勝ちなる
