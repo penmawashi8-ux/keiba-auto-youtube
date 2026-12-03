@@ -10,6 +10,12 @@ on:
   schedule:
     - cron: "23 4-12 * * 4"    # 木曜 13:23〜21:23（日本時間）
     - cron: "23 0-12 * * 5"    # 金曜 9:23〜21:23（木曜に間に合わなかったとき）
+  # GitHub の schedule は遅れたり抜けたりするので、作業ブランチの data/g1_auto/run.json を更新しても動くようにする
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/g1_auto/run.json
   workflow_dispatch:
     inputs:
       race_id:
