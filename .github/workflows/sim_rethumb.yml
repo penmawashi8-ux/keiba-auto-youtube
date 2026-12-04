@@ -1,0 +1,49 @@
+name: Sim video re-thumbnail
+
+# 投稿済みの G1 シミュレーション動画に実写のサムネを付ける（data/sim_rethumb/run.json の prefixes）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/sim_rethumb/**
+
+jobs:
+  rethumb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      GOOGLE_CLIENT_ID:       ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET:   ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN:   ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      GOOGLE_CLIENT_ID_2:     ${{ secrets.GOOGLE_CLIENT_ID2 }}
+      GOOGLE_CLIENT_SECRET_2: ${{ secrets.GOOGLE_CLIENT_SECRET2 }}
+      GOOGLE_REFRESH_TOKEN_2: ${{ secrets.GOOGLE_REFRESH_TOKEN_2 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -q requests google-api-python-client google-auth google-auth-oauthlib
+          mkdir -p fonts
+          curl -sfL -o fonts/DelaGothicOne-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf
+          git fetch -q origin research-output
+          for p in $(python -c "import json;print(' '.join(json.load(open('data/sim_rethumb/run.json'))['prefixes']))"); do
+            python scripts/sim_rethumb.py "$p" fonts/DelaGothicOne-Regular.ttf
+          done
+      - name: Save
+        if: always()
+        run: |
+          [ -d rethumb ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            mkdir -p sim && cp rethumb/*_thumb.jpg sim/ 2>/dev/null
+            git add -f sim/*_thumb.jpg && git commit -qm "G1動画 実写サムネ (run ${GITHUB_RUN_ID}) [skip ci]" && git push -q origin ro:research-output && break
+            sleep $((n*3))
+          done
