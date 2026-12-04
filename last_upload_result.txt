@@ -1,10 +1,10 @@
-date: 2026-12-04T01:31:04.416779Z
+date: 2026-12-04T04:07:25.727462Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=8oD47duUgLI title=【阪神アーバン競馬・人気ジョッキーは語る】大山真吾騎手は園田8Rのアドフランマム
-OK project=1 video_id=sWU8GxhGUQA title=武豊　イチロー氏の競馬知識に驚き「ここ何年かで格段に上がっている」絶妙話術にも感
-OK project=1 video_id=6O7OYOY3MOU title=武豊騎手JRA・G1完全制覇なるか　今年のホープフルSはオンユアマークスと参戦決
+OK project=1 video_id=NPy4jzCEt-U title=ピューロマジック、スターアニスら関西馬7頭が香港に到着　13日香港国際競走に出走
+OK project=1 video_id=yG2Ou6kLyoI title=【鳴尾記念・枠順確定】約1年半ぶり復帰戦のロードデルレイは7枠14番　佐賀の飛田
+OK project=1 video_id=X4BDS4xzX8E title=【ステイヤーズS・枠順確定】前年覇者に試練の外枠か…牝馬初の連覇を狙うホーエリー
