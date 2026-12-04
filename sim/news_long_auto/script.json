@@ -1,91 +1,73 @@
 {
- "name": "auto_350846",
- "title": "武豊、チャンピオンズCで19年ぶり制覇へ",
+ "name": "auto_350866",
+ "title": "鳴尾記念でガイアメンテの評価を下げるべき理由とは",
  "thumb": {
-  "label": "19年ぶり制覇",
-  "quote": "脚は使える",
-  "name": "武豊",
-  "sub": "ペリエール",
-  "photo": "auto_yutaka_take.jpg",
-  "style": "A"
+  "label": "鳴尾記念",
+  "quote": "適性の差",
+  "name": "ガイアメンテ",
+  "sub": "データに該当",
+  "photo": "auto_naruo_kinen.jpg",
+  "style": "C"
  },
  "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
  "segments": [
   {
    "chapter": "速報",
-   "narration": "今週の武豊騎手は土曜が阪神で5鞍、日曜が中京で6鞍の計11鞍に騎乗します。日曜中京のチャンピオンズCでは、ペリエールとコンビを組みます。",
+   "narration": "今週土曜日に阪神競馬場で行われる鳴尾記念で、ガイアメンテの評価を大きく下げるべきデータが存在することが分かりました。",
    "card": {
     "type": "headline",
-    "badge": "チャンピオンズC",
+    "badge": "鳴尾記念",
     "lines": [
-     "武豊騎手は計11鞍に騎乗",
-     "ペリエールと初コンビ結成"
+     "ガイアメンテに死角",
+     "過去データから検証"
     ],
-    "sub": "今週の騎乗予定"
+    "sub": "阪神芝1800m"
    },
-   "photo": "auto_yutaka_take.jpg",
+   "photo": "auto_naruo_kinen.jpg",
    "pan": "right",
    "dark": 0.3
   },
   {
-   "chapter": "経緯",
-   "narration": "ペリエールは、23年のユニコーンS、25年のエルムSの勝ち馬です。前々走のエルムSで2着に健闘したように、大きな衰えはありません。",
+   "chapter": "データ",
+   "narration": "08年以降の12月の阪神芝1800mで開催された重賞10レースを対象に、消去データを見ていきましょう。",
    "card": {
-    "type": "points",
-    "title": "ペリエールの主な成績",
-    "lines": [
-     "23年ユニコーンS勝ち馬",
-     "25年エルムS勝ち馬",
-     "前々走エルムSは0秒2差の2着"
+    "type": "table",
+    "title": "過去の傾向データ",
+    "cols": [
+     "650",
+     "650"
+    ],
+    "rows": [
+     [
+      "父ロイヤルチャージャー・ミスプロ系",
+      "[9-7-8-97]"
+     ],
+     [
+      "父ノーザンダンサー系",
+      "[1-4-1-19]"
+     ],
+     [
+      "父ナスルーラ系",
+      "[0-0-0-7]"
+     ]
+    ],
+    "highlight": [
+     2
     ]
    },
-   "photo": "auto_yutaka_take.jpg",
+   "photo": "auto_naruo_kinen.jpg",
    "pan": "left",
    "dark": 0.3
   },
   {
-   "chapter": "データ",
-   "narration": "武豊騎手は、前身のジャパンCダート時代も含め、これまでチャンピオンズCに23回騎乗しています。これまで挙げてきた勝利を振り返ります。",
+   "chapter": "経緯",
+   "narration": "父ナスルーラ系の馬で3着以内に入った馬はおりません。これは能力だけでなく、適性の差も大きく影響している可能性があります。",
    "card": {
-    "type": "table",
-    "title": "武豊騎手のチャンピオンズC勝利",
-    "cols": [
-     400,
-     300,
-     300
-    ],
-    "rows": [
-     [
-      "開催年",
-      "レース名",
-      "馬名"
-     ],
-     [
-      "2001年",
-      "ジャパンCダート",
-      "クロフネ"
-     ],
-     [
-      "2004年",
-      "ジャパンCダート",
-      "タイムパラドックス"
-     ],
-     [
-      "2005年",
-      "ジャパンCダート",
-      "カネヒキリ"
-     ],
-     [
-      "2007年",
-      "ジャパンCダート",
-      "ヴァーミリアン"
-     ]
-    ],
-    "highlight": [
-     1,
-     2,
-     3,
-     4
+    "type": "points",
+    "title": "血統の傾向",
+    "lines": [
+     "父ナスルーラ系は3着以内なし",
+     "母父ナスルーラ系も苦戦傾向"
     ]
    },
    "photo": "data/foreign/cg_tokyo_stand.jpg",
@@ -94,47 +76,80 @@
    "dark": 0.3
   },
   {
-   "chapter": "記録",
-   "narration": "武豊騎手は騎手別で単独トップの4勝を挙げています。しかし、レース名がチャンピオンズCに変わって以降は10回騎乗して未勝利となっています。",
+   "chapter": "データ",
+   "narration": "具体的な消去条件の該当馬を確認します。",
    "card": {
-    "type": "points",
-    "title": "レースの記録",
-    "lines": [
-     "騎手別最多の通算4勝を記録",
-     "名称変更後は10回騎乗で未勝利",
-     "ここで19年ぶりの戴冠に挑む"
+    "type": "table",
+    "title": "消去条件と該当馬",
+    "cols": [
+     "650",
+     "650"
+    ],
+    "rows": [
+     [
+      "前走2着以下かつ母父ナスルーラ系",
+      "[0-0-0-13]"
+     ],
+     [
+      "複勝率",
+      "0パーセント"
+     ],
+     [
+      "今回の該当馬",
+      "ガイアメンテ、ヤマニンブークリエ"
+     ]
+    ],
+    "highlight": [
+     0
     ]
    },
-   "photo": "auto_yutaka_take.jpg",
+   "photo": "auto_naruo_kinen.jpg",
    "pan": "left",
    "dark": 0.3
   },
   {
-   "chapter": "ひと言",
-   "narration": "武豊騎手と初コンビを組むペリエールについて、黒岩調教師は、こう話しました。「立ち回りひとつで最後まで脚は使える」",
+   "chapter": "経緯",
+   "narration": "ガイアメンテは母父がナスルーラ系のConcorde's Tuneであり、前走はオープン特別で6着に敗れています。3着以内に入ったのは前走1着馬か前走でGII以上に出走していた馬となっており、前走GIII以下で2着以下に敗れていた馬には好走例がありません。",
    "card": {
-    "type": "quote",
-    "who": "黒岩調教師",
+    "type": "points",
+    "title": "ガイアメンテの懸念点",
     "lines": [
-     "ペリエールについて",
-     "立ち回りひとつで最後まで脚は使える"
+     "母父ナスルーラ系に該当",
+     "前走はオープン特別6着",
+     "前走GII以上以外の凡走例なし"
     ]
    },
-   "photo": "auto_yutaka_take.jpg",
+   "photo": "auto_naruo_kinen.jpg",
    "pan": "right",
    "dark": 0.3
   },
   {
-   "chapter": "週末",
-   "narration": "今週は中山、阪神、中京の3場開催となります。土曜日にステイヤーズSと鳴尾記念、日曜日にはチャンピオンズCが行われます。",
+   "chapter": "データ",
+   "narration": "さらに戦歴を振り返ると、阪神コースでの不安点も見えてきます。",
    "card": {
-    "type": "headline",
-    "badge": "週末の重賞",
-    "lines": [
-     "土曜:ステイヤーズS・鳴尾記念",
-     "日曜:チャンピオンズC"
+    "type": "table",
+    "title": "阪神コースの戦績",
+    "cols": [
+     "650",
+     "650"
     ],
-    "sub": "12月の3場開催"
+    "rows": [
+     [
+      "阪神での成績",
+      "3戦すべて6着以下"
+     ],
+     [
+      "重賞での最高着順",
+      "4着"
+     ],
+     [
+      "GIIIでの3着以内",
+      "なし"
+     ]
+    ],
+    "highlight": [
+     0
+    ]
    },
    "photo": "data/foreign/images/cg_ombudsman.jpg",
    "note": "画像：イメージ（CG）",
@@ -142,55 +157,50 @@
    "dark": 0.3
   },
   {
-   "chapter": "メンバー",
-   "narration": "チャンピオンズCには、ミッキーファイト、ダブルハートボンド、ウィルソンテソーロなど、ダート重賞の常連馬が揃う超豪華メンバーとなっています。",
+   "chapter": "経緯",
+   "narration": "ガイアメンテはこれまでに5勝を挙げていますが、勝ち鞍は京都と札幌の直線に急坂のないコースです。阪神では3戦してすべて6着以下に敗れており、戦歴からも阪神への適性には疑問が残ります。",
    "card": {
     "type": "points",
-    "title": "出走予定の注目馬",
+    "title": "コース適性の問題",
     "lines": [
-     "ミッキーファイト",
-     "ダブルハートボンド",
-     "ウィルソンテソーロ"
+     "勝ち鞍は京都と札幌のみ",
+     "直線に急坂のないコース",
+     "阪神は3戦すべて6着以下"
     ]
    },
-   "photo": "auto_yutaka_take.jpg",
+   "photo": "auto_naruo_kinen.jpg",
    "pan": "right",
    "dark": 0.3
   },
   {
    "chapter": "おわりに",
-   "narration": "武豊騎手とペリエールのコンビによる19年ぶりの制覇はなるのでしょうか。あなたはどう思いますか。コメントで教えてください。",
+   "narration": "重賞での最高着順が4着と実績面でも見劣りするため、データと戦歴を踏まえると積極的に買うべき馬ではないと言えそうです。あなたはどう思いますか。コメントで教えてください。",
    "card": {
-    "type": "headline",
-    "badge": "ご意見募集",
+    "type": "points",
+    "title": "まとめ",
     "lines": [
-     "19年ぶりの戴冠はなるか",
-     "コメント欄で教えてください"
-    ],
-    "sub": "チャンピオンズC"
+     "重賞最高着順は4着",
+     "評価を下げた馬券が妙味",
+     "あなたはどう思いますか"
+    ]
    },
-   "photo": "auto_yutaka_take.jpg",
+   "photo": "auto_naruo_kinen.jpg",
    "pan": "left",
    "dark": 0.3
   }
  ],
  "source": {
-  "title": "今週の武豊騎手は11鞍 ペリエールで19年ぶりのチャンピオンズC制覇なるか",
-  "url": "https://news.netkeiba.com/?pid=news_view&no=350846",
+  "title": "【鳴尾記念予想】戦歴から過剰人気の恐れあり!? 過去傾向からも評価を下げたい人気の一角とは",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=350866",
   "date": ""
  },
  "sources": [
   {
-   "title": "今週の武豊騎手は11鞍 ペリエールで19年ぶりのチャンピオンズC制覇なるか",
-   "url": "https://news.netkeiba.com/?pid=news_view&no=350846",
-   "date": ""
-  },
-  {
-   "title": "【チャンピオンズC予想】人気勢・人気薄、注目の馬はどれだ？ GIチャンピオンズC「調子偏差値」速報",
-   "url": "https://news.netkeiba.com/?pid=news_view&no=350937",
+   "title": "【鳴尾記念予想】戦歴から過剰人気の恐れあり!? 過去傾向からも評価を下げたい人気の一角とは",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=350866",
    "date": ""
   }
  ],
- "photo_credit": "\"11R Tokyo Yushun (Japanese Derby) (Grade 1, 3yo) Turf 2400m at tokyo racecourse 2400m 東京優駿(日本ダービー) (52107327161).jpg\" by nakashi from Chofu, Tokyo, JAPAN, CC BY-SA 2.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:11R_Tokyo_Yushun_(Japanese_Derby)_(Grade_1,_3yo)_Turf_2400m_at_tokyo_racecourse_2400m_%E6%9D%B1%E4%BA%AC%E5%84%AA%E9%A7%BF(%E6%97%A5%E6%9C%AC%E3%83%80%E3%83%BC%E3%83%93%E3%83%BC)_(52107327161).jpg",
- "style": "A"
+ "photo_credit": "\"Air-Saumur (02) IMG 9812-2 20140607.JPG\" by Ogiyoshisan, CC BY 3.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Air-Saumur_(02)_IMG_9812-2_20140607.JPG",
+ "style": "C"
 }
