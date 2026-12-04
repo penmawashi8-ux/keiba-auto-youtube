@@ -11,7 +11,7 @@ on:
 jobs:
   rethumb:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: write
     env:
@@ -31,7 +31,7 @@ jobs:
           pip install -q requests google-api-python-client google-auth google-auth-oauthlib
           mkdir -p fonts
           curl -sfL -o fonts/DelaGothicOne-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf
-          git fetch -q origin research-output
+          git fetch -q --depth=1 origin research-output     # 履歴が大きいので最新だけ取る
           for p in $(python -c "import json;print(' '.join(json.load(open('data/sim_rethumb/run.json'))['prefixes']))"); do
             python scripts/sim_rethumb.py "$p" fonts/DelaGothicOne-Regular.ttf
           done
