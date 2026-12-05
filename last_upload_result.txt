@@ -1,10 +1,10 @@
-date: 2026-12-05T01:10:11.757126Z
+date: 2026-12-05T04:08:33.459610Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=d9ntQ5EOJiM title=中山競馬場この時期としては異例となる芝コースの一部張り替えを実施　きょう5日から
-OK project=1 video_id=eVcsQqgYcYI title=【5日の注目・中京4R】今村聖奈騎手&良血馬が初コンビ　12年3冠牝馬ジェンティ
-OK project=1 video_id=2cwhSVrzjkA title=【5日の注目・阪神11R】武豊騎手が9年ぶりJRA重賞10勝目狙う　通算4700
+OK project=1 video_id=UPuBU8op3BE title=【阪神6R新馬戦結果】モズアスコット産駒モズノブリンが逃げ切り勝ち
+OK project=1 video_id=NyXDyx1qRBg title=【中山5R新馬戦結果】キズナ産駒フロントページが初陣飾る
+OK project=1 video_id=6poSEgfejkg title=【阪神5R新馬戦結果】コントレイル産駒エアヘンドリックスがデビュー勝ち
