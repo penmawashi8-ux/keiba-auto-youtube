@@ -1,10 +1,10 @@
-date: 2026-12-05T04:08:33.459610Z
+date: 2026-12-05T07:08:25.832819Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=UPuBU8op3BE title=【阪神6R新馬戦結果】モズアスコット産駒モズノブリンが逃げ切り勝ち
-OK project=1 video_id=NyXDyx1qRBg title=【中山5R新馬戦結果】キズナ産駒フロントページが初陣飾る
-OK project=1 video_id=6poSEgfejkg title=【阪神5R新馬戦結果】コントレイル産駒エアヘンドリックスがデビュー勝ち
+OK project=1 video_id=hxLdlAama7U title=【JRA・WIN5】本日のWIN5は的中3991票、配当8万4400円
+OK project=1 video_id=mm2QA0SCKdw title=【ステイヤーズS】ルメール騎手のローシャムパークが重賞3勝目　23年のオールカマ
+OK project=1 video_id=niCVWxhmHD4 title=【鳴尾記念】1番人気ゾロアストロはまさかの13着大敗で重賞連勝ならず…岩田望来騎
