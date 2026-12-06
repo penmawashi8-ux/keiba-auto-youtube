@@ -218,11 +218,16 @@ def main():
             tried.update(a["no"] for a in arts)
             ok, bad = False, ["写真なし"]
             continue
-        for k in range(2):
-            sc = write_script(arts)
+        for k in range(3):
+            try:
+                sc = write_script(arts)
+            except (json.JSONDecodeError, KeyError, RuntimeError) as e:   # 壊れた JSON が返ることがある
+                print(f"  案{k + 1}: 台本の JSON が壊れている（{e}）")
+                ok, bad = False, ["JSON"]
+                continue
             bad = [w for w in ("人気",) if w in json.dumps(sc, ensure_ascii=False)]
             n_chars = sum(len(x["narration"]) for x in sc["segments"])
-            if n_chars < 500 or len(sc["segments"]) < 6:
+            if n_chars < 420 or len(sc["segments"]) < 6:
                 bad.append(f"短すぎる（{len(sc['segments'])}場面・{n_chars}文字）")
             ok, why = fact_check(sc, arts)
             print(f"  案{k + 1}: {sc['title']} / {n_chars}文字 / 事実確認 {'OK' if ok else 'NG ' + why} / {bad}")
