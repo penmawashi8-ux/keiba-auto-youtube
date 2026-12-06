@@ -163,7 +163,7 @@ def find_photo(horse: str, person: str, photos: Path) -> tuple[str | None, str, 
     cands = []
     if horse:
         cands = [(horse, x) for x in pt.horse_photo(horse)]
-    if not cands and person:
+    if False and not cands and person:   # 騎手・調教師の記事の写真は、その人が乗った別の馬などが多いので使わない
         try:
             r = requests.get("https://ja.wikipedia.org/w/api.php", params={
                 "action": "query", "format": "json", "titles": person, "prop": "images|categories",
