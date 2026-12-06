@@ -181,6 +181,8 @@ def find_photo(en: str, ja: str, photos: Path) -> tuple[str | None, str]:
 
 
 def main():
+    if Path("data/news_long_auto/PAUSED").exists():      # 一時停止中（このファイルがあれば何も作らない）
+        sys.exit("一時停止中: data/news_long_auto/PAUSED")
     out, photos, done_f, rec_f = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])
     photos.mkdir(parents=True, exist_ok=True)
     done = set(done_f.read_text().split()) if done_f.exists() else set()
