@@ -1,10 +1,10 @@
-date: 2026-12-05T10:09:33.542476Z
+date: 2026-12-06T01:09:59.231732Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=BSvvdlJUskw title=【ステイヤーズS・各陣営コメント】3番人気で12着大敗のミラージュナイト　丹内祐
-OK project=1 video_id=J2WrB_2UQBM title=【葉牡丹賞レース後コメント】ホウオウワールド A.プーシャン騎手ら
-OK project=1 video_id=2ovmrgObGbQ title=ミルコ・デムーロ騎手が『SUSURU TV.』に出演 ドゥラメンテが由来となった
+OK project=1 video_id=sLD676Sw3wE title=【6日の注目・阪神7R】端正なルックスで腕達者な地方の宮内勇樹騎手　五十嵐冬樹厩
+OK project=1 video_id=DrikMtNN7N8 title=【6日の注目・中京4R】武豊騎手のJRA通算4700勝がかかるカツダルマ　「串か
+OK project=1 video_id=ZpHLFB4m9zg title=【6日の注目・中山10R】交流重賞勝ち馬が3勝クラスで改めて　強敵は岩田康誠騎手
