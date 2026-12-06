@@ -1,0 +1,214 @@
+{
+ "name": "auto_351224",
+ "title": "チャンピオンズカップを制したのは激戦を制したあの馬",
+ "thumb": {
+  "label": "チャンピオンズC",
+  "quote": "勝ち切れた",
+  "name": "ミッキーファイト",
+  "sub": "GI初制覇",
+  "photo": "auto_41919418.jpg",
+  "style": "A"
+ },
+ "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "中京11Rの第27回チャンピオンズカップは、ミッキーファイトが勝利しました。勝ちタイムは1分50秒0の重馬場で行われました。",
+   "card": {
+    "type": "headline",
+    "badge": "速報",
+    "lines": [
+     "チャンピオンズC制覇",
+     "ミッキーファイトが勝利"
+    ],
+    "sub": "中京11R ダート1800m"
+   },
+   "photo": "auto_41919418.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "結果",
+   "narration": "上位に入った馬たちの着順と騎手、調教師のコメントを見ていきましょう。",
+   "card": {
+    "type": "table",
+    "title": "上位入線馬の結果",
+    "cols": [
+     300,
+     300,
+     400,
+     300
+    ],
+    "rows": [
+     [
+      "着順",
+      "馬名",
+      "騎手/調教師",
+      "タイム差"
+     ],
+     [
+      "1着",
+      "ミッキーファイト",
+      "戸崎圭太騎手",
+      "1分50秒0"
+     ],
+     [
+      "2着",
+      "ウィルソンテソーロ",
+      "高木登調教師",
+      "アタマ"
+     ],
+     [
+      "3着",
+      "パイロマンサー",
+      "C.ルメール騎手",
+      "ハナ"
+     ]
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "photo": "auto_41919418.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "優勝したミッキーファイトに騎乗した戸崎圭太騎手は、こう話しました。「ゴールでは出ているかなと思いましたが、勝てているかどうかはわからなかったので、ひやひやしました。」",
+   "card": {
+    "type": "quote",
+    "who": "戸崎圭太騎手",
+    "lines": [
+     "勝てているかどうかは",
+     "わからなかったのでひやひやしました"
+    ]
+   },
+   "photo": "auto_41919418.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "レースの道中について、戸崎圭太騎手は次のように振り返っています。",
+   "card": {
+    "type": "points",
+    "title": "レースの振り返り",
+    "lines": [
+     "スタートで躓き姿勢を崩した",
+     "イメージと違い内を走った",
+     "進路探しに苦労し切り替えた"
+    ]
+   },
+   "photo": "auto_41919418.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "続いて、2着となったウィルソンテソーロの高木登調教師は、こう話しました。「(4年連続の2着について)こんなこと、なかなかありませんからね。」",
+   "card": {
+    "type": "quote",
+    "who": "高木登調教師",
+    "lines": [
+     "こんなこと",
+     "なかなかありませんからね"
+    ]
+   },
+   "photo": "auto_41919418.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "2着となったウィルソンテソーロに関する情報と、3着のパイロマンサーのコメントを確認します。",
+   "card": {
+    "type": "table",
+    "title": "注目馬のコメント",
+    "cols": [
+     300,
+     400,
+     600
+    ],
+    "rows": [
+     [
+      "馬名",
+      "関係者",
+      "コメント内容"
+     ],
+     [
+      "ウィルソンテソーロ",
+      "高木登調教師",
+      "この後は種牡馬になる予定です"
+     ],
+     [
+      "パイロマンサー",
+      "C.ルメール騎手",
+      "アタマ差、ハナ差で、悔しいです"
+     ]
+    ],
+    "highlight": [
+     1,
+     2
+    ]
+   },
+   "photo": "auto_41919418.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "これから",
+   "narration": "4着から14着までの主な馬たちのレース後コメントも発表されています。",
+   "card": {
+    "type": "points",
+    "title": "上位入線馬のコメント",
+    "lines": [
+     "ラムジェット:GIでこういう姿を見せてくれて何より",
+     "ロードクロンヌ:よく頑張りました",
+     "ペリエール:ちょっと道中力んで走っていた"
+    ]
+   },
+   "photo": "auto_41919418.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "激戦となったチャンピオンズカップは、ミッキーファイトのJRA・GI初制覇で幕を閉じました。あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "まとめ",
+    "lines": [
+     "ミッキーファイトがJRA・GI初制覇",
+     "熱戦のチャンピオンズC"
+    ],
+    "sub": "中京11R"
+   },
+   "photo": "auto_41919418.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "【チャンピオンズCレース後コメント】ミッキーファイト戸崎圭太騎手ら",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=351224",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "【チャンピオンズCレース後コメント】ミッキーファイト戸崎圭太騎手ら",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=351224",
+   "date": ""
+  }
+ ],
+ "photo_credit": "\"Mikki Fight 2024 Japan Dirt Classic.jpg\" by nakashi, CC BY-SA 2.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Mikki_Fight_2024_Japan_Dirt_Classic.jpg",
+ "style": "A"
+}
