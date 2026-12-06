@@ -114,8 +114,8 @@ def choose_topic(cands: list[dict]) -> dict:
     listing = "\n".join(f"[{i}] {c['title']}" for i, c in enumerate(cands))
     prompt = f"""競馬ニュースの YouTube チャンネルで、横動画（2分ほど）にする話題を1つ選んでください。
 騎手・調教師・馬主など「人の言葉」があり、G1馬や有名な騎手が出てきて、気持ちが動く話（引退・雪辱・敗戦の弁・異例の決断・記録・海外挑戦など）を優先。
-同じ馬・人について書いた記事が他にもあれば related にすべて入れてください。
-JSON で答えてください: {{"pick": 番号, "subject": "主役の名前", "subject_en": "主役の英語表記（馬名のローマ字・アルファベット表記。写真検索用）", "related": [番号, ...], "reason": "選んだ理由"}}
+related には「同じ出来事（同じレース・同じ発表）について、同じ主役を中心に書いた記事」だけを入れてください（別の馬・別の話題が中心の記事は入れない。最大2本）。
+JSON で答えてください: {{"pick": 番号, "subject": "主役の名前", "horse": "主役の馬の名前（いなければ空）", "person": "主役の人（騎手・調教師）の名前（いなければ空）", "related": [番号, ...], "reason": "選んだ理由"}}
 {listing}"""
     return json.loads(gemini(prompt, temp=0.3))
 
@@ -155,29 +155,38 @@ def fact_check(script: dict, arts: list[dict]) -> tuple[bool, str]:
         return True, f"確認できず: {e}"
 
 
-def find_photo(en: str, ja: str, photos: Path) -> tuple[str | None, str]:
-    """Commons で自由ライセンスの写真を1枚探す。(ファイル名, クレジット)"""
-    if not en:
-        return None, ""
-    try:
-        titles = cs.search(f'"{en}" horse', 10) + cs.search(f'"{en}"', 10)
-        if not titles:
-            return None, ""
-        for x in cs.info(list(dict.fromkeys(titles))[:20]):
-            if not cs.OK.match(x["license"] or "") or (x["mime"] or "") not in ("image/jpeg", "image/png"):
-                continue
-            if en.lower().split()[0] not in (x["title"] + x["desc"]).lower():
-                continue
-            if (x.get("w") or 0) < 900:
-                continue
-            fn = "auto_" + re.sub(r"[^A-Za-z0-9]+", "_", en.lower()) + ".jpg"
+def find_photo(horse: str, person: str, photos: Path) -> tuple[str | None, str, str]:
+    """主役の写真を、日本語版ウィキペディアの「競走馬の記事」（無ければ「騎手・調教師の記事」）からだけ探す。
+    自由に検索すると同じ名前の別のもの（例: 舞台の写真）を拾うため。 (ファイル名, クレジット, 写っている名前)"""
+    sys.path.insert(0, str(Path(__file__).parent / "cg"))
+    import photo_thumb as pt
+    cands = []
+    if horse:
+        cands = [(horse, x) for x in pt.horse_photo(horse)]
+    if not cands and person:
+        try:
+            r = requests.get("https://ja.wikipedia.org/w/api.php", params={
+                "action": "query", "format": "json", "titles": person, "prop": "images|categories",
+                "imlimit": 50, "cllimit": 100, "redirects": 1}, headers=cs.UA, timeout=30)
+            for pg in r.json().get("query", {}).get("pages", {}).values():
+                cats = " ".join(c["title"] for c in pg.get("categories", []))
+                if "missing" in pg or not re.search(r"騎手|調教師|競馬", cats):
+                    continue
+                files = [x["title"].replace("ファイル:", "File:") for x in pg.get("images", [])
+                         if x["title"].lower().endswith((".jpg", ".jpeg"))]
+                cands = [(person, x) for x in cs.info(files[:15]) if pt.usable(x)] if files else []
+        except Exception as e:  # noqa: BLE001
+            print(f"[情報] 写真を探せず: {e}")
+    for who, x in cands:
+        for k in range(5):
             img = requests.get(x["thumb"], headers=cs.UA, timeout=60)
-            (photos / fn).write_bytes(img.content)
-            name = x["title"].replace("File:", "")
-            return fn, f"\"{name}\" by {x['author'] or '不明'}, {x['license']}, Wikimedia Commons {x['page']}"
-    except Exception as e:  # noqa: BLE001
-        print(f"[情報] 写真を探せず: {e}")
-    return None, ""
+            if img.status_code == 200 and img.headers.get("content-type", "").startswith("image/"):
+                fn = f"auto_{abs(hash(x['title'])) % 10**8}.jpg"
+                (photos / fn).write_bytes(img.content)
+                name = x["title"].replace("File:", "")
+                return fn, f"\"{name}\" by {x['author'] or '不明'}, {x['license']}, Wikimedia Commons {x['page']}", who
+            time.sleep(15 * (k + 1))
+    return None, "", ""
 
 
 def main():
@@ -198,10 +207,12 @@ def main():
             break
         tp = choose_topic(pool)
         art = pool[int(tp["pick"])]
-        arts = [art] + [pool[int(i)] for i in tp.get("related", []) if 0 <= int(i) < len(pool) and pool[int(i)] is not art]
-        print(f"話題{attempt + 1}: {tp.get('subject')}（{tp.get('subject_en')}） / 記事 {len(arts)} 本 / {tp.get('reason', '')[:60]}")
+        key = tp.get("horse") or tp.get("person") or tp.get("subject", "")
+        rel = [pool[int(i)] for i in tp.get("related", []) if 0 <= int(i) < len(pool) and pool[int(i)] is not art]
+        arts = [art] + [a for a in rel if key and key in a["title"]][:2]     # 見出しに主役の名前がある記事だけ混ぜる
+        print(f"話題{attempt + 1}: {tp.get('subject')}（馬 {tp.get('horse')} / 人 {tp.get('person')}） / 記事 {len(arts)} 本 / {tp.get('reason', '')[:60]}")
         # サムネに CG は使わない: 主役の自由ライセンスの写真が無い話題は見送る
-        photo, credit = find_photo(tp.get("subject_en", ""), tp.get("subject", ""), photos)
+        photo, credit, pictured = find_photo(tp.get("horse", ""), tp.get("person", ""), photos)
         if not photo:
             print("  → 自由ライセンスの写真が見つからないので見送り")
             tried.update(a["no"] for a in arts)
@@ -229,21 +240,17 @@ def main():
     note = "写真：Wikimedia Commons（作者・ライセンスは概要欄）" if photo else "画像：イメージ（CG）"
     pool = [photo] if photo else []
     n_cg = 0
-    for i, s in enumerate(sc["segments"]):
-        if photo and i % 3 != 2:
-            s["photo"] = photo
-        else:
-            s["photo"] = CG_FALLBACK[n_cg % len(CG_FALLBACK)]
-            s["note"] = "画像：イメージ（CG）"
-            n_cg += 1
-        s["pan"] = "right" if i % 2 == 0 else "left"
+    for i, s in enumerate(sc["segments"]):        # 全場面とも主役の実写（CG の馬は別の馬に見えるので使わない）
+        s["photo"] = photo
+        s["note"] = note
+        s["pan"] = ("right", "left", "up")[i % 3]
         s["dark"] = 0.3
-        if s["card"].get("type") == "table":
-            s["card"].setdefault("cols", [500] * len(s["card"]["rows"][0]))
     used = [r.get("style") for r in recs]
     style = "A" if used.count("A") <= used.count("C") else "C"
     name = f"auto_{art['no']}"
     sc["thumb"].update({"photo": photo, "style": style})          # サムネは必ず実写
+    if pictured and pictured not in sc["thumb"].get("name", ""):
+        sc["thumb"]["name"] = pictured                               # 写真に写っている馬・人と名前を合わせる
     data = {"name": name, "title": sc["title"], "thumb": sc["thumb"], "photo_note": note, "segments": sc["segments"],
             "source": {"title": art["title"], "url": art["url"], "date": art["date"]},
             "sources": [{"title": a["title"], "url": a["url"], "date": a["date"]} for a in arts], "photo_credit": credit,

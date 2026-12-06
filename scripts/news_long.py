@@ -25,6 +25,12 @@ W, H = 1920, 1080
 GOLD, RED, YELLOW = "0xE8C547", "0xD7141A", "0xFFE14D"
 
 
+def fit(text: str, size: int, maxw: float) -> int:
+    """横幅に収まる文字の大きさ（収まらなければ小さくする）"""
+    w = cp.text_w(text, size)
+    return size if w <= maxw else max(24, int(size * maxw / w))
+
+
 def chapter_tag(c, label):
     w = cp.text_w(label, 30) + 44
     c.rect(48, 44, 8, 52, RED)
@@ -46,7 +52,7 @@ def draw_card(c, card: dict, chapter: str, note: str):
             c.text(card["badge"], 105, y0 - 74, 40, cp.WHITE)
         c.rect(80, y0 - 10, 10, 112 * len(lines), GOLD)
         for j, ln in enumerate(lines):
-            c.text(ln, 116, y0 + j * 112, 88, YELLOW if j == len(lines) - 1 else cp.WHITE, shadow=True)
+            c.text(ln, 116, y0 + j * 112, fit(ln, 88, W - 220), YELLOW if j == len(lines) - 1 else cp.WHITE, shadow=True)
         if card.get("sub"):
             c.text(card["sub"], 118, y0 + 112 * len(lines) + 10, 36, cp.WHITE, shadow=True)
     elif t == "quote":
@@ -56,12 +62,20 @@ def draw_card(c, card: dict, chapter: str, note: str):
         c.rect(x0, y0, w, 8, GOLD)
         c.text(card["who"], x0 + 44, y0 + 34, 40, GOLD)
         for j, ln in enumerate(lines):
-            c.text(("「" if j == 0 else "　") + ln + ("」" if j == len(lines) - 1 else ""),
-                   x0 + 40, y0 + 108 + j * 84, 60, cp.WHITE)
+            t2 = ("「" if j == 0 else "　") + ln + ("」" if j == len(lines) - 1 else "")
+            c.text(t2, x0 + 40, y0 + 108 + j * 84, fit(t2, 60, w - 80), cp.WHITE)
     elif t == "table":
-        rows, cols = card["rows"], card["cols"]
-        x0, y0 = card.get("x", 160), card.get("y", 190)
-        w = sum(cols) + 60
+        rows = [[str(x) for x in r] for r in card["rows"]]
+        n = max(len(r) for r in rows)
+        rows = [r + [""] * (n - len(r)) for r in rows]
+        fs = 44
+        while True:                     # 列の幅は中身の文字幅から決める（重ならないように）。入らなければ文字を小さく
+            cols = [max(cp.text_w(r[k], fs) for r in rows) + 60 for k in range(n)]
+            if sum(cols) + 60 <= W - 200 or fs <= 26:
+                break
+            fs -= 2
+        x0, y0 = card.get("x", 100), card.get("y", 190)
+        w = max(sum(cols) + 60, cp.text_w(card["title"], 44) + 80)
         c.rect(x0, y0, w, 120 + 86 * len(rows), cp.PLATE)
         c.rect(x0, y0, w, 8, GOLD)
         c.text(card["title"], x0 + 36, y0 + 30, 44, GOLD)
@@ -72,7 +86,7 @@ def draw_card(c, card: dict, chapter: str, note: str):
                 c.rect(x0 + 16, y - 10, w - 32, 76, "0xD7141A@0.55")
             x = x0 + 36
             for k, cell in enumerate(r):
-                c.text(cell, x, y, 44 if k == 0 else 42, cp.WHITE if k else (YELLOW if hi else cp.SUB))
+                c.text(cell, x, y, fs, cp.WHITE if k else (YELLOW if hi else cp.SUB))
                 x += cols[k]
     elif t == "bars":
         rows = card["rows"]
@@ -97,7 +111,7 @@ def draw_card(c, card: dict, chapter: str, note: str):
         c.rect(x0, y0, w, 8, GOLD)
         c.text(card["title"], x0 + 40, y0 + 32, 46, GOLD)
         for j, ln in enumerate(lines):
-            c.text("・" + ln, x0 + 40, y0 + 120 + j * 96, 52, cp.WHITE)
+            c.text("・" + ln, x0 + 40, y0 + 120 + j * 96, fit("・" + ln, 52, w - 80), cp.WHITE)
 
 
 def mix_audio(silent: Path, voices: list, total: float, out: Path, tmp: Path):
