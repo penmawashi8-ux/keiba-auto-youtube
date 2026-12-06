@@ -23,6 +23,8 @@ jobs:
       GOOGLE_REFRESH_TOKEN_2: ${{ secrets.GOOGLE_REFRESH_TOKEN_2 }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -30,7 +32,8 @@ jobs:
           pip install -q google-api-python-client google-auth google-auth-oauthlib yt-dlp
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
       - run: |
-          for f in data/thumb_set/*.json; do python scripts/set_thumb_existing.py "$f"; done
+          # そのコミットで追加・変更された設定だけ実行する（古い設定が何度も走らないように）
+          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'data/thumb_set/*.json'); do python scripts/set_thumb_existing.py "$f"; done
       - name: 抜き出したサムネイルを残す（確認用）
         if: always()
         uses: actions/upload-artifact@v4
