@@ -1,0 +1,61 @@
+name: News long video rebuild
+
+# 保存してある台本から横動画を作り直して投稿し直す（data/news_long_rebuild/run.json の names）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/news_long_rebuild/**
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      GOOGLE_CLIENT_ID:       ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET:   ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN:   ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      GOOGLE_CLIENT_ID_2:     ${{ secrets.GOOGLE_CLIENT_ID2 }}
+      GOOGLE_CLIENT_SECRET_2: ${{ secrets.GOOGLE_CLIENT_SECRET2 }}
+      GOOGLE_REFRESH_TOKEN_2: ${{ secrets.GOOGLE_REFRESH_TOKEN_2 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -q requests edge-tts certifi google-api-python-client google-auth google-auth-oauthlib
+          mkdir -p fonts
+          for f in bizudpgothic/BIZUDPGothic-Bold.ttf delagothicone/DelaGothicOne-Regular.ttf zenkakugothicnew/ZenKakuGothicNew-Black.ttf; do
+            curl -sfL -o "fonts/$(basename $f)" "https://raw.githubusercontent.com/google/fonts/main/ofl/$f"
+          done
+      - name: Rebuild and upload
+        run: |
+          git fetch -q --depth=1 origin research-output
+          mkdir -p state photos out
+          git show FETCH_HEAD:sim/news_long_auto/done.txt > state/done.txt 2>/dev/null || true
+          git show FETCH_HEAD:sim/news_long_auto/records.json > state/records.json 2>/dev/null || rm -f state/records.json
+          P=$(python -c "import json;print(json.load(open('data/news_long_rebuild/run.json')).get('privacy','private'))")
+          for n in $(python -c "import json;print(' '.join(json.load(open('data/news_long_rebuild/run.json'))['names']))"); do
+            python scripts/news_long_rebuild.py "$n" photos out/script.json
+            python scripts/news_long.py out/script.json photos out fonts/BIZUDPGothic-Bold.ttf fonts/DelaGothicOne-Regular.ttf
+            cp out/script.json "out/${n}_script.json"
+            python scripts/news_long_publish.py out/script.json out state/done.txt state/records.json "$P"
+          done
+      - name: Save
+        if: always()
+        run: |
+          rm -rf out/work_* out/work_thumb_*
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q --depth=1 origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            mkdir -p sim/news_long_auto && cp -r out/* sim/news_long_auto/ 2>/dev/null || true
+            cp state/records.json sim/news_long_auto/ 2>/dev/null || true
+            git add -A -f sim/news_long_auto && git commit -qm "ニュース横動画 作り直し (run ${GITHUB_RUN_ID}) [skip ci]" && git push -q origin ro:research-output && break
+            sleep $((n*3))
+          done
