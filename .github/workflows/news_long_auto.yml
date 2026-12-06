@@ -49,14 +49,18 @@ jobs:
           git show FETCH_HEAD:sim/news_long_auto/done.txt > state/done.txt 2>/dev/null || true
           git show FETCH_HEAD:sim/news_long_auto/records.json > state/records.json 2>/dev/null || rm -f state/records.json
       - name: Topic and script
-        run: python scripts/news_long_auto.py out/script.json photos state/done.txt state/records.json
+        run: |
+          # 試し: run.json に "test": true があれば、一時停止中でも作り、非公開で投稿する
+          echo "NEWS_LONG_TEST=$(python -c "import json;print('1' if json.load(open('data/news_long_auto/run.json')).get('test') else '0')")" >> "$GITHUB_ENV"
+          NEWS_LONG_TEST=$(python -c "import json;print('1' if json.load(open('data/news_long_auto/run.json')).get('test') else '0')") python scripts/news_long_auto.py out/script.json photos state/done.txt state/records.json
       - name: Video
         run: python scripts/news_long.py out/script.json photos out fonts/BIZUDPGothic-Bold.ttf fonts/DelaGothicOne-Regular.ttf
       - name: Upload
         run: |
           n=$(python -c "import json;print(json.load(open('out/script.json'))['name'])")
           cp out/script.json "out/${n}_script.json"
-          python scripts/news_long_publish.py out/script.json out state/done.txt state/records.json public
+          P=public; [ "$NEWS_LONG_TEST" = "1" ] && P=private
+          python scripts/news_long_publish.py out/script.json out state/done.txt state/records.json $P
       - name: Save
         if: always()
         run: |
