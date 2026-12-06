@@ -47,6 +47,10 @@ def main():
             th = youtube.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]["thumbnails"]
             print(f"{vid}: {', '.join(sorted(th))}" + (f"  9:16 → {th['shortsAspectRatio']}" if "shortsAspectRatio" in th else "  （9:16 なし）"))
             continue
+        if it.get("delete"):                          # 動画を削除（元に戻せない）
+            youtube.videos().delete(id=vid).execute()
+            print(f"削除 {vid}")
+            continue
         if it.get("privacy"):                         # 公開設定の変更（public / unlisted / private）
             v = youtube.videos().list(part="status", id=vid).execute()["items"][0]
             st = v["status"]
