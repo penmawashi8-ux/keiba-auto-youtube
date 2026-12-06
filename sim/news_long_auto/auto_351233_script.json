@@ -1,0 +1,208 @@
+{
+ "name": "auto_351233",
+ "title": "チャンピオンズCでミッキーファイトがG1初制覇。大混戦のゴール前を制す",
+ "thumb": {
+  "label": "G1初制覇",
+  "quote": "その差で負けました",
+  "name": "ミッキーファイト",
+  "sub": "頭差の激戦",
+  "photo": "auto_pyromancer.jpg",
+  "style": "C"
+ },
+ "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "12月6日、中京競馬場のダート1800メートルで行われたチャンピオンズCは、戸崎圭太騎手が騎乗したミッキーファイトが最後の直線の激しい追い比べを制し、G1初制覇を果たしました。勝ち時計は1分50秒0でした。",
+   "card": {
+    "type": "headline",
+    "badge": "チャンピオンズC",
+    "lines": [
+     "ミッキーファイトがG1初制覇",
+     "頭差と鼻差の大激戦となる"
+    ],
+    "sub": "12月6日 中京競馬場"
+   },
+   "photo": "auto_pyromancer.jpg",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "上位に入った馬たちの着差と騎手はご覧の通りです。写真判定の末、わずかずつの差で決着しました。",
+   "card": {
+    "type": "table",
+    "title": "上位入線馬",
+    "cols": [
+     300,
+     300,
+     300,
+     300
+    ],
+    "rows": [
+     [
+      "着順",
+      "馬名",
+      "騎手",
+      "着差"
+     ],
+     [
+      "1着",
+      "ミッキーファイト",
+      "戸崎圭太",
+      "-"
+     ],
+     [
+      "2着",
+      "ウィルソンテソーロ",
+      "川田将雅",
+      "頭差"
+     ],
+     [
+      "3着",
+      "パイロマンサー",
+      "C・ルメール",
+      "鼻差"
+     ]
+    ],
+    "highlight": [
+     1,
+     2,
+     3
+    ]
+   },
+   "photo": "auto_pyromancer.jpg",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "レースでは、スタートでミッキーファイトがつまずき、戸崎圭太騎手から思わず声が漏れる場面がありました。道中は内目を走り、進路を探すのにも苦労しながらも、直線で抜け出して勝利を掴みました。",
+   "card": {
+    "type": "points",
+    "title": "レースの経緯",
+    "lines": [
+     "スタートでつまずき厳しい展開に",
+     "内目を走り直線で進路を確保",
+     "激しい追い比べを制して優勝"
+    ]
+   },
+   "photo": "data/foreign/cg_tokyo_stand.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "勝ったミッキーファイトに騎乗した戸崎圭太騎手は、こう話しました。",
+   "card": {
+    "type": "quote",
+    "who": "戸崎圭太騎手",
+    "lines": [
+     "手応えは十分で、進路を探すのにも",
+     "ちょっと苦労して、切り替える",
+     "形になったのですが、その中で",
+     "勝ち切れたというのは、本当に馬が",
+     "強かったなと改めて感じて感謝です。"
+    ]
+   },
+   "photo": "auto_pyromancer.jpg",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "3着となったパイロマンサーに騎乗したクリストフ・ルメール騎手は、こう話しました。",
+   "card": {
+    "type": "quote",
+    "who": "C・ルメール騎手",
+    "lines": [
+     "残念ながら直線で物見して、",
+     "内側をキープできなかった。",
+     "勝った馬と2着馬は内からきましたからね。",
+     "その差で負けました。"
+    ]
+   },
+   "photo": "auto_pyromancer.jpg",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "表彰",
+   "narration": "また、パドックでは最も美しく手入れされた出走馬を担当する厩舎スタッフをたたえるベストターンドアウト賞の審査が行われ、ロードクロンヌを担当する安部雄一郎厩務員が受賞しました。",
+   "card": {
+    "type": "headline",
+    "badge": "受賞",
+    "lines": [
+     "ロードクロンヌの担当者が受賞",
+     "ベストターンドアウト賞"
+    ],
+    "sub": "パドックで審査を実施"
+   },
+   "photo": "data/foreign/images/cg_ombudsman.jpg",
+   "note": "画像：イメージ（CG）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "これから",
+   "narration": "JRA年間プロモーションキャラクターを務める俳優の竹内涼真がプレゼンターや審査員として登場し、ダートコースを駆け抜ける馬たちの迫力に終始胸が高鳴りましたと振り返りました。あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "プレゼンター",
+    "lines": [
+     "俳優の竹内涼真が登場",
+     "表彰式などで場内を盛り上げる"
+    ],
+    "sub": "中京競馬場"
+   },
+   "photo": "auto_pyromancer.jpg",
+   "pan": "right",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "【チャンピオンズC・各陣営コメント】人気薄パイロマンサー3着激走もルメール騎手が「その差で負けました」と語った敗因は?",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=351233",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "【チャンピオンズC・各陣営コメント】人気薄パイロマンサー3着激走もルメール騎手が「その差で負けました」と語った敗因は?",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=351233",
+   "date": ""
+  },
+  {
+   "title": "【チャンピオンズC】ベストターンドアウト賞はロードクロンヌの安部厩務員が受賞「普段からおとなしく扱いやすい馬」",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=351238",
+   "date": ""
+  },
+  {
+   "title": "「ほらな!」粗品が本命→対抗からチャンピオンズCをズバリ的中!　3連単6万円超の払い戻しをゲット",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=351237",
+   "date": ""
+  },
+  {
+   "title": "【チャンピオンズC】竹内涼真がプレゼンター「馬たちの迫力に、終始胸が高鳴りました」",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=351232",
+   "date": ""
+  },
+  {
+   "title": "【チャンピオンズC】戸崎カメラ公開…緊迫のゴール前に大反響「ウィルソンその隙間から来るのか」",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=351230",
+   "date": ""
+  },
+  {
+   "title": "竹内涼真が初の中京競馬場でプレゼンター!ダートの迫力に「胸が高鳴りました」　ベストターンドアウト賞の審査員も",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=351227",
+   "date": ""
+  },
+  {
+   "title": "【チャンピオンズC】3歳シルバーレシオは6着…C・デムーロ「直線はいい脚を使ってくれた」",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=351222",
+   "date": ""
+  }
+ ],
+ "photo_credit": "\"Polymanga 2018 (39373955580).jpg\" by Stéphane Gallay from Laconnex, Switzerland, CC BY 2.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Polymanga_2018_(39373955580).jpg",
+ "style": "C"
+}
