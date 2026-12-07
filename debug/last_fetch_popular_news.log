@@ -1,43 +1,26 @@
+  [警告] HTTP取得失敗 (https://news.netkeiba.com/): 403 Client Error: Forbidden for url: https://news.netkeiba.com/
+[Ranking] API URL自動発見失敗。既定値 https://news.netkeiba.com/ を使用
+  [警告] HTTP取得失敗 (https://news.netkeiba.com/?pid=api_get_news_rank&rank_type=2): 403 Client Error: Forbidden for url: https://news.netkeiba.com/?pid=api_get_news_rank&rank_type=2&category_id=3&subcategory_id=&limit=30&page=1&input=UTF-8&output=jsonp&callback=cb
+[Ranking] rank_type=2 取得失敗
+  [警告] HTTP取得失敗 (https://rss.netkeiba.com/?pid=rss_netkeiba&site=netkeiba): 403 Client Error: Forbidden for url: https://rss.netkeiba.com/?pid=rss_netkeiba&site=netkeiba
+  [警告] HTTP取得失敗 (https://www.keiba.jp/rss/): HTTPSConnectionPool(host='www.keiba.jp', port=443): Max retries exceeded with url: /rss/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.keiba.jp', port=443) at 0x7f8aefdfec50>, 'Connection to www.keiba.jp timed out. (connect timeout=20)'))
+  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC&hl=j): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC&hl=ja&gl=JP&ceid=JP:ja
+  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%83%AC%E3%83%BC%E3%82%B9&hl=ja&gl=JP&ceid=JP:ja
+  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E9%87%8D%E8%B3%9E+%E7%): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E9%87%8D%E8%B3%9E+%E7%AB%B6%E9%A6%AC+%E5%8B%9D%E5%88%A9&hl=ja&gl=JP&ceid=JP:ja
+  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%83%AC%E3%83%BC%E3%82%B9%E7%B5%90%E6%9E%9C&hl=ja&gl=JP&ceid=JP:ja
+  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=JRA+%E7%AB%B6%E9%A6%AC+): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=JRA+%E7%AB%B6%E9%A6%AC+%E9%A8%8E%E6%89%8B&hl=ja&gl=JP&ceid=JP:ja
+  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+news): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+news.yahoo.co.jp&hl=ja&gl=JP&ceid=JP:ja
 === 人気競馬ニュース取得開始 ===
-投稿済みID数: 4034
-  [HTTP] 200 43531 bytes
-[Ranking] _contents_action_api_url = 'https://news.netkeiba.com/'
-  [HTTP] 200 103833 bytes
-[Ranking] rank_type=2: 30件抽出
-   1. no=351097 views=44,300 【チャンピオンズC結果】ミッキーファイトが激戦を制しJRA・GI初制覇！ 4時間前 34 36
-   2. no=351071 views=42,459 【ステイヤーズSレース後コメント】ローシャムパーク C.ルメール騎手ら 2026年12月05日(土)
-   3. no=351058 views=37,919 ウインバリアシオンが闘病から復帰かなわず天国へ「眠るように…」けい養先が発表 現役時代はオルフェーヴ
-   4. no=351207 views=30,889 チャンピオンズC制覇ミッキーファイトが東京大賞典参戦へ含み「可能性はあります」 フォーエバーヤングの
-   5. no=351073 views=30,453 【鳴尾記念レース後コメント】レディネス横山典弘騎手ら 2026年12月05日(土) 18時23分 6
-   6. no=351142 views=27,135 【チャンピオンズＣ】ダブルハートボンド 高速決着に自信 大久保師「あとは運に任せます」 14時間前 
-   7. no=351190 views=23,266 【チャンピオンズC】「尊敬と感謝のみです」7歳ウィルソンテソーロはラストランも2着 4年連続の銀メダ
-   8. no=351224 views=22,835 【チャンピオンズCレース後コメント】ミッキーファイト戸崎圭太騎手ら 1時間前 14 116
-   9. no=351189 views=22,761 【チャンピオンズC】戸崎「馬が強かった」ミッキーファイトが大混戦制し兄弟V!単勝1.9倍に応える 4
-  10. no=350684 views=21,874 チャンピオンズCは南部杯組が活躍 ノーザンファームも好相性 13時間前 3 26
-  [HTTP] 200 29880 bytes
-  [RSS#1] raw_link='https://news.netkeiba.com/?pid=news_view&no=351245'
-  [RSS#1] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104275" /><br />\u3000師走競馬の第2週は、阪神で2歳女王決定戦「第78回阪神ジュベナイルフィリーズ」(13日、芝1600メートル)が行われる。来年の牝馬クラシックを夢見る好素材が集う。過去の勝ち馬にはウオッカ、ブエナビスタ、アパパネ、リバティアイランドなど名牝が名を連ね、昨年の優勝馬スターアニスは見事、桜花賞馬に輝いた。\n\n\u3000今年の2歳ヒロイン候補にはまず、ジーティーマイカを挙げたい。福島のデビュー戦が後続に7馬身差をつける衝撃V...'
-  [RSS#2] raw_link='https://news.netkeiba.com/?pid=news_view&no=351246'
-  [RSS#2] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104278" /><br />\u3000師走の中京ハンデG3「第62回中日新聞杯」は12日、芝2000メートルで行われる。1番人気馬は2019年から7連敗中。21年には3連単236万馬券が飛び出すなど、馬券的な妙味は十分だ。\n\n\u3000\n\n\u3000今年もひと筋縄ではいかない組み合わせ。ハンデ(7日発表)も気になるところだが、前走G1組を中心視する。まずは前走の天皇賞・秋がG1初挑戦だったサクラファレル。中団外めからグイグイ伸びるも、直線半ばで脚色が鈍った。一線級相手の8着なら...'
-  [RSS#3] raw_link='https://news.netkeiba.com/?pid=news_view&no=351247'
-  [RSS#3] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104281" /><br />\u3000師走のダート電撃戦「第19回カペラS」(1200メートル)は13日、中山競馬場で行われる。昨年の勝ち馬テーオーエルビスは今年、米国でチャーチルダウンズS、ブリーダーズCスプリントとG1を連勝。今年もダート短距離路線で飛躍を目指すメンバーが顔をそろえた。\n\n\u3000主役はドラゴンウェルズ。今年は4戦4勝、直近2走は国内外で重賞連勝と充実ぶりが際立っている。2走前の東京スプリントは最内枠から果敢な逃げ。地方の深いダートでも...'
-  [RSS#4] raw_link='https://news.netkeiba.com/?pid=news_view&no=351243'
-  [RSS#4] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104266" /><br />\u3000◇第27回チャンピオンズカップ\u3000ダート1800メートル(2026年12月6日\u3000中京競馬場)\n\n\u3000ダート頂上決戦のG1「第27回チャンピオンズC」が6日、中京競馬場で行われ、戸崎圭太(46)騎乗の1番人気ミッキーファイト(牡5＝田中博)がゴール前の大混戦を制し、JRA・G1初制覇。写真判定の末、頭差の2着にウィルソンテソーロ、鼻差の3着にパイロマンサーが入った。\n\n\u3000その他の各陣営コメントは以下の通り。\n\n\u3000▼7着ドンインザムード(荻野極)...'
-  [RSS#5] raw_link='https://news.netkeiba.com/?pid=news_view&no=351244'
-  [RSS#5] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104272" /><br />\u3000武豊騎手の史上初となるJRA通算4700勝は12月12日以降に持ち越しとなった。5日の阪神競馬では9Rと10Rを鮮やかな手綱さばきで連勝し、マジック1に。だが、その後は惜しくも勝利をつかめなかった。\n\n\t\t\t\t\u30001987年3月1日にデビュー。初勝利は87年3月7日の阪神3R(ダイナビショップ)。11月15日のエリザベス女王杯をラフターラインズで制して今年G1・4勝目、JRA・G1通算88勝目を飾っており、これまでにJRA重賞375勝(ともに歴代最多)...'
-  [RSS#6] raw_link='https://news.netkeiba.com/?pid=news_view&no=350925'
-  [RSS#6] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104252" /><br />\u3000引退競走馬たちによる馬術大会「RRC(Retired Racehorse Cup・引退競走馬杯)」。その決勝大会にあたる「RRC FINAL 2026」最終日が6日、東京都世田谷区のJRA馬事公苑で開催された。馬場馬術にはJRAの現役調教師、久保田貴士師が出場。かつての管理馬サンダーブリッツとコンビを組み、18位だった。\n\n\u3000久保田師は03年に開業し、JRA通算562勝(12月1日時点)。15年のエリザベス女王杯、16年の宝塚記念をマリアライトで制した。明...'
-  [RSS#7] raw_link='https://news.netkeiba.com/?pid=news_view&no=351238'
-  [RSS#7] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104263" /><br />\u300012月6日に中京競馬場で行われたチャンピオンズC・G1(ダート1800メートル)のパドックで「最もよくしつけられ、最も美しく手入れされた出走馬を担当する厩舎スタッフ」の努力をたたえ表彰するベストターンドアウト賞の審査が行われた。\n\n\t\t\t\t\u3000元JRA調教師の領家政蔵氏と、JRA年間プロモーションキャラクターの竹内涼真氏が審査委員を務め、ロードクロンヌ(牡5歳、栗東・四位洋文厩舎、父リオンディーズ)を担当する安部雄一郎厩...'
-  [RSS#8] raw_link='https://news.netkeiba.com/?pid=news_view&no=351237'
-  [RSS#8] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104260" /><br />\u3000「生涯収支マイナス6億円君(マイ億君)」として競馬予想を披露している、お笑いコンビ「霜降り明星」の粗品が5日に自身のYouTubeチャンネルで公開したチャンピオンズC・G1(12月6日、中京・ダート1800メートル)の予想を見事に的中させた。\n\n\t\t\t\t\u3000本命に指名した(11)ミッキーファイトがゴール前の大接戦を制し、2着には対抗の(12)ウィルソンテソーロ、3着には3連単のヒモに選んでいた(4)パイロマンサーが続いた。馬券の買い目は...'
-  [RSS#9] raw_link='https://news.netkeiba.com/?pid=news_view&no=351236'
-  [RSS#9] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104257" /><br />\u3000◇第27回チャンピオンズカップ\u3000ダート1800メートル(2026年12月6日\u3000中京競馬場)\n\n\u3000ダート頂上決戦のG1「第27回チャンピオンズC」が6日、中京競馬場で行われ、戸崎圭太(46)騎乗の1番人気ミッキーファイト(牡5＝田中博)がゴール前の大混戦を制し、JRA・G1初制覇。写真判定の末、頭差の2着にウィルソンテソーロ、鼻差の3着にパイロマンサーが入った。\n\n▼主な記録\n\n\u3000【勝ち馬】ミッキーファイトはJRA・G1初制覇。通算成績は15戦...'
-  [RSS#10] raw_link='https://news.netkeiba.com/?pid=news_view&no=351233'
-  [RSS#10] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104245" /><br />◆第27回チャンピオンズC・G1(12月6日、中京競馬場・ダート1800メートル、重)\n\n\t\t\t\t\u3000G1、Jpn1の覇者6頭を含むフルゲート16頭で争われた下半期のダート王決定戦は、単勝1番人気で戸崎圭太騎手騎乗のミッキーファイト(牡5歳、美浦・田中博康厩舎、父ドレフォン)が、最後の直線の激しい追い比べから内めを突いて3頭横並びになか、先頭でゴールに飛び込み、G1初制覇を果たした。勝ち時計は1分50秒0。\n\n\t\t\t\t\u300023年10月のデビューから...'
-[Ranking] netkeiba RSSサマリー 30件を突き合わせ用に取得
-  [HTTP] 200 74482 bytes (attempt 1)
-  取得: 【チャンピオンズC結果】ミッキーファイトが激戦を制しJRA・GI初制覇！ [views=44,300] [2026-12-06T15:45:00]
-
-1 件を news.json に保存しました。
-  - 【チャンピオンズC結果】ミッキーファイトが激戦を制しJRA・GI初制覇！ [views=44,300] [画像: あり]
+投稿済みID数: 4047
+  [HTTP] 403 919 bytes
+  [HTTP] 403 919 bytes
+[Cluster] フォールバック: 複数媒体掲載数クラスタリング
+  [HTTP] 403 919 bytes
+  [HTTP] 503 1103 bytes
+  [HTTP] 503 1103 bytes
+  [HTTP] 503 1103 bytes
+  [HTTP] 503 1103 bytes
+  [HTTP] 503 1103 bytes
+  [HTTP] 503 1103 bytes
+[Cluster] 候補 0件（全0件）
+対象ニュースなし。処理を終了します。
