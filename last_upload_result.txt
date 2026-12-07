@@ -1,10 +1,10 @@
-date: 2026-12-07T01:08:46.135656Z
+date: 2026-12-07T04:26:09.065955Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=4sZ1TgZf_no title=【カペラステークス展望】本格化したドラゴンウェルズがここも勝つ　北海道から参戦の
-OK project=1 video_id=oVisXyrx9b8 title=【競走伝】武豊騎手が「これまで僕が乗った馬の上を行く」と絶賛した天才少女が歴代最
-OK project=1 video_id=FugnaZhCfJo title=【チャンピオンズC・レースメモ】ミッキーファイトが22年Vの半兄ジュンライトボル
+OK project=1 video_id=_vZ_VzxFjgY title=【中日新聞杯想定騎手】ライヒスアドラーはC.ルメール騎手、サヴォアフェールは松山
+OK project=1 video_id=XjFXy8uB_Zk title=【カペラS想定騎手】ドラゴンウェルズは戸崎圭太騎手、エコロレーヴはT.マーカンド
+OK project=1 video_id=oS4o4F-V3PM title=【阪神JF想定騎手】ジーティーマイカは松山弘平騎手、プルヴィナルはC.ルメール騎
