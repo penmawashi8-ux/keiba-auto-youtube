@@ -1,0 +1,181 @@
+{
+ "name": "auto_351315",
+ "title": "ミッキーファイトがＧ１初制覇翌日に見せた驚きの姿とは",
+ "thumb": {
+  "label": "Ｇ１制覇翌日",
+  "quote": "金曜入りが良かった",
+  "name": "ミッキーファイト",
+  "sub": "落ち着いた姿",
+  "photo": "auto_21624483.jpg",
+  "style": "C"
+ },
+ "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "チャンピオンズカップでJRA・G1初勝利を飾ったミッキーファイトが、激戦から一夜明けた7日に美浦トレセンで落ち着いた姿を見せました。",
+   "card": {
+    "type": "headline",
+    "badge": "一夜明け",
+    "lines": [
+     "ミッキーファイト",
+     "JRA・G1初制覇翌日"
+    ],
+    "sub": "7日美浦トレセン"
+   },
+   "photo": "auto_21624483.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "馬房に戻ったのはレースから約11時間後の午前1時30分過ぎでした。激戦を終えた馬の様子について、担当の芳野厩務員が明かしています。",
+   "card": {
+    "type": "points",
+    "title": "帰厩の状況",
+    "lines": [
+     "レースから約11時間後に馬房へ",
+     "午前1時30分過ぎに戻る",
+     "馬運車では眠そうな様子だった"
+    ]
+   },
+   "photo": "auto_21624483.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "今回のレースに向けた調整や馬の状態について、気になるポイントを整理して見ていきましょう。",
+   "card": {
+    "type": "table",
+    "title": "レース前後の状態",
+    "cols": [
+     400,
+     900
+    ],
+    "rows": [
+     [
+      "輸送について",
+      "得意ではないため金曜入りを実施"
+     ],
+     [
+      "体調の変化",
+      "輸送減りするも回復して出走"
+     ],
+     [
+      "パドック",
+      "堂々と歩いていた"
+     ]
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   "photo": "auto_21624483.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "芳野厩務員は、こう話しました。「最後は混戦だったというのもあって、馬運車では眠そうでしたね。輸送が得意な馬ではないので、金曜入りしたのが良かったです」",
+   "card": {
+    "type": "quote",
+    "who": "芳野厩務員",
+    "lines": [
+     "最後は混戦だったというのもあって",
+     "馬運車では眠そうでしたね",
+     "輸送が得意な馬ではないので金曜入りが良かった"
+    ]
+   },
+   "photo": "auto_21624483.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "続けて、芳野厩務員はこう話しました。「輸送減りしても、しっかり回復してレースに臨めました。パドックでは堂々と歩いていたもんなんですよね」",
+   "card": {
+    "type": "quote",
+    "who": "芳野厩務員",
+    "lines": [
+     "輸送減りしてもしっかり回復",
+     "レースに臨めました",
+     "パドックでは堂々と歩いていたもんね"
+    ]
+   },
+   "photo": "auto_21624483.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "JRAのG1を2戦目で手に入れた称号について、陣営はどのように感じているのでしょうか。その言葉を振り返ります。",
+   "card": {
+    "type": "points",
+    "title": "G1制覇の心境",
+    "lines": [
+     "JRAのG1は2戦目で勝利",
+     "ひとまず勝てて気楽になった",
+     "紫色のG1馬特殊ゼッケンへ"
+    ]
+   },
+   "photo": "auto_21624483.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "今後の展望について、芳野厩務員はこう話しました。「ひとまずG1を勝てて気楽になりました。ようやく紫色のG1馬特殊ゼッケンに変わりますしね。今後は無事に走ってくれれば、と思います」",
+   "card": {
+    "type": "quote",
+    "who": "芳野厩務員",
+    "lines": [
+     "ひとまずG1を勝てて気楽になった",
+     "ようやく紫色のゼッケンに変わる",
+     "今後は無事に走ってくれれば"
+    ]
+   },
+   "photo": "auto_21624483.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "無事に激戦を終え、一夜明けて落ち着いた姿を見せたミッキーファイト。あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "コメント募集",
+    "lines": [
+     "あなたはどう思いますか",
+     "コメントで教えてください"
+    ],
+    "sub": "チャンネル登録もお願いします"
+   },
+   "photo": "auto_21624483.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "ミッキーファイトがＪＲＡ・Ｇ１初制覇翌日も落ち着いた姿披露　「輸送が得意ではないので、金曜入りしたのが良かった」　チャンピオンズＣ制覇から一夜明け",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=351315",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "ミッキーファイトがＪＲＡ・Ｇ１初制覇翌日も落ち着いた姿披露　「輸送が得意ではないので、金曜入りしたのが良かった」　チャンピオンズＣ制覇から一夜明け",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=351315",
+   "date": ""
+  }
+ ],
+ "photo_credit": "\"Mikki Fight 2024 Japan Dirt Classic.jpg\" by nakashi, CC BY-SA 2.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Mikki_Fight_2024_Japan_Dirt_Classic.jpg",
+ "style": "C"
+}
