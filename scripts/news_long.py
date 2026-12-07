@@ -161,19 +161,32 @@ def thumbnail(data: dict, photos: Path, out: Path, font_heavy: str, style: str |
         fc = base + "," + ",".join([
             d("label", font_heavy, 46, "white", 40, 40, ":box=1:boxcolor=0xC8102E:boxborderw=14"),
             d("quote", font_heavy, qsize, "white", 30, 330, ":borderw=12:bordercolor=black"),
-            d("name", font_heavy, 96, "0xFFE600", 40, 500, ":borderw=10:bordercolor=black"),
+            d("name", font_heavy, min(96, int(1180 / max(1, len(th["name"])))), "0xFFE600", 40, 500,
+              ":borderw=10:bordercolor=black"),
             d("sub", font_heavy, 56, "white", 46, 620, ":borderw=8:bordercolor=black")])
         args = ["-i", str(src)]
     else:
-        qsize = min(118, int(820 / max(1, len(th["quote"]))))
+        def est(t, size):                      # 文字の横幅の見積もり（全角は1文字ぶん、半角は0.6）
+            return sum(size if ord(ch) > 0x2000 else size * 0.6 for ch in t)
+        qt = (tmp / "quote.txt").read_text(encoding="utf-8")
+        nt = (tmp / "name.txt").read_text(encoding="utf-8")
+        qsize = 118
+        while est(qt, qsize) > 1080 and qsize > 56:
+            qsize -= 4
+        nsize = 56
+        while est(nt, nsize) > 1080 and nsize > 32:
+            nsize -= 2
+        qw = int(est(qt, qsize) + 90) // 2 * 2       # 紙の帯は文字に合わせた幅にする（文字がはみ出さないように）
+        nw = int(est(nt, nsize) + 70) // 2 * 2
         fc = (base + "[p];"
-              f"[1]format=rgba,{d('quote', black, qsize, 'black', '(w-text_w)/2', 10)},"
+              f"[1]format=rgba,{d('quote', black, qsize, 'black', '(w-text_w)/2', '(h-text_h)/2-6')},"
               "rotate=-0.04:c=none:ow=rotw(-0.04):oh=roth(-0.04)[s1];"
-              f"[2]format=rgba,{d('name', black, 56, '0xC8102E', '(w-text_w)/2', 14)},"
+              f"[2]format=rgba,{d('name', black, nsize, '0xC8102E', '(w-text_w)/2', '(h-text_h)/2-4')},"
               "rotate=0.03:c=none:ow=rotw(0.03):oh=roth(0.03)[s2];"
               "[p][s1]overlay=40:420[q];[q][s2]overlay=60:585," +
               d("label", black, 40, "white", 44, 40, ":box=1:boxcolor=black:boxborderw=12"))
-        args = ["-i", str(src), "-f", "lavfi", "-i", "color=white:s=860x150", "-f", "lavfi", "-i", "color=white:s=680x90"]
+        args = ["-i", str(src), "-f", "lavfi", "-i", f"color=white:s={qw}x{int(qsize * 1.3) // 2 * 2}",
+                "-f", "lavfi", "-i", f"color=white:s={nw}x{int(nsize * 1.6) // 2 * 2}"]
     fi.run(["ffmpeg", "-v", "error", "-y", *args, "-filter_complex", fc, "-frames:v", "1", "-q:v", "2", str(out)])
 
 
