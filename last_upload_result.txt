@@ -1,9 +1,10 @@
-date: 2026-12-07T10:06:52.601288Z
+date: 2026-12-08T01:09:51.846178Z
 projects_loaded: 2
-uploaded: 2
+uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=rvLlJBaC6ok title=【阪神JF】ルークウォームが距離の壁を打ち破る　津村明秀騎手「マイルでどれだけリ
-OK project=1 video_id=1zqFVDTHqL0 title=一族にはGI・4勝のリスグラシュー 取引価格は2億5300万円のハッピーダイフゴ
+OK project=1 video_id=tdEczqIY_iM title=【競走伝】意外に遅咲き?今年もG1・3勝の3冠ジョッキーがデビュー4年目でつかん
+OK project=1 video_id=x9CPk5p1QrA title=【競走伝】「男性に負けたくない」藤田菜七子騎手がJRA女性騎手初の平地重賞V 　
+OK project=1 video_id=8zv43R5d5w0 title=【POG】重賞勝ち馬の妹がきょうだい制覇　石川裕紀人騎手が「乗っていてワクワク」
