@@ -1,26 +1,43 @@
-  [警告] HTTP取得失敗 (https://news.netkeiba.com/): 403 Client Error: Forbidden for url: https://news.netkeiba.com/
-[Ranking] API URL自動発見失敗。既定値 https://news.netkeiba.com/ を使用
-  [警告] HTTP取得失敗 (https://news.netkeiba.com/?pid=api_get_news_rank&rank_type=2): 403 Client Error: Forbidden for url: https://news.netkeiba.com/?pid=api_get_news_rank&rank_type=2&category_id=3&subcategory_id=&limit=30&page=1&input=UTF-8&output=jsonp&callback=cb
-[Ranking] rank_type=2 取得失敗
-  [警告] HTTP取得失敗 (https://rss.netkeiba.com/?pid=rss_netkeiba&site=netkeiba): 403 Client Error: Forbidden for url: https://rss.netkeiba.com/?pid=rss_netkeiba&site=netkeiba
-  [警告] HTTP取得失敗 (https://www.keiba.jp/rss/): HTTPSConnectionPool(host='www.keiba.jp', port=443): Max retries exceeded with url: /rss/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.keiba.jp', port=443) at 0x7f8aefdfec50>, 'Connection to www.keiba.jp timed out. (connect timeout=20)'))
-  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC&hl=j): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC&hl=ja&gl=JP&ceid=JP:ja
-  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%83%AC%E3%83%BC%E3%82%B9&hl=ja&gl=JP&ceid=JP:ja
-  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E9%87%8D%E8%B3%9E+%E7%): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E9%87%8D%E8%B3%9E+%E7%AB%B6%E9%A6%AC+%E5%8B%9D%E5%88%A9&hl=ja&gl=JP&ceid=JP:ja
-  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%83%AC%E3%83%BC%E3%82%B9%E7%B5%90%E6%9E%9C&hl=ja&gl=JP&ceid=JP:ja
-  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=JRA+%E7%AB%B6%E9%A6%AC+): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=JRA+%E7%AB%B6%E9%A6%AC+%E9%A8%8E%E6%89%8B&hl=ja&gl=JP&ceid=JP:ja
-  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+news): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+news.yahoo.co.jp&hl=ja&gl=JP&ceid=JP:ja
 === 人気競馬ニュース取得開始 ===
-投稿済みID数: 4047
-  [HTTP] 403 919 bytes
-  [HTTP] 403 919 bytes
-[Cluster] フォールバック: 複数媒体掲載数クラスタリング
-  [HTTP] 403 919 bytes
-  [HTTP] 503 1103 bytes
-  [HTTP] 503 1103 bytes
-  [HTTP] 503 1103 bytes
-  [HTTP] 503 1103 bytes
-  [HTTP] 503 1103 bytes
-  [HTTP] 503 1103 bytes
-[Cluster] 候補 0件（全0件）
-対象ニュースなし。処理を終了します。
+投稿済みID数: 4059
+  [HTTP] 200 43531 bytes
+[Ranking] _contents_action_api_url = 'https://news.netkeiba.com/'
+  [HTTP] 200 106350 bytes
+[Ranking] rank_type=2: 30件抽出
+   1. no=351333 views=61,151 【注目馬動向】クロワデュノールは有馬記念へ 8日にノーザンファームしがらきから帰厩 2026年12月
+   2. no=351362 views=52,425 【競走伝】「男性に負けたくない」藤田菜七子騎手がJRA女性騎手初の平地重賞V 2馬身半差の圧勝 19
+   3. no=351370 views=36,416 ルメール騎手の騎乗馬が決定!世界の超一流ジョッキーが集結する「香港騎手招待競走」ロンジンIJCに日本
+   4. no=351360 views=25,482 【阪神JF】今村聖奈騎手に続く!21歳・小林美駒騎手がローズサルーテでG1初騎乗「勝ち切るところで勝
+   5. no=351385 views=23,644 ジャパンC8着ヘデントールは有馬記念が次走の候補に NF天栄に放牧中 25年天皇賞・春V 2時間前 
+   6. no=351320 views=22,543 【先週のJRA抹消馬】重賞3勝のクイーンズウォーク、今年の江戸川S覇者ルディックなど 2026年12
+   7. no=351341 views=20,054 【阪神JF】JRA初の女性調教師G1勝利へ 2歳戦トップ13勝の前川恭子師がジーティーマイカで頂点狙
+   8. no=351317 views=17,915 武豊騎手「あと1勝で4700勝です」SNSで報告…前人未到の大記録へファンの期待高まる「日本競馬の誇
+   9. no=351327 views=17,639 一族にはGI・4勝のリスグラシュー 取引価格は2億5300万円のハッピーダイフゴー/関東馬メイクデビ
+  10. no=351253 views=15,297 【阪神ＪＦ展望】ジーティーマイカがＧ１初制覇へスタンバイ 2026年12月06日(日) 21時29分
+  [HTTP] 200 30334 bytes
+  [RSS#1] raw_link='https://news.netkeiba.com/?pid=news_view&no=351401'
+  [RSS#1] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104922" /><br />◆第78回阪神JF・G1(12月13日、阪神競馬場・芝1600メートル)＝12月8日、栗東トレセン\n\n\t\t\t\t\u3000函館2歳Sで2着に入ったイモージェン(牝2歳、栗東・池添学厩舎、父サリオス)は栗東・坂路を62秒8―15秒1で素軽く登坂。9日の最終追い切りに備えた。池添調教師は「毛づやもいいし、体調面は何の問題もないです」と状態の良さを伝えた。\n\n\t\t\t\t\u3000前走のファンタジーSでは5着だったが、指揮官は内容から一定の手応えを得た。「最後はまた盛...'
+  [RSS#2] raw_link='https://news.netkeiba.com/?pid=news_view&no=351257'
+  [RSS#2] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104529" /><br />\u3000開業16年目のレイクヴィラファームが、阪神ジュベナイルフィリーズ(2歳牝・GI・芝1600m)のジーティーマイカ(牝2、栗東・前川恭子厩舎)でJRA・GI初制覇を狙う。\n\n\u3000レイクヴィラファームは2011年の設立。同年5月に閉場したメジロ牧場を引き継ぐ形で産声を上げた。生産馬は14年の青葉賞のショウナンラグーンで重賞初制覇。さらに19年の香港ヴァーズのグローリーヴェイズでGI初制覇を果たしている。そして今年はすでに41勝をマ...'
+  [RSS#3] raw_link='https://news.netkeiba.com/?pid=news_view&no=351369'
+  [RSS#3] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104826" /><br />\u300012月12日に中京競馬場で行われる、第62回中日新聞杯(3歳上・GIII・芝2000m)に21頭が登録。競馬ファンの予想などを元にnetkeibaが独自に開発したAIによる予想オッズは8日時点で以下のようになっている。\n\n\u3000今年の皐月賞3着馬ライヒスアドラー(牡3、美浦・上原佑紀厩舎)が単勝3.2倍で1番人気に推されており、前走のセントライト記念で2着に入ったサヴォアフェール(牡3、栗東・杉山晴紀厩舎)、天皇賞(秋)8着からの前進を期す...'
+  [RSS#4] raw_link='https://news.netkeiba.com/?pid=news_view&no=351368'
+  [RSS#4] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104829" /><br />\u300012月13日に中山競馬場で行われる、第19回カペラステークス(3歳上・GIII・ダ1200m)に22頭が登録。競馬ファンの予想などを元にnetkeibaが独自に開発したAIによる予想オッズは8日時点で以下のようになっている。\n\n\u3000東京スプリント・コリアスプリント含む4連勝中のドラゴンウェルズ(牡4、栗東・藤原英昭厩舎)が単勝3.1倍で1番人気に推されており、室町Sを制した3歳馬エコロレーヴ(牡3、栗東・森秀行厩舎)、3走前のJpnIII北海道...'
+  [RSS#5] raw_link='https://news.netkeiba.com/?pid=news_view&no=351367'
+  [RSS#5] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104832" /><br />\u300012月13日に阪神競馬場で行われる、第78回阪神ジュベナイルフィリーズ(2歳・牝・GI・芝1600m)に24頭が登録。競馬ファンの予想などを元にnetkeibaが独自に開発したAIによる予想オッズは8日時点で以下のようになっている。\n\n\u3000無傷の2連勝で中京2歳Sを制したジーティーマイカ(牝2、栗東・前川恭子厩舎)が単勝2.6倍で1番人気に推されており、無傷2連勝でアルテミスSを制したプルヴィナル(牝2、美浦・栗田徹厩舎)、アルテミスSで...'
+  [RSS#6] raw_link='https://news.netkeiba.com/?pid=news_view&no=351400'
+  [RSS#6] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104916" /><br />◆第78回阪神JF・G1(12月13日、阪神競馬場・芝1600メートル)＝12月8日、美浦トレセン\n\n\t\t\t\t\u3000ルークウォーム(牝2歳、美浦・手塚貴久厩舎、父トゥーダーンホット)は、元気よく馬場に向かい坂路を1本。軽快に走り抜ける姿は、スピード感十分だった。手塚久調教師は「調教はうちの厩舎で一番に動くからね。リラックスしているし、休ませて良かった」と満足そうな表情を浮かべた。\n\n\t\t\t\t\u3000新馬戦を逃げ切り、前走のダリア賞は2歳コー...'
+  [RSS#7] raw_link='https://news.netkeiba.com/?pid=news_view&no=351399'
+  [RSS#7] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104913" /><br />◆第48回北上川大賞典(12月8日、水沢競馬場、ダート2500メートル、不良)\n\n\t\t\t\t\u3000岩手最長距離となる伝統の一戦は10頭立てで行われ、2番人気のタンゴバイラリン(セン5歳、佐藤祐司厩舎、父イスラボニータ)が直線で抜け出し、モズマーヴェリックに2馬身半差をつけて優勝。重賞初制覇を果たした。\n\n\t\t\t\t\u3000勝ちタイム2分41秒1は、2014年のこのレースでナムラタイタンが記録したコースレコード2分41秒8を12年ぶりに更新するものだった...'
+  [RSS#8] raw_link='https://news.netkeiba.com/?pid=news_view&no=351397'
+  [RSS#8] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104907" /><br />◆第78回阪神JF・G1(12月13日、阪神競馬場・芝1600メートル)12月8日、美浦トレセン\n\n\t\t\t\t\u3000リサナウト(牝2歳、美浦・黒岩陽一厩舎、父リオンディーズ)は、坂路を上がって9日の追い切りに備えた。酒井助手は「すごく順調です。何も言うことがないくらいです」と明るい表情を見せた。\n\n\t\t\t\t\u3000牡馬相手の新馬戦を快勝し、続くサフラン賞でも1番人気に推されたが、逃げたシルバーウィルをとらえきれずに2着。「負けたけど、今後に期...'
+  [RSS#9] raw_link='https://news.netkeiba.com/?pid=news_view&no=351398'
+  [RSS#9] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104919" /><br />\u3000船橋競馬所属の函館一昭調教師(77)は12月8日、船橋競馬3Rに管理するヴェネチアンレースを出走させ1着。1982年4月の初出走以来、3333戦目で地方競馬通算200勝を達成した。重賞は2010、11年サンタアニタT(カキツバタロイヤル)連覇など4勝。\n\n\t\t\t\t\u3000函館一調教師「いろいろあったなかで200勝することができました。勝つことは難しいが、大きいレースも小さいレースも関係なく勝ってくれるとうれしい。馬がかわいいし、私の人生で...'
+  [RSS#10] raw_link='https://news.netkeiba.com/?pid=news_view&no=351394'
+  [RSS#10] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104898" /><br />\u3000金沢競馬所属の中島龍也騎手(30)＝加藤和宏厩舎＝は12月8日、金沢競馬5Rでアップターンデイに騎乗して1着。2014年4月の初騎乗以来、8048戦目で地方競馬通算1300勝を達成した。\n\n\t\t\t\t\u3000同騎手は2024、25年と2年連続で金沢リーディング1位を獲得しており、今年もリーディング首位を快走している。重賞は2019年石川ダービー(ロンギングルック)など20勝。\n\n\t\t\t\t\u3000中島龍也騎手「1300勝は意識していなかったので、達成と聞いて驚き...'
+[Ranking] netkeiba RSSサマリー 30件を突き合わせ用に取得
+  [HTTP] 200 67659 bytes (attempt 1)
+  取得: 【注目馬動向】クロワデュノールは有馬記念へ　8日にノーザンファームしがらきから帰厩 [views=61,151] [2026-12-07T18:15:00]
+
+1 件を news.json に保存しました。
+  - 【注目馬動向】クロワデュノールは有馬記念へ　8日にノーザンファームしがらきから帰厩 [views=61,151] [画像: あり]
