@@ -1,0 +1,179 @@
+{
+ "name": "auto_351257",
+ "title": "レイクヴィラファームが挑むJRA初GI制覇の行方",
+ "thumb": {
+  "label": "阪神JF参戦",
+  "quote": "バランスが良くなっている",
+  "name": "ジーティーマイカ",
+  "sub": "無敗で挑む",
+  "photo": "auto_37547640.jpg",
+  "style": "A"
+ },
+ "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "開業16年目のレイクヴィラファームが、阪神ジュベナイルフィリーズのジーティーマイカでJRA・GI初制覇を狙います。中京2歳Sを制した実績を持つ馬で挑みます。",
+   "card": {
+    "type": "headline",
+    "badge": "阪神JF参戦",
+    "lines": [
+     "レイクヴィラファームがGI初制覇へ",
+     "中京2歳S覇者ジーティーマイカが参戦"
+    ],
+    "sub": "阪神ジュベナイルフィリーズ"
+   },
+   "photo": "auto_37547640.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "牧場の歩み",
+   "narration": "レイクヴィラファームは2011年の設立で、閉場したメジロ牧場を引き継ぎました。生産馬は14年の青葉賞で重賞初制覇、19年の香港ヴァーズでGI初制覇を果たしています。",
+   "card": {
+    "type": "points",
+    "title": "レイクヴィラファームの歩み",
+    "lines": [
+     "2011年設立（メジロ牧場を引き継ぐ）",
+     "2014年 青葉賞で重賞初制覇",
+     "2019年 香港ヴァーズでGI初制覇"
+    ]
+   },
+   "photo": "auto_37547640.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "近況",
+   "narration": "今年はすでに41勝をマークし、生産者ランキングは14位となっています。いずれもベスト記録を更新中で、勢いに乗って大舞台へと向かいます。",
+   "card": {
+    "type": "points",
+    "title": "今年の成績",
+    "lines": [
+     "今年はすでに41勝をマーク",
+     "生産者ランキングは14位",
+     "いずれもベスト記録で勢いに乗る"
+    ]
+   },
+   "photo": "auto_37547640.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "前川師",
+   "narration": "前川調教師は、今週中にも帰厩するジーティーマイカについて「バランスが良くなっている」と話しました。また、「もともとマイルで…」とも語られています。",
+   "card": {
+    "type": "quote",
+    "who": "前川調教師",
+    "lines": [
+     "バランスが良くなっている",
+     "もともとマイルで…"
+    ]
+   },
+   "photo": "auto_37547640.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "6月の福島芝1200mの新馬戦を7馬身差で圧勝しました。続く8月の中京2歳Sでは、距離延長も苦にせず後方から豪快に突き抜けて重賞初制覇を果たしました。",
+   "card": {
+    "type": "table",
+    "title": "これまでのレース",
+    "cols": [
+     300,
+     400,
+     400
+    ],
+    "rows": [
+     [
+      "6月 福島新馬戦",
+      "芝1200m",
+      "7馬身差で圧勝"
+     ],
+     [
+      "8月 中京2歳S",
+      "芝1400m",
+      "後方から突き抜け重賞初制覇"
+     ]
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "photo": "auto_37547640.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "展望",
+   "narration": "今回はさらに200m延びて初のマイル戦となりますが、血統や体形、これまでのレースぶりから見ておそらく問題なしとされています。無敗の2歳女王の座へ視界は良好です。",
+   "card": {
+    "type": "headline",
+    "badge": "初マイル戦",
+    "lines": [
+     "距離延長も血統や体形から問題なし",
+     "無敗の2歳女王の座へ視界良好"
+    ],
+    "sub": "阪神JF"
+   },
+   "photo": "auto_37547640.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "記録",
+   "narration": "レイクヴィラファームの生産馬は障害を含めてJRA重賞を13勝していますが、GIに限ると延べ23頭が出走し、19年の天皇賞春の2着が最高着順となっています。",
+   "card": {
+    "type": "points",
+    "title": "GI挑戦の歴史",
+    "lines": [
+     "JRA重賞は通算13勝",
+     "GIは延べ23頭が出走",
+     "最高着順は19年天皇賞春の2着"
+    ]
+   },
+   "photo": "auto_37547640.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "ここで悲願のビッグタイトル獲得となるのでしょうか。ジーティーマイカが孝行娘となることを願いたいということです。あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "悲願達成へ",
+    "lines": [
+     "生産馬のJRA・GI初制覇なるか",
+     "あなたはどう思いますか"
+    ],
+    "sub": "コメントで教えてください"
+   },
+   "photo": "auto_37547640.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "【阪神JF】レイクヴィラファームがJRA・GI初制覇なるか 中京2歳S覇者のジーティーマイカが参戦だ",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=351257",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "【阪神JF】レイクヴィラファームがJRA・GI初制覇なるか 中京2歳S覇者のジーティーマイカが参戦だ",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=351257",
+   "date": ""
+  }
+ ],
+ "photo_credit": "\"0U3A4788-DxO DeepPRIME 3.jpg\" by 稲熊亮太, CC BY 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:0U3A4788-DxO_DeepPRIME_3.jpg",
+ "style": "A"
+}
