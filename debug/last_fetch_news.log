@@ -1,91 +1,102 @@
   [GNews] 取得失敗 ('JRA 重賞 競走馬'): 429 Client Error: Too Many Requests for url: https://gnews.io/api/v4/search?q=JRA%20%E9%87%8D%E8%B3%9E%20%E7%AB%B6%E8%B5%B0%E9%A6%AC&lang=ja&country=jp&max=10&apikey=bfafaf17044691c41268e7da2d1792ba
-  [警告] HTTP取得失敗 (https://www.keiba.jp/rss/): HTTPSConnectionPool(host='www.keiba.jp', port=443): Max retries exceeded with url: /rss/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.keiba.jp', port=443) at 0x7f31a10ea850>, 'Connection to www.keiba.jp timed out. (connect timeout=20)'))
+  [警告] HTTP取得失敗 (https://www.keiba.jp/rss/): HTTPSConnectionPool(host='www.keiba.jp', port=443): Max retries exceeded with url: /rss/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.keiba.jp', port=443) at 0x7fea3d2e5050>, 'Connection to www.keiba.jp timed out. (connect timeout=20)'))
 === 競馬ニュース取得開始 ===
-投稿済みID数: 4050
+投稿済みID数: 4053
 === GNews API ===
   [GNews] query='競馬 レース 騎手' status=200
   [GNews] query='JRA 重賞 競走馬' status=429
   [GNews] 計 3 件取得
 === RSS フィード ===
 フィード取得中: https://rss.netkeiba.com/?pid=rss_netkeiba&site=netkeiba
-  [HTTP] 200 30603 bytes
-  [RSS#1] raw_link='https://news.netkeiba.com/?pid=news_view&no=351377'
-  [RSS#1] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104819" /><br />◆第62回中日新聞杯・G3(12月12日、中京競馬場・芝2000メートル)＝12月8日、栗東トレセン\n\n\t\t\t\t\u3000オクトーバーS2着のミッキーゴールド(セン4歳、栗東・池江泰寿厩舎、父リアルスティール)は、全休明けのこの日は坂路を65秒9―15秒2。9日の最終追い切りに備えた。\n\n\t\t\t\t\u3000重賞初挑戦となった2走前のチャレンジCは8着も今回は2勝、2着1回と得意の中京コースになる。「右回りがダメと言うことはないけど、左回りの方が結果が出ている...'
-  [RSS#2] raw_link='https://news.netkeiba.com/?pid=news_view&no=351375'
-  [RSS#2] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104813" /><br />\u3000函館2歳S覇者で前走ファンタジーS2着のフェリチタ(牝2＝鈴木孝、父タワーオブロンドン)は、2歳女王決定戦「阪神JF(13日)」で週末からJRA短期免許で来日予定のレイチェル・キング(36＝オーストラリア)との新コンビを組むことが分かった。8日、鈴木孝師が明らかにした。\n\n\u3000師は「明日(9日)は香港(騎手招待競走)で乗っているし、日本に来るのは直前になると思う」と見通しを語り、調教には騎乗せずレースで初コンタクトとなる予...'
-  [RSS#3] raw_link='https://news.netkeiba.com/?pid=news_view&no=351376'
-  [RSS#3] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104816" /><br />◆第78回阪神JF・G1(12月13日、阪神競馬場・芝1600メートル)＝12月8日、栗東トレセン\n\n\t\t\t\t\u3000ビップヴィーナス(牝2歳、美浦・田島俊明厩舎、父エピファネイア)は坂路を65秒2ー16秒0で、シャープに駆け上がった。前走で関西圏への長距離輸送を経験しているが、今回は6日に栗東に輸送しての滞在調整を選択。「テン乗りになるので、ジョッキーに乗ってもらいたいと言うのもあって、こっち(栗東)に来ました」と森本助手は意図を説明...'
-  [RSS#4] raw_link='https://news.netkeiba.com/?pid=news_view&no=351374'
-  [RSS#4] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104810" /><br />\u3000昨年末のTBS系日曜劇場でドラマ化された「ザ・ロイヤルファミリー」のスピンオフ小説を、同作に出演した俳優・津田健次郎が朗読した動画をJRAが公開し、反響を呼んでいる。\n\n\t\t\t\t\u3000JRAの公式Xで「『＃二日後の歓声』を\u3000＃津田健次郎\u3000さんの朗読でお届け\u3000早見和真・著『ザ・ロイヤルファミリー』(新潮文庫刊)のスピンオフ短編\u3000物語の舞台は有馬記念の二日前。早朝の中山競馬場で栗須栄治とJRA職員が交わした言葉とは―」と...'
-  [RSS#5] raw_link='https://news.netkeiba.com/?pid=news_view&no=351255'
-  [RSS#5] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104571" /><br />\u3000名牝エアグルーヴの孫となるリサナウト(牝2、美浦・黒岩陽一厩舎)が、阪神ジュベナイルフィリーズ(2歳牝・GI・芝1600m)でGI初制覇を狙う。\n\n\u3000リサナウトは父リオンディーズ、母グルヴェイグ、母の父ディープインパクトの血統。母は12年のマーメイドSの覇者。祖母のエアグルーヴは96年のオークスと97年の天皇賞(秋)、曾祖母のダイナカールは83年のオークスの覇者。一族にはアドマイヤグルーヴとルーラーシップの姉弟、ジュ...'
-  [RSS#6] raw_link='https://news.netkeiba.com/?pid=column_view&cid=60024'
-  [RSS#6] desc='<img src="https://cdnv2.netkeiba.com/img.news/style/netkeiba.ja/image/writer/column_banner_D01_m.jpg" /><br />阪神替わりで浮上するのは\n\u3000阪神JFが行われる阪神芝1600mは外回りコースで差し脚を存分に伸ばせるし、年によっては残り400〜200mがかなり速くなることもある。\n\n\u3000過去10年のうち阪神施行の9回を見ると、前走で上がり順位が6位以下だった馬は33頭いて1頭も馬券に絡んでおらず、4〜5位だった馬も[1-1-1-27]の複勝率10.0％とかなり苦戦している。\n\n\u3000前走上がり1位・2位・3位については複勝率23.9％、26.1％、26.9％でほと...'
-  [RSS#7] raw_link='https://news.netkeiba.com/?pid=news_view&no=351371'
-  [RSS#7] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104807" /><br />\u3000今年6戦目に臨む方針となった25年日本ダービー馬に、SNSが盛り上がりを見せている。ジャパンCで5着だったクロワデュノール(牡4歳、栗東・斉藤崇史厩舎、父キタサンブラック)が有馬記念・G1(12月27日、中山競馬場・芝2500メートル)に向かうことを7日、サンデーサラブレッドクラブが発表した。\n\n\t\t\t\t\u3000同馬は今年、大阪杯と天皇賞・春を連勝し、宝塚記念2着。春古馬2冠に輝いた一方、秋は天皇賞・秋、ジャパンCと連続5着と結果...'
-  [RSS#8] raw_link='https://news.netkeiba.com/?pid=news_view&no=351370'
-  [RSS#8] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104793" /><br />\u300012月9日に開催される「ロンジン・インターナショナル・ジョッキーズチャンピオンシップ」(香港・ハッピーバレー競馬場)に招待され参戦するクリストフ・ルメール騎手＝栗東・フリー＝の騎乗馬が、7日に発表された。\n\n\t\t\t\t\u3000ルメール騎手は日本からただ一人選ばれ、2年連続の参戦となる。騎乗馬は以下の通り(発走時刻はいずれも現地時間)。\n\n\t\t\t\t第1戦\n\n\t\t\t\t第4レース(20時10分発走)\u3000芝1000メートル\u30004番(1番枠)\u3000ルビー...'
-  [RSS#9] raw_link='https://news.netkeiba.com/?pid=news_view&no=351363'
-  [RSS#9] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104753" /><br />\u3000馬トク報知で過去の名勝負を当時の記事から振り返る【競走伝】。今回はスマートギアが勝った2012年の中日新聞杯を取り上げる。今や押しも押されもせぬトップジョッキーの松山弘平騎手の重賞初制覇は、デビュー4年目と意外に「遅咲き」だった。\n\n\t\t\t\t\u3000新しくなった桶狭間の舞台で完全復活を遂げた。この年から直線の長いコースに生まれ変わった中京で、道中は中団でジッと脚をためていたスマートギア。直線に入ると往年の破壊...'
-  [RSS#10] raw_link='https://news.netkeiba.com/?pid=news_view&no=351362'
-  [RSS#10] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104744" /><br />\u3000馬トク報知で過去の名勝負を当時の記事から振り返る【競走伝】。今回はコパノキッキングが勝った2019年のカペラSを取り上げる。藤田菜七子騎手が2馬身半差の圧勝で、JRA初の女性騎手による平地重賞タイトルをつかんだ。\n\n\t\t\t\t\u3000砂ぼこり舞う激闘。コパノキッキングの本能を菜七子の右ステッキが呼び覚ました。「コパノキッキングが一番強いと思って乗っていた」。ラスト100メートルで相棒はさらにスピードアップ。レッドアネ...'
+  [HTTP] 200 30776 bytes
+  [RSS#1] raw_link='https://news.netkeiba.com/?pid=news_view&no=351379'
+  [RSS#1] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104840" /><br />\u3000JRAは12月8日、中山競馬場が16日に、ららアリーナ東京ベイ(千葉県船橋市)で開催される、りそなグループ「B．LEAGUE\u30002026―27\u3000B1リーグ戦「千葉ジェッツvs名古屋ダイヤモンドドルフィンズ」の試合に冠協賛することを発表した。\n\n\t\t\t\t\u3000当日は小林美駒騎手＝美浦・鈴木伸尋厩舎＝によるオープニングフリースローセレモニーが行われる。ハーフタイムショー「ララアリー馬記念」のほか、会場内では千葉ジェッツ選手のサイン入り...'
+  [RSS#2] raw_link='https://news.netkeiba.com/?pid=news_view&no=351318'
+  [RSS#2] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104504" /><br />\u3000今年で69回目を迎えるHUKのグランプリレース「第69回 園田金盃」(3歳以上・ダート1870m・1着賞金3000万円)が明日12月9日(水)に開催される。\n\n\u3000昨年は三冠馬オケマルなど豪華メンバーのなか、オディロン(当時牡6 森澤友貴厩舎)が栄冠を勝ち取り、大いに盛り上がった。\n\n\u3000今年もファンからの投票で選出された、選ばれし精鋭11頭がダートを駆ける。\n\n\u30003歳馬の勢いか、それとも古馬の意地か、今年の兵庫No.1を決める戦い...'
+  [RSS#3] raw_link='https://news.netkeiba.com/?pid=news_view&no=351378'
+  [RSS#3] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104822" /><br />◆第78回阪神JF・G1(12月13日、阪神競馬場・芝1600メートル)＝12月8日、栗東トレセン\n\n\t\t\t\t\u3000デビューから2連勝中のラムラベイ(牝2歳、栗東・東田明士厩舎、父リアルインパクト)は坂路を67秒7―16秒5。軽やかなフットワークで好ムードを漂わせた。「落ち着きもあって、調教もしっかりこなせて順調に来られている」と東田調教師もうなずいた。\n\n\t\t\t\t\u3000デビューから1400メートル戦で連勝。全姉はスプリント重賞2勝を含む重賞3勝のモ...'
+  [RSS#4] raw_link='https://news.netkeiba.com/?pid=news_view&no=351377'
+  [RSS#4] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104819" /><br />◆第62回中日新聞杯・G3(12月12日、中京競馬場・芝2000メートル)＝12月8日、栗東トレセン\n\n\t\t\t\t\u3000オクトーバーS2着のミッキーゴールド(セン4歳、栗東・池江泰寿厩舎、父リアルスティール)は、全休明けのこの日は坂路を65秒9―15秒2。9日の最終追い切りに備えた。\n\n\t\t\t\t\u3000重賞初挑戦となった2走前のチャレンジCは8着も今回は2勝、2着1回と得意の中京コースになる。「右回りがダメと言うことはないけど、左回りの方が結果が出ている...'
+  [RSS#5] raw_link='https://news.netkeiba.com/?pid=news_view&no=351375'
+  [RSS#5] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104813" /><br />\u3000函館2歳S覇者で前走ファンタジーS2着のフェリチタ(牝2＝鈴木孝、父タワーオブロンドン)は、2歳女王決定戦「阪神JF(13日)」で週末からJRA短期免許で来日予定のレイチェル・キング(36＝オーストラリア)との新コンビを組むことが分かった。8日、鈴木孝師が明らかにした。\n\n\u3000師は「明日(9日)は香港(騎手招待競走)で乗っているし、日本に来るのは直前になると思う」と見通しを語り、調教には騎乗せずレースで初コンタクトとなる予...'
+  [RSS#6] raw_link='https://news.netkeiba.com/?pid=news_view&no=351376'
+  [RSS#6] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104837" /><br />◆第78回阪神JF・G1(12月13日、阪神競馬場・芝1600メートル)＝12月8日、栗東トレセン\n\n\t\t\t\t\u3000ビップヴィーナス(牝2歳、美浦・田島俊明厩舎、父エピファネイア)は坂路を65秒2ー16秒0で、シャープに駆け上がった。前走で関西圏への長距離輸送を経験しているが、今回は6日に栗東に輸送しての滞在調整を選択。「テン乗りになるので、ジョッキーに乗ってもらいたいと言うのもあって、こっち(栗東)に来ました」と森本助手は意図を説明...'
+  [RSS#7] raw_link='https://news.netkeiba.com/?pid=news_view&no=351374'
+  [RSS#7] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104810" /><br />\u3000昨年末のTBS系日曜劇場でドラマ化された「ザ・ロイヤルファミリー」のスピンオフ小説を、同作に出演した俳優・津田健次郎が朗読した動画をJRAが公開し、反響を呼んでいる。\n\n\t\t\t\t\u3000JRAの公式Xで「『＃二日後の歓声』を\u3000＃津田健次郎\u3000さんの朗読でお届け\u3000早見和真・著『ザ・ロイヤルファミリー』(新潮文庫刊)のスピンオフ短編\u3000物語の舞台は有馬記念の二日前。早朝の中山競馬場で栗須栄治とJRA職員が交わした言葉とは―」と...'
+  [RSS#8] raw_link='https://news.netkeiba.com/?pid=news_view&no=351255'
+  [RSS#8] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104571" /><br />\u3000名牝エアグルーヴの孫となるリサナウト(牝2、美浦・黒岩陽一厩舎)が、阪神ジュベナイルフィリーズ(2歳牝・GI・芝1600m)でGI初制覇を狙う。\n\n\u3000リサナウトは父リオンディーズ、母グルヴェイグ、母の父ディープインパクトの血統。母は12年のマーメイドSの覇者。祖母のエアグルーヴは96年のオークスと97年の天皇賞(秋)、曾祖母のダイナカールは83年のオークスの覇者。一族にはアドマイヤグルーヴとルーラーシップの姉弟、ジュ...'
+  [RSS#9] raw_link='https://news.netkeiba.com/?pid=column_view&cid=60024'
+  [RSS#9] desc='<img src="https://cdnv2.netkeiba.com/img.news/style/netkeiba.ja/image/writer/column_banner_D01_m.jpg" /><br />阪神替わりで浮上するのは\n\u3000阪神JFが行われる阪神芝1600mは外回りコースで差し脚を存分に伸ばせるし、年によっては残り400〜200mがかなり速くなることもある。\n\n\u3000過去10年のうち阪神施行の9回を見ると、前走で上がり順位が6位以下だった馬は33頭いて1頭も馬券に絡んでおらず、4〜5位だった馬も[1-1-1-27]の複勝率10.0％とかなり苦戦している。\n\n\u3000前走上がり1位・2位・3位については複勝率23.9％、26.1％、26.9％でほと...'
+  [RSS#10] raw_link='https://news.netkeiba.com/?pid=news_view&no=351371'
+  [RSS#10] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1104807" /><br />\u3000今年6戦目に臨む方針となった25年日本ダービー馬に、SNSが盛り上がりを見せている。ジャパンCで5着だったクロワデュノール(牡4歳、栗東・斉藤崇史厩舎、父キタサンブラック)が有馬記念・G1(12月27日、中山競馬場・芝2500メートル)に向かうことを7日、サンデーサラブレッドクラブが発表した。\n\n\t\t\t\t\u3000同馬は今年、大阪杯と天皇賞・春を連勝し、宝塚記念2着。春古馬2冠に輝いた一方、秋は天皇賞・秋、ジャパンCと連続5着と結果...'
   有効エントリー: 30 件
 フィード取得中: https://www.keiba.jp/rss/
-フィード取得中: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC&hl=ja&gl=JP&ceid=JP:ja  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC&hl=j): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC&hl=ja&gl=JP&ceid=JP:ja
-  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%83%AC%E3%83%BC%E3%82%B9&hl=ja&gl=JP&ceid=JP:ja
-  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E9%87%8D%E8%B3%9E+%E7%): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E9%87%8D%E8%B3%9E+%E7%AB%B6%E9%A6%AC+%E5%8B%9D%E5%88%A9&hl=ja&gl=JP&ceid=JP:ja
-  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%83%AC%E3%83%BC%E3%82%B9%E7%B5%90%E6%9E%9C&hl=ja&gl=JP&ceid=JP:ja
-  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=JRA+%E7%AB%B6%E9%A6%AC+): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=JRA+%E7%AB%B6%E9%A6%AC+%E9%A8%8E%E6%89%8B&hl=ja&gl=JP&ceid=JP:ja
-  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+news): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+news.yahoo.co.jp&hl=ja&gl=JP&ceid=JP:ja
-
-  [HTTP] 503 1103 bytes
+フィード取得中: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC&hl=ja&gl=JP&ceid=JP:ja
+  [HTTP] 200 129401 bytes
+  有効エントリー: 107 件
 フィード取得中: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%83%AC%E3%83%BC%E3%82
-  [HTTP] 503 1103 bytes
+  [HTTP] 200 112478 bytes
+  有効エントリー: 100 件
 フィード取得中: https://news.google.com/rss/search?q=%E9%87%8D%E8%B3%9E+%E7%AB%B6%E9%A6%AC+%E5%8
-  [HTTP] 503 1103 bytes
+  [HTTP] 200 124599 bytes
+  有効エントリー: 100 件
 フィード取得中: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%83%AC%E3%83%BC%E3%82
-  [HTTP] 503 1103 bytes
+  [HTTP] 200 126047 bytes
+  有効エントリー: 100 件
 フィード取得中: https://news.google.com/rss/search?q=JRA+%E7%AB%B6%E9%A6%AC+%E9%A8%8E%E6%89%8B&h
-  [HTTP] 503 1103 bytes
+  [HTTP] 200 123790 bytes
+  有効エントリー: 100 件
 フィード取得中: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+news.yahoo.co.jp&hl=ja&g
-  [HTTP] 503 1103 bytes
+  [HTTP] 200 128290 bytes
+  有効エントリー: 100 件
 JRA公式ニュースをスクレイピング中...
   [HTTP] 200 74818 bytes
   [JRA] 1 件スクレイプ
-未投稿エントリー: 31 件
+未投稿エントリー: 598 件
+  [除外:deny_keyword] （ボートレース）【とこなめボート】ういちの「好配招き猫」マンスリーBOATRACE杯～最後は愛ならぬ〝腕が勝つ〟／ボートレース - サン
   [除外:retrospective] （30年前）名牝メジロドーベルのGI初制覇 30年前の阪神3歳牝馬Sを振り返る
   [除外:retrospective] （41年前）オンブズマンの来日引き寄せた競馬ファンの熱量　ジョン・ゴスデン師に刻まれた４１年前の記憶
-競馬関連フィルタ後: 29 件
-フィルタ「24時間以内」: 直接ニュース 24件 / 直接コラム 1件 / GoogleNews 0件 → 候補プール 25件
-  [HTTP] 200 68776 bytes (attempt 1)
-  [DEBUG] フェッチURL: https://news.netkeiba.com/?pid=news_view&no=351377
-  [DEBUG] HTML長: 62484文字
-  [DEBUG] RSS元サマリー(226文字): '◆第62回中日新聞杯・G3(12月12日、中京競馬場・芝2000メートル)＝12月8日、栗東トレセン\n\n\t\t\t\t\u3000オクトーバーS2着のミッキーゴールド(セン4歳、栗東・池江泰寿厩舎、父リアルスティール'
-  [DEBUG] 抽出方法: netkeiba本文 / og:desc(131文字)
-  [DEBUG] 最終本文全文(382文字):
-◆第62回中日新聞杯・G3(12月12日、中京競馬場・芝2000メートル)＝12月8日、栗東トレセン オクトーバーS2着のミッキーゴールド(セン4歳、栗東・池江泰寿厩舎、父リアルスティール)は、全休明けのこの日は坂路を65秒9―15秒2。9日の最終追い切りに備えた。 重賞初挑戦となった2走前のチャレンジCは8着も今回は2勝、2着1回と得意の中京コースになる。「右回りがダメと言うことはないけど、左回りの方が結果が出ている」と兼武助手。母はアルゼンチンG1馬。3歳夏に去勢手術を行ったが、デビューから2連勝し若駒S2着、若葉S3着と早い時期から高い能力の一端は見せていた。 「もともと力がある馬だと思っていましたし、気性的な面も去勢して良くなりました。(55キロの)ハンデも(2走前と)変わらないし、状態も悪くない」と同助手。ここをきっかけに来年の飛躍につなげる。
-  [DEBUG] ---END---
-  取得: 【中日新聞杯】ミッキーゴールドが2勝2着1回と得意の中京で本領発揮　陣営「左回りの方が結果は出ている」 [2026-12-08T12:52:00]
-  [HTTP] 200 67750 bytes (attempt 1)
-  [DEBUG] フェッチURL: https://news.netkeiba.com/?pid=news_view&no=351375
-  [DEBUG] HTML長: 61854文字
-  [DEBUG] RSS元サマリー(215文字): '函館2歳S覇者で前走ファンタジーS2着のフェリチタ(牝2＝鈴木孝、父タワーオブロンドン)は、2歳女王決定戦「阪神JF(13日)」で週末からJRA短期免許で来日予定のレイチェル・キング(36＝オーストラ'
+  [除外:retrospective] （41年前）オンブズマンの来日引き寄せた競馬ファンの熱量　ジョン・ゴスデン師に刻まれた４１年前の記憶 - ｄメニューニュース
+  [除外:retrospective] （41年前）オンブズマンの来日引き寄せた競馬ファンの熱量　ジョン・ゴスデン師に刻まれた４１年前の記憶 | 競馬ニュース - netk
+  [除外:retrospective] （41年前）オンブズマンの来日引き寄せた競馬ファンの熱量 ジョン・ゴスデン師に刻まれた４１年前の記憶 - netkeiba
+  [除外:retrospective] （41年前）オンブズマンの来日引き寄せた競馬ファンの熱量 ジョン・ゴスデン師に刻まれた４１年前の記憶 - デイリースポーツ
+  [除外:deny_keyword] （ボートレース）【にっぽん未来プロジェクト競走in江戸川】4号艇・上村純一「準地元だし、優勝したい」／ボートレース - サンスポ
+  [除外:retrospective] （回顧）［重賞回顧］祝福の雨か、涙雨か。大接戦の待つ先は～2026年・チャンピオンズC～ - ウマフリ
+  [除外:retrospective] （回顧）【チャンピオンズC・レース回顧】土日に感じた田中博康厩舎の〝勇気〟 2着ウィルソンテソーロには感動（東スポ競馬） - Y
+  [除外:retrospective] （思い出）引退レースでジャパンＣを制したオンブズマン 東京競馬場で元気な姿 ストリンガー助手「一番の思い出となりました」 - Ya
+  [除外:retrospective] （振り返）矢作調教師が欧州最強馬に衝撃 ジャパンＣを振り返り提言も 「日本の２４００メートルの古馬Ｇ１が１つしかない」（馬トク報知
+  [除外:retrospective] （回想）C.ルメール騎手が新潟重賞初制覇 ディープ産駒の良血が制した19年関屋記念を回想 - netkeiba
+競馬関連フィルタ後: 585 件
+フィルタ「24時間以内」: 直接ニュース 21件 / 直接コラム 1件 / GoogleNews 135件 → 候補プール 30件
+  [HTTP] 200 67718 bytes (attempt 1)
+  [DEBUG] フェッチURL: https://news.netkeiba.com/?pid=news_view&no=351379
+  [DEBUG] HTML長: 61848文字
+  [DEBUG] RSS元サマリー(217文字): 'JRAは12月8日、中山競馬場が16日に、ららアリーナ東京ベイ(千葉県船橋市)で開催される、りそなグループ「B．LEAGUE\u30002026―27\u3000B1リーグ戦「千葉ジェッツvs名古屋ダイヤモンドドルフィン'
   [DEBUG] 抽出方法: netkeiba本文 / og:desc(130文字)
-  [DEBUG] 最終本文全文(388文字):
-函館2歳S覇者で前走ファンタジーS2着のフェリチタ(牝2＝鈴木孝、父タワーオブロンドン)は、2歳女王決定戦「阪神JF(13日)」で週末からJRA短期免許で来日予定のレイチェル・キング(36＝オーストラリア)との新コンビを組むことが分かった。8日、鈴木孝師が明らかにした。 師は「明日(9日)は香港(騎手招待競走)で乗っているし、日本に来るのは直前になると思う」と見通しを語り、調教には騎乗せずレースで初コンタクトとなる予定。「今まで乗ったジョッキー(佐々木、横山和、松山)は3人とも乗りやすいと言ってくれているし、どんな競馬でもできますからね。G1で多頭数でも操縦性は武器になると思う」と託した。 キングは昨年、フェブラリーS(コスタノヴァ)で女性騎手初のJRA平地G1制覇を成し遂げた。JRA短期免許は今年の1、2月にも取得しており、通算成績421戦61勝(うち重賞6勝)。
+  [DEBUG] 最終本文全文(247文字):
+JRAは12月8日、中山競馬場が16日に、ららアリーナ東京ベイ(千葉県船橋市)で開催される、りそなグループ「B．LEAGUE 2026―27 B1リーグ戦「千葉ジェッツvs名古屋ダイヤモンドドルフィンズ」の試合に冠協賛することを発表した。 当日は小林美駒騎手＝美浦・鈴木伸尋厩舎＝によるオープニングフリースローセレモニーが行われる。ハーフタイムショー「ララアリー馬記念」のほか、会場内では千葉ジェッツ選手のサイン入りグッズやオリジナルコラボグッズが当たる抽選会も実施される。19時5分試合開始。
   [DEBUG] ---END---
-  取得: 【阪神JF】函館2歳S覇者フェリチタは“キング姐さん”との初コンビで参戦決定 [2026-12-08T12:39:39]
-  [HTTP] 200 68364 bytes (attempt 1)
-  [DEBUG] フェッチURL: https://news.netkeiba.com/?pid=news_view&no=351376
-  [DEBUG] HTML長: 62100文字
-  [DEBUG] RSS元サマリー(220文字): '◆第78回阪神JF・G1(12月13日、阪神競馬場・芝1600メートル)＝12月8日、栗東トレセン\n\n\t\t\t\t\u3000ビップヴィーナス(牝2歳、美浦・田島俊明厩舎、父エピファネイア)は坂路を65秒2ー16秒'
+  取得: 小林美駒騎手がフリースローセレモニー　中山競馬場が12・16のB1リーグ戦「千葉VS名古屋」に冠協賛 [2026-12-08T15:53:00]
+  [HTTP] 200 70509 bytes (attempt 1)
+  [DEBUG] フェッチURL: https://news.netkeiba.com/?pid=news_view&no=351318
+  [DEBUG] HTML長: 63945文字
+  [DEBUG] RSS元サマリー(219文字): '今年で69回目を迎えるHUKのグランプリレース「第69回 園田金盃」(3歳以上・ダート1870m・1着賞金3000万円)が明日12月9日(水)に開催される。\n\n\u3000昨年は三冠馬オケマルなど豪華メンバーの'
+  [DEBUG] 抽出方法: netkeiba本文 / og:desc(130文字)
+  [DEBUG] 最終本文全文(315文字):
+今年で69回目を迎えるHUKのグランプリレース「第69回 園田金盃」(3歳以上・ダート1870m・1着賞金3000万円)が明日12月9日(水)に開催される。 昨年は三冠馬オケマルなど豪華メンバーのなか、オディロン(当時牡6 森澤友貴厩舎)が栄冠を勝ち取り、大いに盛り上がった。 今年もファンからの投票で選出された、選ばれし精鋭11頭がダートを駆ける。 3歳馬の勢いか、それとも古馬の意地か、今年の兵庫No.1を決める戦いから目が離せない…！ この日のHUK園田競馬は全レース、JRAインターネット投票、SPAT4、オッズパーク、楽天競馬から購入が可能だ。 HUK公式HP https://www.sonoda-himejI.jp/
+  [DEBUG] ---END---
+  取得: 【阪神アーバン競馬】HUK園田競馬場にて 第69回園田金盃が明日開催！ [2026-12-08T15:00:00]
+  [HTTP] 200 68410 bytes (attempt 1)
+  [DEBUG] フェッチURL: https://news.netkeiba.com/?pid=news_view&no=351378
+  [DEBUG] HTML長: 62096文字
+  [DEBUG] RSS元サマリー(226文字): '◆第78回阪神JF・G1(12月13日、阪神競馬場・芝1600メートル)＝12月8日、栗東トレセン\n\n\t\t\t\t\u3000デビューから2連勝中のラムラベイ(牝2歳、栗東・東田明士厩舎、父リアルインパクト)は坂路'
   [DEBUG] 抽出方法: netkeiba本文 / og:desc(131文字)
-  [DEBUG] 最終本文全文(398文字):
-◆第78回阪神JF・G1(12月13日、阪神競馬場・芝1600メートル)＝12月8日、栗東トレセン ビップヴィーナス(牝2歳、美浦・田島俊明厩舎、父エピファネイア)は坂路を65秒2ー16秒0で、シャープに駆け上がった。前走で関西圏への長距離輸送を経験しているが、今回は6日に栗東に輸送しての滞在調整を選択。「テン乗りになるので、ジョッキーに乗ってもらいたいと言うのもあって、こっち(栗東)に来ました」と森本助手は意図を説明した。 言葉通り、この日の坂路でも西村淳也騎手が騎乗。9日の最終追い切りにも騎乗する予定で、密にコンタクトをとり、特徴などを把握してもらいレースに臨む。「一頭で来てどうかなと思っていましたが、どっしりしていてカイバも食べてくれています」とここまでは順調に調整できている。 前走の紫菊賞では、先週の葉牡丹賞を制したホウオウワールドなどに勝利。牡馬を撃破した能力をここでも示す。
+  [DEBUG] 最終本文全文(411文字):
+◆第78回阪神JF・G1(12月13日、阪神競馬場・芝1600メートル)＝12月8日、栗東トレセン デビューから2連勝中のラムラベイ(牝2歳、栗東・東田明士厩舎、父リアルインパクト)は坂路を67秒7―16秒5。軽やかなフットワークで好ムードを漂わせた。「落ち着きもあって、調教もしっかりこなせて順調に来られている」と東田調教師もうなずいた。 デビューから1400メートル戦で連勝。全姉はスプリント重賞2勝を含む重賞3勝のモズメイメイ。「ゆくゆくは短い方にシフトしていくと思います」と、トレーナーは認めつつも調教で馬の後ろに入れるなど調整を工夫。折り合いなども問題ないという。加えて、この中間はリングハミも試し、9日に松若風馬騎乗で最終追い切りを行い、本番で馬具をどうするかジャッジする。「前走(444キロ)より馬体重は増えると思いますが、太め感もないですし、成長分だと思います。マイルも許容範囲だと思います」と力を込めた。
   [DEBUG] ---END---
-  取得: 【阪神JF】ビップヴィーナスが坂路で軽快な動き　長距離輸送は経験済みも栗東調整を選択した理由は… [2026-12-08T12:38:00]
+  取得: 【阪神JF】無傷2連勝のラムラベイ　東田調教師「順調」初マイルも問題なし　全姉は重賞3勝のモズメイメイ [2026-12-08T13:02:00]
 
 3 件のニュースを news.json に保存しました。
-  - 【中日新聞杯】ミッキーゴールドが2勝2着1回と得意の中京で本領発揮　陣営「左回りの方が結果は出ている [画像: あり] [2026-12-08T12:52:00]
-  - 【阪神JF】函館2歳S覇者フェリチタは“キング姐さん”との初コンビで参戦決定 [画像: あり] [2026-12-08T12:39:39]
-  - 【阪神JF】ビップヴィーナスが坂路で軽快な動き　長距離輸送は経験済みも栗東調整を選択した理由は… [画像: あり] [2026-12-08T12:38:00]
+  - 小林美駒騎手がフリースローセレモニー　中山競馬場が12・16のB1リーグ戦「千葉VS名古屋」に冠協賛 [画像: あり] [2026-12-08T15:53:00]
+  - 【阪神アーバン競馬】HUK園田競馬場にて 第69回園田金盃が明日開催！ [画像: あり] [2026-12-08T15:00:00]
+  - 【阪神JF】無傷2連勝のラムラベイ　東田調教師「順調」初マイルも問題なし　全姉は重賞3勝のモズメイメ [画像: あり] [2026-12-08T13:02:00]
