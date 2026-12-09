@@ -1,10 +1,10 @@
-date: 2026-12-09T07:20:13.858526Z
+date: 2026-12-09T10:09:20.475586Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=rTc5mcJj338 title=【阪神アーバン競馬】和田竜二調教師の園田競馬場のお薦めグルメは　藤岡佑介調教師が
-OK project=1 video_id=DOwE9_PsXCg title=【園田金盃】吉原寛人騎手が疾病のため全4鞍が乗り替わり　ミルトイブニングは大山真
-OK project=1 video_id=CwtbjZgOI10 title=【阪神JF】前川恭子調教師が「私の1番」ジーティーマイカでJRA初の女性トレーナ
+OK project=1 video_id=JcvpSgbxMWM title=【阪神JF】今週が阪神初参戦！ 小林美駒騎手がローズサルーテでGI初騎乗初制覇狙
+OK project=1 video_id=V2y2Bq74mGE title=【阪神JF】プルヴィナルが母譲りのセンスで圧倒する　栗田調教師「新馬、重賞と連勝
+OK project=1 video_id=0nfgBhqkF2E title=【阪神アーバン競馬】5番人気のエイシンレオが大外一気で園田金盃制覇　広瀬航騎手「
