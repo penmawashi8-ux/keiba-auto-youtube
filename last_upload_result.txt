@@ -1,10 +1,10 @@
-date: 2026-12-08T10:08:01.685938Z
+date: 2026-12-09T01:11:31.508869Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=T6IgnSlCGFE title=【阪神JF】レイクヴィラファームがJRA・GI初制覇なるか 中京2歳S覇者のジー
-OK project=1 video_id=OS_z15yxuK8 title=【中日新聞杯予想オッズ】ライヒスアドラーが予想1番人気
-OK project=1 video_id=frfJEONvyPI title=【カペラS予想オッズ】ドラゴンウェルズが予想1番人気
+OK project=1 video_id=6SDUMAVRbYo title=【阪神アーバン競馬・人気ジョッキーは語る】ハイラブレジェンド(園田11R)で重賞
+OK project=1 video_id=4tB3OR6po_8 title=衝撃の急転換!来年の凱旋門賞セン馬の出走解禁は「白紙」に　仏メディア報道
+OK project=1 video_id=bE2oSgrNXFw title=【香港C】開業3年目で初海外遠征の福永祐一調教師、アスクエジンバラで香港GI勝つ
