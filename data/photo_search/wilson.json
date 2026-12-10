@@ -1,0 +1,44 @@
+{
+ "items": [
+  {
+   "key": "wilsontesoro",
+   "must": [
+    "wilson",
+    "ウィルソン"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "ウィルソンテソーロ"
+    ],
+    [
+     "en",
+     "Wilson Tesoro"
+    ]
+   ],
+   "categories": [
+    "Wilson Tesoro",
+    "Category:Wilson Tesoro (horse)"
+   ],
+   "queries": [
+    "Wilson Tesoro",
+    "Wilson Tesoro horse",
+    "ウィルソンテソーロ",
+    "Wilson Tesoro JBC Classic",
+    "Wilson Tesoro Champions Cup"
+   ],
+   "openverse": [],
+   "also": [
+    "horse",
+    "racehorse",
+    "race",
+    "cup",
+    "jbc",
+    "stakes",
+    "競走馬",
+    "競馬",
+    "川田"
+   ]
+  }
+ ]
+}
