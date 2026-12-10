@@ -433,6 +433,11 @@ def _count_reading(n: int, unit: str) -> str:
 def speech_text(text: str) -> str:
     """読み上げ用に、読み間違えやすい言葉・数をひらがなにする"""
     import re
+    try:                                   # 騎手・調教師の名前や競馬用語（毎日のニュースと同じ辞書）
+        import reading_utils
+        text = reading_utils.apply_readings(text)
+    except Exception:  # noqa: BLE001
+        pass
     for k, v in SPEECH_READINGS.items():
         text = text.replace(k, v)
     # 「19戦10勝」「4戦3勝」「G1を5勝」: 数＋戦・勝 をかなに（TTS が「じゅうかち」などと読むため）
