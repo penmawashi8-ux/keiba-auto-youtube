@@ -1,3 +1,8 @@
-date: 2026-12-08T23:53:51.817430Z
+date: 2026-12-10T03:53:24.162236Z
 type: daily_top_landscape
-result: no_candidates
+p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
+p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
+p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
+OK project=1 video_id=ajLmesF_4pI
+source_short=Eh9-B_xZ3YA views=24
+title=12月10日 【香港マイル】「動きもすごく良かった」スターアニスが抜群の反応で加速　日本馬7年ぶり制覇へ好感触
