@@ -1,10 +1,10 @@
-date: 2026-12-10T01:10:16.020262Z
+date: 2026-12-10T04:08:55.521913Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=8uBHzmMPzyg title=【阪神アーバン競馬・人気ジョッキーは語る】田野豊三騎手はオトワオー(園田6R)に
-OK project=1 video_id=U7JjeLDo_Bk title=【園田競馬　10日発走　兵庫馬事畜産特別】グレイスオブゴッドが巻き返す
-OK project=1 video_id=Eh9-B_xZ3YA title=【香港マイル】「動きもすごく良かった」スターアニスが抜群の反応で加速　日本馬7年
+OK project=1 video_id=do-mRdkryCI title=【朝日杯FS・1週前】レゾルーティオがCWコースで鋭伸　坂口調教師「どんな競馬で
+OK project=1 video_id=x8bhTMe40Oo title=城戸義政騎手がJRA新規調教師試験合格　「これからがスタートなので、気が引き締ま
+OK project=1 video_id=W5pV8NCenWs title=【阪神JF】前川恭子調教師がGI初制覇へ 中京2歳S覇者のジーティーマイカで挑む
