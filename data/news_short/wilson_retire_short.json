@@ -1,0 +1,96 @@
+{
+ "name": "wilson_retire_short",
+ "thumb": {
+  "photo": "wilsontesoro_4.jpg",
+  "crop": "iw*0.6:ih:iw*0.1:0",
+  "label": "4年連続2着で引退",
+  "big": "史上初",
+  "name": "ウィルソンテソーロ",
+  "sub": "「なかなかないよね」"
+ },
+ "segments": [
+  {
+   "photo": "wilsontesoro_4.jpg",
+   "crop": "iw*0.6:ih:iw*0.1:0",
+   "note": "写真：2023年 白山大賞典（Nadaraikon / CC BY-SA 3.0）",
+   "narration": "同じJRAのG1で、4年連続の2着。史上初の記録を残して、ウィルソンテソーロが引退しました。",
+   "card": {
+    "type": "hook",
+    "badge": "引退",
+    "lines": [
+     "史上初",
+     "4年連続2着"
+    ]
+   }
+  },
+  {
+   "photo": "wilsontesoro_3.jpg",
+   "crop": "iw*0.5:ih:0:0",
+   "note": "写真：2023年 東京大賞典（nakashi / CC BY-SA 2.0）",
+   "narration": "ラストランのチャンピオンズカップも、アタマ差の2着。高木調教師は、なかなかないよね、と話しました。",
+   "card": {
+    "type": "quote",
+    "who": "高木登調教師",
+    "lines": [
+     "なかなかないよね。",
+     "もう1つ2つ、",
+     "勝たせてあげられれば…"
+    ]
+   }
+  },
+  {
+   "photo": "wilsontesoro_2.jpg",
+   "crop": "iw*0.5:ih:iw*0.4:0",
+   "note": "写真：2022年 東京競馬場（Dick Thomas Johnson / CC BY-SA 2.0）",
+   "narration": "G1級レースの2着は10回。フリオーソの11回に次ぐ、歴代2位です。",
+   "card": {
+    "type": "bars",
+    "title": "G1級レースで2着になった回数",
+    "rows": [
+     [
+      "フリオーソ",
+      11,
+      "11回"
+     ],
+     [
+      "ウィルソンテソーロ",
+      10,
+      "10回"
+     ]
+    ],
+    "highlight": [
+     1
+    ]
+   }
+  },
+  {
+   "photo": "wilsontesoro_4.jpg",
+   "crop": "iw*0.6:ih:iw*0.3:0",
+   "note": "写真：2023年 白山大賞典（Nadaraikon / CC BY-SA 3.0）",
+   "narration": "去年は写真判定で約9センチ差、今年はアタマ差。あと少しが、最後まで届きませんでした。",
+   "card": {
+    "type": "points",
+    "title": "チャンピオンズカップ",
+    "lines": [
+     "2023年 2着",
+     "2024年 2着",
+     "2025年 2着（約9cm差）",
+     "2026年 2着（アタマ差）"
+    ]
+   }
+  },
+  {
+   "photo": "wilsontesoro_3.jpg",
+   "crop": "iw*0.5:ih:0:0",
+   "note": "写真：2023年 東京大賞典（nakashi / CC BY-SA 2.0）",
+   "narration": "川田騎手の言葉、勝ったG1、生い立ちは、本編でどうぞ。",
+   "card": {
+    "type": "cta",
+    "lines": [
+     "続きは本編で",
+     "関係者の言葉・勝ったG1・生い立ち"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+name: News short (promo, vertical)
+
+# ニュース横動画の宣伝用ショート（縦）を data/news_short/<名前>.json から作り、research-output の sim/news_short/ に保存する。
+# 写真は research-output の sim/photos/jc2026/ など（自由ライセンス）を使う。
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/news_short/**
+      - scripts/news_short.py
+      - .github/workflows/news_short.yml
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04  # ffmpeg 8 は drawtext の改行を☒で描くため固定
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -q edge-tts certifi
+          mkdir -p fonts
+          curl -sfL -o fonts/BIZUDPGothic-Bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/BIZUDPGothic-Bold.ttf
+          curl -sfL -o fonts/DelaGothicOne-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf
+      - name: Build
+        run: |
+          git fetch -q --depth=1 origin research-output
+          mkdir -p photos
+          git archive FETCH_HEAD sim/photos | tar -x -C photos/
+          mkdir -p photos/all && find photos/sim/photos -name '*.jpg' -exec cp {} photos/all/ \;
+          # 変更された JSON だけ作る（初回やスクリプト変更時は全部）
+          files=$(git diff --name-only HEAD~1 HEAD -- 'data/news_short/*.json')
+          [ -z "$files" ] && files=$(ls data/news_short/*.json)
+          for f in $files; do
+            [ -f "$f" ] || continue
+            python scripts/news_short.py "$f" photos/all out fonts/BIZUDPGothic-Bold.ttf fonts/DelaGothicOne-Regular.ttf
+          done
+          rm -rf out/work_*
+          ls -la out
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q --depth=1 origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            mkdir -p sim/news_short && cp -r out/* sim/news_short/
+            git add -f sim/news_short && git commit -qm "ニュース宣伝ショート (run ${GITHUB_RUN_ID}) [skip ci]" && git push -q origin ro:research-output && break
+            sleep $((n*3))
+          done
