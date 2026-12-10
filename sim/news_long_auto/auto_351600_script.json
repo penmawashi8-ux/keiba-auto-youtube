@@ -1,0 +1,160 @@
+{
+ "name": "auto_351600",
+ "title": "アドマイヤテラ、有馬記念で岩田康誠騎手と新コンビ結成",
+ "thumb": {
+  "label": "有馬記念",
+  "quote": "新コンビ結成",
+  "name": "アドマイヤテラ",
+  "sub": "岩田康誠騎手",
+  "photo": "auto_62029563.jpg",
+  "style": "A"
+ },
+ "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "アドマイヤテラは有馬記念で岩田康誠騎手と新コンビを組むことになりました。友道調教師が12月10日に明らかにしました。",
+   "card": {
+    "type": "headline",
+    "badge": "新コンビ",
+    "lines": [
+     "アドマイヤテラは",
+     "岩田康誠騎手と有馬記念へ"
+    ],
+    "sub": "12月10日発表"
+   },
+   "photo": "auto_62029563.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "アドマイヤテラは、この秋は初の海外遠征となる凱旋門賞に挑戦し、11着に敗れていました。今回は凱旋門賞以来の実戦となります。",
+   "card": {
+    "type": "points",
+    "title": "近走の経緯",
+    "lines": [
+     "今年の阪神大賞典などで重賞2勝",
+     "秋は初の海外遠征で凱旋門賞に挑戦",
+     "凱旋門賞は11着に敗退し今回が実戦"
+    ]
+   },
+   "photo": "auto_62029563.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "この日はCWコースで2週前追い切りが行われました。ファン投票最終結果では12位でした。",
+   "card": {
+    "type": "table",
+    "title": "近況と投票結果",
+    "cols": [
+     400,
+     300
+    ],
+    "rows": [
+     [
+      "CWコース2週前追い切り",
+      "6ハロン83秒2―11秒4"
+     ],
+     [
+      "ファン投票最終結果",
+      "12位"
+     ]
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "photo": "auto_62029563.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "状態",
+   "narration": "友道調教師は追い切りについて、騎乗した荻野琢真騎手が力んでいたと言っていたと説明しました。ただ、攻め馬で動くタイプでもなく、疲れは取れてリフレッシュできていると話しています。",
+   "card": {
+    "type": "points",
+    "title": "調教の状況",
+    "lines": [
+     "荻野琢真騎手は力んでいたとコメント",
+     "攻め馬で動くタイプではない",
+     "疲れは取れてリフレッシュ済み"
+    ]
+   },
+   "photo": "auto_62029563.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "岩田康誠騎手は、アドマイヤの冠名でおなじみだった故近藤利一オーナーの所有馬で騎手別最多の67勝を挙げています。岩田康誠騎手は、こう話しました。",
+   "card": {
+    "type": "quote",
+    "who": "岩田康誠騎手",
+    "lines": [
+     "自分に合いそうなイメージ。",
+     "最後にいい脚を引き出したい。",
+     "近藤会長の思いも胸に挑む。"
+    ]
+   },
+   "photo": "auto_62029563.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "意気込み",
+   "narration": "岩田康誠騎手は、やはり有馬参戦はうれしいですし、近藤会長の思いも胸に、依頼をいただいた関係者の方の期待に応えたいと暮れのグランプリへ力を込めました。",
+   "card": {
+    "type": "points",
+    "title": "騎手の意気込み",
+    "lines": [
+     "有馬参戦はうれしい",
+     "近藤会長の思いを胸に挑む",
+     "関係者の期待に応えたい"
+    ]
+   },
+   "photo": "auto_62029563.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "アドマイヤテラは有馬記念で岩田康誠騎手との新コンビで挑みます。あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "有馬記念",
+    "lines": [
+     "岩田康誠騎手との新コンビで",
+     "暮れのグランプリへ挑む"
+    ],
+    "sub": "中山競馬場・芝2500メートル"
+   },
+   "photo": "auto_62029563.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "【注目馬動向】アドマイヤテラは有馬記念で岩田康誠騎手と新コンビ!「自分に合いそうなイメージ。近藤会長の思いも胸に…」",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=351600",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "【注目馬動向】アドマイヤテラは有馬記念で岩田康誠騎手と新コンビ!「自分に合いそうなイメージ。近藤会長の思いも胸に…」",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=351600",
+   "date": ""
+  }
+ ],
+ "photo_credit": "\"Admire Terra-2024-10-20.jpg\" by TRJN, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Admire_Terra-2024-10-20.jpg",
+ "style": "A"
+}
