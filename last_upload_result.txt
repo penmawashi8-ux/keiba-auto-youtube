@@ -1,9 +1,10 @@
-date: 2026-12-11T07:06:58.044890Z
+date: 2026-12-11T10:09:34.059522Z
 projects_loaded: 2
-uploaded: 2
+uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=8-eAz5WlpCU title=【注目馬動向】JBCレディスクラシック勝ち馬アンズアメは根岸Sからの始動が本線　
-OK project=1 video_id=MxymZNXi62g title=「BAOO高崎」に「J-PLACE」開設　19日からJRAの馬券を発売
+OK project=1 video_id=0s2CINLZAmA title=セレクトで億超えのコントレイル産駒 ダノンイグナイトがデビュー勝ち狙う
+OK project=1 video_id=dHeLxuD8YKA title=【週末情報】最内枠でもノープロブレム ジーティーマイカが無傷3連勝で2歳女王へ/
+OK project=1 video_id=s-xXphExe9w title=【阪神JF・金曜気配】小林美駒騎手が騎乗するローズサルーテは2枠3番　松永康調教
