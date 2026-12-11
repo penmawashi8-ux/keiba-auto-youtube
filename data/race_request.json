@@ -1,2 +1,12 @@
-{"date": "20261213", "race": "202609050411", "prefix": "auto202609050411", "no_pop": true,
- "budget": {"entrants": 10, "related": 30, "gate": 20, "gate_runners": 25}}
+{
+ "date": "20261213",
+ "race": "202609050411",
+ "prefix": "auto202609050411",
+ "no_pop": true,
+ "budget": {
+  "entrants": 2,
+  "related": 5,
+  "gate": 30,
+  "gate_runners": 5
+ }
+}

@@ -44,7 +44,8 @@ def get(session: requests.Session, url: str) -> str:
             r.raise_for_status()
             break
         except requests.RequestException as e:
-            if attempt == 2:
+            # 403（アクセス拒否）は何度やっても同じなので、すぐあきらめる（呼び出し側が別のページを使う）
+            if attempt == 2 or getattr(getattr(e, "response", None), "status_code", None) == 403:
                 raise
             print(f"  再試行 {url}: {e}")
             time.sleep(5 * (attempt + 1))
@@ -100,9 +101,61 @@ def fetch_schedule(session, year: int) -> list[dict]:
     return out
 
 
+DB_BLOCKED = False
+RESULT_URL = "https://race.netkeiba.com/race/result.html?race_id={race_id}"
+# race.netkeiba.com の結果ページの列名 → db.netkeiba.com の列名
+HEAD_ALIAS = {"枠": "枠番", "後3F": "上り", "コーナー通過順": "通過", "単勝オッズ": "単勝"}
+
+
 def fetch_race(session, race_id: str) -> dict | None:
-    """レース結果ページから、レース条件と全出走馬の成績を取る"""
-    soup = BeautifulSoup(get(session, f"https://db.netkeiba.com/race/{race_id}/"), "html.parser")
+    """レース結果ページから、レース条件と全出走馬の成績を取る。
+    db.netkeiba.com が 403 などで取れないときは race.netkeiba.com の結果ページを使う"""
+    global DB_BLOCKED
+    if DB_BLOCKED:
+        return fetch_race_alt(session, race_id)
+    try:
+        html = get(session, f"https://db.netkeiba.com/race/{race_id}/")
+    except requests.HTTPError:
+        DB_BLOCKED = True        # 一度 403 になったら、以降は最初から代わりのページを使う
+        print("  db.netkeiba.com が取れないので race.netkeiba.com の結果ページを使う")
+        return fetch_race_alt(session, race_id)
+    soup = BeautifulSoup(html, "html.parser")
+    return _parse_result(soup)
+
+
+def fetch_race_alt(session, race_id: str) -> dict | None:
+    """race.netkeiba.com の結果ページ（列名・ラップの書き方が db と少し違う）"""
+    soup = BeautifulSoup(get(session, RESULT_URL.format(race_id=race_id)), "html.parser")
+    t = soup.select_one("table#All_Result_Table")
+    if not t:
+        return None
+    for c in t.find("tr").find_all(["th", "td"]):       # 「着 順」「後3F」などを db の列名にそろえる
+        name = re.sub(r"\s+", "", c.get_text())
+        c.string = HEAD_ALIAS.get(name, name)
+    d1 = soup.select_one(".RaceData01")
+    title = soup.title.get_text() if soup.title else ""
+    hn = soup.select_one(".Race_HaronTime")
+    cum = []
+    if hn:
+        rows = hn.find_all("tr")
+        if len(rows) >= 2:
+            cum = [parse_time(c.get_text(strip=True)) for c in rows[1].find_all(["th", "td"])]
+            cum = [v for v in cum if v is not None]
+    # db のページと同じ文の形にして、共通の読み取り（_parse_result）に渡す
+    info = d1.get_text(" ", strip=True) if d1 else ""
+    sm_ = re.search(r"(芝|ダ)(\d{3,4})m", info)
+    going = re.search(r"/\s*(良|稍|重|不)", info)
+    date = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", title)
+    head = soup.new_tag("p")
+    head.string = (f"{sm_.group(1) if sm_ else ''}右{sm_.group(2) if sm_ else ''}m "
+                   f"{'芝' if not sm_ or sm_.group(1) == '芝' else 'ダート'} : {going.group(1) if going else '良'} "
+                   f"{date.group(0) if date else ''} "
+                   + (f"ペース {' - '.join(f'{v:.1f}' for v in cum)}" if cum else ""))
+    soup.body.insert(0, head) if soup.body else soup.insert(0, head)
+    return _parse_result(soup)
+
+
+def _parse_result(soup) -> dict | None:
     table, heads = None, []
     for t in soup.find_all("table"):
         first = t.find("tr")

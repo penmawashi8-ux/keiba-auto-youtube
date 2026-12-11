@@ -355,6 +355,7 @@ def main() -> None:
     rc = json.loads((SIM_DIR / "races_cache.json").read_text(encoding="utf-8"))
     graded = [v for v in rc.values() if v.get("runners")]
     races = sm.load_races()
+    races_all = json.loads((SIM_DIR / "races.json").read_text(encoding="utf-8"))   # 2歳戦も含む重賞の結果
     kit = sl.build(races)
     if surf == "ダ":
         # 2頭比較の式（どの手がかりをどれだけ重く見るか）は芝のG1/G2で学習したものを流用し、
@@ -377,12 +378,36 @@ def main() -> None:
                               "feats": f, "score": kit["pm"].score(f) if f else None, "history": hist,
                               "style": statistics.mean(styles) if styles else 0.5, "jockey": h["jockey"],
                               "weight": h["weight"], "stats": sd.career_stats(hid, careers, graded, venue, dist, date, "出走したレース", surf)}
+    # 2歳戦: ふだんのモデルは2歳戦を学習していないので、sim_2yo.py が過去の2歳G1/G2で学習したスコアを使う
+    # （条件付きロジットで当たりやすさが最大になるよう重みを決めているので、レーティング・平均への寄せ・道悪補正はしない）
+    two_path = SIM_DIR / f"{prefix}_2yo.json"
+    two = json.loads(two_path.read_text(encoding="utf-8")) if two_path.exists() else None
+    two_model = None
+    for mp in (SIM_DIR / f"{prefix}_2yo_model.json", SIM_DIR / "2yo_model.json"):
+        if two and mp.exists():
+            two_model = json.loads(mp.read_text(encoding="utf-8"))
+            break
+    if two:
+        print(f"2歳戦: {two_path} のスコアを使う")
+        for h in horses.values():
+            v = two.get(h["name"])
+            rows = sorted((r for r in careers.get(h["id"], []) if r.get("date", "") < date and r.get("surface") == surf),
+                          key=lambda r: r["date"])
+            fig_of = {(d, rn): f for d, rn, f in (v or {}).get("figs", [])}
+            h["history"] = [(r["date"], fig_of[(r["date"], r["race_name"])],
+                             {"race_name": r["race_name"], "going": r.get("going", "良")}, {"pos": r["pos"]})
+                            for r in rows if (r["date"], r["race_name"]) in fig_of]
+            styles = [sm.first_pass_ratio(r.get("passing", ""), r.get("field") or 0) for r in rows]
+            styles = [x for x in styles if x is not None]
+            h["style"] = statistics.mean(styles) if styles else 0.5
+            h["score"] = v["score"] if v else None
+            h["two_contrib"] = (v or {}).get("contrib", {})
     # 国際レーティング（JRA の G1 プレレーティング。外国馬も同じ物差し）。
     # 外国馬は JRA の成績が無い／少ないので、JRA のデータだけでは力を測れない。
     # 同じレースに出る「JRAの成績が十分ある馬」で レーティング → スコア の換算式を作り、
     # JRA の走数が少ない馬ほどレーティングからのスコアを重く使う
     ratings = {}
-    if os.environ.get("SIM_NO_RATINGS") != "1":
+    if os.environ.get("SIM_NO_RATINGS") != "1" and not two:
         import sim_ratings
         ratings = sim_ratings.load(ent["race_name"], int(date[:4]))
     rating_map = None
@@ -423,7 +448,7 @@ def main() -> None:
     mu = statistics.mean(h["score"] for h in horses.values())
     for h in horses.values():
         nh = len(h["history"]) + (4 if h["rating_w"] > 0 else 0)
-        h["shrink"] = min(1.0, (nh / (nh + 2)) / (10 / 12)) if nh else 1.0
+        h["shrink"] = 1.0 if two else (min(1.0, (nh / (nh + 2)) / (10 / 12)) if nh else 1.0)
         h["score"] = mu + (h["score"] - mu) * h["shrink"]
     # 馬場状態（RACE_GOING。良・稍重・重・不良）。良以外なら、各馬の道悪（稍重〜不良）での走りと
     # 良での走りの差を、道悪の走数に応じて弱めてスコアに足す
@@ -432,7 +457,7 @@ def main() -> None:
     sec_per_score = kit["train"]["sec_per_score"]
     for h in horses.values():
         h["wet_adj"] = 0.0
-        if not wet:
+        if not wet or two:
             continue
         recent = [x for x in h["history"] if x[0] >= f"{int(date[:4]) - 3}{date[4:]}"]
         wf = [x[1] for x in recent if x[2].get("going", "良") != "良"]
@@ -484,16 +509,28 @@ def main() -> None:
     if base is None and not no_video:
         sys.exit(f"基準タイムのモデルに {key} がありません")
     k = kit["train"]["sec_per_score"]
+    ref = kit["g1_winner_score"]
+    if two and base is not None:
+        # 2歳戦の映像のタイム: 同じコースの過去の2歳G1/G2の勝ちタイム（良馬場の中央値）を、
+        # スコア1位の馬が「ふつうに勝った」ときのタイムにする
+        wt = [x["time"] for r in races_all if r.get("age2") and r["venue"] == venue and r["distance"] == dist
+              and r.get("going", "良") == "良" for x in r["runners"] if x["pos"] == 1 and x.get("time")]
+        if wt:
+            base = statistics.median(wt[-10:])
+            ref = max(h["score"] for h in horses.values()) + 0.58
+            print(f"2歳戦の基準タイム: {sd.fmt_time(base)}（過去の同じコースの2歳重賞 {len(wt[-10:])}レースの勝ちタイムの中央値）")
     shown, upsets["race"] = [], []
     if base is not None:
-        shown = pick_display_race(horses, counts, base, k, kit["g1_winner_score"])
+        shown = pick_display_race(horses, counts, base, k, ref)
         # 1万回のうち最も荒れた回（評価の低い馬ほど上位に来た回）のタイム
-        upsets["race"] = sorted(((m, base - k * (upsets["perf"][m] - kit["g1_winner_score"])) for m in horses),
+        upsets["race"] = sorted(((m, base - k * (upsets["perf"][m] - ref)) for m in horses),
                                 key=lambda t: t[1])
     names = list(horses)
     order = sorted(names, key=lambda m: -counts[m][0])
     md = [f"# {ent['race_name']} シミュレーション（{date} {venue} {surf}{dist}m・{going}・{'枠順確定' if drawn else '馬番は仮'}）", "",
-          f"検証の正答率 {kit['test']['acc_model']:.1%}（単勝人気 {kit['test']['acc_market']:.1%}）", "",
+          (f"2歳戦モデル（過去の2歳G1/G2で検証 {two_model['eval_test']['races']}レース）: 評価1位の馬が勝った割合 "
+           f"{two_model['eval_test']['top_pick_win']:.0%}・3着以内 {two_model['eval_test']['top_pick_top3']:.0%}"
+           if two else f"検証の正答率 {kit['test']['acc_model']:.1%}（単勝人気 {kit['test']['acc_market']:.1%}）"), "",
           f"| 馬番 | 馬 | 騎手 | 勝率 | 2着内 | 3着内 | スコア | うち枠・脚質の補正 | 補正なしの勝率 | 脚質 | 計算に使えた走数 | レーティング（重み） | 平均への寄せ | 道悪補正 | JRA{surf} |",
           "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for m in order:

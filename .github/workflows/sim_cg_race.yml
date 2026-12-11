@@ -69,7 +69,7 @@ jobs:
         run: |
           git fetch -q origin research-output
           P="${{ steps.req.outputs.prefix }}"
-          bash .github/scripts/restore_sim_file.sh races_cache.json races.json horses_cache.json gate_cache.json entries.json gate_effect.json "${P}_entries.json" "${P}_gate_effect.json"
+          bash .github/scripts/restore_sim_file.sh races_cache.json races.json horses_cache.json gate_cache.json entries.json gate_effect.json "${P}_entries.json" "${P}_gate_effect.json" "${P}_2yo.json" "${P}_2yo_model.json"
           # データ集め（g1_auto.yml・sim_race_quick.yml）が prefix 付きで保存したものがあれば、そちらを使う
           [ -f "sim/${P}_entries.json" ] && cp "sim/${P}_entries.json" sim/entries.json || true
           [ -f "sim/${P}_gate_effect.json" ] && cp "sim/${P}_gate_effect.json" sim/gate_effect.json || true

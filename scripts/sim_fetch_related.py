@@ -37,7 +37,11 @@ def main() -> None:
     print(f"出走馬が過去{YEARS_BACK}年に走った{ent['surface']}のレース {len(race_ids)} / 取得 {len(todo)}")
     session = requests.Session()
     for i, rid in enumerate(todo, 1):
-        res = fetch_race(session, rid)
+        try:
+            res = fetch_race(session, rid)
+        except requests.RequestException as e:
+            print(f"  {rid}: 取得失敗 {e}")
+            continue
         if res and any(x["pos"] for x in res["runners"]):
             cache[rid] = res
         if i % 20 == 0:

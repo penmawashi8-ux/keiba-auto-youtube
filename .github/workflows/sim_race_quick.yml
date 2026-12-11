@@ -64,6 +64,8 @@ jobs:
           python scripts/sim_entries.py "$RACE_DATE" "$RACE_NAME"
           ids=$(python -c "import json; print(' '.join(h['horse_id'] for h in json.load(open('sim/entries.json'))['horses']))")
           python scripts/sim_fetch_horses.py $B_ENTRANTS --refresh $ids
+          # netkeiba の馬の成績ページが取れないとき（403）の代わり: 出馬表の過去5走ページから直近の成績を入れる
+          python scripts/sim_shutuba_past.py "$(python -c "import json; print(json.load(open('sim/entries.json'))['race_id'])")" || echo "過去5走ページも取れなかった"
 
       # 対戦相手の成績取得（races_cache / horses_cache を書く）と、同じコースの過去レース取得
       # （gate_cache を書く）は書き込むファイルが別なので同時に走らせて時短する
@@ -92,9 +94,11 @@ jobs:
 
       - name: Save fetched data
         run: |
+          # 2歳戦なら、過去の2歳重賞で学習した2歳専用のスコアを作る（sim_real_race.py が使う）
+          python scripts/sim_2yo.py --apply --prefix "$PREFIX"
           cp sim/entries.json "sim/${PREFIX}_entries.json"
           [ -f sim/gate_effect.json ] && cp sim/gate_effect.json "sim/${PREFIX}_gate_effect.json" || true
-          bash .github/scripts/save_sim_outputs.sh "レース用データ ${RACE_NAME}" sim/races_cache.json sim/horses_cache.json sim/gate_cache.json "sim/${PREFIX}_entries.json" "sim/${PREFIX}_gate_effect.json"
+          bash .github/scripts/save_sim_outputs.sh "レース用データ ${RACE_NAME}" sim/races_cache.json sim/horses_cache.json sim/gate_cache.json "sim/${PREFIX}_entries.json" "sim/${PREFIX}_gate_effect.json" sim/${PREFIX}_2yo*.json
 
       - name: Simulate (no video)
         run: python scripts/sim_real_race.py --no-video --prefix "$PREFIX"
