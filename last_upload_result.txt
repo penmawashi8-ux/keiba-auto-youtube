@@ -1,10 +1,9 @@
-date: 2026-12-11T04:08:47.441407Z
+date: 2026-12-11T07:06:58.044890Z
 projects_loaded: 2
-uploaded: 3
+uploaded: 2
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=P0qVr2G4g3k title=熊本県産イロゴトシが現役引退＆種牡馬入り　２３＆２４年中山グランドジャンプ覇者　
-OK project=1 video_id=BWK0LVdo9XY title=ウィルソンテソーロがレックススタッドに到着 JBCクラシックなどJpnI・3勝
-OK project=1 video_id=PqQLtd59n00 title=25年のステイヤーズSを制したホーエリートが引退、繁殖入りへ　田島調教師「大きな
+OK project=1 video_id=8-eAz5WlpCU title=【注目馬動向】JBCレディスクラシック勝ち馬アンズアメは根岸Sからの始動が本線　
+OK project=1 video_id=MxymZNXi62g title=「BAOO高崎」に「J-PLACE」開設　19日からJRAの馬券を発売
