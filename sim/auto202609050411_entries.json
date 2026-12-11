@@ -1,0 +1,212 @@
+{
+ "race_id": "202609050411",
+ "date": "2026-12-13",
+ "race_name": "阪神ジュベナイルF",
+ "venue": "阪神",
+ "surface": "芝",
+ "distance": 1600,
+ "direction": "右",
+ "course": "",
+ "post_time": "15:40",
+ "drawn": true,
+ "horses": [
+  {
+   "horse_id": "2024107165",
+   "horse": "ジーティーマイカ",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "松山 弘平",
+   "trainer": "前川 恭子",
+   "waku": 1,
+   "umaban": 1
+  },
+  {
+   "horse_id": "2024107039",
+   "horse": "ラプチュラス",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "国分 恭介",
+   "trainer": "西園 翔太",
+   "waku": 1,
+   "umaban": 2
+  },
+  {
+   "horse_id": "2024104587",
+   "horse": "ローズサルーテ",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "小林 美駒",
+   "trainer": "松永 康利",
+   "waku": 2,
+   "umaban": 3
+  },
+  {
+   "horse_id": "2024101733",
+   "horse": "タンタフェリチア",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "吉村 誠之助",
+   "trainer": "手塚 貴徳",
+   "waku": 2,
+   "umaban": 4
+  },
+  {
+   "horse_id": "2024106454",
+   "horse": "シルバーウィル",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "浜中 俊",
+   "trainer": "松永 幹夫",
+   "waku": 3,
+   "umaban": 5
+  },
+  {
+   "horse_id": "2024105648",
+   "horse": "レイクイーン",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "藤懸 貴志",
+   "trainer": "中村 直也",
+   "waku": 3,
+   "umaban": 6
+  },
+  {
+   "horse_id": "2024100660",
+   "horse": "ルークウォーム",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "津村 明秀",
+   "trainer": "手塚 貴久",
+   "waku": 4,
+   "umaban": 7
+  },
+  {
+   "horse_id": "2024106378",
+   "horse": "イモージェン",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "北村 友一",
+   "trainer": "池添 学",
+   "waku": 4,
+   "umaban": 8
+  },
+  {
+   "horse_id": "2024106287",
+   "horse": "プルヴィナル",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "Ｃ．ルメール",
+   "trainer": "栗田 徹",
+   "waku": 5,
+   "umaban": 9
+  },
+  {
+   "horse_id": "2024100935",
+   "horse": "タプティ",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "池添 謙一",
+   "trainer": "岡田 稲男",
+   "waku": 5,
+   "umaban": 10
+  },
+  {
+   "horse_id": "2024107037",
+   "horse": "サルーミアモール",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "幸 英明",
+   "trainer": "加藤 士津八",
+   "waku": 6,
+   "umaban": 11
+  },
+  {
+   "horse_id": "2024106301",
+   "horse": "リサナウト",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "坂井 瑠星",
+   "trainer": "黒岩 陽一",
+   "waku": 6,
+   "umaban": 12
+  },
+  {
+   "horse_id": "2024105568",
+   "horse": "フェリチタ",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "Ｒ．キング",
+   "trainer": "鈴木 孝志",
+   "waku": 7,
+   "umaban": 13
+  },
+  {
+   "horse_id": "2024103590",
+   "horse": "コスモハナミズキ",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "佐々木 大輔",
+   "trainer": "菊川 正達",
+   "waku": 7,
+   "umaban": 14
+  },
+  {
+   "horse_id": "2024105758",
+   "horse": "ラムラベイ",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "松若 風馬",
+   "trainer": "東田 明士",
+   "waku": 7,
+   "umaban": 15
+  },
+  {
+   "horse_id": "2024106124",
+   "horse": "ビップヴィーナス",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "西村 淳也",
+   "trainer": "田島 俊明",
+   "waku": 8,
+   "umaban": 16
+  },
+  {
+   "horse_id": "2024104953",
+   "horse": "シティオブドリーム",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "横山 典弘",
+   "trainer": "昆 貢",
+   "waku": 8,
+   "umaban": 17
+  },
+  {
+   "horse_id": "2024104563",
+   "horse": "ワンダフルワールド",
+   "sex": "牝",
+   "age": 2,
+   "weight": 55.0,
+   "jockey": "斎藤 新",
+   "trainer": "斎藤 誠",
+   "waku": 8,
+   "umaban": 18
+  }
+ ]
+}
