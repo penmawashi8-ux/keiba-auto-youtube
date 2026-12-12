@@ -1,10 +1,10 @@
-date: 2026-12-12T07:09:26.614281Z
+date: 2026-12-12T10:08:06.237958Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=3rRQT0NMtiw title=【JRA・WIN5】本日のWIN5は的中1140票、配当24万340円
-OK project=1 video_id=tu1dE9Hf36I title=【メイクデビュー中山5Rレース後コメント】ベラジオレガリア武藤雅騎手ら
-OK project=1 video_id=Wuh_5bxnSlg title=【中日新聞杯】3歳馬ライヒスアドラーがV　春は皐月賞3着　待望の重賞初制覇
+OK project=1 video_id=UhXrDjLBLfE title=半姉は二冠牝馬のチェルヴィニア チェルヴァーラが破竹の4連勝なるか
+OK project=1 video_id=Rp5NvOIJ-mE title=西村淳也騎手がJRA年間100勝達成！
+OK project=1 video_id=hpJUVeCyrbE title=武豊騎手が前人未到のJRA通算4700勝達成！
