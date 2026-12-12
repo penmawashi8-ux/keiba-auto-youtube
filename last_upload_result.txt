@@ -1,10 +1,10 @@
-date: 2026-12-12T01:09:02.613834Z
+date: 2026-12-12T04:09:24.548383Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=UbXpT53HwmU title=【12日の注目・中山11R】秋華賞4番人気の支持を集めたカナルサンマルタン　3勝
-OK project=1 video_id=4ib47z3j-_8 title=【12日の注目・中京10R】リーディング独走する杉山晴厩舎の「秘密兵器」ロイドウ
-OK project=1 video_id=d1ofYhKE46Y title=【12日の注目・阪神1R】朝イチから超良血馬が激突　3冠馬コントレイルの半妹リリ
+OK project=1 video_id=oN5okurkyrc title=【中山6R新馬戦結果】マインドユアビスケッツ産駒ベブレンハイムが大差勝ち
+OK project=1 video_id=IPbaO9RZPAU title=【阪神6R新馬戦結果】キズナ産駒ブルースプリングが差し切り勝ち
+OK project=1 video_id=QRvZzAxgc50 title=【阪神5R・2歳新馬】単勝176・9倍の14番人気ミルトムーンが波乱演出　3連単
