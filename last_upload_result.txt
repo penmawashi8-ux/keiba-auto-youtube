@@ -1,10 +1,10 @@
-date: 2026-12-12T04:09:24.548383Z
+date: 2026-12-12T07:09:26.614281Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=oN5okurkyrc title=【中山6R新馬戦結果】マインドユアビスケッツ産駒ベブレンハイムが大差勝ち
-OK project=1 video_id=IPbaO9RZPAU title=【阪神6R新馬戦結果】キズナ産駒ブルースプリングが差し切り勝ち
-OK project=1 video_id=QRvZzAxgc50 title=【阪神5R・2歳新馬】単勝176・9倍の14番人気ミルトムーンが波乱演出　3連単
+OK project=1 video_id=3rRQT0NMtiw title=【JRA・WIN5】本日のWIN5は的中1140票、配当24万340円
+OK project=1 video_id=tu1dE9Hf36I title=【メイクデビュー中山5Rレース後コメント】ベラジオレガリア武藤雅騎手ら
+OK project=1 video_id=Wuh_5bxnSlg title=【中日新聞杯】3歳馬ライヒスアドラーがV　春は皐月賞3着　待望の重賞初制覇
