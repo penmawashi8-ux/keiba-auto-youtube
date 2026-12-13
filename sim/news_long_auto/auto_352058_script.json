@@ -1,0 +1,172 @@
+{
+ "name": "auto_352058",
+ "title": "年末のグランプリ有馬記念、登録馬21頭が発表",
+ "thumb": {
+  "label": "有馬記念登録",
+  "quote": "21頭がエントリー",
+  "name": "ジュウリョクピエロ",
+  "sub": "フルゲート16頭",
+  "photo": "auto_85236134.jpg",
+  "style": "A"
+ },
+ "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "年末の中山で行われる有馬記念の登録馬が発表されました。ファン投票1位のダノンデサイルをはじめ、21頭がエントリーしています。",
+   "card": {
+    "type": "headline",
+    "badge": "有馬記念登録",
+    "lines": [
+     "ファン投票1位のダノンデサイルなど",
+     "21頭がエントリーしました"
+    ],
+    "sub": "中山"
+   },
+   "photo": "auto_85236134.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "顔ぶれ",
+   "narration": "今年の有馬記念には、実力馬がそろっています。ダノンデサイルやクロワデュノールのほか、メイショウタバルや2冠馬ロブチェンも参戦します。",
+   "card": {
+    "type": "points",
+    "title": "主な登録馬",
+    "lines": [
+     "ダノンデサイル",
+     "クロワデュノール",
+     "メイショウタバル",
+     "2冠馬ロブチェン"
+    ]
+   },
+   "photo": "auto_85236134.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "注目馬",
+   "narration": "さらに、オークス馬ジュウリョクピエロは、今村聖奈とのコンビで女性騎手初の有馬記念騎乗となります。また、ゴリアットが外国馬として初めて有馬記念に出走します。",
+   "card": {
+    "type": "points",
+    "title": "注目の話題",
+    "lines": [
+     "今村聖奈が女性初有馬騎乗",
+     "ゴリアットが外国馬初出走"
+    ]
+   },
+   "photo": "auto_85236134.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "登録馬と出走に関するデータを整理します。登録は21頭で、フルゲートは16頭となっています。",
+   "card": {
+    "type": "table",
+    "title": "出走に関する情報",
+    "cols": [
+     600,
+     700
+    ],
+    "rows": [
+     [
+      "登録馬",
+      "21頭"
+     ],
+     [
+      "フルゲート",
+      "16頭"
+     ]
+    ],
+    "highlight": [
+     0,
+     1
+    ]
+   },
+   "photo": "auto_85236134.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "出走馬の決定方法について確認します。24日に出馬投票が行われ、JRA所属馬でファン投票上位10位までに優先出走権が与えられます。",
+   "card": {
+    "type": "points",
+    "title": "出走馬決定方法",
+    "lines": [
+     "24日に出馬投票を実施",
+     "ファン投票上位10位まで優先出走権"
+    ]
+   },
+   "photo": "auto_85236134.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "決定",
+   "narration": "残る枠についての仕組みを確認します。ゴリアットの出走が決定すれば、残る枠を出走馬決定賞金順で争うことになります。",
+   "card": {
+    "type": "table",
+    "title": "残り枠の決定方法",
+    "cols": [
+     600,
+     700
+    ],
+    "rows": [
+     [
+      "外国馬ゴリアット",
+      "出走決定で枠が変動"
+     ],
+     [
+      "残りの枠",
+      "出走馬決定賞金順で争う"
+     ]
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "photo": "auto_85236134.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "注目の集まる年末のグランプリは27日に中山で開催されます。あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "開催情報",
+    "lines": [
+     "有馬記念は27日に中山で",
+     "コメントをお待ちしています"
+    ],
+    "sub": "中山"
+   },
+   "photo": "auto_85236134.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "【有馬記念登録】ダノンデサイル、クロワデュノールに２冠馬ロブチェンが挑む　今村聖奈がジュウリョクピエロで女性初の有馬騎乗へ　２１頭がエントリー",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=352058",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "【有馬記念登録】ダノンデサイル、クロワデュノールに２冠馬ロブチェンが挑む　今村聖奈がジュウリョクピエロで女性初の有馬騎乗へ　２１頭がエントリー",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=352058",
+   "date": ""
+  }
+ ],
+ "photo_credit": "\"Juryoku Pierrot 87th Oaks 01.jpg\" by nakashi, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Juryoku_Pierrot_87th_Oaks_01.jpg",
+ "style": "A"
+}
