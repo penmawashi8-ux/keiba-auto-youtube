@@ -1,10 +1,10 @@
-date: 2026-12-13T01:10:18.884276Z
+date: 2026-12-13T04:08:01.856222Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=B8lsE-Hk9qM title=【13日の注目・中山7R】怪物フライトラインの世界初勝利を挙げたデミアン　ここは
-OK project=1 video_id=oZqdOsnTz2o title=【13日の注目・中京8R】未勝利脱出した勢いで父コントレイル×母ストレイトガール
-OK project=1 video_id=n66BEpU1QwA title=【13日の注目・阪神9R】青葉賞3着馬とチェルヴィニア弟が3勝クラスで激突　来年
+OK project=1 video_id=sR-XqSGA8CM title=【中山6R新馬戦結果】ディジェイトシクンが5馬身差V サブノジュニア産駒のJRA
+OK project=1 video_id=VZbaRRhr9a8 title=【阪神5R新馬戦結果】フライトライン産駒エルヴォヤージュが人気に応えて差し切りV
+OK project=1 video_id=PeC81yr85yw title=【川崎・全日本2歳優駿枠順確定】ウィンターブリーズは4枠5番、エランヴィータは6
