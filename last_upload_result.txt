@@ -1,10 +1,10 @@
-date: 2026-12-13T04:08:01.856222Z
+date: 2026-12-13T07:07:49.425897Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=sR-XqSGA8CM title=【中山6R新馬戦結果】ディジェイトシクンが5馬身差V サブノジュニア産駒のJRA
-OK project=1 video_id=VZbaRRhr9a8 title=【阪神5R新馬戦結果】フライトライン産駒エルヴォヤージュが人気に応えて差し切りV
-OK project=1 video_id=PeC81yr85yw title=【川崎・全日本2歳優駿枠順確定】ウィンターブリーズは4枠5番、エランヴィータは6
+OK project=1 video_id=NAmDsUoLNAA title=【香港スプリント】世界最強スプリンター健在!カーインライジングが史上初3連覇　日
+OK project=1 video_id=REUp4T8G-LA title=【香港スプリント速報】カーインライジングが3連覇達成！
+OK project=1 video_id=GaUquh3fqTM title=【JRA・WIN5】本日のWIN5は的中3820票、配当11万9790円
