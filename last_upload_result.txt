@@ -1,10 +1,10 @@
-date: 2026-12-13T07:07:49.425897Z
+date: 2026-12-13T10:08:23.170485Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=NAmDsUoLNAA title=【香港スプリント】世界最強スプリンター健在!カーインライジングが史上初3連覇　日
-OK project=1 video_id=REUp4T8G-LA title=【香港スプリント速報】カーインライジングが3連覇達成！
-OK project=1 video_id=GaUquh3fqTM title=【JRA・WIN5】本日のWIN5は的中3820票、配当11万9790円
+OK project=1 video_id=NGVFh31IW9o title=【香港国際競走総括】日本勢4年連続未勝利…9頭参戦も全馬4着以下　地元香港勢がG
+OK project=1 video_id=xiFhsw1PWQM title=【金沢・中日杯結果】クーアフュルストが連覇達成
+OK project=1 video_id=6uGqTkusb_I title=【香港カップ】スプリント、マイルに続き日本勢は“全滅”　ドゥレッツァ5着が最高着
