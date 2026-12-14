@@ -85,14 +85,12 @@ def main():
 
     from speechbrain.inference.speaker import EncoderClassifier
     import torch
-    import torchaudio
     enc = EncoderClassifier.from_hparams("speechbrain/spkrec-ecapa-voxceleb", savedir="work/ecapa")
 
     def emb(path):
-        w, sr = torchaudio.load(str(path))
-        if sr != 16000:
-            w = torchaudio.functional.resample(w, sr, 16000)
-        return enc.encode_batch(w.mean(0, keepdim=True)).squeeze()
+        import librosa
+        y, _ = librosa.load(str(path), sr=16000, mono=True)   # torchaudio.load は torchcodec が要るので使わない
+        return enc.encode_batch(torch.tensor(y).unsqueeze(0)).squeeze()
 
     tgt = emb(clip)
     sample = text[:80] or "こんにちは。今日は日本の車の換気方法について紹介します。"
