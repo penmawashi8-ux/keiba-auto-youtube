@@ -31,6 +31,8 @@ jobs:
       - name: Download audio
         run: |
           mkdir -p work out
+          # 画面収録などから取り出した音声が置いてあれば、それを使う（YouTube は Actions からだとボット確認で取れない）
+          if [ -f data/voice_match/target.flac ]; then ffmpeg -v error -y -i data/voice_match/target.flac -ac 1 work/target.wav; exit 0; fi
           url=$(head -1 data/voice_match/url.txt)
           ok=0
           for c in default "android_vr" "tv" "web_embedded" "ios" "mweb"; do
