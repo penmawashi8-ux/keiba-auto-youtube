@@ -1,0 +1,63 @@
+name: Voice match
+
+# data/voice_match/url.txt の YouTube 動画の声が、どの読み上げ音声（VOICEVOX・edge-tts）に近いかを調べる。
+# 結果は research-output の sim/voice_match/ に保存する（投稿はしない）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/voice_match/**
+      - .github/workflows/voice_match.yml
+      - scripts/voice_match.py
+
+jobs:
+  match:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Start VOICEVOX engine
+        run: docker run -d --name vv -p 50021:50021 voicevox/voicevox_engine:cpu-latest
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -q yt-dlp edge-tts faster-whisper librosa speechbrain torch torchaudio --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Download audio
+        run: |
+          mkdir -p work out
+          url=$(head -1 data/voice_match/url.txt)
+          ok=0
+          for c in default "android_vr" "tv" "web_embedded" "ios" "mweb"; do
+            args=()
+            [ "$c" != default ] && args=(--extractor-args "youtube:player_client=$c")
+            if yt-dlp -q "${args[@]}" -f "ba/b" -x --audio-format wav -o "work/target.%(ext)s" "$url"; then ok=1; echo "取得できた: $c"; break; fi
+          done
+          [ $ok = 1 ] || { echo "音声を取れなかった"; echo "音声を取れなかった（YouTube のボット確認）" > out/ranking.md; }
+      - name: Wait for VOICEVOX
+        run: |
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 5; done
+      - name: Match
+        if: hashFiles('work/target.wav') != ''
+        env:
+          VOICEVOX_URL: http://127.0.0.1:50021
+        run: python scripts/voice_match.py
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            rm -rf sim/voice_match && mkdir -p sim/voice_match && cp out/* sim/voice_match/ 2>/dev/null || true
+            git add -f sim/voice_match
+            git commit -q -m "声の比較 (run ${GITHUB_RUN_ID}) [skip ci]" || exit 0
+            git push -q origin ro:research-output && exit 0
+            sleep $((n * 5))
+          done
+          exit 1
