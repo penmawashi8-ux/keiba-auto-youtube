@@ -1,0 +1,77 @@
+name: Voice samples
+
+# 声の聞き比べ: data/voice_samples/request.json の文を、指定した VOICEVOX の話者・スタイル・速さ・高さで読み上げ、
+# 1本の mp3 にまとめて research-output の sim/voice_samples/ に保存する（投稿はしない）
+# request.json: {"text": "...", "items": [{"name": "†聖騎士 紅桜†", "style": "ノーマル", "speed": 1.2, "pitch": 0.0, "intonation": 1.0}, ...]}
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/voice_samples/**
+      - .github/workflows/voice_samples.yml
+
+jobs:
+  samples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start VOICEVOX engine
+        run: |
+          docker run -d --name vv -p 50021:50021 voicevox/voicevox_engine:cpu-latest
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 5; done
+      - name: Synthesize
+        run: |
+          mkdir -p out work
+          python3 - <<'PY'
+          import json, subprocess, urllib.parse, urllib.request
+          U = "http://127.0.0.1:50021"
+          req = json.load(open("data/voice_samples/request.json", encoding="utf-8"))
+          sp = json.load(urllib.request.urlopen(f"{U}/speakers"))
+          ids = {(s["name"], st["name"]): st["id"] for s in sp for st in s["styles"]}
+          subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "1.0",
+                          "work/gap.wav"], check=True)
+          lst, log = [], []
+          for i, it in enumerate(req["items"], 1):
+              sid = ids.get((it["name"], it.get("style", "ノーマル")))
+              if sid is None:
+                  log.append(f"{i}. 見つからない: {it}")
+                  continue
+              text = it.get("text", req["text"])
+              q = json.load(urllib.request.urlopen(urllib.request.Request(
+                  f"{U}/audio_query?speaker={sid}&text={urllib.parse.quote(text)}", method="POST")))
+              q["speedScale"] = it.get("speed", 1.0)
+              q["pitchScale"] = it.get("pitch", 0.0)
+              q["intonationScale"] = it.get("intonation", 1.0)
+              wav = urllib.request.urlopen(urllib.request.Request(
+                  f"{U}/synthesis?speaker={sid}", data=json.dumps(q).encode(), method="POST",
+                  headers={"Content-Type": "application/json"})).read()
+              p = f"work/s{i}.wav"
+              open(p, "wb").write(wav)
+              subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-ar", "24000", "-ac", "1", f"work/r{i}.wav"], check=True)
+              lst += [f"file '{__import__('os').path.abspath(f'work/r{i}.wav')}'",
+                      f"file '{__import__('os').path.abspath('work/gap.wav')}'"]
+              log.append(f"{i}. {it['name']}（{it.get('style', 'ノーマル')}） 速さ{q['speedScale']} 高さ{q['pitchScale']} 抑揚{q['intonationScale']}")
+          open("work/list.txt", "w").write("\n".join(lst) + "\n")
+          subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "work/list.txt",
+                          "-c:a", "libmp3lame", "-q:a", "3", "out/samples.mp3"], check=True)
+          open("out/samples.txt", "w", encoding="utf-8").write("\n".join(log) + "\n")
+          print("\n".join(log))
+          PY
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            rm -rf sim/voice_samples && mkdir -p sim/voice_samples && cp out/* sim/voice_samples/
+            git add -f sim/voice_samples
+            git commit -q -m "声の聞き比べ (run ${GITHUB_RUN_ID}) [skip ci]" || exit 0
+            git push -q origin ro:research-output && exit 0
+            sleep $((n * 5))
+          done
+          exit 1
