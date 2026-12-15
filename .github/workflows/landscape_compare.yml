@@ -1,0 +1,52 @@
+name: Landscape compare
+
+# 横動画3系統（閲覧数の多いニュース横型 / その日のトップの横型 / 写真入りニュース横動画）の再生数を比べる。
+# data/landscape_compare/run.json を更新すると動く。結果は research-output の sim/landscape_compare.md（投稿はしない）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/landscape_compare/**
+      - .github/workflows/landscape_compare.yml
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GOOGLE_CLIENT_ID:       ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET:   ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN:   ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      GOOGLE_CLIENT_ID_2:     ${{ secrets.GOOGLE_CLIENT_ID2 }}
+      GOOGLE_CLIENT_SECRET_2: ${{ secrets.GOOGLE_CLIENT_SECRET2 }}
+      GOOGLE_REFRESH_TOKEN_2: ${{ secrets.GOOGLE_REFRESH_TOKEN_2 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q google-api-python-client google-auth google-auth-oauthlib requests
+      - name: Compare
+        run: |
+          git fetch -q --depth=1 origin research-output
+          # 写真入りニュース横動画の動画ID: 自動投稿の記録（records.json の url）と、手で作った分の投稿記録
+          { git show FETCH_HEAD:sim/news_long_auto/records.json | python -c "import json,sys,re; [print(re.split(r'[/=]', r['url'])[-1]) for r in json.load(sys.stdin) if r.get('url')]"
+            for f in $(git ls-tree --name-only FETCH_HEAD sim/ | grep "uploaded_newslong"); do git show FETCH_HEAD:$f | tr -d '\n' | sed 's#.*/##'; echo; done; } > long_ids.txt
+          wc -l long_ids.txt
+          python scripts/landscape_compare.py long_ids.txt landscape_compare.md
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            mkdir -p sim && cp landscape_compare.md sim/
+            git add -f sim/landscape_compare.md
+            git commit -q -m "横動画3系統の比較 (run ${GITHUB_RUN_ID}) [skip ci]" || exit 0
+            git push -q origin ro:research-output && exit 0
+            sleep $((n * 5))
+          done
+          exit 1
