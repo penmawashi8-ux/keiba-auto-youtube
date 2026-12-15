@@ -8,7 +8,7 @@ on:
     paths:
       - data/yt_search_research.json
       - scripts/yt_search_research.py
-      - .github/workflows/yt_channel_research.yml
+      - .github/workflows/yt_search_research.yml
 
 jobs:
   research:
