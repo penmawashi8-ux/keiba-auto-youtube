@@ -85,7 +85,7 @@ def cond_lines(d: dict, i: int, c: dict, short: bool) -> str:
     head = f"条件{i}、{c['narration']}。" if not short else f"条件{i}、{c['label'].split('（')[0]}。"
     if c["win_ok"] == c["win_n"]:
         stat = f"過去{d['n_years']}年の勝ち馬は、{c['win_n']}頭すべてが当てはまります。" if not short else \
-            f"勝ち馬は{c['win_n']}頭すべてが該当。"
+            f"勝ち馬{c['win_n']}頭すべてが該当。"
     else:
         stat = f"過去{d['n_years']}年の勝ち馬{c['win_n']}頭のうち、{c['win_ok']}頭が当てはまります。" if not short else \
             f"勝ち馬{c['win_n']}頭中{c['win_ok']}頭が該当。"
@@ -93,11 +93,12 @@ def cond_lines(d: dict, i: int, c: dict, short: bool) -> str:
         stat += f"当てはまらなかった{c['uns_n']}頭からは、" + (
             "勝ち馬が1頭も出ていません。" if c["uns_win"] == 0 else f"勝ち馬が{c['uns_win']}頭です。")
     if c["pending"]:
-        now = "今年の枠順はまだ決まっていません。" if short else \
+        now = "今年の枠順は未発表です。" if short else \
             "今年の枠は、まだ決まっていません。枠順の発表で、ここを確かめてください。"
     elif c["out_now"]:
         left = len(c["alive_now"])
-        now = (f"今年は{names_say(c['out_now'])}が外れて、残りは{left}頭。" if short else
+        on = c["out_now"]
+        now = (f"今年は{'、'.join(on) if len(on) <= 3 else f'{len(on)}頭'}が脱落、残り{left}頭。" if short else
                f"今年の登録馬では、{names_say(c['out_now'])}が外れます。残りは{left}頭です。")
     else:
         now = "今年は全頭クリア。" if short else "今年の登録馬は、ここで外れる馬はいません。"
@@ -281,22 +282,38 @@ def S_reveal(d, dur, out, T, work):
 
 
 # ---------------------------------------------------------------- 組み立て
-def speaker(work: Path, no_voice: bool):
+def speaker(work: Path, no_voice: bool, rate: str = "+6%"):
+    """読み上げ（ニュースと同じ男性の声）。ショートは少し速く読む"""
     if no_voice:
         def fake(text, key):
-            return None, len(text) * 0.12 + 0.5
+            return None, len(text) * (0.10 if rate != "+6%" else 0.12) + 0.5
         return fake
-    from sire_ranking_video import make_speaker
-    return make_speaker(work / "voice", {})
+    import asyncio
+    import time
+    import edge_tts
+    vdir = work / "voice"
+    vdir.mkdir(parents=True, exist_ok=True)
+
+    def speak(text, key):
+        out = vdir / f"{key}.mp3"
+        for attempt in range(4):
+            try:
+                asyncio.run(edge_tts.Communicate(text, "ja-JP-KeitaNeural", rate=rate).save(str(out)))
+                return out, duration(out)
+            except Exception as e:  # noqa: BLE001
+                print(f"  読み上げ再試行（{key}）: {e}")
+                time.sleep(5 * (attempt + 1))
+        raise SystemExit(f"読み上げに失敗: {key}")
+    return speak
 
 
 def build(d, plan_fn, size, name, work, T, speak, photos):
     plan = plan_fn(d)
-    lead = 0.5
+    lead, tail = (0.3, 0.4) if name == "short" else (0.5, 0.8)
     segs, timed = [], []
     for k, (kind, arg, text, minimum) in enumerate(plan):
         v, vd = speak(say(text), f"{name}_{k:02d}")
-        dur = max(vd + lead + 0.8, minimum)
+        dur = max(vd + lead + tail, minimum)
         timed.append((kind, arg, v, dur))
         print(f"  {name} 場面{k:02d} {kind:<8}{dur:5.1f}秒  {text[:50]}")
     for k, (kind, arg, _v, dur) in enumerate(timed):
@@ -376,21 +393,21 @@ def plan_long(d):
 def plan_short(d):
     n, nc = len(d["survivors"]), len(d["conditions"])
     p = [("title", (S_title, d),
-          f"{d['race_name']}、過去{d['n_years']}年の勝ち馬が全員満たした{nc}つの条件。今年残るのは何頭か、最後に発表します。", 4.0)]
+          f"{d['race_name']}、過去{d['n_years']}年の勝ち馬が全員満たした{nc}つの条件。今年残るのは何頭？", 3.5)]
     for i, c in enumerate(d["conditions"], 1):
         p.append(("cond", (S_cond, d, i, c), cond_lines(d, i, c, True), 4.5))
     names = "、".join(h["horse"] for h in d["survivors"])
     pend = [c for c in d["conditions"] if c["pending"]]
     p.append(("reveal", (S_reveal, d),
-              f"全部満たしたのは、{names}の{n}頭。" + ("枠の条件は、枠順発表のあとに確定します。" if pend else ""),
+              f"全部満たしたのは、{names}の{n}頭。" + ("枠の条件は枠順発表後に確定します。" if pend else ""),
               1.0 + 0.7 * n + 2.0))
     return p
 
 
-def thumb(d, size, photos, out, T, work):
+def thumb(d, size, photos, out, T, work, hero_name=None):
     w, h = size
     s = Scene(w, h, 1.0, T, work)
-    hero = next((photos[x["horse"]] for x in d["survivors"] if x["horse"] in photos), None)
+    hero = photos.get(hero_name) or next((photos[x["horse"]] for x in d["survivors"] if x["horse"] in photos), None)
     n = len(d["survivors"])
     if w > h:
         if hero:
@@ -403,12 +420,13 @@ def thumb(d, size, photos, out, T, work):
         s.text(f"たった{n}頭", 60, 680, 190, RED, maxw=920 if hero else 1800)
     else:
         if hero:
-            s.photo(hero[0], 1080, 860, 0, 1060, hero[1].get("x", 0.5), hero[1].get("y", 0.5))
+            s.photo(hero[0], 1080, 940, 0, 980, hero[1].get("x", 0.5), hero[1].get("y", 0.5))
         s.rect(GREEN, 1080, 200, 0, 120)
         s.text(f"{d['race_name']}{d['year']}", "(w-text_w)/2", 160, 110, WHITE)
-        s.text(f"過去{d['n_years']}年の勝ち馬が", "(w-text_w)/2", 400, 84, INK)
-        s.text("全員満たす条件", "(w-text_w)/2", 510, 100, INK)
-        s.text(f"当てはまるのは たった{n}頭", "(w-text_w)/2", 700, 76, RED, maxw=1000)
+        s.text(f"過去{d['n_years']}年の勝ち馬が", "(w-text_w)/2", 370, 84, INK)
+        s.text("全員満たす条件", "(w-text_w)/2", 480, 100, INK)
+        s.text("当てはまるのは", "(w-text_w)/2", 640, 70, INK)
+        s.text(f"たった{n}頭", "(w-text_w)/2", 740, 170, RED)
     vid = work / f"thumb_{w}.mp4"
     s.render(vid)
     run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", str(vid), "-vframes", "1", "-q:v", "2", str(out)])
@@ -464,17 +482,16 @@ def main() -> None:
     work.mkdir(parents=True, exist_ok=True)
     T = Text(work, find_font())
     photos = {} if no_voice else fetch_photos(cfg, work)
-    speak = speaker(work, no_voice)
-    _f, tl = build(d, plan_long, (1920, 1080), "long", work, T, speak, photos)
-    _f, ts = build(d, plan_short, (1080, 1920), "short", work, T, speak, photos)
+    _f, tl = build(d, plan_long, (1920, 1080), "long", work, T, speaker(work, no_voice), photos)
+    _f, ts = build(d, plan_short, (1080, 1920), "short", work, T, speaker(work, no_voice, "+22%"), photos)
     # タイトルの答え（残った馬）が発表場面と読み上げに入っているかを確かめる
     for timed, plan in ((tl, plan_long(d)), (ts, plan_short(d))):
         said = "".join(x[2] for x in plan if x[0] in ("reveal", "summary"))
         miss = [h["horse"] for h in d["survivors"] if h["horse"] not in said]
         if miss:
             raise SystemExit(f"答えの馬が動画で発表されていない: {miss}")
-    thumb(d, (1920, 1080), photos, SIM / f"{d['prefix']}_thumb.jpg", T, work)
-    thumb(d, (1080, 1920), photos, SIM / f"{d['prefix']}_short_thumb.jpg", T, work)
+    thumb(d, (1920, 1080), photos, SIM / f"{d['prefix']}_thumb.jpg", T, work, cfg.get("thumb_hero"))
+    thumb(d, (1080, 1920), photos, SIM / f"{d['prefix']}_short_thumb.jpg", T, work, cfg.get("thumb_hero"))
     m = meta(d, photos)
     for t in (m["title"], m["short_title"], m["description"]):
         if "人気" in t:
