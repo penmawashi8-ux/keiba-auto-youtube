@@ -64,7 +64,7 @@ def main():
                 kind = "③写真入りニュース横動画"
             elif "#Shorts" in t or "#shorts" in t:
                 continue
-            elif re.match(r"\d{1,2}月\d{1,2}日\s", t) and d <= 70:
+            elif re.match(r"\d{1,2}月\d{1,2}日\s", t):   # 長さに関係なく「月日 」で始まるのは②
                 kind = "②その日のトップの横型"
             elif d > 70 and ("シミュレーション" not in t):
                 kind = "③写真入りニュース横動画"
