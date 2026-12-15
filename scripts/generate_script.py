@@ -394,6 +394,79 @@ def call_gemini(api_key: str, model_name: str, prompt: str, system_prompt: str =
     raise QuotaExceeded(model_name)
 
 
+# --- 続きが気になるタイトル（縦型ニュースのみ。HOOK_TITLE=1 のとき） -------------
+# 他チャンネルの伸びているショートは「人名・馬名を先頭に、結論は書かずに？や…で終える」タイトルが多い
+# （2026年12月の調査）。ただしタイトルで伏せた答えは必ず動画の中で言うこと（ユーザーの指示）。
+# そのため、伏せた答えを台本から「そのまま抜き出した1文」として出させ、本当に台本にあるか確かめる。
+# 確かめられなければ記事の見出しのまま投稿する（upload_youtube.py は yt_title_N.txt が無ければ従来どおり）。
+_HOOK_PROMPT = (
+    "以下は競馬ニュースのショート動画の台本です。YouTubeショートのタイトルを1つ作ってください。\n"
+    "条件:\n"
+    "- 台本の主役の人名か馬名をタイトルの最初に置く\n"
+    "- 台本で一番意外な点・結論は書かずに伏せ、続きを見たくなる形にして「？」か「…」で終える\n"
+    "- 伏せた答えは台本の中に必ず書かれていること。台本に無いことをタイトルに書かない（誇張・創作も禁止）\n"
+    "- 全角15〜38文字。「人気」という言葉は使わない。絵文字・ハッシュタグ・【】は付けない\n"
+    "出力は次の2行だけ:\n"
+    "タイトル：（タイトル）\n"
+    "答え：（タイトルで伏せた答えが書かれている台本の1文を、台本から一字一句そのまま抜き出す）\n\n"
+)
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[\s　、。「」『』・,.!?！？…]", "", unicodedata.normalize("NFKC", s))
+
+
+def check_hook_title(title: str, answer: str, script: str) -> str | None:
+    """問題があれば理由を返す（None なら合格）"""
+    n = len(title)
+    if not (12 <= n <= 42):
+        return f"長さ{n}文字"
+    if not re.search(r"(？|\?|…|\.\.\.)$", title):
+        return "？か…で終わっていない"
+    if "人気" in title or "名馬列伝" in title or re.search(r"[【】#＃]", title):
+        return "使わない言葉・記号がある"
+    a = _norm(answer)
+    if len(a) < 8 or a not in _norm(script):
+        return "伏せた答えの文が台本に無い"
+    # タイトルの固有名詞（カタカナ3文字以上・漢字2文字以上の人名らしき語）が台本にあるか
+    s = _norm(script)
+    for w in re.findall(r"[ァ-ヴー]{3,}", title):
+        if w not in s:
+            return f"台本に無い語「{w}」"
+    return None
+
+
+def make_hook_title(pairs: list[tuple[str, str]], script: str, idx: int) -> str | None:
+    for key, model in pairs[:3]:
+        try:
+            out = call_gemini(key, model, _HOOK_PROMPT + "台本:\n" + script)
+        except Exception as e:  # noqa: BLE001  タイトルが作れなくても動画は出す
+            print(f"[{idx}]  [タイトル] 生成失敗（{model}）: {type(e).__name__}", file=sys.stderr)
+            continue
+        mt = re.search(r"タイトル[：:]\s*(.+)", out)
+        ma = re.search(r"答え[：:]\s*(.+)", out)
+        if not mt or not ma:
+            print(f"[{idx}]  [タイトル] 形式違い: {out[:80]}", file=sys.stderr)
+            continue
+        title = unicodedata.normalize("NFKC", mt.group(1)).strip().strip("「」\"")
+        title = title.replace("?", "？")
+        bad = check_hook_title(title, ma.group(1), script)
+        if bad:
+            print(f"[{idx}]  [タイトル] 不採用（{bad}）: {title}", file=sys.stderr)
+            continue
+        print(f"[{idx}]  [タイトル] {title} ／ 動画内の答え: {ma.group(1).strip()[:60]}")
+        return title
+    return None
+
+
+def add_hook_titles(pairs: list[tuple[str, str]]) -> None:
+    for p in sorted(Path(OUTPUT_DIR).glob("script_*.txt")):
+        idx = p.stem.split("_")[1]
+        title = make_hook_title(pairs, p.read_text(encoding="utf-8"), int(idx))
+        if title:
+            Path(f"{OUTPUT_DIR}/yt_title_{idx}.txt").write_text(title, encoding="utf-8")
+
+
 def main() -> None:
     print("=== 脚本生成開始 ===")
 
@@ -749,6 +822,8 @@ def main() -> None:
         sys.exit(0)
 
     print(f"\n{len(written)} 件の脚本を生成しました。")
+    if os.environ.get("HOOK_TITLE") == "1":
+        add_hook_titles(key_model_pairs)
 
 
 if __name__ == "__main__":

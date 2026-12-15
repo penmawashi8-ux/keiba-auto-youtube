@@ -324,7 +324,12 @@ def _make_video_filename(title: str) -> str:
     return f"{kw}_{date}_{rand4}.mp4"
 
 
-def upload_video(youtube, title: str, description: str, video_path: str, extra_keywords: list[str] | None = None) -> str | None:
+# 続きが気になるタイトル（output/yt_title_N.txt）のときは名前を先頭に出したいので、後ろに付く形だけ使う
+_HOOK_SUFFIXES = [s for p, s in _TITLE_TEMPLATES if p == ""]
+
+
+def upload_video(youtube, title: str, description: str, video_path: str, extra_keywords: list[str] | None = None,
+                 hook: bool = False) -> str | None:
     """YouTube に動画をアップロードして videoId を返す。
     クォータ超過の場合は None を返す（呼び出し元で判定）。
     """
@@ -333,7 +338,7 @@ def upload_video(youtube, title: str, description: str, video_path: str, extra_k
     _jst = _dt.timezone(_dt.timedelta(hours=9))
     _today = _dt.datetime.now(_jst)
     date_str = _random_date_str(_today)
-    prefix_tpl, suffix = random.choice(_TITLE_TEMPLATES)
+    prefix_tpl, suffix = ("", random.choice(_HOOK_SUFFIXES)) if hook else random.choice(_TITLE_TEMPLATES)
     prefix = prefix_tpl.replace("{date}", date_str)
     suffix = suffix.replace("{date}", date_str)
     max_body = 100 - len(prefix) - len(suffix)
@@ -494,6 +499,8 @@ def main() -> None:
 
         item = news_items[idx]
         title = item["title"]
+        hook_path = Path(f"{OUTPUT_DIR}/yt_title_{idx}.txt")
+        hook_title = hook_path.read_text(encoding="utf-8").strip() if hook_path.exists() else ""
         script = script_path.read_text(encoding="utf-8").strip()
         seo_keywords = extract_seo_keywords(title, script)
         extra_tags = item.get("extra_tags", [])
@@ -512,7 +519,8 @@ def main() -> None:
 
         video_id = None
         while video_id is None:
-            result = upload_video(youtube, title, description, str(new_video_path), extra_keywords=seo_keywords)
+            result = upload_video(youtube, hook_title or title, description, str(new_video_path),
+                                  extra_keywords=seo_keywords, hook=bool(hook_title))
             if result == "CHANNEL_LIMIT":
                 # チャンネル制限: プロジェクト切り替えでは解決しない → 即停止
                 quota_exceeded = True

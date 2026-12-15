@@ -118,6 +118,8 @@ jobs:
           # 生成済みの残り2件も破棄され、実行全体が失敗になる。
           # 縦型ニュース動画のみ。他ワークフローは従来どおり全件必須。
           ALLOW_PARTIAL_SCRIPTS: "1"
+          # 人名・馬名を先頭に、結論を伏せて？/…で終わるタイトルを作る（伏せた答えは台本にあることを確認済みのものだけ）
+          HOOK_TITLE: "1"
         run: |
           python scripts/generate_script.py 2>&1 | tee /tmp/gemini.log
           STATUS=${PIPESTATUS[0]}
