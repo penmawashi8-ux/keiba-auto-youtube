@@ -1,0 +1,179 @@
+{
+ "items": [
+  {
+   "key": "croixdunord",
+   "must": [
+    "croix",
+    "クロワ"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "クロワデュノール"
+    ],
+    [
+     "en",
+     "Croix du Nord (horse)"
+    ],
+    [
+     "en",
+     "Croix du Nord"
+    ]
+   ],
+   "categories": [
+    "Croix du Nord",
+    "Category:Croix du Nord (horse)"
+   ],
+   "queries": [
+    "Croix du Nord",
+    "Croix du Nord horse",
+    "クロワデュノール",
+    "Croix du Nord Tokyo Yushun",
+    "Croix du Nord Osaka Hai",
+    "Croix du Nord Tenno Sho"
+   ],
+   "openverse": [],
+   "also": [
+    "horse",
+    "racehorse",
+    "race",
+    "競走馬",
+    "競馬",
+    "yushun",
+    "kinen",
+    "sho"
+   ]
+  },
+  {
+   "key": "danondecile",
+   "must": [
+    "danon",
+    "ダノン"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "ダノンデサイル"
+    ],
+    [
+     "en",
+     "Danon Decile (horse)"
+    ],
+    [
+     "en",
+     "Danon Decile"
+    ]
+   ],
+   "categories": [
+    "Danon Decile",
+    "Category:Danon Decile (horse)"
+   ],
+   "queries": [
+    "Danon Decile",
+    "Danon Decile horse",
+    "ダノンデサイル",
+    "Danon Decile Tokyo Yushun",
+    "Danon Decile Tenno Sho"
+   ],
+   "openverse": [],
+   "also": [
+    "horse",
+    "racehorse",
+    "race",
+    "競走馬",
+    "競馬",
+    "yushun",
+    "kinen",
+    "sho"
+   ]
+  },
+  {
+   "key": "bastele",
+   "must": [
+    "bastele",
+    "バステ"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "バステール"
+    ],
+    [
+     "en",
+     "Bastele (horse)"
+    ],
+    [
+     "en",
+     "Bastele"
+    ]
+   ],
+   "categories": [
+    "Bastele",
+    "Category:Bastele (horse)"
+   ],
+   "queries": [
+    "Bastele",
+    "Bastele horse",
+    "バステール",
+    "Bastele Kikuka Sho",
+    "Bastele Tokyo Yushun",
+    "Bastele Yayoi Sho"
+   ],
+   "openverse": [],
+   "also": [
+    "horse",
+    "racehorse",
+    "race",
+    "競走馬",
+    "競馬",
+    "yushun",
+    "kinen",
+    "sho"
+   ]
+  },
+  {
+   "key": "regaleira",
+   "must": [
+    "regaleira",
+    "レガレ"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "レガレイラ"
+    ],
+    [
+     "en",
+     "Regaleira (horse)"
+    ],
+    [
+     "en",
+     "Regaleira"
+    ]
+   ],
+   "categories": [
+    "Regaleira",
+    "Category:Regaleira (horse)"
+   ],
+   "queries": [
+    "Regaleira",
+    "Regaleira horse",
+    "レガレイラ",
+    "Regaleira Arima Kinen",
+    "Regaleira Queen Elizabeth II Cup",
+    "Regaleira Hopeful Stakes"
+   ],
+   "openverse": [],
+   "also": [
+    "horse",
+    "racehorse",
+    "race",
+    "競走馬",
+    "競馬",
+    "yushun",
+    "kinen",
+    "sho"
+   ]
+  }
+ ]
+}
