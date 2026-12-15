@@ -1,9 +1,10 @@
-date: 2026-12-15T01:07:25.283684Z
+date: 2026-12-15T04:11:02.290805Z
 projects_loaded: 2
-uploaded: 2
+uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=XJ6T2UDkVsc title=来年の凱旋門賞セン馬の出走解禁見送りが正式決定　「ウマ娘」Cygamesとの契約
-OK project=1 video_id=3AK0eVvNL1E title=Jpn1・3勝馬ワンダーアキュート画伯の「今年の漢字」は?まさかの“一文字”に「
+OK project=1 video_id=225XC0KqOus title=【注目馬動向】ローズサルーテはアネモネSなどを視野に桜花賞戦線へ　小林美駒騎手「
+OK project=1 video_id=gw5iH6gxo3k title=【注目馬動向】2戦2勝のレッチュベルクは坂井瑠星騎手との新コンビで朝日杯FSへ　
+OK project=1 video_id=Q1BTGvNF6tc title=【朝日杯FS】武豊騎手がドウデュース以来の戴冠へ テン乗りのトウシンマジックで参
