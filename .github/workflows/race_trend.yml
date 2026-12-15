@@ -1,0 +1,62 @@
+name: Race trend video
+
+# G1の「過去10年の勝ち馬が全員満たした条件」動画（横・ショート）を data/race_trend/*.json から作る。
+# 出力は research-output の sim/<prefix>_trend*（投稿はしない。投稿は data/upload/*.json → sim_upload.yml）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/race_trend/**
+      - scripts/race_trend.py
+      - scripts/race_trend_parse.py
+      - scripts/race_trend_video.py
+      - .github/workflows/race_trend.yml
+
+concurrency:
+  group: race-trend
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-24.04  # ubuntu-latest(26.04)の ffmpeg 8 は drawtext の改行を☒で描くため固定
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          pip install requests==2.32.3 beautifulsoup4 edge-tts certifi
+
+      - name: Make videos
+        run: |
+          mkdir -p sim
+          # 過去レースの着順はシミュレーション用に保存済みのものを使う（無いレースは結果ページから取る）
+          git fetch -q --depth=1 origin research-output
+          git show FETCH_HEAD:sim/races_cache.json > sim/races_cache.json || rm -f sim/races_cache.json
+          files=$(git diff --name-only HEAD~1 HEAD -- 'data/race_trend/*.json' || true)
+          [ -z "$files" ] && files=$(ls data/race_trend/*.json)
+          echo "$files" > sim/race_trend_targets.txt
+          for f in $files; do
+            python -u scripts/race_trend.py "$f"
+            python -u scripts/race_trend_video.py "$f"
+          done
+
+      - name: Save outputs to research-output branch
+        if: always()
+        run: |
+          for f in $(cat sim/race_trend_targets.txt); do
+            p=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['prefix'])" "$f")
+            bash .github/scripts/save_sim_outputs.sh "データ条件動画 $p" sim/${p}_trend.json sim/${p}_trend_*.mp4 \
+              sim/${p}_trend_*.jpg sim/${p}_trend_meta.json
+          done
