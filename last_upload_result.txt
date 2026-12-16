@@ -1,10 +1,10 @@
-date: 2026-12-16T04:08:15.432370Z
+date: 2026-12-16T10:11:18.843844Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=gJch6huC6ps title=【阪神C想定】シックスペンスやルガルなど15頭
-OK project=1 video_id=5-YngwgL65c title=【注目馬動向】朝日杯FS出走のブレイクソロは横山武史騎手と新コンビ　キング騎手が
-OK project=1 video_id=3i48EAwzDNE title=【川崎・全日本2歳優駿】目指せケンタッキー！ 2歳ダート王を決める一戦
+OK project=1 video_id=Zq_a4mtcmqk title=【朝日杯FS】「さらにアップ」斎藤誠調教師は自信あり　サトノハクマイは馬なりのま
+OK project=1 video_id=JcYWwZjmrFA title=【東京大賞典・1週前】「少し体つきがシャープになってくれれば」フォーエバーヤング
+OK project=1 video_id=9wFS9FJpAm4 title=【ホープフルS・1週前】以前よりも反応が良化したデアグランツ　鹿戸調教師「戦って
