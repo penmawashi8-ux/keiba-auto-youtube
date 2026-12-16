@@ -44,11 +44,15 @@ jobs:
           # 過去レースの着順はシミュレーション用に保存済みのものを使う（無いレースは結果ページから取る）
           git fetch -q --depth=1 origin research-output
           git show FETCH_HEAD:sim/races_cache.json > sim/races_cache.json || rm -f sim/races_cache.json
+          # 前に取れた過去5走ページ（sim/trend_html_*.html と、調べもの用に取った sim/web）
+          for f in $(git ls-tree --name-only FETCH_HEAD sim/ | grep '^sim/trend_html_'); do git show "FETCH_HEAD:$f" > "$f"; done
+          mkdir -p sim/web
+          for f in $(git ls-tree --name-only FETCH_HEAD sim/web/ | grep 'shutuba_past.*\.html$'); do git show "FETCH_HEAD:$f" > "$f"; done
           files=$(git diff --name-only HEAD~1 HEAD -- 'data/race_trend/*.json' || true)
           [ -z "$files" ] && files=$(ls data/race_trend/*.json)
           echo "$files" > sim/race_trend_targets.txt
           for f in $files; do
-            python -u scripts/race_trend.py "$f"
+            python -u scripts/race_trend.py "$f" sim/web
             python -u scripts/race_trend_video.py "$f"
           done
 
@@ -58,5 +62,5 @@ jobs:
           for f in $(cat sim/race_trend_targets.txt); do
             p=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['prefix'])" "$f")
             bash .github/scripts/save_sim_outputs.sh "データ条件動画 $p" sim/${p}_trend.json sim/${p}_trend_*.mp4 \
-              sim/${p}_trend_*.jpg sim/${p}_trend_meta.json
+              sim/${p}_trend_*.jpg sim/${p}_trend_meta.json sim/trend_html_*.html
           done

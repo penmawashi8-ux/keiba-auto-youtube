@@ -68,26 +68,37 @@ COND = {
 }
 
 
-def load_pages(ids: list[str], html_dir: Path | None) -> dict:
+CACHE = "trend_html_{}.html"      # sim/ に保存して使い回す（netkeiba が 403 を返す日がある）
+
+
+def load_pages(ids: list[str], html_dir: Path | None, current: str = "") -> dict:
+    """過去レースのページは変わらないので保存済みを優先。今年のレースは取り直し、取れなければ保存済みを使う"""
+    SIM.mkdir(exist_ok=True)
     out = {}
     for rid in ids:
-        p = html_dir / f"race_netkeiba_com_race_shutuba_past_html_race_id_{rid}.html" if html_dir else None
-        if p and p.exists():
-            html = p.read_text(encoding="utf-8")
-        else:
+        cands = [SIM / CACHE.format(rid)]
+        if html_dir:
+            cands.append(html_dir / f"race_netkeiba_com_race_shutuba_past_html_race_id_{rid}.html")
+        saved = next((p for p in cands if p.exists()), None)
+        html = saved.read_text(encoding="utf-8") if saved and rid != current else None
+        if html is None:
             for attempt in range(3):
                 try:
                     r = requests.get(URL.format(rid), headers=UA, timeout=30)
                     r.raise_for_status()
                     r.encoding = r.apparent_encoding if r.encoding in (None, "ISO-8859-1") else r.encoding
                     html = r.text
+                    (SIM / CACHE.format(rid)).write_text(html, encoding="utf-8")
                     break
                 except Exception as e:  # noqa: BLE001
                     print(f"  再試行 {rid}: {e}")
                     time.sleep(5 * (attempt + 1))
-            else:
-                raise SystemExit(f"過去5走ページが取れない: {rid}")
             time.sleep(1.5)
+        if html is None and saved:
+            print(f"  {rid}: 取れないので保存済みのページを使う（{saved}）")
+            html = saved.read_text(encoding="utf-8")
+        if html is None:
+            raise SystemExit(f"過去5走ページが取れない: {rid}")
         out[rid] = rp.parse(html)
         print(f"  {rid}: {len(out[rid])}頭")
     return out
@@ -109,7 +120,7 @@ def main() -> None:
     html_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else None
     cache_p = SIM / "races_cache.json"
     cache = json.loads(cache_p.read_text(encoding="utf-8")) if cache_p.exists() else {}
-    pages = load_pages(cfg["past_ids"] + [cfg["race_id"]], html_dir)
+    pages = load_pages(cfg["past_ids"] + [cfg["race_id"]], html_dir, cfg["race_id"])
 
     rows, past = [], []
     for rid in cfg["past_ids"]:
