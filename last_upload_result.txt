@@ -1,10 +1,10 @@
-date: 2026-12-15T10:09:13.464820Z
+date: 2026-12-16T01:08:44.017172Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=9CiRZ2hfgU8 title=【朝日杯FS】名牝カレンチャンの孫 カレンハウが2歳王者の座を狙う
-OK project=1 video_id=aTaMkCjJarA title=【朝日杯FS予想オッズ】ブラッドバローズが予想1番人気
-OK project=1 video_id=rtjpUq8xW-A title=【ターコイズS予想オッズ】ジョイフルニュースが予想1番人気
+OK project=1 video_id=HH4hMZaqyW4 title=【阪神アーバン競馬・人気ジョッキーは語る】大山真吾騎手はツクバヴァンガード(園田
+OK project=1 video_id=R8oP8A9PgzI title=【川崎10R・チャーチルダウンズ特別】ジーベンファルベン　白星奪取
+OK project=1 video_id=nV-3WgOxqok title=【園田競馬　16日発走　近江しゃも特別】キングスピカの連勝チャンス　鋭いスパート
