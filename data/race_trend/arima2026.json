@@ -31,13 +31,18 @@
   "ダノンデサイル": {
    "file": "Danon Decile 174th Tenno Sho (Autumn) 01.jpg",
    "x": 0.6,
-   "y": 0.5
+   "y": 0.5,
+   "thumb_x": 0.5,
+   "thumb_y": 0.45
   },
   "レガレイラ": {
    "file": "レガレイラ 有馬記念優勝時.jpg",
    "x": 0.12,
-   "y": 0.5
+   "y": 0.5,
+   "thumb_x": 0.0,
+   "thumb_y": 0.4
   }
  },
- "thumb_hero": "レガレイラ"
+ "thumb_hero": "レガレイラ",
+ "thumb_hero_wide": "ダノンデサイル"
 }

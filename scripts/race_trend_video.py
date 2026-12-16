@@ -405,28 +405,34 @@ def plan_short(d):
 
 
 def thumb(d, size, photos, out, T, work, hero_name=None):
+    """写真を全面に敷き、太い縁取りの文字を重ねる（左右に分けた整いすぎの配置は AI っぽく見えるので使わない）"""
     w, h = size
     s = Scene(w, h, 1.0, T, work)
     hero = photos.get(hero_name) or next((photos[x["horse"]] for x in d["survivors"] if x["horse"] in photos), None)
     n = len(d["survivors"])
+    YEL = "0xFFE400"
+
+    def big(txt, x, y, size, color=WHITE, stroke=12, maxw=None):
+        if maxw:
+            size = fit(txt, maxw, size)
+        s.texts.append(T(txt, x, y, size, color) + f":borderw={stroke}:bordercolor=black"
+                       f":shadowx={stroke // 2}:shadowy={stroke // 2}:shadowcolor=black@0.6")
+
+    if hero:
+        hx = hero[1].get("thumb_x", hero[1].get("x", 0.5))
+        s.photo(hero[0], w, h, 0, 0, hx, hero[1].get("thumb_y", hero[1].get("y", 0.5)))
     if w > h:
-        if hero:
-            s.photo(hero[0], 900, 1080, 1020, 0, hero[1].get("x", 0.5), hero[1].get("y", 0.5))
-        s.rect(GREEN, 1020 if hero else 1920, 150, 0, 0)
-        s.text(f"{d['race_name']}{d['year']}", 60, 28, 96, WHITE)
-        s.text(f"過去{d['n_years']}年の勝ち馬", 60, 220, 92, INK, maxw=920 if hero else 1800)
-        s.text("全員が満たす条件", 60, 340, 100, INK, maxw=920 if hero else 1800)
-        s.text("当てはまるのは", 60, 560, 80, INK)
-        s.text(f"たった{n}頭", 60, 680, 190, RED, maxw=920 if hero else 1800)
+        s.texts.append(T(f" {d['race_name']}{d['year']} ", 40, 36, 84, WHITE, box="0xD7261E"))
+        big(f"過去{d['n_years']}年の勝ち馬が", 60, 210, 110, maxw=1100)
+        big("全員満たす条件", 60, 350, 150, maxw=1100)
+        big("当てはまるのは", 70, 620, 90, maxw=900)
+        big(f"たった{n}頭", 60, 730, 260, YEL, stroke=16, maxw=1150)
     else:
-        if hero:
-            s.photo(hero[0], 1080, 940, 0, 980, hero[1].get("x", 0.5), hero[1].get("y", 0.5))
-        s.rect(GREEN, 1080, 200, 0, 120)
-        s.text(f"{d['race_name']}{d['year']}", "(w-text_w)/2", 160, 110, WHITE)
-        s.text(f"過去{d['n_years']}年の勝ち馬が", "(w-text_w)/2", 370, 84, INK)
-        s.text("全員満たす条件", "(w-text_w)/2", 480, 100, INK)
-        s.text("当てはまるのは", "(w-text_w)/2", 640, 70, INK)
-        s.text(f"たった{n}頭", "(w-text_w)/2", 740, 170, RED)
+        s.texts.append(T(f" {d['race_name']}{d['year']} ", "(w-text_w)/2", 250, 92, WHITE, box="0xD7261E"))
+        big(f"過去{d['n_years']}年の勝ち馬が", "(w-text_w)/2", 430, 96, maxw=1000)
+        big("全員満たす条件", "(w-text_w)/2", 560, 124, maxw=1000)
+        big("残るのは", "(w-text_w)/2", 1330, 100, maxw=1000)
+        big(f"たった{n}頭", "(w-text_w)/2", 1450, 230, YEL, stroke=16, maxw=1000)
     vid = work / f"thumb_{w}.mp4"
     s.render(vid)
     run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", str(vid), "-vframes", "1", "-q:v", "2", str(out)])
@@ -490,7 +496,7 @@ def main() -> None:
         miss = [h["horse"] for h in d["survivors"] if h["horse"] not in said]
         if miss:
             raise SystemExit(f"答えの馬が動画で発表されていない: {miss}")
-    thumb(d, (1920, 1080), photos, SIM / f"{d['prefix']}_thumb.jpg", T, work, cfg.get("thumb_hero"))
+    thumb(d, (1920, 1080), photos, SIM / f"{d['prefix']}_thumb.jpg", T, work, cfg.get("thumb_hero_wide", cfg.get("thumb_hero")))
     thumb(d, (1080, 1920), photos, SIM / f"{d['prefix']}_short_thumb.jpg", T, work, cfg.get("thumb_hero"))
     m = meta(d, photos)
     for t in (m["title"], m["short_title"], m["description"]):
