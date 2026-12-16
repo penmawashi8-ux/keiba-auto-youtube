@@ -99,6 +99,7 @@ def load_pages(ids: list[str], html_dir: Path | None, current: str = "") -> dict
             html = saved.read_text(encoding="utf-8")
         if html is None:
             raise SystemExit(f"過去5走ページが取れない: {rid}")
+        (SIM / CACHE.format(rid)).write_text(html, encoding="utf-8")   # 次に取れないときのために残す
         out[rid] = rp.parse(html)
         print(f"  {rid}: {len(out[rid])}頭")
     return out
