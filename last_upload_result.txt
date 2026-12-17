@@ -1,10 +1,10 @@
-date: 2026-12-17T01:10:56.954173Z
+date: 2026-12-17T04:08:40.748322Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=LZAtEY0ZGls title=【阪神アーバン競馬・人気ジョッキーは語る】田野豊三騎手が園田7Rのオレンジフィー
-OK project=1 video_id=lnvsoEZaZhw title=【朝日杯FS・調教後談話】武豊騎手と臨むトウシンマジックに秋本調教師「問題なく来
-OK project=1 video_id=iYpdOTXQhBo title=【ホープフルS】オンユアマークス「ちぐはぐな併せ馬」でも80秒切り　松永幹調教師
+OK project=1 video_id=0PZeWZcDrao title=【注目馬動向】京都2歳S覇者ゴールデンプロミスは共同通信杯へ　矢作調教師「目標は
+OK project=1 video_id=ehpgHpNJxG0 title=【朝日杯FS】騎手から転身の柄崎将寿調教師 ボーデコールで“18年ぶり”GI参戦
+OK project=1 video_id=9OfIsY-FP9A title=「VIVANTより」「スターウォーズじゃん」まさかの“上映時間”にネット驚がく　
