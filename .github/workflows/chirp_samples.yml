@@ -1,0 +1,95 @@
+name: Chirp voice samples
+
+# 声の聞き比べ（Google Chirp 3 HD）: data/chirp_samples/request.json の文を、日本語の Chirp 3 HD の全ボイスと
+# 今の edge-tts（ja-JP-KeitaNeural）で読み上げ、research-output の sim/chirp_samples/ に保存する（投稿はしない）
+# 必要なシークレット: GOOGLE_TTS_API_KEY（Cloud Text-to-Speech API を有効にしたプロジェクトの API キー）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/chirp_samples/**
+      - .github/workflows/chirp_samples.yml
+
+jobs:
+  samples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -q requests edge-tts
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Synthesize
+        run: |
+          [ -n "$KEY" ] || { echo "::error::シークレット GOOGLE_TTS_API_KEY がありません"; exit 1; }
+          mkdir -p out work
+          python3 - <<'PY'
+          import asyncio, base64, json, os, subprocess, requests, edge_tts
+          KEY = os.environ["KEY"]
+          API = "https://texttospeech.googleapis.com/v1"
+          req = json.load(open("data/chirp_samples/request.json", encoding="utf-8"))
+          text, rate = req["text"], req.get("rate", 1.0)
+          r = requests.get(f"{API}/voices", params={"languageCode": "ja-JP", "key": KEY}, timeout=30)
+          if r.status_code != 200:
+              raise SystemExit(f"ボイス一覧の取得に失敗: {r.status_code} {r.text[:500]}")
+          voices = sorted((v for v in r.json().get("voices", []) if "Chirp3-HD" in v["name"]),
+                          key=lambda v: (v["ssmlGender"], v["name"]))
+          if not voices:
+              raise SystemExit("日本語の Chirp 3 HD ボイスが見つからない")
+          subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "1.2",
+                          "work/gap.wav"], check=True)
+          def norm(src, dst):
+              subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-ar", "24000", "-ac", "1", dst], check=True)
+          log, groups = [], {"MALE": [], "FEMALE": []}
+          # 比較用: 今の声
+          asyncio.run(edge_tts.Communicate(text, "ja-JP-KeitaNeural").save("out/00_edge_Keita.mp3"))
+          norm("out/00_edge_Keita.mp3", "work/00.wav")
+          log.append("00 今の声（edge-tts KeitaNeural・男性）")
+          for i, v in enumerate(voices, 1):
+              short = v["name"].split("Chirp3-HD-")[-1]
+              g = "男性" if v["ssmlGender"] == "MALE" else "女性"
+              body = {"input": {"text": text},
+                      "voice": {"languageCode": "ja-JP", "name": v["name"]},
+                      "audioConfig": {"audioEncoding": "MP3", "speakingRate": rate}}
+              rr = requests.post(f"{API}/text:synthesize", params={"key": KEY}, json=body, timeout=60)
+              if rr.status_code != 200:
+                  log.append(f"{i:02d} {short}（{g}） 失敗 {rr.status_code} {rr.text[:200]}")
+                  continue
+              fn = f"out/{i:02d}_{g}_{short}.mp3"
+              open(fn, "wb").write(base64.b64decode(rr.json()["audioContent"]))
+              norm(fn, f"work/{i:02d}.wav")
+              groups.setdefault(v["ssmlGender"], []).append(f"work/{i:02d}.wav")
+              log.append(f"{i:02d} {short}（{g}）")
+          # 男性・女性ごとに1本にまとめる（先頭は今の声）
+          for key, label in (("MALE", "male"), ("FEMALE", "female")):
+              files = ["work/00.wav"] + groups.get(key, [])
+              lst = []
+              for f in files:
+                  lst += [f"file '{os.path.abspath(f)}'", f"file '{os.path.abspath('work/gap.wav')}'"]
+              open("work/list.txt", "w").write("\n".join(lst) + "\n")
+              subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "work/list.txt",
+                              "-c:a", "libmp3lame", "-q:a", "3", f"out/all_{label}.mp3"], check=True)
+          open("out/list.txt", "w", encoding="utf-8").write(f"文: {text}\n速さ: {rate}\n\n" + "\n".join(log) + "\n")
+          print("\n".join(log))
+          PY
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            rm -rf sim/chirp_samples && mkdir -p sim/chirp_samples && cp out/* sim/chirp_samples/
+            git add -f sim/chirp_samples
+            git commit -q -m "Chirp 3 HD 聞き比べ (run ${GITHUB_RUN_ID}) [skip ci]" || exit 0
+            git push -q origin ro:research-output && exit 0
+            sleep $((n * 5))
+          done
+          exit 1
