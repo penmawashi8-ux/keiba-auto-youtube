@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 
-<!-- block=common__meta_tag_each_race (cp) -->
+<!-- block=common__meta_tag_each_race (cg) -->
 <meta http-equiv="content-language" content="ja">
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="viewport" content="width=1000">
@@ -143,20 +143,13 @@ googletag.defineSlot("/21246805/pc_netkeiba_race_sidebar-skyscraper-01_free", [[
 googletag.defineSlot("/21246805/pc_netkeiba_race_middle-leaderboard-01_free", [[728,90]], "div-gpt-ad-23330414073-0").addService(googletag.pubads());
 googletag.defineSlot("/21246805/pc_netkeiba_race_middle-leaderboard-02_free", [[728,90]], "div-gpt-ad-23331092158-0").addService(googletag.pubads());
 //オーバーレイ広告
-var overlaySlot = googletag.defineSlot("/21246805/pc_netkeiba_all_overlay-banner_free", [[728,90],[970,90]], "div-gpt-ad-23331502454-0").addService(googletag.pubads());
+googletag.defineSlot("/21246805/pc_netkeiba_all_overlay-banner_free", [[728,90],[970,90]], "div-gpt-ad-23331502454-0").addService(googletag.pubads());
 googletag.pubads().setTargeting("fluct_ad_group", String(randomInt(1, 10)));
 googletag.pubads().collapseEmptyDivs();
 googletag.pubads().enableSingleRequest();
 googletag.pubads().disableInitialLoad();
 googletag.enableServices();
 bsttag.launchAuction();
-setInterval(function() {
-googletag.cmd.push(function() {
-if (typeof overlaySlot !== 'undefined') {
-bsttag.launchAuction([overlaySlot]);
-}
-});
-}, 120000);
 
 });
 </script>
@@ -267,64 +260,59 @@ $('#gnavi_search_form').html(data.data);
 <nav class="ContentNavi01">
 <ul class="fc">
 <li class="Top">
-<a href="https://www.netkeiba.com/?rf=navi" title="トップ" id="navi_link_top">トップ</a>
+<a href="https://www.netkeiba.com/?rf=navi" title="トップ">トップ</a>
 </li>
 <li class="News">
-<a href="https://news.netkeiba.com?rf=navi" title="ニュース" id="navi_link_news">ニュース</a>
+<a href="https://news.netkeiba.com/?rf=navi" title="ニュース">ニュース</a>
 </li>
 <li class="Race">
-<a href="../top/" title="レース" id="navi_link_race">レース</a>
+<a href="https://race.netkeiba.com/top/?rf=navi" title="レース">レース</a>
 </li>
 <li class="AI New">
-<a href="../AI/AI.html?rf=navi" title="AI" id="navi_link_AI">A I</a>
+<a href="https://race.netkeiba.com/AI/AI.html?rf=navi" title="A I">A I</a>
 </li>
-<!-- <li class="Special">
-<a href="https://race.netkeiba.com/special/index.html?id=0059&rf=navi" title="日本ダービー" id="navi_link_Special">日本ダービー</a>
-</li> -->
 <li class="Yoso">
-<a href="https://yoso.netkeiba.com?access=init&rf=navi" title="予想" id="navi_link_yoso">予想</a>
+<a href="https://yoso.netkeiba.com/?access=init&amp;rf=navi" title="予想">予想</a>
 </li>
-<li>
-<a href="https://builder.netkeiba.com/?rf=navi" title="UMAIビルダー" id="navi_link_builder">UMAIビルダー</a>
+<li class="Builder New">
+<a href="https://builder.netkeiba.com/?rf=navi" title="UMAIビルダー">UMAIビルダー</a>
 </li>
 <li class="Column">
-<a href="https://news.netkeiba.com?pid=column_top&rf=navi" title="コラム" id="navi_link_column">コラム</a>
+<a href="https://news.netkeiba.com/?pid=column_top&amp;rf=navi" title="コラム">コラム</a>
 </li>
 <li class="Tv">
-<a href="https://tv.netkeiba.com/?rf=navi" title="netkeibaTV" id="navi_link_tv">netkeibaTV</a>
+<a href="https://tv.netkeiba.com/?rf=navi" title="netkeibaTV">netkeibaTV</a>
 </li>
 <li class="Local">
-<a href="https://nar.netkeiba.com/top/?rf=navi" title="地方競馬" id="navi_link_nar">地方競馬</a>
+<a href="https://nar.netkeiba.com/top/?rf=navi" title="地方競馬">地方競馬</a>
 </li>
 <li class="Db">
-<a href="https://db.netkeiba.com?rf=navi" title="データベース" id="navi_link_db">データベース</a>
+<a href="https://db.netkeiba.com/?rf=navi" title="データベース">データベース</a>
 </li>
 <li class="Shop New">
-<a href="https://shop.netkeiba.com/?utm_source=netkeiba&utm_medium=+referral&utm_campaign=pcgnavi_20240425" title="ショップ" id="navi_link_shop" target="_blank">ショップ</a>
+<a href="https://shop.netkeiba.com/?utm_source=netkeiba&amp;utm_medium=+referral&amp;utm_campaign=pcgnavi_20240425" title="ショップ" target="_blank">ショップ</a>
 </li>
 <li class="Paper">
-<a href="https://yoso.netkeiba.com/senmonshi/?rf=navi" title="競馬新聞" id="navi_link_senmonshi">競馬新聞</a>
+<a href="https://yoso.netkeiba.com/senmonshi/?rf=navi" title="競馬新聞">競馬新聞</a>
 </li>
 <li class="YosoCS">
-<a href="https://orepro.netkeiba.com?rf=navi" title="俺プロ" id="navi_link_orepro">俺プロ</a>
+<a href="https://orepro.netkeiba.com/?rf=navi" title="俺プロ">俺プロ</a>
 </li>
 <li class="Owner">
-<a href="https://dir.netkeiba.com/shared_owner_info/?rf=navi" title="一口馬主" id="navi_link_owner">一口馬主</a>
+<a href="https://dir.netkeiba.com/shared_owner_info/?rf=navi" title="一口馬主">一口馬主</a>
 </li>
 <li class="Pog">
-<a href="https://pog.netkeiba.com?rf=navi" title="POG" id="navi_link_pog">POG</a>
+<a href="https://pog.netkeiba.com/?rf=navi" title="POG">POG</a>
 </li>
 <li class="Matome">
-<a href="https://dir.netkeiba.com/keibamatome/index.html?rf=navi" title="まとめ" id="navi_link_keibamatome">まとめ</a>
+<a href="https://dir.netkeiba.com/keibamatome/index.html?rf=navi" title="まとめ">まとめ</a>
 </li>
 <li class="Event">
-<a href="https://dir.netkeiba.com/event/?rf=navi" title="イベント" id="navi_link_event">イベント</a>
+<a href="https://dir.netkeiba.com/event/?rf=navi" title="イベント">イベント</a>
 </li>
-<!--<li class="AI">
-<a href="https://race.netkeiba.com/AI/AI.html?rf=navi" class="navi_link_AI">A&thinsp;I</a>
-</li>-->
 </ul>
-</nav><!-- /.ContentNavi01 -->
+</nav>
+
 <!-- 広告配信用 -->
 <script>
 var googletag = googletag || {};
@@ -755,7 +743,7 @@ $("#odds_view_form").empty().append(data);
 }
 </script>
 <script src="https://cdnv2.netkeiba.com/img.race/common/js/ai_pedigree_new.js?20261113r1"></script>
-<!-- block=shutuba__race_content (cp) -->
+<!-- block=shutuba__race_content (cg) -->
 <style>
 .sort_icon { display:none; }
 th {
@@ -4063,7 +4051,7 @@ console.log("view data not exiest");
 </script>
 <div class="shutuba_movie">
 <div class="special_step_new">
-<!-- block=special_step_new (cp) -->
+<!-- block=special_step_new (cg) -->
 
 
 
@@ -4151,7 +4139,7 @@ $('.horse_list3 dl dt:nth-of-type(n+4), .horse_list3 dl dd:nth-of-type(n+4)').sh
 </div>
 </div>
 
-<!-- block=race_tenkai_navi (cp) -->
+<!-- block=race_tenkai_navi (cg) -->
 <link rel='stylesheet' href="https://cdnv2.netkeiba.com/img.race/common/css/develop.css?20260304" type='text/css' media="screen">
 <div class="race_tenkai_naviContainer">
 <div class="Contents_Header">
@@ -4243,9 +4231,9 @@ $("[class^='master_course_infoText'].AI_tenkai,[class^='master_course_infoLink']
 
 <!-- block=ai_tenkai (cp) -->
 <div class="Race_Infomation_Box">レース前日14時頃公開です。</div>
-<!-- block=race_expect (cp) -->
+<!-- block=race_expect (cg) -->
 <!-- empty race expect -->
-<!-- block=top3data (cp) -->
+<!-- block=top3data (cg) -->
 <!-- no data -->
 
 <!-- block=shutuba__race_kyaku_type (d) -->
