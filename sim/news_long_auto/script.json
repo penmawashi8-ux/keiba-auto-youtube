@@ -1,180 +1,184 @@
 {
- "name": "auto_352380",
- "title": "JRAが突如公開した伝説的ジャンパーの動画が話題になっている理由",
+ "name": "auto_352523",
+ "title": "競輪の松浦悠士が栗東トレセンでフォーエバーヤングと再会した理由",
  "thumb": {
-  "label": "全レース動画",
-  "quote": "3時間超え",
-  "name": "オジュウチョウサン",
-  "sub": "40戦を公開",
-  "photo": "auto_71533245.jpg",
-  "style": "A"
+  "label": "トレセン訪問",
+  "quote": "パワーをもらいにきました",
+  "name": "フォーエバーヤング",
+  "sub": "栗東で再会",
+  "photo": "auto_58627278.jpg",
+  "style": "C"
  },
  "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
  "segments": [
   {
    "chapter": "速報",
-   "narration": "JRAが公開した伝説的ジャンパーの動画がSNS上で話題となっています。J・G1を9勝し2022年に引退したオジュウチョウサンの全レース紹介動画がYouTubeのJRA公式チャンネルに投稿されました。",
+   "narration": "競輪の松浦悠士が18日に栗東トレセンを訪問し、親交のある矢作芳人調教師とともにフォーエバーヤングの調教を見学しました。年末のビッグレースに向けて闘志を高め合っています。",
    "card": {
     "type": "headline",
-    "badge": "JRA公式",
+    "badge": "栗東訪問",
     "lines": [
-     "オジュウチョウサンの全レース",
-     "まとめ動画が公開"
+     "松浦悠士が栗東トレセンへ",
+     "フォーエバーヤングと再会"
     ],
-    "sub": "12月16日"
+    "sub": "12月18日"
    },
-   "photo": "auto_71533245.jpg",
+   "photo": "auto_58627278.jpg",
    "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
    "pan": "right",
    "dark": 0.3
   },
   {
    "chapter": "経緯",
-   "narration": "第149回中山大障害を翌週に控えた16日に公開されました。タイトルは、出走レースまとめオジュウチョウサン名馬の軌跡となっています。13年秋の新馬戦から、ラストランとなった22年の中山大障害まで全40戦が公開されました。",
+   "narration": "松浦悠士が栗東トレセンを訪問するのは、今年1月以来で今回が3度目となります。年末にそれぞれ大舞台を控える中で、再会が実現しました。",
    "card": {
     "type": "points",
-    "title": "公開された動画の概要",
+    "title": "訪問の経緯",
     "lines": [
-     "13年秋の新馬戦から引退レースまで",
-     "全40戦を網羅したまとめ動画",
-     "中山大障害を翌週に控えて公開"
+     "松浦悠士の栗東訪問は今回で3度目",
+     "今年1月以来のフォーエバーヤングと再会",
+     "年末のビッグレースへ向けて闘志を高める"
     ]
    },
-   "photo": "auto_71533245.jpg",
+   "photo": "auto_58627278.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "30日に3年ぶりのKEIRINグランプリ出場を控える松浦悠士は、このように話しました。",
+   "card": {
+    "type": "quote",
+    "who": "松浦悠士",
+    "lines": [
+     "パワーをもらいにきました",
+     "相変わらず、やんちゃそうだなと思いました"
+    ]
+   },
+   "photo": "auto_58627278.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "同じアスリートの視点から、松浦悠士はフォーエバーヤングの馬体についてこのように語っています。",
+   "card": {
+    "type": "points",
+    "title": "馬体の印象",
+    "lines": [
+     "皮膚が薄く表面に脂肪がついていない",
+     "筋肉や後ろ脚の付け根の盛り上がりがわかる",
+     "血管の出方などに目がいく"
+    ]
+   },
+   "photo": "auto_58627278.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "矢作芳人調教師は、松浦悠士の訪問についてこのように話しました。",
+   "card": {
+    "type": "quote",
+    "who": "矢作芳人調教師",
+    "lines": [
+     "グランプリの前にパワーをもらうために来てくれた",
+     "やっと戻ってきてくれたね。獲って欲しい"
+    ]
+   },
+   "photo": "auto_58627278.jpg",
    "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
    "pan": "left",
    "dark": 0.3
   },
   {
    "chapter": "データ",
-   "narration": "キャリア9年に及ぶ全レースをまとめた結果、驚きの長さとなりました。公式Xでは、通算成績や総走破距離とともに、3時間4分の超大作であることが紹介されています。",
+   "narration": "松浦悠士自身のこの1年については、このように振り返っています。",
    "card": {
     "type": "table",
-    "title": "オジュウチョウサンの記録",
+    "title": "松浦悠士の振り返り",
     "cols": [
-     650,
-     650
+     300,
+     700
     ],
     "rows": [
      [
-      "通算成績",
-      "40戦20勝"
+      "今年の状況",
+      "決して凄くいい年だったわけではない"
      ],
      [
-      "総走破距離",
-      "135.68km"
+      "取り組んだこと",
+      "乗り方やフォーム、体の使い方を見直した"
      ],
      [
-      "動画の長さ",
-      "3時間4分"
+      "来年の目標",
+      "2月の広島の全日本選抜にS級S班で出たい"
      ]
     ],
     "highlight": [
      2
     ]
    },
-   "photo": "auto_71533245.jpg",
-   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
-   "pan": "up",
-   "dark": 0.3
-  },
-  {
-   "chapter": "経緯",
-   "narration": "動画では、中山グランドジャンプ5連覇や18年の有馬記念挑戦など、絶対王者の歩みが余すことなく伝えられています。JRAのこの超大作まとめに対し、ネット上でも大きな盛り上がりを見せました。",
-   "card": {
-    "type": "points",
-    "title": "映像に含まれる歩み",
-    "lines": [
-     "中山グランドジャンプ5連覇",
-     "18年の有馬記念挑戦",
-     "絶対王者の軌跡"
-    ]
-   },
-   "photo": "auto_71533245.jpg",
-   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
-   "pan": "right",
-   "dark": 0.3
-  },
-  {
-   "chapter": "ひと言",
-   "narration": "ネット上では、まさかの上映時間に驚がくの声が相次ぎました。映画やドラマを引き合いに出す投稿も寄せられています。",
-   "card": {
-    "type": "quote",
-    "who": "ネット上の声",
-    "lines": [
-     "3時間超えてる スターウォーズじゃん",
-     "タイタニックばりの3時間超え",
-     "VIVANTよりも長い超大作の184分"
-    ]
-   },
-   "photo": "auto_71533245.jpg",
-   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
-   "pan": "left",
-   "dark": 0.3
-  },
-  {
-   "chapter": "データ",
-   "narration": "ここで、ネット上で比較された上映時間などを整理します。映画などの話題作を超える長さであることが分かります。",
-   "card": {
-    "type": "table",
-    "title": "話題作との時間比較",
-    "cols": [
-     650,
-     650
-    ],
-    "rows": [
-     [
-      "オジュウチョウサン動画",
-      "184分"
-     ],
-     [
-      "国宝(年始放送)",
-      "174分"
-     ],
-     [
-      "VIVANT",
-      "148分"
-     ]
-    ],
-    "highlight": [
-     0
-    ]
-   },
-   "photo": "auto_71533245.jpg",
+   "photo": "auto_58627278.jpg",
    "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
    "pan": "up",
    "dark": 0.3
   },
   {
    "chapter": "これから",
-   "narration": "JRA公式が突如お出しした3時間の狂気の動画について、現役時代の長さがその尺からも伝わってくるとファンは沸き立っています。あなたはどう思いますか。コメントで教えてください。",
+   "narration": "フォーエバーヤングは29日に大井で行われる東京大賞典でラストランを迎えます。翌30日にはKEIRINグランプリが控えています。",
    "card": {
     "type": "headline",
-    "badge": "SNSで話題",
+    "badge": "年末の大一番",
     "lines": [
-     "3時間の狂気の動画に",
-     "驚がくの声が相次ぐ"
+     "29日 東京大賞典でラストラン",
+     "30日 KEIRINグランプリ"
+    ],
+    "sub": "年末の決戦へ"
+   },
+   "photo": "auto_58627278.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "矢作芳人調教師は「もちろん次の日は応援しに行きます」と語り、いい形でバトンをつなぎたいと意気込んでいます。あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "バトンをつなぐ",
+    "lines": [
+     "翌日は応援しに行きます",
+     "いい形でバトンをつなぎたい"
     ],
     "sub": "コメント募集中"
    },
-   "photo": "auto_71533245.jpg",
+   "photo": "auto_58627278.jpg",
    "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
-   "pan": "right",
+   "pan": "left",
    "dark": 0.3
   }
  ],
  "source": {
-  "title": "「VIVANTより」「スターウォーズじゃん」まさかの“上映時間”にネット驚がく　JG1・9勝オジュウチョウサンの動画が話題",
-  "url": "https://news.netkeiba.com/?pid=news_view&no=352380",
+  "title": "競輪の松浦悠士「パワーをもらいにきました」フォーエバーヤングと栗東で“再会”",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=352523",
   "date": ""
  },
  "sources": [
   {
-   "title": "「VIVANTより」「スターウォーズじゃん」まさかの“上映時間”にネット驚がく　JG1・9勝オジュウチョウサンの動画が話題",
-   "url": "https://news.netkeiba.com/?pid=news_view&no=352380",
+   "title": "競輪の松浦悠士「パワーをもらいにきました」フォーエバーヤングと栗東で“再会”",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=352523",
+   "date": ""
+  },
+  {
+   "title": "競輪の松浦悠士が栗東トレセン訪問　年末決戦へ向けてフォーエバーヤングと闘志高め合った",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=352500",
    "date": ""
   }
  ],
- "photo_credit": "\"Oju Chosan-20161223.jpg\" by TRJN, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Oju_Chosan-20161223.jpg",
- "style": "A"
+ "photo_credit": "\"ForeverYoung-20231014-kyotorc.jpg\" by Chabata k, CC BY 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:ForeverYoung-20231014-kyotorc.jpg",
+ "style": "C"
 }
