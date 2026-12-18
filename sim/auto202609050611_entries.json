@@ -1,0 +1,212 @@
+{
+ "race_id": "202609050611",
+ "date": "2026-12-20",
+ "race_name": "朝日杯FS",
+ "venue": "阪神",
+ "surface": "芝",
+ "distance": 1600,
+ "direction": "右",
+ "course": "",
+ "post_time": "15:40",
+ "drawn": true,
+ "horses": [
+  {
+   "horse_id": "2024103936",
+   "horse": "ニシノフランケン",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "幸",
+   "trainer": "北出",
+   "waku": 1,
+   "umaban": 1
+  },
+  {
+   "horse_id": "2024107032",
+   "horse": "ブルージェイ",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "ルメール",
+   "trainer": "加藤征",
+   "waku": 1,
+   "umaban": 2
+  },
+  {
+   "horse_id": "2024106204",
+   "horse": "レゾルーティオ",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "西村淳",
+   "trainer": "坂口",
+   "waku": 2,
+   "umaban": 3
+  },
+  {
+   "horse_id": "2024102281",
+   "horse": "サトノハクマイ",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "戸崎圭",
+   "trainer": "斎藤誠",
+   "waku": 2,
+   "umaban": 4
+  },
+  {
+   "horse_id": "2024106633",
+   "horse": "ブレイクソロ",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "横山武",
+   "trainer": "斎藤誠",
+   "waku": 3,
+   "umaban": 5
+  },
+  {
+   "horse_id": "2024100445",
+   "horse": "ロンドンガーズ",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "斎藤",
+   "trainer": "前川",
+   "waku": 3,
+   "umaban": 6
+  },
+  {
+   "horse_id": "2024103816",
+   "horse": "ティフォシ",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "Ｍデムーロ",
+   "trainer": "宮地",
+   "waku": 4,
+   "umaban": 7
+  },
+  {
+   "horse_id": "2024104442",
+   "horse": "イッペイ",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "浜中",
+   "trainer": "松永幹",
+   "waku": 4,
+   "umaban": 8
+  },
+  {
+   "horse_id": "2024105815",
+   "horse": "カレンハウ",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "松若",
+   "trainer": "柴田",
+   "waku": 5,
+   "umaban": 9
+  },
+  {
+   "horse_id": "2024104696",
+   "horse": "トウシンマジック",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "武豊",
+   "trainer": "秋本",
+   "waku": 5,
+   "umaban": 10
+  },
+  {
+   "horse_id": "2024101722",
+   "horse": "ブラッドバローズ",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "松山",
+   "trainer": "杉山晴",
+   "waku": 6,
+   "umaban": 11
+  },
+  {
+   "horse_id": "2024107034",
+   "horse": "ラスゲアード",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "北村友",
+   "trainer": "長谷川",
+   "waku": 6,
+   "umaban": 12
+  },
+  {
+   "horse_id": "2024103911",
+   "horse": "シェフザーデ",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "岩田望",
+   "trainer": "野中",
+   "waku": 7,
+   "umaban": 13
+  },
+  {
+   "horse_id": "2024105790",
+   "horse": "ボーデコール",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "津村",
+   "trainer": "柄崎",
+   "waku": 7,
+   "umaban": 14
+  },
+  {
+   "horse_id": "2024108265",
+   "horse": "ホウキフジ",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "原",
+   "trainer": "高野",
+   "waku": 7,
+   "umaban": 15
+  },
+  {
+   "horse_id": "2024105908",
+   "horse": "レッドレヴェリー",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "吉村",
+   "trainer": "武幸",
+   "waku": 8,
+   "umaban": 16
+  },
+  {
+   "horse_id": "2024106687",
+   "horse": "レッチュベルク",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "坂井",
+   "trainer": "久保田",
+   "waku": 8,
+   "umaban": 17
+  },
+  {
+   "horse_id": "2024101334",
+   "horse": "ディープリメンバー",
+   "sex": "牡",
+   "age": 2,
+   "weight": 56.0,
+   "jockey": "古川吉",
+   "trainer": "四位",
+   "waku": 8,
+   "umaban": 18
+  }
+ ]
+}
