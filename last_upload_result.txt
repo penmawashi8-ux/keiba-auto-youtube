@@ -1,10 +1,10 @@
-date: 2026-12-18T10:13:42.022499Z
+date: 2026-12-19T01:07:46.093033Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=s73h2-9B1ug title=今週の武豊騎手は12鞍 トウシンマジックで朝日杯FSの5年ぶり2勝目なるか
-OK project=1 video_id=5s1aRCxIbwU title=【ターコイズS予想】先行力が問われる牝馬限定重賞！ 3歳馬は前走の位置取りとGI
-OK project=1 video_id=kmGzVP1cJYc title=【笠松競馬】加藤幸保調教師が笠松7Rで地方通算1500勝　1万2116戦目で達成
+OK project=1 video_id=UHBxIENSAh4 title=【ばんえい競馬】「令和8年熊本地震」被災地支援競走を実施　29日のヤングチャンピ
+OK project=1 video_id=uDcr41hd-7s title=【19日の注目・中山11R】永野猛蔵騎手が2年2か月ぶりにJRA参戦　スマホ不正
+OK project=1 video_id=6vqlYqz5Q-g title=【19日の注目・阪神10R】エリザベス女王杯4着のレイクラシック　自己条件の2勝
