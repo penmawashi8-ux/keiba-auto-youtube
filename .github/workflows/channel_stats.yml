@@ -1,0 +1,45 @@
+name: Channel stats
+
+# チャンネルの最近の投稿の再生数一覧。data/channel_stats/run.json を更新すると動く。結果は research-output の sim/channel_stats.json
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/channel_stats/**
+      - .github/workflows/channel_stats.yml
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GOOGLE_CLIENT_ID:       ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET:   ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN:   ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      GOOGLE_CLIENT_ID_2:     ${{ secrets.GOOGLE_CLIENT_ID2 }}
+      GOOGLE_CLIENT_SECRET_2: ${{ secrets.GOOGLE_CLIENT_SECRET2 }}
+      GOOGLE_REFRESH_TOKEN_2: ${{ secrets.GOOGLE_REFRESH_TOKEN_2 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q google-api-python-client google-auth google-auth-oauthlib requests
+      - name: Stats
+        run: python scripts/channel_stats.py "$(python -c "import json;print(json.load(open('data/channel_stats/run.json'))['since'])")" channel_stats.json
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            mkdir -p sim && cp channel_stats.json sim/
+            git add -f sim/channel_stats.json
+            git commit -q -m "チャンネル再生数一覧 (run ${GITHUB_RUN_ID}) [skip ci]" || exit 0
+            git push -q origin ro:research-output && exit 0
+            sleep $((n * 5))
+          done
+          exit 1
