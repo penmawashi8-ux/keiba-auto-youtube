@@ -1,0 +1,462 @@
+{
+ "prefix": "hopeful2026",
+ "race_name": "ホープフルステークス",
+ "year": 2026,
+ "n_years": 9,
+ "n_runners": 143,
+ "past": [
+  {
+   "year": 2017,
+   "horse": "タイムフライヤー",
+   "age": 2,
+   "sex": "牡",
+   "waku": 4,
+   "prev": "京都2歳S",
+   "prev_pos": 2
+  },
+  {
+   "year": 2018,
+   "horse": "サートゥルナーリア",
+   "age": 2,
+   "sex": "牡",
+   "waku": 4,
+   "prev": "萩S",
+   "prev_pos": 1
+  },
+  {
+   "year": 2019,
+   "horse": "コントレイル",
+   "age": 2,
+   "sex": "牡",
+   "waku": 2,
+   "prev": "東スポ2歳",
+   "prev_pos": 1
+  },
+  {
+   "year": 2020,
+   "horse": "ダノンザキッド",
+   "age": 2,
+   "sex": "牡",
+   "waku": 6,
+   "prev": "東スポ2歳",
+   "prev_pos": 1
+  },
+  {
+   "year": 2021,
+   "horse": "キラーアビリティ",
+   "age": 2,
+   "sex": "牡",
+   "waku": 3,
+   "prev": "萩S",
+   "prev_pos": 2
+  },
+  {
+   "year": 2022,
+   "horse": "ドゥラエレーデ",
+   "age": 2,
+   "sex": "牡",
+   "waku": 6,
+   "prev": "東スポ2歳",
+   "prev_pos": 4
+  },
+  {
+   "year": 2023,
+   "horse": "レガレイラ",
+   "age": 2,
+   "sex": "牝",
+   "waku": 7,
+   "prev": "アイビーS",
+   "prev_pos": 3
+  },
+  {
+   "year": 2024,
+   "horse": "クロワデュノール",
+   "age": 2,
+   "sex": "牡",
+   "waku": 3,
+   "prev": "東スポ2歳",
+   "prev_pos": 1
+  },
+  {
+   "year": 2025,
+   "horse": "ロブチェン",
+   "age": 2,
+   "sex": "牡",
+   "waku": 2,
+   "prev": "2歳新馬",
+   "prev_pos": 1
+  }
+ ],
+ "conditions": [
+  {
+   "key": "prev_win",
+   "label": "前走1着",
+   "narration": "前のレースを勝っていること",
+   "pending": false,
+   "win_ok": 5,
+   "win_n": 9,
+   "top3_ok": 18,
+   "top3_n": 27,
+   "sat_n": 93,
+   "sat_win": 5,
+   "uns_n": 50,
+   "uns_win": 4,
+   "past_before": 143,
+   "past_after": 93,
+   "out_now": [
+    "シャディアラ",
+    "ショウナンガレオン",
+    "ショウナンバトレニ",
+    "トロカアニマダ",
+    "ニシノフランケン",
+    "ノヴァヴェローチェ",
+    "ベルウッドディープ",
+    "ポルトブルー"
+   ],
+   "alive_now": [
+    "アゴルディーノ",
+    "アラータス",
+    "イドム",
+    "オンザボー",
+    "オンユアマークス",
+    "キャピタルストーン",
+    "サトノセブンス",
+    "サンライズレガシー",
+    "スタースポット",
+    "ソブリオ",
+    "ダノンカンタービレ",
+    "デアグランツ",
+    "レイコック"
+   ]
+  }
+ ],
+ "waku_known": false,
+ "n_current": 21,
+ "past_alive": 93,
+ "past_alive_win": 5,
+ "past_alive_top3": 18,
+ "survivors": [
+  {
+   "horse": "アゴルディーノ",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "横山和",
+   "sire": "エフフォーリア",
+   "trainer": "美浦・三樹",
+   "prev": "サウジRC",
+   "prev_pos": 1,
+   "graded_wins": [
+    "2026年 サウジRC"
+   ]
+  },
+  {
+   "horse": "アラータス",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "丸田",
+   "sire": "サートゥルナーリア",
+   "trainer": "美浦・秋本",
+   "prev": "2歳未勝利",
+   "prev_pos": 1,
+   "graded_wins": []
+  },
+  {
+   "horse": "イドム",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "松本",
+   "sire": "サトノクラウン",
+   "trainer": "栗東・高橋康",
+   "prev": "2歳未勝利",
+   "prev_pos": 1,
+   "graded_wins": []
+  },
+  {
+   "horse": "オンザボー",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "プーシ",
+   "sire": "コントレイル",
+   "trainer": "美浦・田中博",
+   "prev": "2歳未勝利",
+   "prev_pos": 1,
+   "graded_wins": []
+  },
+  {
+   "horse": "オンユアマークス",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "武豊",
+   "sire": "キズナ",
+   "trainer": "栗東・松永幹",
+   "prev": "東スポ2歳",
+   "prev_pos": 1,
+   "graded_wins": [
+    "2026年 東スポ2歳"
+   ]
+  },
+  {
+   "horse": "キャピタルストーン",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "大野",
+   "sire": "サートゥルナーリア",
+   "trainer": "美浦・久保田",
+   "prev": "アイビーS",
+   "prev_pos": 1,
+   "graded_wins": []
+  },
+  {
+   "horse": "サトノセブンス",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "坂井",
+   "sire": "キタサンブラック",
+   "trainer": "栗東・矢作",
+   "prev": "2歳未勝利",
+   "prev_pos": 1,
+   "graded_wins": []
+  },
+  {
+   "horse": "サンライズレガシー",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "",
+   "sire": "コントレイル",
+   "trainer": "栗東・矢作",
+   "prev": "2歳新馬",
+   "prev_pos": 1,
+   "graded_wins": []
+  },
+  {
+   "horse": "スタースポット",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "ルメー",
+   "sire": "エフフォーリア",
+   "trainer": "美浦・林",
+   "prev": "芙蓉S",
+   "prev_pos": 1,
+   "graded_wins": []
+  },
+  {
+   "horse": "ソブリオ",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "Ｃデム",
+   "sire": "キタサンブラック",
+   "trainer": "栗東・友道",
+   "prev": "2歳新馬",
+   "prev_pos": 1,
+   "graded_wins": []
+  },
+  {
+   "horse": "ダノンカンタービレ",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "岩田望",
+   "sire": "コントレイル",
+   "trainer": "栗東・福永",
+   "prev": "2歳新馬",
+   "prev_pos": 1,
+   "graded_wins": []
+  },
+  {
+   "horse": "デアグランツ",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "浜中",
+   "sire": "サトノダイヤモンド",
+   "trainer": "美浦・鹿戸",
+   "prev": "コスモス賞",
+   "prev_pos": 1,
+   "graded_wins": []
+  },
+  {
+   "horse": "レイコック",
+   "age": 2,
+   "sex": "牡",
+   "waku": null,
+   "umaban": null,
+   "jockey": "",
+   "sire": "エフフォーリア",
+   "trainer": "美浦・牧",
+   "prev": "2歳未勝利",
+   "prev_pos": 1,
+   "graded_wins": []
+  }
+ ],
+ "current": [
+  {
+   "horse": "アゴルディーノ",
+   "prev": "サウジRC",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "アラータス",
+   "prev": "2歳未勝利",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "イドム",
+   "prev": "2歳未勝利",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "オンザボー",
+   "prev": "2歳未勝利",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "オンユアマークス",
+   "prev": "東スポ2歳",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "キャピタルストーン",
+   "prev": "アイビーS",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "サトノセブンス",
+   "prev": "2歳未勝利",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "サンライズレガシー",
+   "prev": "2歳新馬",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "シャディアラ",
+   "prev": "ブロッサム 重賞",
+   "prev_pos": 5,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "ショウナンガレオン",
+   "prev": "東スポ2歳",
+   "prev_pos": 2,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "ショウナンバトレニ",
+   "prev": "京都2歳S",
+   "prev_pos": 3,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "スタースポット",
+   "prev": "芙蓉S",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "ソブリオ",
+   "prev": "2歳新馬",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "ダノンカンタービレ",
+   "prev": "2歳新馬",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "デアグランツ",
+   "prev": "コスモス賞",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "トロカアニマダ",
+   "prev": "エリカ賞",
+   "prev_pos": 5,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "ニシノフランケン",
+   "prev": "百日草特別",
+   "prev_pos": 5,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "ノヴァヴェローチェ",
+   "prev": "京都2歳S",
+   "prev_pos": 2,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "ベルウッドディープ",
+   "prev": "ベゴニア賞",
+   "prev_pos": 3,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "ポルトブルー",
+   "prev": "京都2歳S",
+   "prev_pos": 5,
+   "age": 2,
+   "waku": null
+  },
+  {
+   "horse": "レイコック",
+   "prev": "2歳未勝利",
+   "prev_pos": 1,
+   "age": 2,
+   "waku": null
+  }
+ ]
+}
