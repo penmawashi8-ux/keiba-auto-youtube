@@ -45,6 +45,7 @@ def load():
         "box": box, "rows": rows, "smart_low": (smart_name, sm[low_k]),
         "hopeful": cfg["2026"]["hopeful"]["seat"], "now": now["seat"], "prev": cfg["2025"]["arima"]["seat"],
         "hist": dict(sorted(hist.items())), "photo": cfg.get("photo"),
+        "senko": {int(y): v["seats"] for y, v in sorted(cfg.get("senko", {}).items())},
     }
     return d
 
@@ -189,6 +190,43 @@ def L_seat_years(d, dur, out, T, work):
     s.text("赤：その席で6年のうち一番高い倍率　※2021年は席数が少ない年（A-Seat 508席、2022年は1024席）", 100, 960, 34, RED,
            maxw=1720)
     s.text("出典：JRA 抽選発売申込状況（一般抽選）・Internet Archive・netkeiba", 100, 1010, 26, SUB)
+    s.render(out)
+
+
+def L_senko(d, dur, out, T, work):
+    """JRAカード会員の先行抽選：今年の先行と一般の比べ（左）と、先行のボックスシートの年ごとの倍率（右）"""
+    s = Scene(1920, 1080, dur, T, work)
+    s.text("先行抽選（JRAカード会員）でも比べると", 100, 40, 60, INK)
+    sk = d["senko"]
+    now = sk[2026]
+    gen = d["hist"][2026]["seats"]
+    keys = ["G-Seat", "K-Seat", "A-Seat", "V-Seat", "B-Seat", "ボックスシート"]
+    s.text("今年", 100, 150, 44, RED)
+    s.text("先行", 520, 150, 44, SUB)
+    s.text("一般", 780, 150, 44, RED)
+    for i, k in enumerate(keys):
+        y = 230 + i * 100
+        at = 0.3 + 0.35 * i
+        if i % 2 == 0:
+            s.rect("0xE8E2D5", 900, 90, 80, y - 20)
+        nk = k if k in now else "K-Seat（キングシート）"
+        s.text(k, 100, y, 46, INK, at=at, maxw=380)
+        s.text(n1(now.get(nk, now.get(k))), 520, y, 52, SUB, at=at)
+        s.text(n1(gen[k]), 780, y, 56, RED, at=at + 0.2)
+    s.rect(LINE, 4, 700, 1040, 150)
+    s.text("先行のボックスシート", 1110, 150, 44, INK, at=2.6)
+    ys = list(sk)
+    top = max(sk[y]["ボックスシート"] for y in ys)
+    for j, y in enumerate(ys):
+        v = sk[y]["ボックスシート"]
+        yy = 260 + j * 170
+        at = 2.9 + 0.6 * j
+        w = max(int(520 * v / top), 10)
+        s.text(f"{y}年", 1110, yy, 44, RED if y == 2026 else INK, at=at)
+        s.rect(RED if y == 2026 else "0x9DB8A8", w, 50, 1110, yy + 64, at=at)
+        s.text(f"{n1(v)}倍", 1110 + w + 20, yy + 58, 52, RED if y == 2026 else INK, at=at)
+    s.text("※先行抽選は土曜更新の途中経過。2022・2024・2025年は確かな数字が見つからないため省略", 100, 960, 30, SUB, maxw=1720)
+    s.text("出典：JRA 抽選発売申込状況（Internet Archive の保存ページ）", 100, 1010, 26, SUB)
     s.render(out)
 
 
@@ -340,6 +378,15 @@ def plan_long(d, up_info):
         if y == 2021:
             t += "2021年は、A-Seatの席の数が508席と、翌年の半分ほどしかなかった年です。"
     p.append(("seat_years", L_seat_years, t, 0.4 + 0.5 * 6 + 3.0))
+    if d["senko"]:
+        sk = d["senko"]
+        ys = list(sk)
+        t = (f"JRAカード会員が先に申し込める、先行抽選の倍率も見てみます。今年の先行抽選は、G-Seatが{say_num(sk[2026]['G-Seat'])}、"
+             f"ボックスシートが{say_num(sk[2026]['ボックスシート'])}。一般抽選になると、G-Seatは{say_num(hist[2026]['seats']['G-Seat'])}、"
+             f"ボックスシートは{say_num(d['box'])}まで上がります。先行抽選のボックスシートも、"
+             + "、".join(f"{y}年は{say_num(sk[y]['ボックスシート'])}" for y in ys[:-1])
+             + f"で、今年は{say_num(sk[2026]['ボックスシート'])}でした。")
+        p.append(("senko", L_senko, t, 2.9 + 0.6 * len(ys) + 3.0))
     p.append(("prev", L_prev,
               f"去年の有馬記念と、同じ席どうしで比べると、{nk}種類のうち{up}種類で倍率が上がっています。"
               f"ボックスシートは、去年の{say_num(d['prev']['ボックスシート'])}から、今年は{say_num(d['box'])}になりました。", 6.5))
@@ -485,6 +532,10 @@ def meta(d, photo):
     desc += (f"\n【有馬記念 ボックスシートの倍率の移り変わり】\n{yl}\n"
              "※2021・2022年は Internet Archive（web.archive.org）に保存された JRA のページ、2023・2024年は netkeiba の記事に載った JRA 発表の一般抽選の倍率\n"
              "https://news.netkeiba.com/?pid=news_view&no=250678\nhttps://news.netkeiba.com/?pid=news_view&no=283747\n")
+    if d["senko"]:
+        sl = "\n".join(f"{y}年：ボックスシート {n1(v['ボックスシート'])}倍・G-Seat {n1(v['G-Seat'])}倍" for y, v in d["senko"].items())
+        desc += (f"\n【先行抽選（JRAカード会員）の倍率】\n{sl}\n"
+                 "※先行抽選は土曜更新の途中経過（Internet Archive に保存された JRA のページ）。2022・2024・2025年は確かな数字が見つからないため省略\n")
     if photo:
         c = photo[2]
         desc += (f"\n写真出典（Wikimedia Commons）※切り抜き・文字入れなどの加工をしています\n"

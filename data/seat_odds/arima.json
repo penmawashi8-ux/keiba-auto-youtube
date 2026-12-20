@@ -230,5 +230,43 @@
   "thumb_x": 0.35,
   "thumb_y": 0.1,
   "short_x": 0.95
- }
+ },
+ "senko": {
+  "2021": {
+   "src": "web.archive.org 20211214 JRA 2021nakayama.html（先行抽選 締切12/12）",
+   "seats": {
+    "G-Seat": 7.8,
+    "K-Seat": 5.4,
+    "A-Seat": 12.5,
+    "V-Seat": 6.2,
+    "B-Seat": 7.6,
+    "ボックスシート": 9.9
+   }
+  },
+  "2023": {
+   "src": "web.archive.org 20231209 JRA 2023nakayama.html（先行抽選 締切12/10 の途中経過）",
+   "seats": {
+    "G-Seat": 3.7,
+    "K-Seat": 5.2,
+    "A-Seat": 6.1,
+    "V-Seat": 4.3,
+    "B-Seat": 7.4,
+    "ボックスシート": 18.1
+   }
+  },
+  "2026": {
+   "src": "web.archive.org 20261215 JRA 2026nakayama.html（先行抽選 締切12/13）",
+   "seats": {
+    "G-Seat": 11.3,
+    "K-Seat": 9.4,
+    "A-Seat": 12.4,
+    "V-Seat": 7.9,
+    "B-Seat": 11.3,
+    "ボックスシート": 66.6,
+    "K-Seatライト": 8.8,
+    "地下グループテーブル": 5.2
+   }
+  }
+ },
+ "senko_note": "2022・2024・2025年の先行抽選の倍率は確かな出典が見つからないので使わない"
 }
