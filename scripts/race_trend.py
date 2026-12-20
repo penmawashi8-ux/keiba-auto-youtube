@@ -35,6 +35,9 @@ RACE_FULL = {
     "ディープ記": "弥生賞", "京都大賞典": "京都大賞典", "中日新聞杯": "中日新聞杯", "凱旋門賞": "凱旋門賞",
     "メルボルン": "メルボルンカップ", "マイルCS": "マイルチャンピオンシップ", "東京優駿": "日本ダービー",
     "神戸新聞杯": "神戸新聞杯", "毎日王冠": "毎日王冠", "宝塚記念": "宝塚記念", "福島記念": "福島記念",
+    "東スポ2歳": "東京スポーツ杯2歳ステークス", "京都2歳S": "京都2歳ステークス", "アイビーS": "アイビーステークス",
+    "萩S": "萩ステークス", "芙蓉S": "芙蓉ステークス", "サウジRC": "サウジアラビアロイヤルカップ", "2歳新馬": "新馬戦",
+    "2歳未勝利": "未勝利戦", "葉牡丹賞": "葉牡丹賞", "百日草特別": "百日草特別",
     "ステイヤー": "ステイヤーズステークス", "金鯱賞": "金鯱賞", "目黒記念": "目黒記念",
 }
 
@@ -234,6 +237,7 @@ def main() -> None:
         "survivors": [{"horse": h["horse"], "age": h["age"], "sex": h["sex"], "waku": h["waku"], "umaban": h["umaban"],
                        "jockey": h["jockey"], "sire": h["sire"], "trainer": h["trainer"],
                        "prev": full_race(prev(h).get("name", "")), "prev_pos": prev(h).get("pos"),
+                       "runs": len(h["past"]), "wins": sum(x["pos"] == 1 for x in h["past"]),
                        "graded_wins": [f"{x['date'][:4]}年 {full_race(x['name'])}" for x in h["past"]
                                        if x["pos"] == 1 and x["grade"] in ("GI", "GII", "GIII")]} for h in surv],
         "current": [{"horse": h["horse"], "prev": full_race(prev(h).get("name", "")), "prev_pos": prev(h).get("pos"),

@@ -202,7 +202,8 @@ def L_reveal(d, j, h, dur, out, T, work, photo=None):
     s.text(h["horse"], 100, 200, 120, INK, maxw=820 if photo else 1700)
     lines = [f"{h['sex']}{h['age']}歳" + (f"　{h['waku']}枠{h['umaban']}番" if h.get("waku") else ""),
              f"前走 {h['prev']} {h['prev_pos']}着",
-             "直近の重賞勝ち " + "、".join(w.split(' ', 1)[1] for w in h["graded_wins"][:3])]
+             ("直近の重賞勝ち " + "、".join(w.split(' ', 1)[1] for w in h["graded_wins"][:3])) if h["graded_wins"]
+             else f"戦績 {h.get('runs', 0)}戦{h.get('wins', 0)}勝"]
     for k, ln in enumerate(lines):
         s.text(ln, 110, 420 + k * 100, 54, INK, at=0.5 + 0.3 * k, maxw=800 if photo else 1700)
     s.rect(GREEN, 700, 8, 110, 760, at=1.4, grow=True)
@@ -216,11 +217,16 @@ def L_summary(d, dur, out, T, work):
     s = Scene(1920, 1080, dur, T, work)
     n = len(d["survivors"])
     s.text(f"{d['race_name']}{d['year']}  条件をすべて満たしたのは{n}頭", 100, 70, 64, INK, maxw=1720)
+    cols = 2 if n > 5 else 1
+    rows = -(-n // cols)
+    rh = 120 if cols == 1 else 118
     for j, h in enumerate(d["survivors"]):
-        y = 220 + j * 120
-        s.text(f" {h['horse']} ", 120, y, 70, WHITE, at=0.3 + 0.3 * j, box=GREEN)
+        col, row = (j // rows, j % rows)
+        y = 200 + row * rh
+        s.text(f" {h['horse']} ", 120 + col * 860, y, 70 if cols == 1 else 62, WHITE, at=0.3 + 0.25 * j, box=GREEN,
+               maxw=1680 if cols == 1 else 800)
     pend = [c for c in d["conditions"] if c["pending"]]
-    y = 240 + n * 120
+    y = 220 + rows * rh
     if pend:
         s.text(f"※「{pend[0]['label']}」は枠順の発表後に確定", 120, y, 44, RED, maxw=1680)
         y += 80
@@ -232,7 +238,7 @@ def L_summary(d, dur, out, T, work):
 def S_title(d, dur, out, T, work):
     s = Scene(1080, 1920, dur, T, work)
     s.rect(GREEN, 1080, 16, 0, 0)
-    s.text(f"{d['race_name']}{d['year']}", "(w-text_w)/2", 420, 110, GREEN)
+    s.text(f"{d['race_name']}{d['year']}", "(w-text_w)/2", 420, 110, GREEN, maxw=980)
     s.text(f"過去{d['n_years']}年の勝ち馬が", "(w-text_w)/2", 640, 84, INK, at=0.2)
     s.text("全員満たした", "(w-text_w)/2", 760, 96, INK, at=0.4)
     s.text(f"{len(d['conditions'])}つの条件", "(w-text_w)/2", 880, 130, INK, at=0.6)
@@ -271,13 +277,21 @@ def S_reveal(d, dur, out, T, work):
     n = len(d["survivors"])
     s.text("全部満たしたのは", "(w-text_w)/2", 300, 80, INK)
     s.text(f"{n}頭", "(w-text_w)/2", 410, 150, RED, at=0.3)
-    for j, h in enumerate(d["survivors"]):
-        y = 680 + j * 190
-        s.text(f" {h['horse']} ", 100, y, 84, WHITE, at=0.9 + 0.7 * j, box=GREEN, maxw=860)
-        s.text(f"前走 {h['prev']} {h['prev_pos']}着", 110, y + 112, 40, INK, at=1.1 + 0.7 * j, maxw=860)
+    if n <= 5:
+        for j, h in enumerate(d["survivors"]):
+            y = 680 + j * 190
+            s.text(f" {h['horse']} ", 100, y, 84, WHITE, at=0.9 + 0.7 * j, box=GREEN, maxw=860)
+            s.text(f"前走 {h['prev']} {h['prev_pos']}着", 110, y + 112, 40, INK, at=1.1 + 0.7 * j, maxw=860)
+        bottom = 680 + n * 190
+    else:
+        rows = -(-n // 2)
+        for j, h in enumerate(d["survivors"]):
+            col, row = j // rows, j % rows
+            s.text(f" {h['horse']} ", 60 + col * 490, 680 + row * 150, 56, WHITE, at=0.7 + 0.45 * j, box=GREEN, maxw=450)
+        bottom = 680 + rows * 150
     pend = [c for c in d["conditions"] if c["pending"]]
     if pend:
-        s.text("※枠の条件は枠順発表後に確定", 100, 680 + n * 190 + 20, 42, RED, maxw=880)
+        s.text("※枠の条件は枠順発表後に確定", 100, bottom + 20, 42, RED, maxw=880)
     s.render(out)
 
 
@@ -380,7 +394,9 @@ def plan_long(d):
         gw = "と".join(w.split(" ", 1)[1] for w in h["graded_wins"][:2])
         p.append(("reveal", (L_reveal, d, j, h),
                   f"{'1頭目' if j == 1 else f'{j}頭目'}は、{h['horse']}。{h['age']}歳の{'牝馬' if h['sex'] == '牝' else '牡馬' if h['sex'] == '牡' else 'セン馬'}で、"
-                  f"前走は{h['prev']}{h['prev_pos']}着。直近では{gw}を勝っています。", 7.0))
+                  f"前走は{h['prev']}{h['prev_pos']}着。"
+                  + (f"直近では{gw}を勝っています。" if gw else f"ここまで{h.get('runs', 0)}戦{h.get('wins', 0)}勝です。"),
+                  6.0 if n > 5 else 7.0))
     pend = [c for c in d["conditions"] if c["pending"]]
     names = "、".join(h["horse"] for h in d["survivors"])
     p.append(("summary", (L_summary, d),
@@ -400,11 +416,11 @@ def plan_short(d):
     pend = [c for c in d["conditions"] if c["pending"]]
     p.append(("reveal", (S_reveal, d),
               f"全部満たしたのは、{names}の{n}頭。" + ("枠の条件は枠順発表後に確定します。" if pend else ""),
-              1.0 + 0.7 * n + 2.0))
+              (1.0 + 0.7 * n if n <= 5 else 0.7 + 0.45 * n) + 2.0))
     return p
 
 
-def thumb(d, size, photos, out, T, work, hero_name=None):
+def thumb(d, size, photos, out, T, work, hero_name=None, align_right=False):
     """写真を全面に敷き、太い縁取りの文字を重ねる（左右に分けた整いすぎの配置は AI っぽく見えるので使わない）"""
     w, h = size
     s = Scene(w, h, 1.0, T, work)
@@ -421,18 +437,23 @@ def thumb(d, size, photos, out, T, work, hero_name=None):
     if hero:
         hx = hero[1].get("thumb_x", hero[1].get("x", 0.5))
         s.photo(hero[0], w, h, 0, 0, hx, hero[1].get("thumb_y", hero[1].get("y", 0.5)))
+    few = n <= 5
+    lead, punch = ("当てはまるのは", f"たった{n}頭") if few else (f"登録{d['n_current']}頭のうち", f"{d['n_current'] - n}頭が消える")
     if w > h:
-        s.texts.append(T(f" {d['race_name']}{d['year']} ", 40, 36, 84, WHITE, box="0xD7261E"))
-        big(f"過去{d['n_years']}年の勝ち馬が", 60, 210, 110, maxw=1100)
-        big("全員満たす条件", 60, 350, 150, maxw=1100)
-        big("当てはまるのは", 70, 620, 90, maxw=900)
-        big(f"たった{n}頭", 60, 730, 260, YEL, stroke=16, maxw=1150)
+        X = "w-text_w-60" if align_right else 60
+        rn = f" {d['race_name']}{d['year']} "
+        s.texts.append(T(rn, "w-text_w-40" if align_right else 40, 36, fit(rn, 1300, 84), WHITE, box="0xD7261E"))
+        big(f"過去{d['n_years']}年の勝ち馬が", X, 210, 110, maxw=1100)
+        big("全員満たす条件", X, 350, 150, maxw=1100)
+        big(lead, X, 620, 90, maxw=900)
+        big(punch, X, 730, 260, YEL, stroke=16, maxw=1150 if few else 1200)
     else:
-        s.texts.append(T(f" {d['race_name']}{d['year']} ", "(w-text_w)/2", 250, 92, WHITE, box="0xD7261E"))
+        rn = f" {d['race_name']}{d['year']} "
+        s.texts.append(T(rn, "(w-text_w)/2", 250, fit(rn, 980, 92), WHITE, box="0xD7261E"))
         big(f"過去{d['n_years']}年の勝ち馬が", "(w-text_w)/2", 430, 96, maxw=1000)
         big("全員満たす条件", "(w-text_w)/2", 560, 124, maxw=1000)
-        big("残るのは", "(w-text_w)/2", 1330, 100, maxw=1000)
-        big(f"たった{n}頭", "(w-text_w)/2", 1450, 230, YEL, stroke=16, maxw=1000)
+        big("残るのは" if few else lead, "(w-text_w)/2", 1330, 100, maxw=1000)
+        big(punch, "(w-text_w)/2", 1450, 230 if few else 170, YEL, stroke=16, maxw=1000)
     vid = work / f"thumb_{w}.mp4"
     s.render(vid)
     run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", str(vid), "-vframes", "1", "-q:v", "2", str(out)])
@@ -454,13 +475,14 @@ def fetch_photos(cfg, work):
     return got
 
 
-def meta(d, photos):
+def meta(d, photos, note=""):
     n = len(d["survivors"])
     pend = [c for c in d["conditions"] if c["pending"]]
     conds = "\n".join(f"条件{i}：{c['label']}（勝ち馬 {c['win_ok']}/{c['win_n']}頭）" for i, c in enumerate(d["conditions"], 1))
     desc = (f"{d['race_name']}の過去{d['n_years']}年（{d['past'][0]['year']}〜{d['past'][-1]['year']}年）の出走{d['n_runners']}頭を集計し、"
             f"勝ち馬が全員満たしていた条件を、今年の登録馬{d['n_current']}頭に当てはめました。\n\n{conds}\n\n"
             + ("※枠の条件は枠順の発表後に確定します。\n" if pend else "")
+            + (f"※{note}\n" if note else "")
             + "※過去の傾向をまとめたもので、結果を約束するものではありません。\n"
             "データ：netkeiba（出馬表の過去5走・レース結果）をもとに集計\n")
     cr = [f"{h}: \"{c[2]['title'].removeprefix('File:')}\" by {c[2]['author']}, {c[2]['license']} {c[2]['license_url']}"
@@ -469,7 +491,8 @@ def meta(d, photos):
         desc += "\n写真出典（Wikimedia Commons）※切り抜き・文字入れなどの加工をしています\n" + "\n".join(cr) + "\n"
     desc += f"\n#{d['race_name']} #競馬 #競馬予想 #データ分析"
     return {
-        "title": f"{d['race_name']}{d['year']} 過去{d['n_years']}年の勝ち馬が全員満たした{len(d['conditions'])}つの条件…今年当てはまるのはたった{n}頭",
+        "title": f"{d['race_name']}{d['year']} 過去{d['n_years']}年の勝ち馬が全員満たした{len(d['conditions'])}つの条件…"
+                 + (f"今年当てはまるのはたった{n}頭" if n <= 5 else f"登録{d['n_current']}頭のうち{d['n_current'] - n}頭が消える"),
         "short_title": f"{d['race_name']}{d['year']} 勝ち馬が全員満たす条件…今年残るのは何頭？ #shorts",
         "description": desc,
         "answer_in_video": [h["horse"] for h in d["survivors"]],
@@ -496,9 +519,10 @@ def main() -> None:
         miss = [h["horse"] for h in d["survivors"] if h["horse"] not in said]
         if miss:
             raise SystemExit(f"答えの馬が動画で発表されていない: {miss}")
-    thumb(d, (1920, 1080), photos, SIM / f"{d['prefix']}_thumb.jpg", T, work, cfg.get("thumb_hero_wide", cfg.get("thumb_hero")))
+    thumb(d, (1920, 1080), photos, SIM / f"{d['prefix']}_thumb.jpg", T, work, cfg.get("thumb_hero_wide", cfg.get("thumb_hero")),
+          cfg.get("thumb_text_right", False))
     thumb(d, (1080, 1920), photos, SIM / f"{d['prefix']}_short_thumb.jpg", T, work, cfg.get("thumb_hero"))
-    m = meta(d, photos)
+    m = meta(d, photos, cfg.get("note", ""))
     for t in (m["title"], m["short_title"], m["description"]):
         if "人気" in t:
             raise SystemExit("タイトル・概要欄に使わない言葉が入っている")
