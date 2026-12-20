@@ -53,7 +53,9 @@ jobs:
           echo "$files" > sim/race_trend_targets.txt
           for f in $files; do
             python -u scripts/race_trend.py "$f" sim/web
-            python -u scripts/race_trend_video.py "$f"
+            # 条件選び（explore）のときは動画を作らない
+            python -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get('explore') else 1)" "$f" \
+              || python -u scripts/race_trend_video.py "$f"
           done
 
       - name: Save outputs to research-output branch
@@ -62,5 +64,5 @@ jobs:
           for f in $(cat sim/race_trend_targets.txt); do
             p=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['prefix'])" "$f")
             bash .github/scripts/save_sim_outputs.sh "データ条件動画 $p" sim/${p}_trend.json sim/${p}_trend_*.mp4 \
-              sim/${p}_trend_*.jpg sim/${p}_trend_meta.json sim/trend_html_*.html
+              sim/${p}_trend_*.jpg sim/${p}_trend_meta.json sim/${p}_explore.txt sim/trend_html_*.html
           done

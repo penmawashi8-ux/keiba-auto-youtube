@@ -65,6 +65,34 @@ COND = {
     "age3to5": ("3〜5歳", "年齢が3歳から5歳であること", lambda h: (h["age"] or 99) <= 5, False),
     "waku1to6": ("1〜6枠（7・8枠ではない）", "7枠と8枠ではないこと", lambda h: (h["waku"] or 99) <= 6, True),
     "interval9": ("前走から9週以内", "前のレースから9週以内であること", lambda h: iv_weeks(h) <= 9, False),
+    # 2歳戦向け
+    "career3": ("キャリア3戦以内", "これまでのレースが3戦以内であること", lambda h: len(h["past"]) <= 3, False),
+    "career2": ("キャリア2戦以内", "これまでのレースが2戦以内であること", lambda h: len(h["past"]) <= 2, False),
+    "prev_win": ("前走1着", "前のレースを勝っていること", lambda h: prev(h).get("pos") == 1, False),
+    "prev_top2": ("前走2着以内", "前のレースで2着以内だったこと", lambda h: (prev(h).get("pos") or 99) <= 2, False),
+    "prev_top3": ("前走3着以内", "前のレースで3着以内だったこと", lambda h: (prev(h).get("pos") or 99) <= 3, False),
+    "prev_1800": ("前走1800m以上", "前のレースが1800メートル以上だったこと",
+                  lambda h: (prev(h).get("distance") or 0) >= 1800, False),
+    "prev_2000": ("前走2000m以上", "前のレースが2000メートル以上だったこと",
+                  lambda h: (prev(h).get("distance") or 0) >= 2000, False),
+    "won_1800": ("1800m以上で勝ったことがある", "1800メートル以上のレースで勝ったことがあること",
+                 lambda h: won(h, lambda x: (x["distance"] or 0) >= 1800), False),
+    "won_2000": ("2000mで勝ったことがある", "2000メートル以上のレースで勝ったことがあること",
+                 lambda h: won(h, lambda x: (x["distance"] or 0) >= 2000), False),
+    "turf_only": ("芝しか走っていない", "これまで芝のレースしか走っていないこと",
+                  lambda h: all(x["surface"] == "芝" for x in h["past"]), False),
+    "top5_all": ("全レース5着以内", "これまで一度も6着以下に負けていないこと",
+                 lambda h: all((x["pos"] or 99) <= 5 for x in h["past"]), False),
+    "top3_all": ("全レース3着以内", "これまで一度も4着以下に負けていないこと",
+                 lambda h: all((x["pos"] or 99) <= 3 for x in h["past"]), False),
+    "wins2": ("2勝以上", "2回以上勝っていること", lambda h: sum(x["pos"] == 1 for x in h["past"]) >= 2, False),
+    "colt": ("牡馬", "牡馬であること", lambda h: h["sex"] == "牡", False),
+    "interval3": ("前走から中3週以上", "前のレースから中3週以上あいていること", lambda h: 3 <= iv_weeks(h) < 99, False),
+    "interval5": ("前走から中5週以上", "前のレースから中5週以上あいていること", lambda h: 5 <= iv_weeks(h) < 99, False),
+    "prev_graded": ("前走が重賞", "前のレースが重賞だったこと", lambda h: prev(h).get("grade") in ("GI", "GII", "GIII"), False),
+    "prev_tokyo_kyoto_nakayama": ("前走が東京・中山・京都・阪神", "前のレースが東京・中山・京都・阪神のどれかだったこと",
+                                  lambda h: any(v in (prev(h).get("venue") or "") for v in ("東京", "中山", "京都", "阪神")), False),
+    "kinryo_ok": ("馬体重460kg以上", "馬体重が460キロ以上であること", lambda h: (h.get("body") or prev(h).get("body") or 0) >= 460, False),
 }
 
 
@@ -141,6 +169,33 @@ def main() -> None:
     top3 = [h for h in rows if h["pos"] <= 3]
     cur = pages[cfg["race_id"]]
     waku_known = all(h["waku"] for h in cur)
+
+    if cfg.get("explore"):
+        # 候補の条件ごとに、勝ち馬・3着内の何頭が満たすか、何頭まで絞れるかを出す（条件選び用）
+        lines = []
+        for k, (label, _n, f, need_waku) in COND.items():
+            sat = [h for h in rows if f(h)]
+            lines.append((sum(f(h) for h in winners), sum(f(h) for h in top3), len(sat), k, label,
+                          "枠待ち" if need_waku and not waku_known else ",".join(h["horse"] for h in cur if f(h))))
+        lines.sort(key=lambda x: (-x[0], x[2]))
+        txt = [f"出走 {len(rows)}頭 / 勝ち馬 {len(winners)} / 3着内 {len(top3)} / 今年 {len(cur)}頭"]
+        txt += [f"勝{a}/{len(winners)} 3着内{b}/{len(top3)} 満たす{c}頭  {k} {label}  今年→ {cur_s}" for a, b, c, k, label, cur_s in lines]
+        # 勝ち馬全員が満たす条件を重ねて、どこまで絞れるか（貪欲法）
+        full = [k for a, b, c, k, label, _ in lines if a == len(winners) and not COND[k][3]]
+        alive, pick = list(rows), []
+        while True:
+            best = min(((len([h for h in alive if COND[k][2](h)]), k) for k in full if k not in pick), default=None)
+            if not best or best[0] == len(alive):
+                break
+            pick.append(best[1])
+            alive = [h for h in alive if COND[best[1]][2](h)]
+            txt.append(f"  + {best[1]} → {len(alive)}頭（3着内 {sum(h['pos'] <= 3 for h in alive)}）"
+                       f" 今年 {[h['horse'] for h in cur if all(COND[x][2](h) for x in pick)]}")
+        for w in winners:
+            txt.append(f"  {w['year']} {w['horse']} {w['sex']} 戦績{len(w['past'])} 前走 {prev(w).get('name')} "
+                       f"{prev(w).get('surface')}{prev(w).get('distance')} {prev(w).get('pos')}着 間隔{w.get('interval')} 体重{w.get('body')}")
+        (SIM / f"{cfg['prefix']}_explore.txt").write_text("\n".join(txt) + "\n", encoding="utf-8")
+        print("\n".join(txt))
 
     conds, alive_past, alive_now = [], list(rows), list(cur)
     for k in cfg["conditions"]:
