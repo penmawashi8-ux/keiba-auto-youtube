@@ -1,10 +1,10 @@
-date: 2026-12-20T01:10:56.905630Z
+date: 2026-12-20T04:11:22.189257Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=_w7fRNnf99I title=【佐賀6R・スポニチアネックス杯第1回佐賀2歳優駿】リケアルンバが初代王者　無敗
-OK project=1 video_id=TYE91tcFh1o title=【佐賀5R・ディセンバー特選】アルディオールが軸　2戦2勝のこの距離への短縮歓迎
-OK project=1 video_id=8iRFnU5H0KI title=【20日の注目・阪神2R】「串かつだるま」オーナーまさかの3頭出しで初勝利狙う　
+OK project=1 video_id=wCpWiR31NnQ title=【朝日杯ＦＳ】皆藤愛子サンタは高配当たっぷりの“夢馬券”で勝負！
+OK project=1 video_id=z5Yf352bCco title=【中山6R新馬戦結果】ナイキスト産駒ララマルベックが断然人気に応えて快勝
+OK project=1 video_id=ak36A-Ts-eA title=【阪神5R新馬戦結果】ベンバトル産駒ランスオブプレッジが追い比べを制す
