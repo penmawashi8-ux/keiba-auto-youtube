@@ -1,0 +1,38 @@
+name: Seat odds video
+
+# 有馬記念の指定席の抽選倍率（JRA公式）の動画（横・ショート）を data/seat_odds/arima.json から作る。
+# 出力は research-output の sim/seat_arima2026_*（投稿はしない。投稿は data/upload/*.json → sim_upload.yml）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/seat_odds/**
+      - scripts/seat_odds_video.py
+      - .github/workflows/seat_odds.yml
+
+jobs:
+  video:
+    runs-on: ubuntu-24.04  # ubuntu-latest の ffmpeg 8 は drawtext の改行を☒で描くため固定
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          pip install requests==2.32.3 beautifulsoup4 edge-tts certifi
+      - name: Make videos
+        run: |
+          mkdir -p sim
+          python -u scripts/seat_odds_video.py
+      - name: Save outputs to research-output branch
+        if: always()
+        run: |
+          bash .github/scripts/save_sim_outputs.sh "指定席倍率動画" sim/seat_arima2026_*.mp4 sim/seat_arima2026_*.jpg \
+            sim/seat_arima2026_meta.json
