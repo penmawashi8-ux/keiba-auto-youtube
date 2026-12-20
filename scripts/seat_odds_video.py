@@ -225,7 +225,7 @@ def L_summary(d, dur, out, T, work):
 def S_title(d, dur, out, T, work, photo=None):
     s = Scene(1080, 1920, dur, T, work)
     if photo:
-        s.photo(photo[0], 1080, 1920, 0, 0, photo[1].get("thumb_x", 0.5), photo[1].get("thumb_y", 0.5))
+        s.photo(photo[0], 1080, 1920, 0, 0, photo[1].get("short_x", 0.5), 0.5)
         dim(s)
     c = WHITE if photo else INK
     s.text(" 有馬記念2026 ", "(w-text_w)/2", 420, 80, WHITE, box="0xD7261E")
