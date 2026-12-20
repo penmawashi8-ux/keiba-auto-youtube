@@ -279,7 +279,7 @@ def L_summary(d, dur, out, T, work):
              f"去年の有馬記念のボックスシート：{n1(d['prev']['ボックスシート'])}倍"]
     for j, ln in enumerate(lines):
         s.text(ln, 120, 220 + j * 130, 60, RED if j == 0 else INK, at=0.3 + 0.4 * j, maxw=1680)
-    s.text("※倍率は申込締切（12月17日）時点の一般抽選の応募状況です", 120, 820, 40, SUB, maxw=1680)
+    s.text("※倍率はJRAが発表した一般抽選の応募状況（申込締切は12月17日）", 120, 820, 40, SUB, maxw=1680)
     s.text(SRC, 120, 1000, 30, SUB)
     s.render(out)
 
@@ -524,7 +524,7 @@ def meta(d, photo):
             f"スマートシート（いちばん低い席）：{d['smart_low'][0]} {n1(d['smart_low'][1])}倍\n\n"
             f"前日のホープフルSのボックスシート：{n1(d['hopeful']['ボックスシート'])}倍\n"
             f"去年（2025年）の有馬記念のボックスシート：{n1(d['prev']['ボックスシート'])}倍\n"
-            "※倍率は申込締切（12月17日）時点の一般抽選の応募状況です。\n\n"
+            "※倍率はJRAが発表した一般抽選の応募状況（申込締切は12月17日）。\n\n"
             "出典：JRA「指定席・入場券ネット予約 抽選発売申込状況」https://www.jra.go.jp/ticket/seat/status/2026nakayama.html\n"
             )
     yl = "\n".join(f"{y}年：{n1(v['box'])}倍（{'主な登録馬' if y == 2026 else '主な出走馬'} {'・'.join(v['horses'])}）"
