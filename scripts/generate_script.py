@@ -442,6 +442,8 @@ def call_gemini(api_key: str, model_name: str, prompt: str, system_prompt: str =
 _HOOK_PROMPT = (
     "以下は競馬ニュースのショート動画の台本です。YouTubeショートのタイトルを1つ作ってください。\n"
     "条件:\n"
+    "- 記事の見出しと同じ話題にする。台本の中の細かい一部（ついでに出てくる別のレースや馬）を主題にしない\n"
+    "- 見出しの主題を表す言葉（レース名・WIN5・馬名・人名など）をタイトルに必ず入れる\n"
     "- 台本の主役の人名か馬名をタイトルの最初に置く\n"
     "- 台本で一番意外な点・結論は書かずに伏せ、続きを見たくなる形にして「？」か「…」で終える\n"
     "- 伏せた答えは台本の中に必ず書かれていること。台本に無いことをタイトルに書かない（誇張・創作も禁止）\n"
@@ -456,7 +458,16 @@ def _norm(s: str) -> str:
     return re.sub(r"[\s　、。「」『』・,.!?！？…]", "", unicodedata.normalize("NFKC", s))
 
 
-def check_hook_title(title: str, answer: str, script: str) -> str | None:
+def headline_terms(headline: str) -> list[str]:
+    """見出しの主題を表す語（カタカナ3文字以上・英数字を含む語・【】内の語）"""
+    h = unicodedata.normalize("NFKC", headline)
+    terms = re.findall(r"[ァ-ヴー]{3,}", h) + re.findall(r"[A-Za-z][A-Za-z0-9]{2,}", h)
+    for b in re.findall(r"【([^】]+)】", h):
+        terms += [t for t in re.split(r"[・/／\s]", b) if len(t) >= 2]
+    return list(dict.fromkeys(terms))
+
+
+def check_hook_title(title: str, answer: str, script: str, headline: str = "") -> str | None:
     """問題があれば理由を返す（None なら合格）"""
     n = len(title)
     if not (12 <= n <= 42):
@@ -473,13 +484,18 @@ def check_hook_title(title: str, answer: str, script: str) -> str | None:
     for w in re.findall(r"[ァ-ヴー]{3,}", title):
         if w not in s:
             return f"台本に無い語「{w}」"
+    # 見出しと別の話題になっていないか（例: WIN5の記事なのに朝日杯の着順を問うタイトル）
+    terms = [t for t in headline_terms(headline) if _norm(t)]
+    nt = _norm(title)
+    if terms and not any(_norm(t) in nt for t in terms):
+        return f"見出しの主題の語が無い（{'・'.join(terms[:5])}）"
     return None
 
 
-def make_hook_title(pairs: list[tuple[str, str]], script: str, idx: int) -> str | None:
+def make_hook_title(pairs: list[tuple[str, str]], script: str, idx: int, headline: str = "") -> str | None:
     for key, model in pairs[:3]:
         try:
-            out = call_gemini(key, model, _HOOK_PROMPT + "台本:\n" + script)
+            out = call_gemini(key, model, _HOOK_PROMPT + f"記事の見出し: {headline}\n台本:\n" + script)
         except Exception as e:  # noqa: BLE001  タイトルが作れなくても動画は出す
             print(f"[{idx}]  [タイトル] 生成失敗（{model}）: {type(e).__name__}", file=sys.stderr)
             continue
@@ -490,7 +506,7 @@ def make_hook_title(pairs: list[tuple[str, str]], script: str, idx: int) -> str 
             continue
         title = unicodedata.normalize("NFKC", mt.group(1)).strip().strip("「」\"")
         title = title.replace("?", "？")
-        bad = check_hook_title(title, ma.group(1), script)
+        bad = check_hook_title(title, ma.group(1), script, headline)
         if bad:
             print(f"[{idx}]  [タイトル] 不採用（{bad}）: {title}", file=sys.stderr)
             continue
@@ -499,10 +515,12 @@ def make_hook_title(pairs: list[tuple[str, str]], script: str, idx: int) -> str 
     return None
 
 
-def add_hook_titles(pairs: list[tuple[str, str]]) -> None:
+def add_hook_titles(pairs: list[tuple[str, str]], headlines: list[str] | None = None) -> None:
+    headlines = headlines or []
     for p in sorted(Path(OUTPUT_DIR).glob("script_*.txt")):
         idx = p.stem.split("_")[1]
-        title = make_hook_title(pairs, p.read_text(encoding="utf-8"), int(idx))
+        hl = headlines[int(idx)] if int(idx) < len(headlines) else ""
+        title = make_hook_title(pairs, p.read_text(encoding="utf-8"), int(idx), hl)
         if title:
             Path(f"{OUTPUT_DIR}/yt_title_{idx}.txt").write_text(title, encoding="utf-8")
 
@@ -878,7 +896,7 @@ def main() -> None:
 
     print(f"\n{len(written)} 件の脚本を生成しました。")
     if os.environ.get("HOOK_TITLE") == "1":
-        add_hook_titles(key_model_pairs)
+        add_hook_titles(key_model_pairs, [it.get("title", "") for it in news_items])
 
 
 if __name__ == "__main__":

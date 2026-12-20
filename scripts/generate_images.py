@@ -309,6 +309,7 @@ def save_image_bytes(content: bytes, filepath: str) -> bool:
 
 def generate_via_pixabay(api_key: str, query: str, filepath: str, video: int = 0) -> bool:
     """Pixabay API で競馬写真を取得して保存する。"""
+    HORSE_TAGS = ("horse", "equine", "thoroughbred", "stallion", "mare", "jockey")
     EXCLUDE_TAGS = {"zebra", "donkey", "mule", "pony", "ass", "foal", "colt", "filly", "baby"}
     page = random.randint(1, 5)
     params = {
@@ -335,6 +336,8 @@ def generate_via_pixabay(api_key: str, query: str, filepath: str, video: int = 0
         hits = [
             h for h in hits
             if not EXCLUDE_TAGS & {t.strip().lower() for t in h.get("tags", "").split(",")}
+            # 馬のタグが付いた写真だけ使う（検索語が馬でも、虎など別の動物が混ざることがある）
+            and any(w in t for t in h.get("tags", "").lower().split(",") for w in HORSE_TAGS)
         ]
         if not hits:
             print(f"    [Pixabay] フィルター後に該当画像なし: {query}", flush=True)
