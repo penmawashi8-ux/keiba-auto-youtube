@@ -1,6 +1,5 @@
-200 143 https://web.archive.org/cdx/search/cdx?url=jra.go.jp/card/seat/&matchType=prefix&from=20191201&to=20191231&filter=statuscode:200
-200 153 https://web.archive.org/cdx/search/cdx?url=jra.go.jp/card/seat/&matchType=prefix&from=20201201&to=20201231&filter=statuscode:200
-200 551 https://web.archive.org/cdx/search/cdx?url=jra.go.jp/card/seat/&matchType=prefix&from=20231201&to=20231231&filter=statuscode:200
-ERR HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=30) https://web.archive.org/cdx/search/cdx?url=jra.go.jp/card/seat/&matchType=prefix&from=20241201&to=20241231&filter=statuscode:200
-200 0 https://web.archive.org/cdx/search/cdx?url=jra.jp/card/seat/&matchType=prefix&from=20231201&to=20231231
-200 0 https://web.archive.org/cdx/search/cdx?url=jra.jp/card/seat/&matchType=prefix&from=20241201&to=20241231
+200 2360 https://news.netkeiba.com/?pid=news_view&no=250678
+200 2459 https://news.netkeiba.com/?pid=news_view&no=283747
+200 2425 https://news.netkeiba.com/?pid=news_view&no=216732
+200 2517 https://news.netkeiba.com/?pid=news_view&no=197395
+200 2417 https://news.netkeiba.com/?pid=news_view&no=316819
