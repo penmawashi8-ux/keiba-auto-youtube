@@ -166,6 +166,32 @@ def L_years(d, dur, out, T, work):
     s.render(out)
 
 
+def L_seat_years(d, dur, out, T, work):
+    """ボックスシート以外の席も、年ごとの倍率を表で並べる（各席で一番高い年を赤）"""
+    s = Scene(1920, 1080, dur, T, work)
+    s.text("ボックス以外の席も 年ごとに比べると", 100, 40, 60, INK)
+    hist = d["hist"]
+    years = list(hist)
+    seats = list(hist[years[-1]]["seats"])
+    x0, cw, y0, rh = 470, 235, 170, 118
+    for j, y in enumerate(years):
+        s.text(f"{y}年", f"{x0 + j * cw}+({cw}-text_w)/2", y0, 44, RED if y == 2026 else SUB)
+    for i, k in enumerate(seats):
+        yy = y0 + 80 + i * rh
+        at = 0.4 + 0.5 * i
+        if i % 2 == 0:
+            s.rect("0xE8E2D5", 1720, rh - 8, 100, yy - 24)
+        s.text(k, 120, yy, 50, INK, at=at, maxw=330)
+        vals = [hist[y]["seats"][k] for y in years]
+        top = max(vals)
+        for j, v in enumerate(vals):
+            s.text(f"{n1(v)}", f"{x0 + j * cw}+({cw}-text_w)/2", yy - 4, 58, RED if v == top else INK, at=at)
+    s.text("赤：その席で6年のうち一番高い倍率　※2021年は席数が少ない年（A-Seat 508席、2022年は1024席）", 100, 960, 34, RED,
+           maxw=1720)
+    s.text("出典：JRA 抽選発売申込状況（一般抽選）・Internet Archive・netkeiba", 100, 1010, 26, SUB)
+    s.render(out)
+
+
 def S_years(d, dur, out, T, work):
     s = Scene(1080, 1920, dur, T, work)
     s.text("こんな馬が出た年は", "(w-text_w)/2", 220, 76, INK)
@@ -299,6 +325,21 @@ def plan_long(d, up_info):
               "では、どんな馬が出た年に、ボックスシートが何倍だったのか、さかのぼってみます。" + "".join(parts)
               + f"{min(hist)}年と比べると、およそ{d['box'] / hist[min(hist)]['box']:.0f}倍になりました。",
               0.5 + 2.2 * len(hist) + 3.0))
+    hy = list(hist)
+    sk = [k for k in hist[hy[-1]]["seats"] if k != "ボックスシート"]
+    best_now = [k for k in sk if max(hist[y]["seats"][k] for y in hy) == hist[2026]["seats"][k]]
+    not_now = [k for k in sk if k not in best_now]
+    lo = {k: min(hy, key=lambda y: hist[y]["seats"][k]) for k in sk}
+    t = "ボックスシート以外の席も、年ごとに並べてみます。"
+    for k in ("G-Seat", "B-Seat"):
+        t += f"{k}は、{lo[k]}年の{say_num(hist[lo[k]]['seats'][k])}から、今年は{say_num(hist[2026]['seats'][k])}。"
+    t += f"{len(sk)}種類のうち{len(best_now)}種類で、今年が6年でいちばん高い倍率です。"
+    for k in not_now:
+        y = max(hy, key=lambda yy: hist[yy]["seats"][k])
+        t += f"{k}だけは、{y}年の{say_num(hist[y]['seats'][k])}がいちばん高くなっています。"
+        if y == 2021:
+            t += "2021年は、A-Seatの席の数が508席と、翌年の半分ほどしかなかった年です。"
+    p.append(("seat_years", L_seat_years, t, 0.4 + 0.5 * 6 + 3.0))
     p.append(("prev", L_prev,
               f"去年の有馬記念と、同じ席どうしで比べると、{nk}種類のうち{up}種類で倍率が上がっています。"
               f"ボックスシートは、去年の{say_num(d['prev']['ボックスシート'])}から、今年は{say_num(d['box'])}になりました。", 6.5))
