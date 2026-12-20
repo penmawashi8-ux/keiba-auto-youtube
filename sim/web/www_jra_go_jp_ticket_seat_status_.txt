@@ -1,7 +1,7 @@
-URL: https://www.jra.go.jp/card/seat/
-STATUS: 200
+URL: https://www.jra.go.jp/ticket/seat/status/
+STATUS: 403
 
-抽選発売申込状況（競馬場指定席ネット予約）　JRA
+Forbidden　JRA
 本文へ移動する
 ニュース
 企業情報
@@ -239,33 +239,19 @@ Club JRA-Net
 お問い合わせ/FAQ
 ホーム
 >
-競馬場・ウインズ・指定席
->
-指定席・入場券
->
-指定席・入場券ネット予約
->
-抽選発売申込状況
-指定席・入場券ネット予約
-抽選発売申込状況
-会員登録
-JRAカード会員
-一般会員
-ご利用当日の手続き
-発売スケジュール
-抽選発売申込状況
-よくあるご質問
-ここから本文です
-抽選発売申込状況
-GⅠ競走実施日のみ応募状況の途中経過を掲載いたします。
-更新タイミングは、先行抽選分（JRAカード会員）は土曜日、一般抽選分（JRAカード会員・一般会員）は水曜日の12時頃を予定しております。
-応募倍率が1.5倍を下回る場合は、「-」と表示いたします。
-12月3日（水曜）11時00分現在
-阪神競馬場
-表示モード：
-ＰＣ
-｜
-スマートフォン
+Forbidden
+エラー403
+Forbidden
+このページの表示が認められていません。
+・
+アドレスが間違ってる可能性が考えられます。
+アドレスを確認して、再度入力ください。
+・
+アクセス権のないページを開こうとしている可能性がございます。
+JRA内のリンクをクリックして、この場面が表示された場合や、ご不明な点、ご意見等ございましたら下記リンクまでご連絡下さい。
+FAQ/お問い合わせ
+「ご意見・ご要望」
+トップページへ戻る
 ページトップへ戻る
 JRAからのお知らせ
 観戦ルールをご確認ください！
@@ -286,7 +272,6 @@ FAQ/お問い合わせ
 ニュース
 企業情報
 Horse Racing in Japan
-JRA（PCサイト）
 Copyright © Japan Racing Association All rights reserved.
 
 --- LINKS ---
@@ -314,17 +299,6 @@ https://www.ipat.jra.go.jp/
 https://www.ipat.jra.go.jp/sp/umaca/
 https://www.jra.go.jp/
 https://www.jra.go.jp/accessibility/
-https://www.jra.go.jp/card/
-https://www.jra.go.jp/card/about/schedule.html
-https://www.jra.go.jp/card/card.html
-https://www.jra.go.jp/card/card_jra.html
-https://www.jra.go.jp/card/faq/
-https://www.jra.go.jp/card/guide/toujitu/index.html
-https://www.jra.go.jp/card/member.html
-https://www.jra.go.jp/card/seat/
-https://www.jra.go.jp/card/seat/#contents
-https://www.jra.go.jp/card/seat/2025hanshin.html
-https://www.jra.go.jp/card/seat/index.html
 https://www.jra.go.jp/company/
 https://www.jra.go.jp/company/social/
 https://www.jra.go.jp/company/social/disorder/
@@ -356,7 +330,6 @@ https://www.jra.go.jp/facilities/etc/lab/
 https://www.jra.go.jp/facilities/facility.html
 https://www.jra.go.jp/facilities/farm/hidaka/
 https://www.jra.go.jp/facilities/farm/miyazaki/
-https://www.jra.go.jp/facilities/index.html
 https://www.jra.go.jp/facilities/informations/
 https://www.jra.go.jp/facilities/informations/#note1
 https://www.jra.go.jp/facilities/informations/customerharassment.html
@@ -385,6 +358,7 @@ https://www.jra.go.jp/facilities/wins.html#area2
 https://www.jra.go.jp/facilities/wins.html#area3
 https://www.jra.go.jp/facilities/wins.html#area4
 https://www.jra.go.jp/faq/
+https://www.jra.go.jp/faq/faq_mail.html
 https://www.jra.go.jp/faq/id/
 https://www.jra.go.jp/gallery/3minmeiba/
 https://www.jra.go.jp/gallery/ads/
@@ -465,6 +439,8 @@ https://www.jra.go.jp/ticket/member/
 https://www.jra.go.jp/ticket/privacy/
 https://www.jra.go.jp/ticket/resale/
 https://www.jra.go.jp/ticket/schedule/schedule.html
+https://www.jra.go.jp/ticket/seat/status/
+https://www.jra.go.jp/ticket/seat/status/#contents
 https://www.jra.go.jp/tvradio/
 https://www.jra.go.jp/use/
 https://www.nvinq.jra.go.jp/jra/servlet/JRAVotereference
