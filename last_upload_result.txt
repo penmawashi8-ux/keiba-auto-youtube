@@ -1,10 +1,10 @@
-date: 2026-12-19T10:11:23.527949Z
+date: 2026-12-20T01:10:56.905630Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=gSLY7moH9q8 title=【YJS】デビュー3年目の長浜鴻緒騎手が0勝も2着3回でV　表彰台で笑顔「めっち
-OK project=1 video_id=k4zyySKZhYE title=【香取特別レース後コメント】タケルムサシ岩田康誠騎手ら
-OK project=1 video_id=0OEP_3_SXUQ title=的場勇人騎手、最終騎乗後のコメント
+OK project=1 video_id=_w7fRNnf99I title=【佐賀6R・スポニチアネックス杯第1回佐賀2歳優駿】リケアルンバが初代王者　無敗
+OK project=1 video_id=TYE91tcFh1o title=【佐賀5R・ディセンバー特選】アルディオールが軸　2戦2勝のこの距離への短縮歓迎
+OK project=1 video_id=8iRFnU5H0KI title=【20日の注目・阪神2R】「串かつだるま」オーナーまさかの3頭出しで初勝利狙う　
