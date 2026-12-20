@@ -1,0 +1,58 @@
+name: Pixabay probe
+
+# 背景写真の調査: ニュース動画の Pixabay 検索語ごとに、馬のタグが付いた写真の割合と、外れる写真の例を数える（投稿はしない）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/pixabay_probe/**
+      - .github/workflows/pixabay_probe.yml
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install -q requests
+      - name: Probe
+        run: |
+          python3 - <<'PY'
+          import os, re, sys, time, requests
+          sys.path.insert(0, "scripts")
+          src = open("scripts/generate_images.py", encoding="utf-8").read()
+          qs = re.findall(r'"([^"]+)"', src[src.index("PIXABAY_QUERIES = ["):src.index("]", src.index("PIXABAY_QUERIES = ["))])
+          EX = {"zebra", "donkey", "mule", "pony", "ass", "foal", "colt", "filly", "baby"}
+          HT = ("horse", "equine", "thoroughbred", "stallion", "mare", "jockey")
+          tot_old = tot_new = 0
+          ids_old, ids_new, bad = set(), set(), []
+          for q in qs:
+              for page in range(1, 6):
+                  r = requests.get("https://pixabay.com/api/", params={"key": os.environ["PIXABAY_API_KEY"], "q": q,
+                      "image_type": "photo", "category": "animals", "min_width": 640, "per_page": 100, "page": page,
+                      "order": "popular", "safesearch": "true"}, timeout=30)
+                  if r.status_code != 200:
+                      break
+                  for h in r.json().get("hits", []):
+                      tags = [t.strip().lower() for t in h.get("tags", "").split(",")]
+                      if EX & set(tags):
+                          continue
+                      ids_old.add(h["id"])
+                      if any(w in t for t in tags for w in HT):
+                          ids_new.add(h["id"])
+                      else:
+                          bad.append((q, h["id"], h.get("tags")))
+                  time.sleep(0.7)
+          print(f"検索語 {len(qs)}個 / 今の条件で使える写真 {len(ids_old)}種類 / 馬タグ必須にすると {len(ids_new)}種類")
+          seen = set()
+          for q, i, t in bad:
+              if i in seen:
+                  continue
+              seen.add(i)
+              print(f"  外れる: {i} [{q}] {t}")
+          PY
