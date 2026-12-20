@@ -11,6 +11,10 @@ on:
       - scripts/seat_odds_video.py
       - .github/workflows/seat_odds.yml
 
+concurrency:
+  group: seat-odds
+  cancel-in-progress: false
+
 jobs:
   video:
     runs-on: ubuntu-24.04  # ubuntu-latest の ffmpeg 8 は drawtext の改行を☒で描くため固定
