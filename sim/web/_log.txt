@@ -1,12 +1,6 @@
-200 0 https://web.archive.org/cdx/search/cdx?url=jra.go.jp/card/seat/2019nakayama.html&from=201911&to=202001
-200 0 https://web.archive.org/cdx/search/cdx?url=jra.go.jp/card/seat/2020nakayama.html&from=202011&to=202101
-200 156 https://web.archive.org/cdx/search/cdx?url=jra.go.jp/card/seat/2023nakayama.html&from=202311&to=202401
-200 310 https://web.archive.org/cdx/search/cdx?url=jra.go.jp/card/seat/2024nakayama.html&from=202411&to=202501
-200 3366 https://web.archive.org/web/20231214120000id_/https://www.jra.go.jp/card/seat/2023nakayama.html
-200 3366 https://web.archive.org/web/20231216120000id_/https://www.jra.go.jp/card/seat/2023nakayama.html
-200 3366 https://web.archive.org/web/20231218120000id_/https://www.jra.go.jp/card/seat/2023nakayama.html
-200 3366 https://web.archive.org/web/20231221120000id_/https://www.jra.go.jp/card/seat/2023nakayama.html
-403 234 https://web.archive.org/web/20241212120000id_/https://www.jra.go.jp/card/seat/2024nakayama.html
-403 234 https://web.archive.org/web/20241214120000id_/https://www.jra.go.jp/card/seat/2024nakayama.html
-403 234 https://web.archive.org/web/20241216120000id_/https://www.jra.go.jp/card/seat/2024nakayama.html
-403 234 https://web.archive.org/web/20241219120000id_/https://www.jra.go.jp/card/seat/2024nakayama.html
+200 143 https://web.archive.org/cdx/search/cdx?url=jra.go.jp/card/seat/&matchType=prefix&from=20191201&to=20191231&filter=statuscode:200
+200 153 https://web.archive.org/cdx/search/cdx?url=jra.go.jp/card/seat/&matchType=prefix&from=20201201&to=20201231&filter=statuscode:200
+200 551 https://web.archive.org/cdx/search/cdx?url=jra.go.jp/card/seat/&matchType=prefix&from=20231201&to=20231231&filter=statuscode:200
+ERR HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=30) https://web.archive.org/cdx/search/cdx?url=jra.go.jp/card/seat/&matchType=prefix&from=20241201&to=20241231&filter=statuscode:200
+200 0 https://web.archive.org/cdx/search/cdx?url=jra.jp/card/seat/&matchType=prefix&from=20231201&to=20231231
+200 0 https://web.archive.org/cdx/search/cdx?url=jra.jp/card/seat/&matchType=prefix&from=20241201&to=20241231
