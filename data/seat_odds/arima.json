@@ -97,7 +97,9 @@
     "タイトルホルダー"
    ],
    "winner": "エフフォーリア",
-   "src": "web.archive.org（JRA 2021nakayama.html）"
+   "src": "web.archive.org（JRA 2021nakayama.html）",
+   "say": "エフフォーリアやクロノジェネシスが出た年",
+   "key": "エフフォーリアの年"
   },
   "2022": {
    "box": 91.1,
@@ -109,7 +111,38 @@
     "エフフォーリア"
    ],
    "winner": "イクイノックス",
-   "src": "web.archive.org（JRA 2022nakayama.html）"
+   "src": "web.archive.org（JRA 2022nakayama.html）",
+   "say": "イクイノックスやタイトルホルダーが出た年",
+   "key": "イクイノックスの年"
+  },
+  "2023": {
+   "box": 147.5,
+   "g": 14.2,
+   "date": "12月24日",
+   "horses": [
+    "ドウデュース",
+    "タイトルホルダー",
+    "スターズオンアース"
+   ],
+   "winner": "ドウデュース",
+   "src": "netkeiba 2023/12/13（JRA発表 13日12時時点の一般抽選）https://news.netkeiba.com/?pid=news_view&no=250678",
+   "say": "ドウデュースやタイトルホルダーが出た年",
+   "key": "ドウデュースが勝った年"
+  },
+  "2024": {
+   "box": 337.4,
+   "g": 32.1,
+   "date": "12月22日",
+   "horses": [
+    "ドウデュース（取消）",
+    "レガレイラ",
+    "ダノンデサイル"
+   ],
+   "note": "ドウデュースはラストランの予定だったが出走取消",
+   "winner": "レガレイラ",
+   "src": "netkeiba 2024/12/11（JRA発表 11日11時時点の一般抽選）https://news.netkeiba.com/?pid=news_view&no=283747",
+   "say": "ドウデュースのラストランが予定されていた年",
+   "key": "ドウデュースのラストラン予定の年"
   },
   "2025": {
    "box": 461.7,
@@ -121,7 +154,9 @@
     "ミュージアムマイル"
    ],
    "winner": "ミュージアムマイル",
-   "src": "JRA 2025nakayama.html"
+   "src": "JRA 2025nakayama.html",
+   "say": "レガレイラやミュージアムマイルが出た年",
+   "key": "レガレイラの年"
   },
   "2026": {
    "box": 505.2,
@@ -134,10 +169,12 @@
     "レガレイラ"
    ],
    "winner": null,
-   "src": "JRA 2026nakayama.html"
+   "src": "JRA 2026nakayama.html",
+   "say": "クロワデュノールやマスカレードボールが登録した今年",
+   "key": "今年"
   }
  },
- "years_note": "2023年は先行抽選の途中経過（ボックスシート18.1倍）しか保存が無く、2024年は保存が無いため比べない。2021・2022年は一般抽選の最終（締切後）の表示",
+ "years_note": "2021・2022年は Internet Archive の JRA ページ（netkeiba 記事 no=197395 / 216732 とも一致）、2023・2024年は netkeiba の記事（JRA 発表の一般抽選の途中経過）",
  "photo": {
   "file": "Nakayama Racecourse 20221002a11.jpg",
   "x": 0.5,

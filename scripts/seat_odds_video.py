@@ -153,15 +153,16 @@ def L_years(d, dur, out, T, work):
         at = 0.5 + 2.2 * j
         now = y == 2026
         h = max(int(380 * v["box"] / top), 8)
-        s.rect(RED if now else "0x9DB8A8", cw - 80, h, x + 20, base - h, at=at + 1.2)
-        s.text(f"{n1(v['box'])}倍", f"{x}+({cw}-text_w)/2", base - h - 66, 54, RED if now else INK, at=at + 1.2)
+        s.rect(RED if now else "0x9DB8A8", cw - 60, h, x + 30, base - h, at=at + 1.2)
+        s.text(f"{n1(v['box'])}倍", f"{x}+({cw}-text_w)/2", base - h - 66, 54, RED if now else INK, at=at + 1.2,
+               maxw=cw - 10)
         s.text(f"{y}年", f"{x}+({cw}-text_w)/2", base + 24, 50, RED if now else INK, at=at)
         s.text("主な登録馬" if now else "主な出走馬", f"{x}+({cw}-text_w)/2", base + 100, 30, SUB, at=at)
         for k, nm in enumerate(v["horses"]):
-            s.text(nm, f"{x}+({cw}-text_w)/2", base + 150 + k * 56, 40, INK, at=at + 0.2 + 0.15 * k, maxw=cw - 30)
+            s.text(nm, f"{x}+({cw}-text_w)/2", base + 150 + k * 56, 36, INK, at=at + 0.2 + 0.15 * k, maxw=cw - 24)
     s.rect(LINE, 1720, 4, 100, base)
-    s.text("※2023・2024年は一般抽選のページが残っていないため省略。2021・2022年は Internet Archive の保存ページ", 100, 1010, 26, SUB,
-           maxw=1720)
+    s.text("出典：JRA 抽選発売申込状況（一般抽選）。2021・22年は Internet Archive の保存ページ、2023・24年は netkeiba の記事（JRA発表の数字）",
+           100, 1010, 26, SUB, maxw=1720)
     s.render(out)
 
 
@@ -171,17 +172,15 @@ def S_years(d, dur, out, T, work):
     s.text("ボックスシート何倍だった？", "(w-text_w)/2", 320, 64, INK)
     hist = d["hist"]
     for j, (y, v) in enumerate(hist.items()):
-        yy = 480 + j * 320
+        yy = 470 + j * 215
         at = 0.3 + 1.6 * j
         now = y == 2026
         if j % 2 == 0:
-            s.rect("0xE8E2D5", 1000, 290, 40, yy - 20)
-        s.text(f"{y}年", 80, yy, 60, RED if now else INK, at=at)
-        s.text(f"{n1(v['box'])}倍", "w-text_w-80", yy - 10, 100, RED if now else INK, at=at + 0.6)
-        s.text("・".join(v["horses"][:3]), 80, yy + 110, 44, SUB, at=at + 0.2, maxw=920)
-        if now:
-            s.text("（登録馬）", 80, yy + 180, 36, SUB, at=at + 0.2)
-    s.text("出典：JRA 抽選発売申込状況（2021・22年は保存ページ）", "(w-text_w)/2", 1800, 32, SUB)
+            s.rect("0xE8E2D5", 1000, 200, 40, yy - 16)
+        s.text(f"{y}年", 80, yy, 54, RED if now else INK, at=at)
+        s.text(f"{n1(v['box'])}倍", "w-text_w-80", yy - 8, 84, RED if now else INK, at=at + 0.6)
+        s.text("・".join(v["horses"][:3]) + ("（登録馬）" if now else ""), 80, yy + 100, 38, SUB, at=at + 0.2, maxw=920)
+    s.text("出典：JRA 抽選発売申込状況・netkeiba（一般抽選）", "(w-text_w)/2", 1800, 32, SUB)
     s.render(out)
 
 
@@ -294,16 +293,11 @@ def plan_long(d, up_info):
           f"有馬記念の日は、同じ席でも、およそ{d['box'] / d['hopeful']['ボックスシート']:.1f}倍取りにくくなります。", 6.5)]
     parts = []
     for y, v in hist.items():
-        hn = "、".join(v["horses"][:3])
-        if y == 2026:
-            parts.append(f"そして今年は、{hn}などが登録して、{say_num(v['box'])}。")
-        elif y == 2025:
-            parts.append(f"去年は、{hn}が出た年で、{say_num(v['box'])}。")
-        else:
-            parts.append(f"{y}年は、{hn}が出た年で、{say_num(v['box'])}。")
+        lead = "そして、" if y == 2026 else ("去年、" if y == 2025 else f"{y}年、")
+        parts.append(f"{lead}{v['say']}は、{say_num(v['box'])}。")
     p.append(("years", L_years,
               "では、どんな馬が出た年に、ボックスシートが何倍だったのか、さかのぼってみます。" + "".join(parts)
-              + "なお、2023年と2024年は、一般抽選のページが残っていないため、比べていません。",
+              + f"{min(hist)}年と比べると、およそ{d['box'] / hist[min(hist)]['box']:.0f}倍になりました。",
               0.5 + 2.2 * len(hist) + 3.0))
     p.append(("prev", L_prev,
               f"去年の有馬記念と、同じ席どうしで比べると、{nk}種類のうち{up}種類で倍率が上がっています。"
@@ -322,8 +316,8 @@ def plan_short(d):
             ("box", S_box,
              f"一番取れないのは、ボックスシート、{say_num(d['box'])}。前の日のホープフルステークスは{say_num(d['hopeful']['ボックスシート'])}でした。", 4.5),
             ("years", S_years,
-             "".join(f"{y}年、{v['horses'][0]}の年は{say_num(v['box'])}。" if y != 2026 else
-                     f"今年、{v['horses'][0]}の年は{say_num(v['box'])}。" for y, v in d["hist"].items()),
+             "".join(f"{y}年、{v['key']}は{say_num(v['box'])}。" if y != 2026 else
+                     f"そして今年が{say_num(v['box'])}。" for y, v in d["hist"].items()),
              0.3 + 1.6 * len(d["hist"]) + 1.5),
             ("end", S_end,
              "全部の席の倍率と、前の日のレースとの比べは、横長の本編で。", 3.5)]
@@ -448,7 +442,8 @@ def meta(d, photo):
     yl = "\n".join(f"{y}年：{n1(v['box'])}倍（{'主な登録馬' if y == 2026 else '主な出走馬'} {'・'.join(v['horses'])}）"
                     for y, v in d["hist"].items())
     desc += (f"\n【有馬記念 ボックスシートの倍率の移り変わり】\n{yl}\n"
-             "※2021・2022年は Internet Archive（web.archive.org）に保存された JRA のページ。2023・2024年は一般抽選のページが残っていないため省略\n")
+             "※2021・2022年は Internet Archive（web.archive.org）に保存された JRA のページ、2023・2024年は netkeiba の記事に載った JRA 発表の一般抽選の倍率\n"
+             "https://news.netkeiba.com/?pid=news_view&no=250678\nhttps://news.netkeiba.com/?pid=news_view&no=283747\n")
     if photo:
         c = photo[2]
         desc += (f"\n写真出典（Wikimedia Commons）※切り抜き・文字入れなどの加工をしています\n"
