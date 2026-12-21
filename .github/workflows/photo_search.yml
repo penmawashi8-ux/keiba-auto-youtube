@@ -18,6 +18,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -25,7 +27,10 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
           pip install -q requests
       - run: |
-          for f in data/photo_search/*.json; do
+          # 今回のプッシュで変わった json だけ探す（無ければ全部）
+          files=$(git diff --name-only HEAD~1 HEAD -- 'data/photo_search/*.json' || true)
+          [ -z "$files" ] && files=$(ls data/photo_search/*.json)
+          for f in $files; do
             n=$(basename "$f" .json)
             python scripts/commons_search.py "$f" "out/$n"
           done
