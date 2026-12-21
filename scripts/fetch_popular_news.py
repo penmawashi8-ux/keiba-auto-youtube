@@ -38,6 +38,7 @@ from fetch_news import (  # noqa: E402
     record_exclusion,
     teaser_quote_missing,
 )
+from landscape_pick import pick_reason  # noqa: E402
 
 NEWS_JSON = "news.json"
 JST = timezone(timedelta(hours=9))
@@ -375,6 +376,12 @@ def fetch_popular_via_ranking(posted_ids: set) -> list[dict]:
             continue
         if not is_keiba_related(entry):
             continue
+        # 横動画で伸びる種類の記事だけにする（scripts/landscape_pick.py の調査メモ参照）
+        reason = pick_reason(it["title"])
+        if not reason:
+            print(f"  [対象外] {it['title'][:50]}")
+            continue
+        print(f"  [採用候補: {reason}] {it['title'][:50]}")
         item = build_news_item(
             url, url, it["title"], it["views"],
             rss_summary=rss_summaries.get(url, ""),
@@ -484,6 +491,8 @@ def fetch_popular_via_clustering(posted_ids: set) -> list[dict]:
             None,
         )
         if rep is None:
+            continue
+        if not pick_reason(rep.get("title", "")):
             continue
         print(f"[Cluster] [{len(c['sources'])}媒体/{len(c['entries'])}記事] {rep['title'][:55]}")
         rss_summary = re.sub(r"<[^>]+>", " ", rep.get("summary", ""))
