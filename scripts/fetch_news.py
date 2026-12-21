@@ -119,6 +119,17 @@ _DENY_SERIES_KEYWORDS = (
     "出来事一覧",
 )
 
+# 見出しの【】内にシリーズ名が入る連載。回数や「番外編」が付くので正規表現で判定する。
+#   我が道   … スポニチの自伝連載「【根本康広　我が道12】…」。ニュースではない
+# 【】内に限定しているので、本文見出しの「我が道を行く逃げ」等は巻き込まない。
+_DENY_SERIES_PATTERNS = (
+    re.compile(r"【[^】]*我が道[^】]*】"),
+    # よもやま話 … 馬三郎のつぶやき内の雑談コラム「【よもやま話】…」。
+    #              同じ「馬三郎のつぶやき」でも【週末情報】【有力馬動向】は
+    #              ニュースなので、シリーズ全体ではなくこの見出しだけ除外する
+    re.compile(r"【[^】]*よもやま話[^】]*】"),
+)
+
 
 def daily_column_match(title: str) -> str:
     """除外対象の定型シリーズ名を返す（該当しなければ空文字）。"""
@@ -126,6 +137,10 @@ def daily_column_match(title: str) -> str:
     for name in _DENY_SERIES_KEYWORDS:
         if name in normalized:
             return name
+    for pat in _DENY_SERIES_PATTERNS:
+        m = pat.search(normalized)
+        if m:
+            return m.group(0)
     return ""
 
 
@@ -146,7 +161,7 @@ def record_exclusion(entry: dict, reason: str, pattern: str = "") -> None:
     """除外した記事を JSONL に追記する。失敗しても本処理は止めない。
 
     reason は後で絞り込めるよう固定の識別子を使う:
-      retrospective / video_title / deny_keyword / generic_title / not_result
+      retrospective / video_title / deny_keyword / generic_title / not_result / teaser_quote
     """
     title = entry.get("title", "")
     print(f"  [除外:{reason}] {('（' + pattern + '）') if pattern else ''}{title[:60]}")
@@ -169,6 +184,30 @@ def record_exclusion(entry: dict, reason: str, pattern: str = "") -> None:
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     except Exception as e:  # ログ失敗で記事取得を落とさない
         print(f"  [警告] 除外ログの書き込み失敗: {e}", file=sys.stderr)
+
+
+_TEASER_QUOTE = re.compile(r"「([^」]{2,}?)\s*(?:…+|‥+|\.{3,})」")
+
+
+def teaser_quote_missing(title: str, body: str) -> str:
+    """タイトルの「〜…」型の思わせぶりなセリフの続きが本文に無ければ、そのセリフを返す。
+
+    例:「思ったイメージと違ったところは…」— 本文が有料部分等で取れていないと、
+    動画・サムネイルで続きを期待させたまま答えを言わずに終わってしまう
+    （2026年10月 レガレイラ記事で発生）。続きが本文にあれば "" を返す。
+    """
+    flat = re.sub(r"\s+", "", body)
+    for m in _TEASER_QUOTE.finditer(title):
+        core = re.sub(r"\s+", "", m.group(1))
+        start = 0
+        while (i := flat.find(core, start)) >= 0:
+            nxt = flat[i + len(core):i + len(core) + 1]
+            if nxt and nxt not in "…‥.」":
+                break
+            start = i + 1
+        else:
+            return m.group(1)
+    return ""
 
 
 def is_keiba_related(entry: dict) -> bool:
@@ -954,6 +993,53 @@ def scrape_jra_news() -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
+# 本文抽出ヘルパー（fetch_popular_news.py と共用）
+# ---------------------------------------------------------------------------
+
+def extract_netkeiba_body(html: str) -> str:
+    """netkeiba の記事本文（NewsArticle_Body）を改行を保ったまま取り出す。
+
+    本文は <div class="NewsArticle_Body"> 直下に <br> 区切りの裸テキストで置かれ、
+    先頭に写真キャプションの div が入る。汎用の「<div ...>(.*?)</div>」では
+    キャプションの閉じタグで止まり本文を丸ごと落とすため、専用に切り出す。
+    想定馬・騎手記事の「馬名 騎手名」一覧も1行1頭のまま残る。
+    """
+    m = re.search(r"<!--\s*ニュース記事\s*-->(.*?)<!--\s*ニュース記事\s*-->", html, re.DOTALL)
+    if not m:
+        m = re.search(
+            r'<div[^>]+class=["\'][^"\']*NewsArticle_Body[^"\']*["\'][^>]*>(.*?)<!--\s*/\.NewsArticle_Body\s*-->',
+            html, re.DOTALL | re.IGNORECASE,
+        )
+    if not m:
+        return ""
+    chunk = m.group(1)
+    chunk = re.sub(r'<div[^>]+class=["\']ArticleImage["\'].*?<!--\s*/\.ArticleImage\s*-->', " ", chunk,
+                   flags=re.DOTALL | re.IGNORECASE)
+    chunk = re.sub(r"<script[^>]*>.*?</script>", " ", chunk, flags=re.DOTALL | re.IGNORECASE)
+    chunk = re.sub(r"<br\s*/?>|</p>|</div>", "\n", chunk, flags=re.IGNORECASE)
+    text = _html_lib.unescape(re.sub(r"<[^>]+>", "", chunk))
+    lines = []
+    for line in text.split("\n"):
+        line = re.sub(r"[ \t\u3000]+", " ", line).strip()
+        if not line:
+            continue
+        # 想定馬一覧で騎手が「○○」の行は騎手未定（読み上げで記号にならないよう言葉にする）
+        line = re.sub(r"\s*○○$", " 騎手未定", line)
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def lead_already_in(lead: str, body: str) -> bool:
+    """リード文（og:description / RSS要約）が本文に既に含まれているか。
+
+    どちらも末尾が「…」「...」で切られているため、完全一致ではなく先頭部分で比べる。
+    """
+    core = re.split(r"…|\.\.\.", lead, maxsplit=1)[0]
+    core = re.sub(r"\s+", "", core)[:40]
+    return bool(core) and core in re.sub(r"\s+", "", body)
+
+
+# ---------------------------------------------------------------------------
 # OG画像抽出
 # ---------------------------------------------------------------------------
 
@@ -1235,6 +1321,14 @@ def fetch_news() -> list[dict]:
                             break
                     except (json.JSONDecodeError, ValueError):
                         continue
+            # netkeiba の記事本文（<!-- ニュース記事 --> 区間）。汎用抽出では
+            # <p>タグのリード文しか拾えず、全文がHTMLにあるのに冒頭抜粋だけで
+            # 台本を作っていた（見出しの中身が動画に無い原因・2026年10月）
+            if len(body.strip()) < 100:
+                nk_body = extract_netkeiba_body(html)
+                if len(nk_body) >= 100:
+                    body = nk_body
+                    _method = "netkeiba本文"
             # <script> / <style> タグとその中身を除去（JSコードの混入を防ぐ）
             html = re.sub(r"<script[^>]*>.*?</script>", " ", html, flags=re.DOTALL | re.IGNORECASE)
             html = re.sub(r"<style[^>]*>.*?</style>", " ", html, flags=re.DOTALL | re.IGNORECASE)
@@ -1315,10 +1409,10 @@ def fetch_news() -> list[dict]:
                     _footer_idx = _fi
             if _footer_idx < len(full_body_raw):
                 full_body_raw = full_body_raw[:_footer_idx].strip()
-            if og_desc and og_desc not in full_body_raw:
+            if og_desc and not lead_already_in(og_desc, full_body_raw):
                 full_body_raw = (og_desc + " " + full_body_raw).strip()
             # RSSサマリーは記事の核心部分を含むことが多いため、HTML本文の先頭に付与
-            if rss_summary and rss_summary not in full_body_raw:
+            if rss_summary and not lead_already_in(rss_summary, full_body_raw):
                 full_body_raw = (rss_summary + " " + full_body_raw).strip()
             full_body = full_body_raw[:2000]
             if len(full_body) > len(summary):
@@ -1349,7 +1443,14 @@ def fetch_news() -> list[dict]:
             print(f"  取得(RSS): {fb['title'][:60]} [{fb['published_date'][:19]}]")
         news_items.extend(fallback_items[:need])
 
-    return news_items
+    kept = []
+    for item in news_items:
+        teaser = teaser_quote_missing(item["title"], item["summary"])
+        if teaser:
+            record_exclusion(item, "teaser_quote", teaser)
+            continue
+        kept.append(item)
+    return kept
 
 
 def main() -> None:

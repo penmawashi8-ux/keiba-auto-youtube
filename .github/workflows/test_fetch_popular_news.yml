@@ -6,9 +6,11 @@ on:
   push:
     branches:
       - claude/session-continuation-y5ydbb
+      - claude/youtube-keiba-video-research-x6jdvw
     paths:
       - scripts/fetch_popular_news.py
       - .github/workflows/test_fetch_popular_news.yml
+      - scripts/landscape_pick.py
   workflow_dispatch:
 
 jobs:
