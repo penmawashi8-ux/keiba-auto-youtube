@@ -34,7 +34,7 @@ jobs:
       - name: Make videos
         run: |
           mkdir -p sim
-          python -u scripts/yutaka_arima_video.py
+          python -u scripts/yutaka_arima_video.py data/story/yutaka_arima.json
       - name: Save outputs to research-output branch
         if: always()
         run: |
