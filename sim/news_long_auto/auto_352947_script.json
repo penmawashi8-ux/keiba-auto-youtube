@@ -1,0 +1,224 @@
+{
+ "name": "auto_352947",
+ "title": "有馬記念に挑むダノンデサイル、戸崎圭太騎手が語った強い覚悟とは",
+ "thumb": {
+  "label": "有馬記念",
+  "quote": "責任を感じます",
+  "name": "ダノンデサイル",
+  "sub": "ファン投票1位",
+  "photo": "auto_54295174.jpg",
+  "style": "C"
+ },
+ "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "第71回有馬記念に向けて、ファン投票で歴代最多の票を獲得したダノンデサイルが参戦します。過去2年は連続で3着となっており、三度目の正直で金メダルを目指します。",
+   "card": {
+    "type": "headline",
+    "badge": "有馬記念",
+    "lines": [
+     "ファン投票1位で参戦",
+     "三度目の正直で金メダルへ"
+    ],
+    "sub": "12月27日 中山競馬場"
+   },
+   "photo": "auto_54295174.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "ファン投票で1位となったことについて、戸崎圭太騎手は、こう話しました。",
+   "card": {
+    "type": "quote",
+    "who": "戸崎圭太騎手",
+    "lines": [
+     "責任を感じますよね。",
+     "投票で一番ということで、",
+     "すごく応援していただいているんだとありがたい。"
+    ]
+   },
+   "photo": "auto_54295174.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "さらに戸崎圭太騎手は、こう話しました。",
+   "card": {
+    "type": "quote",
+    "who": "戸崎圭太騎手",
+    "lines": [
+     "いろんな人の、",
+     "多くの気持ちを乗せて",
+     "戦っていきたい。"
+    ]
+   },
+   "photo": "auto_54295174.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "ダノンデサイルは今年の天皇賞・秋を上がり最速の鬼脚で突き抜け、G1で4戦連続3着だった成績にピリオドを打ちました。前走のジャパンCでは国内勢最先着となる3着に入っています。",
+   "card": {
+    "type": "points",
+    "title": "近走の歩み",
+    "lines": [
+     "天皇賞・秋を上がり最速で制覇",
+     "ジャパンCは国内勢最先着の3着"
+    ]
+   },
+   "photo": "auto_54295174.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "ステップレース編の診断では、前走のジャパンCについて強者が力を発揮したレースと評価されています。ダノンデサイルはラスト600メートルからの1ハロンで最速のタイムを記録しました。",
+   "card": {
+    "type": "table",
+    "title": "ジャパンCの走り",
+    "cols": [
+     400,
+     500,
+     400
+    ],
+    "rows": [
+     [
+      "着順",
+      "3着",
+      "国内勢最先着"
+     ],
+     [
+      "4角",
+      "13番手",
+      "ためる競馬"
+     ],
+     [
+      "評価",
+      "G",
+      "超ブル診断"
+     ]
+    ],
+    "highlight": [
+     2
+    ]
+   },
+   "photo": "auto_54295174.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "有馬記念に向けた各馬の評価では、ダノンデサイルが唯一のG評価となっています。また、ジャパンCからはゴリアットやヘデントールなども出走を予定しています。",
+   "card": {
+    "type": "table",
+    "title": "出走予定馬の評価",
+    "cols": [
+     400,
+     400,
+     500
+    ],
+    "rows": [
+     [
+      "ダノンデサイル",
+      "G",
+      "ジャパンC3着"
+     ],
+     [
+      "ゴリアット",
+      "A",
+      "ジャパンC6着"
+     ],
+     [
+      "ヘデントール",
+      "A",
+      "ジャパンC8着"
+     ]
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   "photo": "auto_54295174.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "王座奪取へ向けて、戸崎圭太騎手は、こう話しました。",
+   "card": {
+    "type": "quote",
+    "who": "戸崎圭太騎手",
+    "lines": [
+     "(安田)先生とも",
+     "いろいろと相談して、",
+     "最善を尽くしたい。"
+    ]
+   },
+   "photo": "auto_54295174.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "これから",
+   "narration": "1週前追い切りに美浦から駆けつけた戸崎圭太騎手は、反応が良く順調であると上々の感触をつかんでいます。この秋2つ目のタイトルをつかみ、日本のトップに君臨することを目指します。",
+   "card": {
+    "type": "points",
+    "title": "最終調整と目標",
+    "lines": [
+     "1週前追い切りは反応も良く順調",
+     "この秋2つ目のタイトルへ"
+    ]
+   },
+   "photo": "auto_54295174.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "多くの気持ちを背負って戦うダノンデサイルは、有馬記念でどのような走りを見せるのでしょうか。あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "points",
+    "title": "有馬記念への挑戦",
+    "lines": [
+     "ファン投票1位の馬として出走",
+     "三度目の正直で金メダルへ"
+    ]
+   },
+   "photo": "auto_54295174.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "【有馬記念】ファン投票1位のダノンデサイルが三度目の正直で金メダルへ　戸崎圭太騎手「多くの気持ちを乗せて…」",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=352947",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "【有馬記念】ファン投票1位のダノンデサイルが三度目の正直で金メダルへ　戸崎圭太騎手「多くの気持ちを乗せて…」",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=352947",
+   "date": ""
+  },
+  {
+   "title": "【有馬記念・超ブル診断・ステップレース編】ダノンデサイルに唯一「G」評価 　ジャパンC組から逆襲狙うはゴリアットとヘデントール",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=352946",
+   "date": ""
+  }
+ ],
+ "photo_credit": "\"11R Tokyo Yushun (Japanese Derby) (G1, 3yo) Turf 2400m at Tokyo racecourse (53746995861).jpg\" by nakashi from Chofu, Tokyo, JAPAN, CC BY-SA 2.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:11R_Tokyo_Yushun_(Japanese_Derby)_(G1,_3yo)_Turf_2400m_at_Tokyo_racecourse_(53746995861).jpg",
+ "style": "C"
+}
