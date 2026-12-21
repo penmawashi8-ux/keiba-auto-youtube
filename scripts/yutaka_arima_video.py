@@ -29,6 +29,8 @@ SRC = "出典：Wikipedia（有馬記念の歴代優勝馬・各馬の記事）"
 def credit(s, ph, x, y, size=22, color=SUB):
     if ph:
         c = ph[2]
+        if ph[1].get("caption"):
+            s.text(ph[1]["caption"], x, y - size - 14, size + 4, color)
         s.text(f"Photo: {c['author'][:40]} / {c['license']}（Wikimedia Commons）", x, y, size, color)
 
 
@@ -311,10 +313,14 @@ def fetch_photos(cfg, work):
     import sim_thumbnail as st
     got = {}
     for key, ph in cfg.get("photos", {}).items():
-        t = ph["file"] if ph["file"].startswith("File:") else "File:" + ph["file"]
-        info = st.file_infos([t])
-        if not info:
+        info = None
+        for f in ph.get("files") or [ph["file"]]:      # 先に書いた写真から順に、使えるものを使う
+            t = f if f.startswith("File:") else "File:" + f
+            info = st.file_infos([t])
+            if info:
+                break
             print(f"[警告] 写真が使えない（ライセンス外か削除）: {t}")
+        if not info:
             continue
         p = work / f"photo_{len(got)}.jpg"
         if st.download(info[0]["url"], p):
