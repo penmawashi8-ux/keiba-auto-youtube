@@ -1,0 +1,35 @@
+name: Hook title test
+
+# ニュースショートのタイトル作り（generate_script.py の HOOK_TITLE）を試すだけ。投稿・コミットはしない。
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - scripts/generate_script.py
+      - .github/workflows/hook_title_test.yml
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Fetch news
+        env:
+          GNEWS_API_KEY: ${{ secrets.GNEWS_API_KEY }}
+        run: python scripts/fetch_news.py 2>&1 | tail -15
+      - name: Scripts and titles
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          ALLOW_PARTIAL_SCRIPTS: "1"
+          HOOK_TITLE: "1"
+        run: |
+          python scripts/generate_script.py 2>&1 | grep -E "記事\[|タイトル" || true
+          for f in output/script_*.txt; do echo "== $f"; cat "$f"; echo; done

@@ -16,8 +16,15 @@ import requests
 NEWS_JSON = "news.json"
 OUTPUT_DIR = "output"
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+# クォータはモデルごとに別枠なので、2.5-flash が尽きても下位モデルで続行できるよう並べる。
+# gemini-2.0 系・gemma-3 系は 2026-10 時点で ListModels から消えている（残しても無害）
 PREFERRED_MODELS = [
     "gemini-2.5-flash",
+    # gemini-2.5-flash-lite は ListModels に出るが generateContent が 404 のため入れない
+    "gemini-flash-latest",
+    "gemini-flash-lite-latest",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it",
     "gemini-2.0-flash",
     "gemini-2.0-flash-lite",
     "gemma-3-4b-it",
@@ -219,6 +226,36 @@ def extract_promised_horses(
     return result
 
 
+# --- 思考過程の混入対策 -------------------------------------------------------
+# 脚本は150〜250字（推奨馬を全頭入れる記事でも350字）の指示。実際には460字程度まで
+# 伸びることがあるので余裕を持たせ、
+# これを大きく超えるものは脚本ではない。
+_SCRIPT_MAX_CHARS = 600
+_LATIN_RE = re.compile(r"[A-Za-z]")
+
+
+def salvage_final_script(script: str, opening_pattern: str) -> str:
+    """思考過程の後ろに完成した脚本が付いている出力から、脚本部分だけを取り出す。
+
+    書き出し文より前に英字が多く含まれる場合だけ、書き出し文の最後の出現位置から切り出す。
+    """
+    idx = script.rfind(opening_pattern)
+    if idx > 0 and len(_LATIN_RE.findall(script[:idx])) >= 20:
+        return script[idx:].strip()
+    return script
+
+
+def invalid_script_reason(script: str) -> str:
+    """脚本として明らかに不正な出力ならその理由を返す（問題なければ空文字）。"""
+    if len(script) > _SCRIPT_MAX_CHARS:
+        return f"{len(script)}文字で長すぎる"
+    latin = len(_LATIN_RE.findall(script))
+    # JRA・G1・WIN5 など英字の略語は普通に入るので、割合で判定する
+    if latin > 30 and latin / max(len(script), 1) > 0.15:
+        return f"英字が{latin}文字含まれる"
+    return ""
+
+
 def fact_check_script(
     api_key: str, model_name: str,
     article_title: str, article_body: str, script: str,
@@ -378,7 +415,10 @@ def call_gemini(api_key: str, model_name: str, prompt: str, system_prompt: str =
             candidate = data["candidates"][0]
             finish_reason = candidate.get("finishReason", "UNKNOWN")
             # 全partsを結合して返す
-            text = "".join(p.get("text", "") for p in candidate["content"]["parts"]).strip()
+            # 思考型モデル（gemma-4 等）の思考過程パート（thought: true）は除外する
+            text = "".join(
+                p.get("text", "") for p in candidate["content"]["parts"] if not p.get("thought")
+            ).strip()
             if finish_reason not in ("STOP", "MAX_TOKENS"):
                 print(f"  [警告] finishReason={finish_reason} ({len(text)}文字)", file=sys.stderr)
             elif finish_reason == "MAX_TOKENS":
@@ -400,23 +440,45 @@ def call_gemini(api_key: str, model_name: str, prompt: str, system_prompt: str =
 # そのため、伏せた答えを台本から「そのまま抜き出した1文」として出させ、本当に台本にあるか確かめる。
 # 確かめられなければ記事の見出しのまま投稿する（upload_youtube.py は yt_title_N.txt が無ければ従来どおり）。
 _HOOK_PROMPT = (
-    "以下は競馬ニュースのショート動画の台本です。YouTubeショートのタイトルを1つ作ってください。\n"
+    "以下は競馬ニュースのショート動画の台本です。YouTubeショートで思わず続きを見たくなるタイトルの候補を3つ作ってください。\n"
     "条件:\n"
-    "- 台本の主役の人名か馬名をタイトルの最初に置く\n"
-    "- 台本で一番意外な点・結論は書かずに伏せ、続きを見たくなる形にして「？」か「…」で終える\n"
+    "- 記事の見出しと同じ話題にする。台本の中の細かい一部（ついでに出てくる別のレースや馬）を主題にしない\n"
+    "- 見出しの主題を表す言葉（レース名・WIN5・馬名・人名など）をタイトルに必ず入れる。主役の馬名か人名はタイトルの前半に置く\n"
+    "- 見出しで一番強い言葉（G1馬・○○王者などの肩書き、完全復活、連勝、初、○年ぶり、記録、数字、本人の言葉）を残す\n"
+    "- 伏せるのは台本の中の具体的な事実（何着だったか・何をしたか・何と言ったか・何の記録か・どんな数字か）。"
+    "答えを聞いて「へえ」と思えるものを選ぶ\n"
+    "- 「〜の結果とは…」「〜の素質とは…」「〜の魅力とは…」「〜のポイントとは…」のような、何を聞いているのか"
+    "ぼんやりした形は使わない。「何が起きた？」「何着？」「何と言った？」「何が違う？」のように具体的に問う\n"
+    "- 「理由」「なぜ」を問うなら、答えの文がその理由そのもの（〜から・〜ため）になっていること\n"
     "- 伏せた答えは台本の中に必ず書かれていること。台本に無いことをタイトルに書かない（誇張・創作も禁止）\n"
-    "- 全角15〜38文字。「人気」という言葉は使わない。絵文字・ハッシュタグ・【】は付けない\n"
-    "出力は次の2行だけ:\n"
+    "- 全角15〜38文字。「？」か「…」で終える。「人気」という言葉は使わない。絵文字・ハッシュタグ・【】は付けない\n"
+    "悪い例: カヴァレリッツォの前走の結果とは...（何が気になるのか分からない）／ノヴァヴェローチェが秘めている素質とは...（ぼんやり）\n"
+    "良い例: 11か月勝てなかった朝日杯王者カヴァレリッツォ、前走で何が起きた？／"
+    "菊花賞でメンバー最速の上がりを出したバステール、有馬記念で古馬に通用する条件は？\n"
+    "出力は良い順に、次の形を3組だけ:\n"
     "タイトル：（タイトル）\n"
     "答え：（タイトルで伏せた答えが書かれている台本の1文を、台本から一字一句そのまま抜き出す）\n\n"
 )
+
+# 何を聞いているのかぼんやりしたタイトル（2026年12月21日「カヴァレリッツォの前走の結果とは...」で惹かれないと指摘）
+_VAGUE_HOOK = re.compile(r"(結果|素質|魅力|ポイント|状態|評価|真相|実力|可能性|注目点|狙い|特徴)(とは|は)(…|\.\.\.|？)$")
+_REASON_WORDS = re.compile(r"から|ため|ので|おかげ|だけに|ことで|によって")
 
 
 def _norm(s: str) -> str:
     return re.sub(r"[\s　、。「」『』・,.!?！？…]", "", unicodedata.normalize("NFKC", s))
 
 
-def check_hook_title(title: str, answer: str, script: str) -> str | None:
+def headline_terms(headline: str) -> list[str]:
+    """見出しの主題を表す語（カタカナ3文字以上・英数字を含む語・【】内の語）"""
+    h = unicodedata.normalize("NFKC", headline)
+    terms = re.findall(r"[ァ-ヴー]{3,}", h) + re.findall(r"[A-Za-z][A-Za-z0-9]{2,}", h)
+    for b in re.findall(r"【([^】]+)】", h):
+        terms += [t for t in re.split(r"[・/／\s]", b) if len(t) >= 2]
+    return list(dict.fromkeys(terms))
+
+
+def check_hook_title(title: str, answer: str, script: str, headline: str = "") -> str | None:
     """問題があれば理由を返す（None なら合格）"""
     n = len(title)
     if not (12 <= n <= 42):
@@ -425,6 +487,10 @@ def check_hook_title(title: str, answer: str, script: str) -> str | None:
         return "？か…で終わっていない"
     if "人気" in title or "名馬列伝" in title or re.search(r"[【】#＃]", title):
         return "使わない言葉・記号がある"
+    if _VAGUE_HOOK.search(title):
+        return "何を聞いているのかぼんやりしている"
+    if re.search(r"理由|なぜ|どうして", title) and not _REASON_WORDS.search(answer):
+        return "理由を問うのに答えの文が理由になっていない"
     a = _norm(answer)
     if len(a) < 8 or a not in _norm(script):
         return "伏せた答えの文が台本に無い"
@@ -433,36 +499,43 @@ def check_hook_title(title: str, answer: str, script: str) -> str | None:
     for w in re.findall(r"[ァ-ヴー]{3,}", title):
         if w not in s:
             return f"台本に無い語「{w}」"
+    # 見出しと別の話題になっていないか（例: WIN5の記事なのに朝日杯の着順を問うタイトル）
+    terms = [t for t in headline_terms(headline) if _norm(t)]
+    nt = _norm(title)
+    if terms and not any(_norm(t) in nt for t in terms):
+        return f"見出しの主題の語が無い（{'・'.join(terms[:5])}）"
     return None
 
 
-def make_hook_title(pairs: list[tuple[str, str]], script: str, idx: int) -> str | None:
+def make_hook_title(pairs: list[tuple[str, str]], script: str, idx: int, headline: str = "") -> str | None:
     for key, model in pairs[:3]:
         try:
-            out = call_gemini(key, model, _HOOK_PROMPT + "台本:\n" + script)
+            out = call_gemini(key, model, _HOOK_PROMPT + f"記事の見出し: {headline}\n台本:\n" + script)
         except Exception as e:  # noqa: BLE001  タイトルが作れなくても動画は出す
             print(f"[{idx}]  [タイトル] 生成失敗（{model}）: {type(e).__name__}", file=sys.stderr)
             continue
-        mt = re.search(r"タイトル[：:]\s*(.+)", out)
-        ma = re.search(r"答え[：:]\s*(.+)", out)
-        if not mt or not ma:
+        cands = re.findall(r"タイトル[：:]\s*(.+)\n+\s*答え[：:]\s*(.+)", out)
+        if not cands:
             print(f"[{idx}]  [タイトル] 形式違い: {out[:80]}", file=sys.stderr)
             continue
-        title = unicodedata.normalize("NFKC", mt.group(1)).strip().strip("「」\"")
-        title = title.replace("?", "？")
-        bad = check_hook_title(title, ma.group(1), script)
-        if bad:
-            print(f"[{idx}]  [タイトル] 不採用（{bad}）: {title}", file=sys.stderr)
-            continue
-        print(f"[{idx}]  [タイトル] {title} ／ 動画内の答え: {ma.group(1).strip()[:60]}")
-        return title
+        for t, ans in cands[:3]:
+            title = unicodedata.normalize("NFKC", t).strip().strip("「」\"")
+            title = title.replace("?", "？")
+            bad = check_hook_title(title, ans, script, headline)
+            if bad:
+                print(f"[{idx}]  [タイトル] 不採用（{bad}）: {title}", file=sys.stderr)
+                continue
+            print(f"[{idx}]  [タイトル] {title} ／ 動画内の答え: {ans.strip()[:60]}")
+            return title
     return None
 
 
-def add_hook_titles(pairs: list[tuple[str, str]]) -> None:
+def add_hook_titles(pairs: list[tuple[str, str]], headlines: list[str] | None = None) -> None:
+    headlines = headlines or []
     for p in sorted(Path(OUTPUT_DIR).glob("script_*.txt")):
         idx = p.stem.split("_")[1]
-        title = make_hook_title(pairs, p.read_text(encoding="utf-8"), int(idx))
+        hl = headlines[int(idx)] if int(idx) < len(headlines) else ""
+        title = make_hook_title(pairs, p.read_text(encoding="utf-8"), int(idx), hl)
         if title:
             Path(f"{OUTPUT_DIR}/yt_title_{idx}.txt").write_text(title, encoding="utf-8")
 
@@ -616,6 +689,16 @@ def main() -> None:
                         continue
                     print(f"[{i}]  → 再試行後もSKIPのためスキップ（動画生成しない）")
                     return i, True
+                # 思考型モデル（gemma-4 等）が英語の思考過程を本文に書き出し、
+                # その末尾に完成した脚本を付けて返すことがある。そのまま保存すると
+                # 英語の思考過程を5分読み上げる動画になる（2026年10月に発生）。
+                # 書き出し文の最後の出現位置から後ろだけを脚本として救出し、
+                # それでも長すぎる・英字だらけの出力は捨てて次のモデルへ回す。
+                script = salvage_final_script(script, opening_pattern)
+                bad_reason = invalid_script_reason(script)
+                if bad_reason:
+                    print(f"[{i}]  → 脚本として不正な出力（{bad_reason}）。次のキー/モデルへ切り替えます。", file=sys.stderr)
+                    continue
                 # プロンプトリーク検出：システムプロンプトの文言が混入している場合はリトライ
                 import re as _re
                 PROMPT_LEAK_PATTERNS = [
@@ -782,6 +865,11 @@ def main() -> None:
             except QuotaExceeded:
                 print(f"[{i}]  [key={key_label} / {model_name}] クォータ超過。20秒待機後に次へ切り替えます。", file=sys.stderr)
                 time.sleep(20)
+            except requests.exceptions.HTTPError as e:
+                # ListModels に載っていても generateContent が 404 を返すモデルがある
+                # （2026-10 の gemini-2.5-flash-lite）。1モデルの失敗で脚本生成全体を
+                # 落とさず、次のキー/モデルへ進む。
+                print(f"[{i}]  [key={key_label} / {model_name}] API失敗: {e}。次へ切り替えます。", file=sys.stderr)
         # ここに来る理由はクォータ超過とは限らない。ファクトチェックNGや
         # 語尾チェックで弾かれ続けた場合も全組み合わせを使い切って到達する。
         print(
@@ -823,7 +911,7 @@ def main() -> None:
 
     print(f"\n{len(written)} 件の脚本を生成しました。")
     if os.environ.get("HOOK_TITLE") == "1":
-        add_hook_titles(key_model_pairs)
+        add_hook_titles(key_model_pairs, [it.get("title", "") for it in news_items])
 
 
 if __name__ == "__main__":
