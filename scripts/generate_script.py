@@ -440,18 +440,29 @@ def call_gemini(api_key: str, model_name: str, prompt: str, system_prompt: str =
 # そのため、伏せた答えを台本から「そのまま抜き出した1文」として出させ、本当に台本にあるか確かめる。
 # 確かめられなければ記事の見出しのまま投稿する（upload_youtube.py は yt_title_N.txt が無ければ従来どおり）。
 _HOOK_PROMPT = (
-    "以下は競馬ニュースのショート動画の台本です。YouTubeショートのタイトルを1つ作ってください。\n"
+    "以下は競馬ニュースのショート動画の台本です。YouTubeショートで思わず続きを見たくなるタイトルの候補を3つ作ってください。\n"
     "条件:\n"
     "- 記事の見出しと同じ話題にする。台本の中の細かい一部（ついでに出てくる別のレースや馬）を主題にしない\n"
-    "- 見出しの主題を表す言葉（レース名・WIN5・馬名・人名など）をタイトルに必ず入れる\n"
-    "- 台本の主役の人名か馬名をタイトルの最初に置く\n"
-    "- 台本で一番意外な点・結論は書かずに伏せ、続きを見たくなる形にして「？」か「…」で終える\n"
+    "- 見出しの主題を表す言葉（レース名・WIN5・馬名・人名など）をタイトルに必ず入れる。主役の馬名か人名はタイトルの前半に置く\n"
+    "- 見出しで一番強い言葉（G1馬・○○王者などの肩書き、完全復活、連勝、初、○年ぶり、記録、数字、本人の言葉）を残す\n"
+    "- 伏せるのは台本の中の具体的な事実（何着だったか・何をしたか・何と言ったか・何の記録か・どんな数字か）。"
+    "答えを聞いて「へえ」と思えるものを選ぶ\n"
+    "- 「〜の結果とは…」「〜の素質とは…」「〜の魅力とは…」「〜のポイントとは…」のような、何を聞いているのか"
+    "ぼんやりした形は使わない。「何が起きた？」「何着？」「何と言った？」「何が違う？」のように具体的に問う\n"
+    "- 「理由」「なぜ」を問うなら、答えの文がその理由そのもの（〜から・〜ため）になっていること\n"
     "- 伏せた答えは台本の中に必ず書かれていること。台本に無いことをタイトルに書かない（誇張・創作も禁止）\n"
-    "- 全角15〜38文字。「人気」という言葉は使わない。絵文字・ハッシュタグ・【】は付けない\n"
-    "出力は次の2行だけ:\n"
+    "- 全角15〜38文字。「？」か「…」で終える。「人気」という言葉は使わない。絵文字・ハッシュタグ・【】は付けない\n"
+    "悪い例: カヴァレリッツォの前走の結果とは...（何が気になるのか分からない）／ノヴァヴェローチェが秘めている素質とは...（ぼんやり）\n"
+    "良い例: 11か月勝てなかった朝日杯王者カヴァレリッツォ、前走で何が起きた？／"
+    "菊花賞でメンバー最速の上がりを出したバステール、有馬記念で古馬に通用する条件は？\n"
+    "出力は良い順に、次の形を3組だけ:\n"
     "タイトル：（タイトル）\n"
     "答え：（タイトルで伏せた答えが書かれている台本の1文を、台本から一字一句そのまま抜き出す）\n\n"
 )
+
+# 何を聞いているのかぼんやりしたタイトル（2026年12月21日「カヴァレリッツォの前走の結果とは...」で惹かれないと指摘）
+_VAGUE_HOOK = re.compile(r"(結果|素質|魅力|ポイント|状態|評価|真相|実力|可能性|注目点|狙い|特徴)(とは|は)(何|なに)?(…|\.\.\.|？)$")
+_REASON_WORDS = re.compile(r"から|ため|ので|おかげ|だけに|ことで|によって")
 
 
 def _norm(s: str) -> str:
@@ -476,6 +487,10 @@ def check_hook_title(title: str, answer: str, script: str, headline: str = "") -
         return "？か…で終わっていない"
     if "人気" in title or "名馬列伝" in title or re.search(r"[【】#＃]", title):
         return "使わない言葉・記号がある"
+    if _VAGUE_HOOK.search(title):
+        return "何を聞いているのかぼんやりしている"
+    if re.search(r"理由|なぜ|どうして", title) and not _REASON_WORDS.search(answer):
+        return "理由を問うのに答えの文が理由になっていない"
     a = _norm(answer)
     if len(a) < 8 or a not in _norm(script):
         return "伏せた答えの文が台本に無い"
@@ -499,19 +514,19 @@ def make_hook_title(pairs: list[tuple[str, str]], script: str, idx: int, headlin
         except Exception as e:  # noqa: BLE001  タイトルが作れなくても動画は出す
             print(f"[{idx}]  [タイトル] 生成失敗（{model}）: {type(e).__name__}", file=sys.stderr)
             continue
-        mt = re.search(r"タイトル[：:]\s*(.+)", out)
-        ma = re.search(r"答え[：:]\s*(.+)", out)
-        if not mt or not ma:
+        cands = re.findall(r"タイトル[：:]\s*(.+)\n+\s*答え[：:]\s*(.+)", out)
+        if not cands:
             print(f"[{idx}]  [タイトル] 形式違い: {out[:80]}", file=sys.stderr)
             continue
-        title = unicodedata.normalize("NFKC", mt.group(1)).strip().strip("「」\"")
-        title = title.replace("?", "？")
-        bad = check_hook_title(title, ma.group(1), script, headline)
-        if bad:
-            print(f"[{idx}]  [タイトル] 不採用（{bad}）: {title}", file=sys.stderr)
-            continue
-        print(f"[{idx}]  [タイトル] {title} ／ 動画内の答え: {ma.group(1).strip()[:60]}")
-        return title
+        for t, ans in cands[:3]:
+            title = unicodedata.normalize("NFKC", t).strip().strip("「」\"")
+            title = title.replace("?", "？")
+            bad = check_hook_title(title, ans, script, headline)
+            if bad:
+                print(f"[{idx}]  [タイトル] 不採用（{bad}）: {title}", file=sys.stderr)
+                continue
+            print(f"[{idx}]  [タイトル] {title} ／ 動画内の答え: {ans.strip()[:60]}")
+            return title
     return None
 
 
