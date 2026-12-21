@@ -126,7 +126,8 @@
    "y": 0.5,
    "thumb_x": 0.3,
    "thumb_y": 0.4,
-   "short_x": 0.35
+   "short_x": 0.35,
+   "sthumb_x": 0.8
   }
  }
 }

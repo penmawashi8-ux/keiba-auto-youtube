@@ -29,9 +29,8 @@ SRC = "出典：Wikipedia（有馬記念の歴代優勝馬・各馬の記事）"
 def credit(s, ph, x, y, size=22, color=SUB):
     if ph:
         c = ph[2]
-        if ph[1].get("caption"):
-            s.text(ph[1]["caption"], x, y - size - 14, size + 4, color)
-        s.text(f"Photo: {c['author'][:40]} / {c['license']}（Wikimedia Commons）", x, y, size, color)
+        cap = f"{ph[1]['caption']}　" if ph[1].get("caption") else ""
+        s.text(f"{cap}Photo: {c['author'][:40]} / {c['license']}（Wikimedia Commons）", x, y, size, color)
 
 
 # ---------------------------------------------------------------- 横動画
@@ -282,7 +281,7 @@ def thumb(d, size, P, out, T, work):
     s = Scene(w, h, 1.0, T, work)
     ph = P.get("thumb") or P.get("メイショウタバル")
     if ph:
-        s.photo(ph[0], w, h, 0, 0, ph[1].get("thumb_x", ph[1].get("x", 0.5)), ph[1].get("thumb_y", ph[1].get("y", 0.5)))
+        s.photo(ph[0], w, h, 0, 0, ph[1].get("sthumb_x" if h > w else "thumb_x", ph[1].get("x", 0.5)), ph[1].get("thumb_y", ph[1].get("y", 0.5)))
 
     def big(txt, x, y, size, color=WHITE, stroke=12, maxw=None):
         if maxw:
