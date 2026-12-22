@@ -473,6 +473,9 @@ def headline_terms(headline: str) -> list[str]:
     """見出しの主題を表す語（カタカナ3文字以上・英数字を含む語・【】内の語）"""
     h = unicodedata.normalize("NFKC", headline)
     terms = re.findall(r"[ァ-ヴー]{3,}", h) + re.findall(r"[A-Za-z][A-Za-z0-9]{2,}", h)
+    # 漢字の人名（今村聖奈・武豊騎手など）も主題になる。ドレスなど飾りのカタカナ語しか無い見出しで全部落ちたため（12/22）
+    terms += [k for k in re.findall(r"[一-龥々]{2,5}(?=騎手|調教師|師|オーナー)", h)]
+    terms += [k for k in re.findall(r"[一-龥々]{4}", h) if k not in ("競馬場", "有馬記念")]
     for b in re.findall(r"【([^】]+)】", h):
         terms += [t for t in re.split(r"[・/／\s]", b) if len(t) >= 2]
     return list(dict.fromkeys(terms))
