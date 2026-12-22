@@ -266,6 +266,8 @@
    "trainer": "栗東・斉藤崇",
    "prev": "ジャパンカップ",
    "prev_pos": 5,
+   "runs": 5,
+   "wins": 2,
    "graded_wins": [
     "2026年 天皇賞・春",
     "2026年 大阪杯"
@@ -282,6 +284,8 @@
    "trainer": "栗東・安田",
    "prev": "ジャパンカップ",
    "prev_pos": 3,
+   "runs": 5,
+   "wins": 1,
    "graded_wins": [
     "2026年 天皇賞・秋"
    ]
@@ -297,6 +301,8 @@
    "trainer": "栗東・斉藤崇",
    "prev": "菊花賞",
    "prev_pos": 2,
+   "runs": 5,
+   "wins": 1,
    "graded_wins": [
     "2026年 弥生賞"
    ]
@@ -312,6 +318,8 @@
    "trainer": "美浦・木村",
    "prev": "天皇賞・秋",
    "prev_pos": 3,
+   "runs": 5,
+   "wins": 1,
    "graded_wins": [
     "2025年 エリザベス女王杯"
    ]
@@ -348,8 +356,8 @@
   },
   {
    "horse": "キングスコール",
-   "prev": "中日新聞杯",
-   "prev_pos": 14,
+   "prev": "ベテルギウ",
+   "prev_pos": 10,
    "age": 4,
    "waku": null
   },

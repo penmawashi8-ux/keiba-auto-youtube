@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 
-<!-- block=common__meta_tag_each_race (cp) -->
+<!-- block=common__meta_tag_each_race (cg) -->
 <meta http-equiv="content-language" content="ja">
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 <meta name="viewport" content="width=1000">
@@ -216,6 +216,9 @@ $('#gnavi_search_form').html(data.data);
 <li class="AI New">
 <a href="https://race.netkeiba.com/AI/AI.html?rf=navi" title="A I">A I</a>
 </li>
+<li class="Special">
+<a href="https://race.netkeiba.com/special/index.html?id=0133&amp;rf=navi" title="有馬記念">有馬記念</a>
+</li>
 <li class="Yoso">
 <a href="https://yoso.netkeiba.com/?access=init&amp;rf=navi" title="予想">予想</a>
 </li>
@@ -295,20 +298,18 @@ $('.login_show').remove();
 }
 }
 </script>
-<!-- block=shutuba__race_title (cp) -->
+<!-- block=shutuba__race_title (cg) -->
 <div class="RaceChange_BtnArea">
 <div class="RaceList_Date clearfix">
 <div class="RaceDayPrev">
-<a href="../top/race_list.html?kaisai_date=20261213#racelist_top_a" class="Active">前</a>
+<a href="../top/race_list.html?kaisai_date=20261220#racelist_top_a" class="Active">前</a>
 </div>
 
 <dl id="RaceList_DateList">
 
-<dd><a href="../top/race_list.html?kaisai_date=20261212&amp;kaisai_id=2026090503&amp;current_group=1020261212#racelist_top_a" title="12月12日(土)" class="">12/12<span class="Sat"></span></a></dd>
-<dd><a href="../top/race_list.html?kaisai_date=20261213&amp;kaisai_id=2026090504&amp;current_group=1020261212#racelist_top_a" title="12月13日(日)" class="">12/13<span class="Sun"></span></a></dd>
-<dd><a href="../top/race_list.html?kaisai_date=20261219&amp;kaisai_id=2026090505&amp;current_group=1020261219#racelist_top_a" title="12月19日(土)" class="">12/19<span class="Sat"></span></a></dd>
-<dd><a href="../top/race_list.html?kaisai_date=20261220&amp;kaisai_id=2026090506&amp;current_group=1020261219#racelist_top_a" title="12月20日(日)" class="">12/20<span class="Sun"></span></a></dd>
-<dd><a href="../top/race_list.html?kaisai_date=20261226&amp;kaisai_id=2026060507&amp;current_group=1020261219#racelist_top_a" title="12月26日(土)" class="">12/26<span class="Sat"></span></a></dd><dd class="Active"><a href="../top/race_list.html?kaisai_date=20261227&amp;kaisai_id=2026060508&amp;current_group=1020261219#racelist_top_a" title="12月27日(日)">12/27<span class="Sun"></span></a></dd>
+<dd><a href="../top/race_list.html?kaisai_date=20261219&amp;kaisai_id=2026090505&amp;current_group=1020261219#racelist_top_a" title="12月19日(土)" class="">12月19日<span class="Sat">(土)</span></a></dd>
+<dd><a href="../top/race_list.html?kaisai_date=20261220&amp;kaisai_id=2026090506&amp;current_group=1020261219#racelist_top_a" title="12月20日(日)" class="">12月20日<span class="Sun">(日)</span></a></dd>
+<dd><a href="../top/race_list.html?kaisai_date=20261226&amp;kaisai_id=2026090507&amp;current_group=1020261226#racelist_top_a" title="12月26日(土)" class="">12月26日<span class="Sat">(土)</span></a></dd><dd class="Active"><a href="../top/race_list.html?kaisai_date=20261227&amp;kaisai_id=2026090508&amp;current_group=1020261226#racelist_top_a" title="12月27日(日)">12月27日<span class="Sun">(日)</span></a></dd>
 
 </dl>
 
@@ -343,8 +344,10 @@ overlay.hide();
 });
 </script>
 <div class="RaceKaisaiWrap">
-<ul class="Col Col1">
+<ul class="Col Col2">
 <li class="Active"><a href="?race_id=202606050811">中山</a></li>
+
+<li><a href="?race_id=202609050811">阪神</a></li>
 
 </ul>
 </div>
@@ -352,14 +355,38 @@ overlay.hide();
 <!-- block=shutuba__race_kaisai_wrap (d) -->
 <div class="RaceNumWrap">
 <ul class="fc">
-<li class="Active">
+<li class="">
+<a href="/race/shutuba_debut.html?race_id=202606050805" title="2歳新馬">
+5R
+</a>
+</li><li class="">
+<a href="/race/shutuba_debut.html?race_id=202606050806" title="2歳新馬">
+6R
+</a>
+</li><li class="">
+<a href="?race_id=202606050808" title="ハッピーエンドC">
+8R
+</a>
+</li><li class="">
+<a href="?race_id=202606050809" title="グッドラックHC">
+9R
+</a>
+</li><li class="">
+<a href="?race_id=202606050810" title="2026フェアウェルステークス">
+10R
+</a>
+</li><li class="Active">
 <a href="?race_id=202606050811" title="有馬記念">
 11R
+</a>
+</li><li class="">
+<a href="?race_id=202606050812" title="ファイナルS">
+12R
 </a>
 </li>
 </ul>
 </div><!-- /.RaceNumWrap -->
-<!-- block=shutuba__race_main_column (cp) -->
+<!-- block=shutuba__race_main_column (cg) -->
 <div class="RaceList_NameBox">
 <div class="RaceList_Item01">
 <span class="RaceNum">
@@ -385,7 +412,7 @@ overlay.hide();
 
 
 
-
+<span class="Icon_GradeType Icon_GradeType13 Icon_GradePos01"></span>
 </h1>
 <div class="RaceData01">
 15:40発走 /<!-- <span class="Turf"> --><span> 芝2500m</span> 右&nbsp;A
@@ -1116,7 +1143,7 @@ var arg_kaisai_date = '';
 <div class="Horse03">ミスティックリップス</div>
 <div class="Horse04">(ジェネラス)</div>
 <div class="Horse05"><a href="https://db.netkeiba.com/trainer/result/recent/01058" target="_blank">栗東・大久保</a>&nbsp;&nbsp;</div>
-<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type05.png?2019073001" alt=""><span class="kyakusitu">自</span>中11週</div>
+<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type02.png?2019073001" alt=""><span class="kyakusitu">先</span>中11週</div>
 <div class="Horse07 fc">
 
 <div class="Popular">
@@ -1245,7 +1272,7 @@ var arg_kaisai_date = '';
 <div class="Horse03">レインオンザデューン</div>
 <div class="Horse04">(Frankel)</div>
 <div class="Horse05"><a href="https://db.netkeiba.com/trainer/result/recent/01075" target="_blank">栗東・矢作</a>&nbsp;&nbsp;</div>
-<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type05.png?2019073001" alt=""><span class="kyakusitu">自</span>中1週</div>
+<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type02.png?2019073001" alt=""><span class="kyakusitu">先</span>連闘</div>
 <div class="Horse07 fc">
 
 <div class="Popular">
@@ -1261,6 +1288,28 @@ var arg_kaisai_date = '';
 
 ○○<br />
 <span>58.0</span>
+</td>
+
+<td class="Past" id="myhorse_202609050610">
+<div class="Data_Item">
+<div class="Data01">
+<span>2026.12.20&nbsp;阪神</span>
+<span class="Num">10</span>
+</div>
+<div class="Data02">
+<a href="https://db.netkeiba.com/race/202609050610">ベテルギウ
+<span class="Icon_GradeType Icon_GradeType5">L</span>
+</a>
+</div>
+<div class="Data05">ダ1800 1:52.0 <strong>稍</strong></div>
+<div class="Data03">16頭&nbsp;5番&nbsp;10人 横山武史 57.0</div>
+<div class="Data06">13-14-13-13&nbsp;(36.2)&nbsp;496(-4)</div>
+<div class="Data07"><a href="https://db.netkeiba.com/horse/2023107036" target="_blank">ショウナンバンライ</a>(1.4)</div>
+<a class="movie_202609050610" href="../race/movie.html?race_id=202609050610" style="display: none">
+<span class="Icon_Mv"><img src="https://cdnv2.netkeiba.com/img.race/common/img/icon/icon_race_movie.png" alt="映像を見る" width="24" height="15"></span>
+</a>
+
+</div>
 </td>
 
 <td class="Past" id="myhorse_202607040311">
@@ -1345,28 +1394,6 @@ var arg_kaisai_date = '';
 <div class="Data06">1-1-1-1&nbsp;(34.2)&nbsp;492(+2)</div>
 <div class="Data07"><a href="https://db.netkeiba.com/horse/2022104720" target="_blank">ファイアンクランツ</a>(0.2)</div>
 <a class="movie_202605021212" href="../race/movie.html?race_id=202605021212" style="display: none">
-<span class="Icon_Mv"><img src="https://cdnv2.netkeiba.com/img.race/common/img/icon/icon_race_movie.png" alt="映像を見る" width="24" height="15"></span>
-</a>
-
-</div>
-</td>
-
-<td class="Past Ranking_1" id="myhorse_202605020711">
-<div class="Data_Item">
-<div class="Data01">
-<span>2026.05.16&nbsp;東京</span>
-<span class="Num">1</span>
-</div>
-<div class="Data02">
-<a href="https://db.netkeiba.com/race/202605020711">六社S
-<span class="Icon_GradeType Icon_GradeType16">3勝</span>
-</a>
-</div>
-<div class="Data05">芝2400 2:23.1 <strong>良</strong></div>
-<div class="Data03">15頭&nbsp;7番&nbsp;5人 吉田豊 58.0</div>
-<div class="Data06">9-8-9-9&nbsp;(33.3)&nbsp;490(-8)</div>
-<div class="Data07"><a href="https://db.netkeiba.com/horse/2021105438" target="_blank">スピードリッチ</a>(-0.2)</div>
-<a class="movie_202605020711" href="../race/movie.html?race_id=202605020711" style="display: none">
 <span class="Icon_Mv"><img src="https://cdnv2.netkeiba.com/img.race/common/img/icon/icon_race_movie.png" alt="映像を見る" width="24" height="15"></span>
 </a>
 
@@ -1681,12 +1708,12 @@ var arg_kaisai_date = '';
 <div class="fc">
 <div class="Horse01 fc">Adlerflug</div>
 <div class="Horse02">
-<a href="https://db.netkeiba.com/horse/2020190005" target="_blank"> ゴリアット</a>
+<a href="https://db.netkeiba.com/horse/2020190005" target="_blank"><span class="Icon_HorseMark Icon_KakuGai"></span>ゴリアット</a>
 </div>
 <div class="Horse03">Gouache</div>
 <div class="Horse04">(Shamardal)</div>
 <div class="Horse05"><a href="https://db.netkeiba.com/trainer/result/recent/05701" target="_blank">海外・グラファー</a>&nbsp;&nbsp;</div>
-<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type05.png?2019073001" alt=""><span class="kyakusitu">自</span>中3週</div>
+<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type03.png?2019073001" alt=""><span class="kyakusitu">差</span>中3週</div>
 <div class="Horse07 fc">
 
 <div class="Popular">
@@ -1833,7 +1860,7 @@ var arg_kaisai_date = '';
 <div class="Horse03">ハッピーヴァリュー</div>
 <div class="Horse04">(ゼンノロブロイ)</div>
 <div class="Horse05"><a href="https://db.netkeiba.com/trainer/result/recent/01158" target="_blank">栗東・寺島</a>&nbsp;&nbsp;</div>
-<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type05.png?2019073001" alt=""><span class="kyakusitu">自</span>中5週</div>
+<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type04.png?2019073001" alt=""><span class="kyakusitu">追</span>中5週</div>
 <div class="Horse07 fc">
 
 <div class="Popular">
@@ -1962,7 +1989,7 @@ var arg_kaisai_date = '';
 <div class="Horse03">フラワーバレイ</div>
 <div class="Horse04">(ディスクリートキャット)</div>
 <div class="Horse05"><a href="https://db.netkeiba.com/trainer/result/recent/01176" target="_blank">栗東・吉岡</a>&nbsp;&nbsp;</div>
-<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type05.png?2019073001" alt=""><span class="kyakusitu">自</span>中8週</div>
+<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type03.png?2019073001" alt=""><span class="kyakusitu">差</span>中8週</div>
 <div class="Horse07 fc">
 
 <div class="Popular">
@@ -2532,7 +2559,7 @@ var arg_kaisai_date = '';
 <div class="Horse03">マンビア</div>
 <div class="Horse04">(アルデバランII)</div>
 <div class="Horse05"><a href="https://db.netkeiba.com/trainer/result/recent/01151" target="_blank">栗東・斉藤崇</a>&nbsp;&nbsp;</div>
-<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type05.png?2019073001" alt=""><span class="kyakusitu">自</span>中8週</div>
+<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type04.png?2019073001" alt=""><span class="kyakusitu">追</span>中8週</div>
 <div class="Horse07 fc">
 
 <div class="Popular">
@@ -2679,7 +2706,7 @@ var arg_kaisai_date = '';
 <div class="Horse03">プリオバーン</div>
 <div class="Horse04">(Galileo)</div>
 <div class="Horse05"><a href="https://db.netkeiba.com/trainer/result/recent/01166" target="_blank">栗東・石坂</a>&nbsp;&nbsp;</div>
-<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type05.png?2019073001" alt=""><span class="kyakusitu">自</span>中6週</div>
+<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type03.png?2019073001" alt=""><span class="kyakusitu">差</span>中6週</div>
 <div class="Horse07 fc">
 
 <div class="Popular">
@@ -2826,7 +2853,7 @@ var arg_kaisai_date = '';
 <div class="Horse03">コルコバード</div>
 <div class="Horse04">(ステイゴールド)</div>
 <div class="Horse05"><a href="https://db.netkeiba.com/trainer/result/recent/01126" target="_blank">美浦・木村</a>&nbsp;&nbsp;</div>
-<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type05.png?2019073001" alt=""><span class="kyakusitu">自</span>中3週</div>
+<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type03.png?2019073001" alt=""><span class="kyakusitu">差</span>中3週</div>
 <div class="Horse07 fc">
 
 <div class="Popular">
@@ -3414,7 +3441,7 @@ var arg_kaisai_date = '';
 <div class="Horse03">ロカ</div>
 <div class="Horse04">(ハービンジャー)</div>
 <div class="Horse05"><a href="https://db.netkeiba.com/trainer/result/recent/01126" target="_blank">美浦・木村</a>&nbsp;&nbsp;</div>
-<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type05.png?2019073001" alt=""><span class="kyakusitu">自</span>中7週</div>
+<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type03.png?2019073001" alt=""><span class="kyakusitu">差</span>中7週</div>
 <div class="Horse07 fc">
 
 <div class="Popular">
@@ -3561,7 +3588,7 @@ var arg_kaisai_date = '';
 <div class="Horse03">ソングライティング</div>
 <div class="Horse04">(Giant's Causeway)</div>
 <div class="Horse05"><a href="https://db.netkeiba.com/trainer/result/recent/01157" target="_blank">栗東・杉山晴</a>&nbsp;&nbsp;</div>
-<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type05.png?2019073001" alt=""><span class="kyakusitu">自</span>中8週</div>
+<div class="Horse06 fc"><img src="https://cdnv2.netkeiba.com/img.race/common/img/race/horse_race_type03.png?2019073001" alt=""><span class="kyakusitu">差</span>中8週</div>
 <div class="Horse07 fc">
 
 <div class="Popular">
@@ -4159,15 +4186,15 @@ return false;
 googletag.cmd.push(function() { googletag.display('div-gpt-ad-23330414073-0'); });
 </script>
 </div>
-<!-- block=race_expect (cp) -->
+<!-- block=race_expect (cg) -->
 <!-- empty race expect -->
-<!-- block=top3data (cp) -->
+<!-- block=top3data (cg) -->
 <!-- no data -->
 
 <!-- block=shutuba__race_kyaku_type (d) -->
 
 
-<!-- block=comment__list (cp) -->
+<!-- block=comment__list (cg) -->
 <!-- <a href="https://yoso.sp.netkeiba.com/keibabook/lp.html?rf=submenu_comment" style="display: block; padding: 10px 0px 0;">
 <img src="https://cdnv2.netkeiba.com/img.race/common/img/special/bnr_keibabook_comment_230512.jpg" alt="競馬ブックスオークス特別コラボ" style="width: 100%;">
 </a> -->
