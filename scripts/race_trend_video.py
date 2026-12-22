@@ -308,8 +308,11 @@ def speaker(work: Path, no_voice: bool, rate: str = "+6%"):
     vdir = work / "voice"
     vdir.mkdir(parents=True, exist_ok=True)
 
+    from reading_utils import apply_readings  # 人名の読み辞書（武豊→たけゆたか など）。ニュースと同じもの
+
     def speak(text, key):
         out = vdir / f"{key}.mp3"
+        text = apply_readings(text)
         for attempt in range(4):
             try:
                 asyncio.run(edge_tts.Communicate(text, "ja-JP-KeitaNeural", rate=rate).save(str(out)))

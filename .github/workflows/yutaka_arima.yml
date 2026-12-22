@@ -9,6 +9,7 @@ on:
     paths:
       - data/story/yutaka_arima.json
       - scripts/yutaka_arima_video.py
+      - scripts/race_trend_video.py
       - .github/workflows/yutaka_arima.yml
 
 concurrency:

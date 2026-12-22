@@ -261,6 +261,8 @@ def make_speaker(work: Path, readings: dict):
     def speak(text: str, key: str) -> tuple[Path, float]:
         for k, v in readings.items():        # 読み間違える言葉（産駒 → さんく など）はかなで渡す
             text = text.replace(k, v)
+        from reading_utils import apply_readings  # 騎手・調教師の読み辞書
+        text = apply_readings(text)
         out = work / f"voice_{key}.mp3"
         for attempt in range(4):
             try:
