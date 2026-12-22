@@ -1,0 +1,176 @@
+{
+ "name": "auto_353043",
+ "title": "武豊騎手が有馬記念当日に願う雨、メイショウタバルとの驚きの関係",
+ "thumb": {
+  "label": "有馬記念 直前",
+  "quote": "雨がほしい",
+  "name": "メイショウタバル",
+  "sub": "異例の生出演",
+  "photo": "auto_14288141.jpg",
+  "style": "C"
+ },
+ "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "武豊騎手がテレビ番組に生出演し、有馬記念の番宣を行いました。騎乗を予定しているメイショウタバルと天候についての驚きの話題が明かされています。",
+   "card": {
+    "type": "headline",
+    "badge": "テレビ出演",
+    "lines": [
+     "武豊騎手が番組に生出演",
+     "有馬記念を前に異例の登場"
+    ],
+    "sub": "フジテレビ ぽかぽか"
+   },
+   "photo": "auto_14288141.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "天候",
+   "narration": "騎乗馬によって天候を操れるという都市伝説について、武豊騎手は否定しました。しかし、有馬記念で騎乗予定のメイショウタバルについては、雨が好きだと話しています。",
+   "card": {
+    "type": "points",
+    "title": "天候を巡る話題",
+    "lines": [
+     "天候を操る都市伝説は否定",
+     "騎乗予定のメイショウタバルは雨が好き"
+    ]
+   },
+   "photo": "auto_14288141.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "実績",
+   "narration": "今年6月の宝塚記念では、発走20分前から突然大雨が降り、馬場が良から重に一変しました。重馬場を苦にしないメイショウタバルは1着となり、レース後には雨が上がったという実績があります。",
+   "card": {
+    "type": "table",
+    "title": "宝塚記念の状況",
+    "cols": [
+     400,
+     400,
+     400
+    ],
+    "rows": [
+     [
+      "発走20分前",
+      "突然の大雨",
+      "馬場が重に一変"
+     ],
+     [
+      "レース結果",
+      "1着でゴール",
+      "レース後に雨が止む"
+     ]
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "photo": "auto_14288141.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "今週末のレースについて、武豊騎手は、こう話しました。「土曜日は晴れてほしい。日曜日だけ降ってほしい。日曜日の3時40分だけ降ってほしい」",
+   "card": {
+    "type": "quote",
+    "who": "武豊騎手",
+    "lines": [
+     "土曜日は晴れてほしい",
+     "日曜日だけ降ってほしい",
+     "日曜日の3時40分だけ降ってほしい"
+    ]
+   },
+   "photo": "auto_14288141.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "今週末に控えるJRAのG1レースのスケジュールと条件を整理します。",
+   "card": {
+    "type": "table",
+    "title": "今週末のG1レース",
+    "cols": [
+     300,
+     500,
+     400
+    ],
+    "rows": [
+     [
+      "12月26日",
+      "ホープフルS（中山競馬場・芝2000m）",
+      "完全制覇がかかる"
+     ],
+     [
+      "12月27日",
+      "有馬記念（中山競馬場・芝2500m）",
+      "メイショウタバル騎乗"
+     ]
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "photo": "auto_14288141.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "これから",
+   "narration": "メイショウタバルは、前走のジャパンカップで11着という結果でした。しかし陣営からは、前走のダメージはないと伝えられています。",
+   "card": {
+    "type": "points",
+    "title": "巻き返しへの状況",
+    "lines": [
+     "前走のジャパンカップは11着",
+     "陣営「前走のダメージはない」"
+    ]
+   },
+   "photo": "auto_14288141.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "大記録がかかるホープフルSと、大一番の有馬記念へ向けた武豊騎手の動向に注目が集まります。あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "注目の一戦",
+    "lines": [
+     "JRA完全制覇と有馬記念",
+     "週末のレースを見逃すな"
+    ],
+    "sub": "12月26日 27日開催"
+   },
+   "photo": "auto_14288141.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "武豊騎手　有馬記念当日は雨希望「3時40分だけ降ってほしい」　騎乗馬は大雨の宝塚記念制したメイショウタバル",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=353043",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "武豊騎手　有馬記念当日は雨希望「3時40分だけ降ってほしい」　騎乗馬は大雨の宝塚記念制したメイショウタバル",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=353043",
+   "date": ""
+  }
+ ],
+ "photo_credit": "\"172nd Tenno Sho (Autumn) Paddock 13 Meisho Tabaru.jpg\" by nakashi, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:172nd_Tenno_Sho_(Autumn)_Paddock_13_Meisho_Tabaru.jpg",
+ "style": "C"
+}
