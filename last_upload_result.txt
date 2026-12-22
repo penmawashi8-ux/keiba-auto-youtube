@@ -1,10 +1,10 @@
-date: 2026-12-22T04:14:50.319367Z
+date: 2026-12-22T10:13:41.227353Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=LtGDlCO2Msk title=【注目馬動向】阪神JF勝ち馬ジーティーマイカは桜花賞へ直行　前川調教師「大人のマ
-OK project=1 video_id=M79hPZag2ew title=武豊騎手が生放送で名言「なんでまだオレ勝つの?」　レジェンドの一言にスタジオ騒然
-OK project=1 video_id=yocf52V48IM title=武豊　幼少期の競走馬との暮らしで今も苦手な食べ物明かす…澤部佑「一種の職業病」
+OK project=1 video_id=nS2PdOOQc4Q title=【中山大障害予想オッズ】エコロデュエルが予想1番人気
+OK project=1 video_id=K1uh8f7dLdE title=【ホープフルS予想オッズ】ショウナンガレオンが予想1番人気
+OK project=1 video_id=xRY6p3b66Pg title=【阪神C予想オッズ】ダイヤモンドノットが予想1番人気
