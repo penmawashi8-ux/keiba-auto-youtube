@@ -276,12 +276,9 @@ def build(d, plan, name, work, speak, T, P):
 
 
 def thumb(d, size, P, out, T, work):
-    """名前を大きく、黄色の帯に2行（黒＝何の話、赤＝答えを伏せた問い）。背景はメイショウタバルの写真"""
+    """武豊の顔写真＋左に極太の問い（伸びている競馬動画のサムネの型）"""
     w, h = size
     s = Scene(w, h, 1.0, T, work)
-    ph = P.get("thumb") or P.get("メイショウタバル")
-    if ph:
-        s.photo(ph[0], w, h, 0, 0, ph[1].get("sthumb_x" if h > w else "thumb_x", ph[1].get("x", 0.5)), ph[1].get("thumb_y", ph[1].get("y", 0.5)))
 
     def big(txt, x, y, size, color=WHITE, stroke=12, maxw=None):
         if maxw:
@@ -289,21 +286,26 @@ def thumb(d, size, P, out, T, work):
         s.texts.append(T(txt, x, y, size, color) + f":borderw={stroke}:bordercolor=black"
                        f":shadowx={stroke // 2}:shadowy={stroke // 2}:shadowcolor=black@0.6")
 
+    # 伸びている競馬動画のサムネ（2026年12月の検索研究）: 文字が画面の半分以上、1行3〜5文字の極太、
+    # 数字を一番大きく、人の顔か走っている馬。ここでは武豊の顔＋左に大きな問い
+    tk = P.get("title")
+    s.rect("0x101010", w, h, 0, 0)
     if w > h:
-        # 「まさか」のような煽りタグはやめ、名前を一番大きく（12/22 ユーザー指摘）
-        s.texts.append(T(" 有馬記念2026 ", 60, 50, 64, WHITE, box="0xD7261E"))
-        big("武豊", 60, 150, 250, stroke=16)
-        big("メイショウタバルで挑む", 60, 440, 76, maxw=1100)
-        s.rect(YEL, 1920, 400, 0, 640)
-        s.texts.append(T("武豊の有馬記念4勝", 70, 665, fit("武豊の有馬記念4勝", 1500, 130), INK))
-        s.texts.append(T("3勝の共通点は？", 70, 815, 160, "0xD7261E"))
+        if tk:
+            s.photo(tk[0], 820, 1080, 1100, 0, 0.5, 0.3)
+        s.texts.append(T(" 有馬記念2026 ", 60, 50, 60, WHITE, box="0xD7261E"))
+        big("武豊の", 60, 170, 150, stroke=14)
+        big("有馬記念4勝", 60, 340, 190, YEL, stroke=16, maxw=1080)
+        big("3勝の", 60, 570, 170, stroke=14)
+        big("共通点は？", 60, 770, 210, "0xFF3B30", stroke=18, maxw=1100)
     else:
-        s.texts.append(T(" 有馬記念2026 ", "(w-text_w)/2", 150, 72, WHITE, box="0xD7261E"))
-        big("武豊", "(w-text_w)/2", 290, 300, stroke=18)
-        big("メイショウタバルで挑む", "(w-text_w)/2", 660, 84, maxw=1000)
-        s.rect(YEL, 1080, 520, 0, 1220)
-        s.texts.append(T("武豊の有馬記念4勝", "(w-text_w)/2", 1270, fit("武豊の有馬記念4勝", 980, 110), INK))
-        s.texts.append(T("3勝の共通点は？", "(w-text_w)/2", 1430, fit("3勝の共通点は？", 1000, 150), "0xD7261E"))
+        if tk:
+            s.photo(tk[0], 1080, 900, 0, 0, 0.5, 0.25)
+        s.texts.append(T(" 有馬記念2026 ", "(w-text_w)/2", 60, 64, WHITE, box="0xD7261E"))
+        big("武豊の", "(w-text_w)/2", 940, 130, stroke=14)
+        big("有馬記念4勝", "(w-text_w)/2", 1090, 170, YEL, stroke=16, maxw=1000)
+        big("3勝の", "(w-text_w)/2", 1310, 150, stroke=14)
+        big("共通点は？", "(w-text_w)/2", 1490, 190, "0xFF3B30", stroke=18, maxw=1000)
     vid = work / f"thumb_{w}.mp4"
     s.render(vid)
     run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", str(vid), "-vframes", "1", "-q:v", "2", str(out)])
