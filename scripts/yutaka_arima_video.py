@@ -276,7 +276,7 @@ def build(d, plan, name, work, speak, T, P):
 
 
 def thumb(d, size, P, out, T, work):
-    """大きい赤タグ、黄色の帯に2行（黒＝何の話、赤＝答えを伏せた問い）。背景はメイショウタバルの写真"""
+    """名前を大きく、黄色の帯に2行（黒＝何の話、赤＝答えを伏せた問い）。背景はメイショウタバルの写真"""
     w, h = size
     s = Scene(w, h, 1.0, T, work)
     ph = P.get("thumb") or P.get("メイショウタバル")
@@ -290,15 +290,17 @@ def thumb(d, size, P, out, T, work):
                        f":shadowx={stroke // 2}:shadowy={stroke // 2}:shadowcolor=black@0.6")
 
     if w > h:
-        s.texts.append(T(" まさか ", 60, 50, 150, WHITE, box="0xD7261E"))
-        big("有馬記念2026 武豊×メイショウタバル", 60, 300, 70, maxw=1300)
+        # 「まさか」のような煽りタグはやめ、名前を一番大きく（12/22 ユーザー指摘）
+        s.texts.append(T(" 有馬記念2026 ", 60, 50, 64, WHITE, box="0xD7261E"))
+        big("武豊", 60, 150, 250, stroke=16)
+        big("メイショウタバルで挑む", 60, 440, 76, maxw=1100)
         s.rect(YEL, 1920, 400, 0, 640)
         s.texts.append(T("武豊の有馬記念4勝", 70, 665, fit("武豊の有馬記念4勝", 1500, 130), INK))
         s.texts.append(T("3勝の共通点は？", 70, 815, 160, "0xD7261E"))
     else:
-        s.texts.append(T(" まさか ", "(w-text_w)/2", 130, 150, WHITE, box="0xD7261E"))
-        big("有馬記念2026", "(w-text_w)/2", 420, 100, maxw=980)
-        big("武豊×メイショウタバル", "(w-text_w)/2", 550, 90, maxw=1000)
+        s.texts.append(T(" 有馬記念2026 ", "(w-text_w)/2", 150, 72, WHITE, box="0xD7261E"))
+        big("武豊", "(w-text_w)/2", 290, 300, stroke=18)
+        big("メイショウタバルで挑む", "(w-text_w)/2", 660, 84, maxw=1000)
         s.rect(YEL, 1080, 520, 0, 1220)
         s.texts.append(T("武豊の有馬記念4勝", "(w-text_w)/2", 1270, fit("武豊の有馬記念4勝", 980, 110), INK))
         s.texts.append(T("3勝の共通点は？", "(w-text_w)/2", 1430, fit("3勝の共通点は？", 1000, 150), "0xD7261E"))
