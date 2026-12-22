@@ -1,10 +1,10 @@
-date: 2026-12-22T01:10:58.378556Z
+date: 2026-12-22T04:14:50.319367Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=txVnlBo6qBk title=【阪神アーバン競馬・人気ジョッキーは語る】リマンシテ(園田11R)でメイン制覇に
-OK project=1 video_id=QSzXozzth7c title=【有馬記念】ゴリアットの追い切り時刻が変更　芝コースが凍結したため　午前7時から
-OK project=1 video_id=7cDYpQU3wZ8 title=「ドレッシーに仕上げると女優だね」今村聖奈　雰囲気一変のシースルードレスに騒然　
+OK project=1 video_id=LtGDlCO2Msk title=【注目馬動向】阪神JF勝ち馬ジーティーマイカは桜花賞へ直行　前川調教師「大人のマ
+OK project=1 video_id=M79hPZag2ew title=武豊騎手が生放送で名言「なんでまだオレ勝つの?」　レジェンドの一言にスタジオ騒然
+OK project=1 video_id=yocf52V48IM title=武豊　幼少期の競走馬との暮らしで今も苦手な食べ物明かす…澤部佑「一種の職業病」
