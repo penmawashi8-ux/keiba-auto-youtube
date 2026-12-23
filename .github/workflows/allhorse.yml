@@ -1,0 +1,40 @@
+name: All-horse data (G1 全頭診断)
+
+# G1 の全頭診断用に、登録馬全頭のプロフィールと全戦績を集める（投稿はしない）。
+# data/allhorse/<名前>.json を更新すると動く。出力は research-output の sim/<prefix>_allhorse.json
+# 枠順が出たあとにもう一度動かすと、枠・馬番・騎手が入る。
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/allhorse/**
+      - scripts/allhorse_fetch.py
+      - .github/workflows/allhorse.yml
+
+concurrency:
+  group: allhorse
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests beautifulsoup4
+      - name: Fetch
+        run: |
+          for f in $(git diff --name-only HEAD~1 HEAD -- 'data/allhorse/*.json'); do
+            p=$(python -c "import json;print(json.load(open('$f'))['prefix'])")
+            python -u scripts/allhorse_fetch.py "$f"
+            tar czf "${p}_allhorse_html.tgz" sim/${p}_horse_*.html sim/${p}_shutuba_past.html
+            bash .github/scripts/save_sim_outputs.sh "全頭診断データ ${p}" "sim/${p}_allhorse.json" "${p}_allhorse_html.tgz"
+          done
