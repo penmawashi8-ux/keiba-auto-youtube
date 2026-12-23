@@ -32,9 +32,11 @@ jobs:
       - run: pip install -q requests beautifulsoup4
       - name: Fetch
         run: |
+          git fetch -q origin research-output
+          for y in 2022 2023 2024 2025 2026; do git show "FETCH_HEAD:sim/year${y}_races.jsonl" > "year${y}_races.jsonl" 2>/dev/null || rm -f "year${y}_races.jsonl"; done
           for f in $(git diff --name-only HEAD~1 HEAD -- 'data/allhorse/*.json'); do
             p=$(python -c "import json;print(json.load(open('$f'))['prefix'])")
             python -u scripts/allhorse_fetch.py "$f"
-            tar czf "${p}_allhorse_html.tgz" sim/${p}_horse_*.html sim/${p}_shutuba_past.html
+            tar czf "${p}_allhorse_html.tgz" sim/${p}_*.html
             bash .github/scripts/save_sim_outputs.sh "全頭診断データ ${p}" "sim/${p}_allhorse.json" "${p}_allhorse_html.tgz"
           done

@@ -113,6 +113,46 @@ def parse_horse(html: str) -> dict:
     return {"profile": prof, "record": rec, "runs": runs}
 
 
+def load_results(paths) -> dict:
+    """year<年>_races.jsonl（year_results_fetch.py）から {horse_id: [出走, ...]}（新しい順）"""
+    by = {}
+    for p in paths:
+        for line in Path(p).read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            g = {"G1": "GI", "G2": "GII", "G3": "GIII"}.get(r.get("grade", ""), "")
+            for h in r["runners"]:
+                if not h.get("horse_id"):
+                    continue
+                by.setdefault(h["horse_id"], []).append({
+                    "date": r["date"], "venue": r["venue"], "race_id": r["race_id"], "race": r["race_name"] or f"{r['race_no']}R",
+                    "grade": g, "pos": h["pos"], "pos_raw": h.get("status") or str(h["pos"]), "jockey": h["jockey"],
+                    "kinryo": h["weight"], "odds": h["odds"], "field": r["n"], "waku": h["waku"], "umaban": h["umaban"],
+                    "surface": r["surface"], "distance": r["distance"], "going": r["going"], "time": "", "margin": None,
+                    "passing": "", "last3f": h["last3f"], "body": "", "winner": "", "prize": None})
+    for v in by.values():
+        v.sort(key=lambda x: x["date"], reverse=True)
+    return by
+
+
+def overseas_from_past(e: dict, have: set) -> list[dict]:
+    """過去5走のうち、JRA の結果ファイルにない海外のレース（凱旋門賞など）"""
+    out = []
+    for x in e.get("past", []):
+        if x.get("kind") == "JRA" or x["date"] in have:
+            continue
+        from race_trend import RACE_FULL
+        out.append({"date": x["date"], "venue": x.get("venue") or x.get("place", ""), "race_id": "",
+                    "race": RACE_FULL.get(x["name"], x["name"]),
+                    "grade": x.get("grade", ""), "pos": x.get("pos"), "pos_raw": str(x.get("pos")), "jockey": x.get("jockey", ""),
+                    "kinryo": None, "odds": None, "field": x.get("field"), "waku": None, "umaban": x.get("gate"),
+                    "surface": x.get("surface", ""), "distance": x.get("distance"), "going": "", "time": "", "margin": x.get("margin"),
+                    "passing": x.get("passing", ""), "last3f": x.get("last3f"), "body": "", "winner": "", "prize": None,
+                    "overseas": True})
+    return out
+
+
 def tally(runs) -> list[int]:
     t = [0, 0, 0, 0]
     for r in runs:
@@ -136,7 +176,7 @@ def stats(runs, cfg, jockey: str) -> dict:
         "distance": tally([r for r in ok if r["surface"] == cfg["surface"] and r["distance"] and abs(r["distance"] - d0) <= 100]),
         "long": tally([r for r in ok if r["surface"] == cfg["surface"] and (r["distance"] or 0) >= d0 - 100]),
         "turn": tally([r for r in ok if r["venue"] in (RIGHT if cfg["turn"] == "右" else LEFT)]),
-        "overseas": tally([r for r in ok if r["venue"] and r["venue"] not in JRA and not re.search(r"[大船川浦園姫名笠金高佐門盛水帯]", r["venue"][:1])]),
+        "overseas": tally([r for r in ok if r.get("overseas")]),
         "this_race": [{"year": r["date"][:4], "pos": r["pos"]} for r in ok if r["race"].startswith(cfg["race_name"])],
         "jockey_combo": tally([r for r in ok if jockey and r["jockey"] and (r["jockey"] in jockey or jockey in r["jockey"])]),
         "last3": [{"race": r["race"], "pos": r["pos"], "date": r["date"]} for r in ok[:3]],
@@ -157,22 +197,31 @@ def main() -> None:
     (SIM / f"{cfg['prefix']}_shutuba_past.html").write_text(html, encoding="utf-8")
     entries = rp.parse(html)
     print(f"登録 {len(entries)} 頭")
-    horses = []
+    import glob
+    res_files = sorted(glob.glob("year*_races.jsonl")) + sorted(glob.glob(str(SIM / "year*_races.jsonl")))
+    by = load_results(res_files) if res_files else {}
+    print(f"レース結果ファイル: {res_files}（{len(by)}頭分）")
+    horses, blocked = [], False
     for e in entries:
-        h = get(HORSE.format(e["horse_id"]))
+        h = "" if blocked else get(HORSE.format(e["horse_id"]))
         time.sleep(1.5)
-        if not h:
-            print(f"  馬ページが取れない: {e['horse']}")
-            continue
-        (SIM / f"{cfg['prefix']}_horse_{e['horse_id']}.html").write_text(h, encoding="utf-8")
-        p = parse_horse(h)
+        if h:
+            (SIM / f"{cfg['prefix']}_horse_{e['horse_id']}.html").write_text(h, encoding="utf-8")
+            p = parse_horse(h)
+        else:
+            blocked = True        # 1頭目で 403 なら、あとは馬ページを取りにいかない
+            runs = by.get(e["horse_id"], [])
+            runs = sorted(runs + overseas_from_past(e, {r["date"] for r in runs}), key=lambda x: x["date"], reverse=True)
+            t = tally([r for r in runs if isinstance(r["pos"], int)])
+            p = {"profile": {}, "record": f"{sum(t)}戦{t[0]}勝[{t[0]}-{t[1]}-{t[2]}-{t[3]}]（JRA結果ファイル＋海外）", "runs": runs,
+                 "source": "results"}
         pf = p["profile"]
         row = {k: e.get(k) for k in ("horse", "horse_id", "waku", "umaban", "jockey", "sex", "age", "kinryo", "sire", "dam",
                                      "damsire", "trainer", "style")}
         row.update({"owner": pf.get("馬主", ""), "breeder": pf.get("生産者(産地)", pf.get("生産者", "")),
                     "prize": pf.get("中央獲得賞金", ""), "birthday": pf.get("生年月日", ""),
                     "name_meaning": pf.get("馬名の意味", ""), "main_wins": pf.get("主な勝ち鞍", ""),
-                    "profile": pf, "record": p["record"], "runs": p["runs"]})
+                    "profile": pf, "record": p["record"], "runs": p["runs"], "source": p.get("source", "horse_page")})
         row["stats"] = stats(p["runs"], cfg, e.get("jockey") or "")
         horses.append(row)
         s = row["stats"]
