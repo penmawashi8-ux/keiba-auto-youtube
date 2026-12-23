@@ -1,10 +1,10 @@
-date: 2026-12-22T10:13:41.227353Z
+date: 2026-12-23T01:13:24.529436Z
 projects_loaded: 2
 uploaded: 3
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=nS2PdOOQc4Q title=【中山大障害予想オッズ】エコロデュエルが予想1番人気
-OK project=1 video_id=K1uh8f7dLdE title=【ホープフルS予想オッズ】ショウナンガレオンが予想1番人気
-OK project=1 video_id=xRY6p3b66Pg title=【阪神C予想オッズ】ダイヤモンドノットが予想1番人気
+OK project=1 video_id=A8LNoW_lT18 title=【阪神アーバン競馬・人気ジョッキーは語る】大山真吾騎手は園田10Rのルジュエに前
+OK project=1 video_id=zSYqM6KwOGM title=【園田競馬　23日発走　近江牛特別】アシャカデュメにチャンス到来　使っての上積み
+OK project=1 video_id=tv9vv_GZkJI title=【有馬記念】レガレイラは僚馬を豪快に突き放してフィニッシュ　岩田望来騎手「いい状
