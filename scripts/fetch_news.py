@@ -35,7 +35,7 @@ RSS_FEEDS = [
 
 NEWS_JSON = "news.json"
 POSTED_IDS_FILE = "posted_ids.txt"
-MAX_NEWS = 3
+MAX_NEWS = 2  # 1枠2本（2026年12月、ユーザー指示で3本から減らした）
 
 HEADERS = {
     "User-Agent": (
@@ -207,6 +207,33 @@ def teaser_quote_missing(title: str, body: str) -> str:
             start = i + 1
         else:
             return m.group(1)
+    return ""
+
+
+# ショートにしても見られない種類の記事（2026年9〜12月のショート約1,200本を月ごとの中央値で比べた結果）
+#   重賞の展望・記者の特注馬・予想 … 0.63倍 / 地方競馬の通常レース … 0.68倍 / レース後コメント … 0.69倍
+#   今日の注目レース（◯日の注目・中京8R など）… 0.95倍
+# ただし武豊（1.73倍）や地方の大レース・有名馬の話は残す。
+_LOW_VALUE_PATTERNS = (
+    ("展望・予想", re.compile(r"展望|特注馬|見どころ|穴馬|狙い目|予想|推奨馬|本命")),
+    ("地方競馬", re.compile(r"大井|船橋|川崎|浦和|園田|姫路|名古屋競馬|笠松|金沢|高知|佐賀|門別|盛岡|水沢|ばんえい|帯広|アーバン|南関")),
+    ("レース後コメント", re.compile(r"レース後コメント|全陣営コメント|各陣営コメント")),
+    ("今日の注目レース", re.compile(r"\d+日の注目|【注目・|の注目・")),
+)
+_LOW_VALUE_KEEP = re.compile(r"武豊|JpnI|Jpn1|G1|GI|GⅠ|東京大賞典|JBC|フォーエバーヤング|ルメール|白毛|"
+                             r"凱旋門|香港|ドバイ|サウジ|BC|事故|落馬|取りやめ|中止|"          # 海外・事故は見られる
+                             r"女性騎手|今村聖奈|小林美駒|永島まなみ|古川奈穂|藤田菜七子|ミシェル|ヴェロン|"
+                             r"芸人|タレント|俳優|粗品|プロ野球|投手")
+
+
+def low_value_match(title: str) -> str:
+    """ショートにしない種類の記事なら、その種類名を返す（該当しなければ空文字）。"""
+    t = unicodedata.normalize("NFKC", title)
+    if _LOW_VALUE_KEEP.search(t):
+        return ""
+    for name, pat in _LOW_VALUE_PATTERNS:
+        if pat.search(t):
+            return name
     return ""
 
 
@@ -1165,6 +1192,17 @@ def fetch_news() -> list[dict]:
     # 競馬関連フィルタ（除外キーワードを含む記事を除去）
     unposted = [e for e in unposted if is_keiba_related(e)]
     print(f"競馬関連フィルタ後: {len(unposted)} 件")
+
+    # 見られない種類の記事（展望・予想、地方の通常レース、レース後コメント、今日の注目レース）は使わない
+    kept = []
+    for e in unposted:
+        lv = low_value_match(e.get("title", ""))
+        if lv:
+            record_exclusion(e, "low_value", lv)
+        else:
+            kept.append(e)
+    unposted = kept
+    print(f"見られない種類の記事を除いた後: {len(unposted)} 件")
 
     # 時間フィルタ: 24時間 → 48時間 → 最新3件（条件なし）
     # 直接 URL 記事（Google News 経由でない）を優先し、候補プールを多めに確保する
