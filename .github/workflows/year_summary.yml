@@ -1,0 +1,38 @@
+name: Year summary (jockey ROI etc.)
+
+# sim/year<年>_races.jsonl（year_results.yml で集めた全レース）から年末まとめの数字を出す。
+# data/year_summary/run.json を更新すると動く。出力は research-output の sim/year<年>_summary.json
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/year_summary/**
+      - scripts/year_summary.py
+      - scripts/year_names.py
+      - .github/workflows/year_summary.yml
+
+concurrency:
+  group: year-summary
+  cancel-in-progress: false
+
+jobs:
+  summary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests
+      - name: Summary
+        run: |
+          Y=$(python -c "import json;print(json.load(open('data/year_summary/run.json'))['year'])")
+          git fetch -q origin research-output
+          git show "FETCH_HEAD:sim/year${Y}_races.jsonl" > races.jsonl
+          python -u scripts/year_summary.py races.jsonl "year${Y}_summary.json"
+          python -u scripts/year_names.py "year${Y}_summary.json"
+          bash .github/scripts/save_sim_outputs.sh "年間まとめの数字 ${Y}" "year${Y}_summary.json"
