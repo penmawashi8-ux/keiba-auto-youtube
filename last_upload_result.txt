@@ -1,10 +1,9 @@
-date: 2026-12-23T04:10:18.985269Z
+date: 2026-12-23T07:07:16.949205Z
 projects_loaded: 2
-uploaded: 3
+uploaded: 2
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=ZmnPG869Zdg title=【有馬記念】2冠馬ロブチェンが軽快な脚さばき　杉山晴調教師「また強いロブチェンを
-OK project=1 video_id=oqfRehaMdRw title=【有馬記念】ジュウリョクピエロ最終追いで急上昇!ラスト1ハロン11秒5　今村聖奈
-OK project=1 video_id=vDrvtP4bd0A title=【有馬記念】武豊騎手が笑顔で出迎える!メイショウタバルがCWコースで鋭伸　「ジャ
+OK project=1 video_id=-d-cp8-B8cs title=重賞2勝の7歳牝馬ドロップオブライトが引退…繁殖入り　24年CBC賞、25年ター
+OK project=1 video_id=bIHkA4TulRI title=24年デイリー杯2歳S覇者のランフォーヴァウが競走馬登録を抹消　社台ファームで繁
