@@ -27,9 +27,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import race_trend_parse as rp  # noqa: E402
 
 SIM = Path("sim")
-UA = {"User-Agent": ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
-                     "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"),
-      "Accept-Language": "ja,en-US;q=0.9"}
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 PAST = "https://race.netkeiba.com/race/shutuba_past.html?race_id={}"
 HORSE = "https://db.sp.netkeiba.com/horse/{}/"
 RIGHT = {"中山", "阪神", "京都", "札幌", "函館", "福島", "小倉"}
@@ -45,6 +43,8 @@ def get(url: str) -> str:
                 r.encoding = "utf-8" if "utf" in (r.headers.get("content-type", "").lower()) else r.apparent_encoding
                 return r.text
             print(f"  HTTP {r.status_code}: {url}")
+            if r.status_code == 403 and k >= 1:
+                break
         except requests.RequestException as e:
             print(f"  通信エラー: {e}")
         time.sleep(5 * (k + 1))
