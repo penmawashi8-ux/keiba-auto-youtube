@@ -1,0 +1,36 @@
+name: Free audio sample
+
+# 魔王魂の BGM＋効果音ラボの効果音で、ロブチェンのショートを曲違いで作る（聞き比べ用・投稿しない）。
+# data/audio_sample/run.json の bgms（魔王魂の曲ページ名をカンマ区切り）を変えると作り直す。
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/audio_sample/**
+      - scripts/free_audio.py
+      - .github/workflows/audio_sample.yml
+
+jobs:
+  video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-noto-cjk-extra
+          pip install requests==2.32.3 beautifulsoup4 edge-tts certifi
+      - name: Make samples
+        run: |
+          mkdir -p sim
+          export SAMPLE_BGMS=$(python3 -c "import json;print(json.load(open('data/audio_sample/run.json'))['bgms'])")
+          python -u scripts/lovcen_arima_video.py data/story/lovcen_arima.json
+      - name: Save
+        if: always()
+        run: bash .github/scripts/save_sim_outputs.sh "フリー音源サンプル" sim/lovcen_arima2026_short_bgm_*.mp4

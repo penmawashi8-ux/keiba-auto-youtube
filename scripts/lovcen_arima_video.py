@@ -10,6 +10,7 @@ Pillow / numpy / drawbox は使わない。
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -276,7 +277,7 @@ def plan_short():
 
 
 # ---------------------------------------------------------------- 組み立て
-def build(d, plan, name, size, work, speak, T, P):
+def build(d, plan, name, size, work, speak, T, P, free_bgm=None):
     lead, tail = (0.3, 0.4) if name == "short" else (0.5, 0.8)
     timed = []
     for k, (kind, fn, args, text, minimum) in enumerate(plan):
@@ -300,21 +301,42 @@ def build(d, plan, name, size, work, speak, T, P):
         starts.append(t)
         t += x[4]
     total = t
-    import sim_bgm as sb
     i_ans = next(k for k, x in enumerate(timed) if x[0] == "answer")
-    bgm = sb.make_bgm([("calm", starts[i_ans]), ("fanfare", 3.5), ("result", total - starts[i_ans] - 3.5)],
-                      work / f"{name}_bgm.m4a")
+    if free_bgm:      # 魔王魂の曲＋効果音ラボの効果音
+        import free_audio as fa
+        bgm = fa.bed(fa.maou(free_bgm), total, work / f"{name}_bgm.m4a")
+    else:
+        import sim_bgm as sb
+        bgm = sb.make_bgm([("calm", starts[i_ans]), ("fanfare", 3.5), ("result", total - starts[i_ans] - 3.5)],
+                          work / f"{name}_bgm.m4a")
     inputs = ["-i", str(silent), "-i", str(bgm)]
     chains, labels = [], []
+    sfx = []
+    if free_bgm:
+        sw, hit = fa.selab("anime/mp3/sceneswitch1.mp3"), fa.selab("anime/mp3/text-impact1.mp3")
+        sfx = [(sw, starts[k], 0.35) for k in range(1, len(timed)) if k != i_ans] + [(hit, starts[i_ans], 0.6)]
     for j, (k, x) in enumerate([(k, x) for k, x in enumerate(timed) if x[3]]):
         inputs += ["-i", str(x[3])]
         ms = int((starts[k] + lead) * 1000)
         chains.append(f"[{j + 2}:a]adelay={ms}|{ms},apad=whole_dur={total:.2f}[n{j}]")
         labels.append(f"[n{j}]")
+    fx = []
+    base = len(inputs) // 2
+    for j, (f, at, vol) in enumerate(sfx):
+        inputs += ["-i", str(f)]
+        ms = int(at * 1000)
+        chains.append(f"[{base + j}:a]volume={vol},adelay={ms}|{ms},apad=whole_dur={total:.2f}[s{j}]")
+        fx.append(f"[s{j}]")
     if labels:
         chains.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0[nar]")
-        chains.append("[1:a]volume=0.22[bgm]")
-        chains.append("[nar][bgm]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11[aout]")
+        if free_bgm:   # 本物の曲は声の間だけ下げる（ダッキング）
+            chains.append("[nar]asplit=2[nar1][key]")
+            chains.append("[1:a]volume=0.30[bg0]")
+            chains.append("[bg0][key]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[bgm]")
+            chains.append("[nar1][bgm]" + "".join(fx) + f"amix=inputs={2 + len(fx)}:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11[aout]")
+        else:
+            chains.append("[1:a]volume=0.22[bgm]")
+            chains.append("[nar][bgm]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11[aout]")
     else:
         chains.append("[1:a]volume=0.3[aout]")
     script = work / f"{name}_mix.txt"
@@ -397,6 +419,11 @@ def main() -> None:
     if os.environ.get("LOCAL_PHOTO"):      # 手元で見た目を確かめる用（写真の代わり）
         fake = {"author": "test", "license": "test", "title": "test", "license_url": ""}
         P = {k: (Path(os.environ["LOCAL_PHOTO"]), v, fake) for k, v in d["photos"].items()}
+    samples = [x for x in os.environ.get("SAMPLE_BGMS", "").split(",") if x]
+    if samples:      # BGM の聞き比べ用: ショートだけ曲違いで作る
+        for b in samples:
+            build(d, plan_short(), f"short_{b}", (1080, 1920), work, speaker(work, no_voice, "+22%"), T, P, free_bgm=b)
+        return
     build(d, plan_long(), "long", (1920, 1080), work, speaker(work, no_voice), T, P)
     build(d, plan_short(), "short", (1080, 1920), work, speaker(work, no_voice, "+22%"), T, P)
     thumb(d, (1920, 1080), P, SIM / f"{d['prefix']}_thumb.jpg", T, work)
