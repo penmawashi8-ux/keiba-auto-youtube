@@ -1,0 +1,27 @@
+{
+ "prefix": "lovcen_arima2026",
+ "photos": {
+  "title": {"file": "Lovcen after 93rd Tokyo Yushun 03.jpg", "x": 0.5, "y": 0.35, "caption": "2026年 日本ダービー優勝時"},
+  "paddock": {"file": "Lovcen 93rd Tokyo Yushun.jpg", "x": 0.5, "y": 0.4, "caption": "2026年 日本ダービーのパドック"},
+  "end": {"file": "Lovcen after 93rd Tokyo Yushun 02.jpg", "x": 0.5, "y": 0.4, "caption": "2026年 日本ダービー 口取り式"}
+ },
+ "record": [
+  {"date": "2025年11月", "race": "2歳新馬（京都）", "pos": "1着"},
+  {"date": "2025年12月", "race": "ホープフルS（中山）", "pos": "1着"},
+  {"date": "2026年2月", "race": "共同通信杯（東京）", "pos": "3着"},
+  {"date": "2026年4月", "race": "皐月賞（中山）", "pos": "1着"},
+  {"date": "2026年5月", "race": "日本ダービー（東京）", "pos": "1着"},
+  {"date": "2026年9月", "race": "神戸新聞杯（阪神）", "pos": "1着"},
+  {"date": "2026年10月", "race": "菊花賞（京都）", "pos": "14着"}
+ ],
+ "sources": {
+  "wiki": "Wikipedia「ロブチェン」",
+  "hochi_back": "スポーツ報知（馬トク）2026年12月3日「２冠馬ロブチェンが有馬記念を目標に」",
+  "hochi_go": "スポーツ報知（馬トク）「出走させます」ロブチェンの有馬記念参戦が正式決定",
+  "hochi_int": "スポーツ報知（馬トク）杉山晴調教師 単独インタビュー",
+  "chunichi": "中日スポーツ【有馬記念・追い切り】ロブチェン",
+  "tospo": "東スポ競馬【有馬記念・1週前追い切り】ロブチェン",
+  "netkeiba": "netkeiba【有馬記念】ロブチェンが得意の中山で一変する!",
+  "netkeiba2": "netkeiba【有馬記念】2冠馬ロブチェンが軽快な脚さばき"
+ }
+}

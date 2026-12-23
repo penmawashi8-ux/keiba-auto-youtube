@@ -1,0 +1,44 @@
+name: Yutaka Arima video
+
+# 菊花賞14着の2冠馬ロブチェン×有馬記念（陣営の答え）の動画を data/story/lovcen_arima.json から作る。
+# 出力は research-output の sim/lovcen_arima2026_*（投稿はしない。投稿は data/upload/*.json → sim_upload.yml）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/story/lovcen_arima.json
+      - scripts/lovcen_arima_video.py
+      - scripts/yutaka_arima_video.py
+      - scripts/race_trend_video.py
+      - .github/workflows/lovcen_arima.yml
+
+concurrency:
+  group: lovcen-arima
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-24.04  # ubuntu-latest の ffmpeg 8 は drawtext の改行を☒で描くため固定
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          pip install requests==2.32.3 beautifulsoup4 edge-tts certifi
+      - name: Make videos
+        run: |
+          mkdir -p sim
+          python -u scripts/lovcen_arima_video.py data/story/lovcen_arima.json
+      - name: Save outputs to research-output branch
+        if: always()
+        run: |
+          bash .github/scripts/save_sim_outputs.sh "ロブチェン有馬動画" sim/lovcen_arima2026_*.mp4 sim/lovcen_arima2026_*.jpg \
+            sim/lovcen_arima2026_meta.json
