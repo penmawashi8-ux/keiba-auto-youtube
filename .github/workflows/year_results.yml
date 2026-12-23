@@ -1,8 +1,9 @@
 name: Year results (JRA all races)
 
-# 年末のまとめ動画用に、1年分の JRA 全レースの結果と払戻を netkeiba から集める（投稿はしない）。
-# data/year_results/run.json を更新すると動く。取得済みは research-output の sim/year<年>_races.jsonl に
-# たまっていき、次の実行は続きから取る（開催が増えたらもう一度動かせば追加分だけ取る）。
+# 1年分の JRA 全レースの結果と払戻を netkeiba から集める（投稿はしない）。
+# data/year_results/run.json の years（例 [2026] や [2025, 2024]）を年ごとに並行して取る。
+# 取得済みは research-output の sim/year<年>_races.jsonl にたまっていき、次の実行は続きから取る。
+# 使い道: 年末のまとめ動画（回収率など）、G1 全頭診断の全戦績（馬ページが 403 のときの代わり）
 on:
   push:
     branches:
@@ -12,16 +13,29 @@ on:
       - scripts/year_results_fetch.py
       - .github/workflows/year_results.yml
 
-concurrency:
-  group: year-results
-  cancel-in-progress: false
-
 jobs:
+  years:
+    runs-on: ubuntu-24.04
+    outputs:
+      years: ${{ steps.y.outputs.years }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: y
+        run: |
+          echo "years=$(python3 -c "import json;d=json.load(open('data/year_results/run.json'));print(json.dumps(d.get('years') or [d['year']]))")" >> "$GITHUB_OUTPUT"
   fetch:
+    needs: years
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     permissions:
       contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        year: ${{ fromJSON(needs.years.outputs.years) }}
+    concurrency:
+      group: year-results-${{ matrix.year }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +44,7 @@ jobs:
       - run: pip install -q requests beautifulsoup4
       - name: Fetch (60分ごとに保存)
         run: |
-          Y=$(python -c "import json;print(json.load(open('data/year_results/run.json'))['year'])")
+          Y=${{ matrix.year }}
           mkdir -p out
           git fetch -q origin research-output
           git show "FETCH_HEAD:sim/year${Y}_races.jsonl" > out/races.jsonl 2>/dev/null || rm -f out/races.jsonl
