@@ -1,0 +1,2311 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+
+
+
+
+
+	
+					
+
+
+		
+
+			
+			
+
+
+
+
+
+
+          
+    
+                                    
+    
+                      
+
+    
+                
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+	
+
+	
+<script>
+window.dataLayer = window.dataLayer || [];
+dataLayer.push( {'GA_UA': '148401274-3',
+				'content_tags':'中スポ-レース-競馬,中スポ-レース',
+                'page_type':'article',
+				'article_date':'2026-12-23',
+				'id':'1357187',
+				'payment_type':'all',
+	            'category_type_id': '4',
+				'category_id': '99'
+	});
+</script>
+
+<script>
+window.dataLayer = window.dataLayer || [];
+dataLayer.push( {'GA_UA': '148401274-3',
+				'login_flag':'0',
+				'member_rank':'0'
+});
+</script>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PVWM9PN');</script>
+<!-- End Google Tag Manager -->
+
+
+						      			
+<!-- DMP Head Tag -->
+<script type="text/javascript" src="https://dmp.im-apps.net/pms/ElkGgPVl/pmt.js"></script>
+<script>
+var fone_aone_flag = true;
+</script>
+<!-- /DMP Head Tag -->
+
+<!-- audience one計測タグSTART -->
+<script type="text/javascript">
+// CookieからAoneのセグメントIDを取得する
+var getAoneSegments = function() {
+  var cs = document.cookie;
+  if (cs) {
+    var acs = cs.split('; ');
+    for(var i=0; i < acs.length; i++){
+      var cs = acs[i].split('=');
+      if (cs[0] === 'a1_segment_ids') {
+        return unescape(cs[1]);
+      }
+    }
+  }
+  return '';
+}
+</script>
+<!-- audience one計測タグEND -->
+
+
+<!-- ◇START GAM head Tag -->
+<!-- Fluct Tag -->
+
+<!-- Fluct head Tag -->
+<!-- GAMスクリプトの読み込み -->
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+<!-- BID STRAPスクリプトの読み込み -->
+<script async src="https://fam.adingo.jp/bid-strap/chunichi/pb.js"></script>
+<script>
+  var bsttag = window.bsttag || {cmd: []};
+  bsttag.failSafeTimeout = 3000; //header bidding全体のタイムアウト
+  bsttag.launchAuction = function (slots) {
+    var hbm = {};
+    bsttag.cmd.push(function(cmd) {
+      hbm = cmd.requestBids({adUnits: slots});
+    });
+
+    setTimeout(function () {
+      if (hbm.isRequestSent) {
+        return;
+      }
+      hbm.isRequestSent = true;
+      googletag.cmd.push(function() {
+        googletag.pubads().refresh(slots);
+      });
+    }, bsttag.failSafeTimeout);
+  };
+</script>
+
+<!-- /Fluct head Tag -->
+
+<!-- 広告枠の定義と、BID STRAPの呼び出し -->
+<script>
+  window.googletag = window.googletag || {cmd: []};
+  googletag.cmd.push(function() {
+    function randomInt(min, max) {
+      return Math.floor( Math.random() * (max + 1 - min) ) + min;
+    }
+    // --- ここから追加・修正するコード ---
+    // テストするマージンとコントロールグループの値を定義
+    const margins = [10, 20, 30, 40, 50, 'disabled'];
+
+    // ユーザーが一度テストグループに振り分けられたら、同一セッション中（または一定期間）は
+    // 同じグループに留まるよう、localStorageを使って永続化することを推奨します。
+    let selectedMargin = localStorage.getItem('ab_test_lazyload_margin');
+    if (!selectedMargin || !margins.includes(selectedMargin)) { // 無効な値の場合は再振り分け
+      selectedMargin = margins[Math.floor(Math.random() * margins.length)].toString();
+      localStorage.setItem('ab_test_lazyload_margin', selectedMargin);
+    }
+
+    // GPTにKey-Valueを設定
+    googletag.pubads().setTargeting("lazyload", selectedMargin);
+
+    // レイジーロード設定を構成（selectedMarginが'disabled'でない場合のみ有効化）
+    if (selectedMargin !== 'disabled') {
+      googletag.pubads().enableLazyLoad({
+        fetchMarginPercent: 100,      // フェッチマージンは100%に固定
+        renderMarginPercent: parseInt(selectedMargin), // テスト対象のレンダリングマージン
+        mobileScaling: 1            // モバイルスケーリングは1.0に固定
+      });
+      console.log(`Lazy Load Enabled with renderMarginPercent: ${selectedMargin}`);
+    } else {
+      console.log("Lazy Load Disabled (Control Group)");
+    }
+    // --- ここまで追加・修正するコード ---
+
+
+    var aone_segments = getAoneSegments();
+    googletag.defineSlot("/21695729938/cs_article_text_a", ['fluid'], "div-gpt-ad-cs/article/text_a").addService(googletag.pubads());
+    googletag.defineSlot("/21695729938/cs_article_text_b", ['fluid'], "div-gpt-ad-cs/article/text_b").addService(googletag.pubads());
+    googletag.defineSlot("/21695729938/cs_article_text_c", ['fluid'], "div-gpt-ad-cs/article/text_c").addService(googletag.pubads());
+    googletag.defineSlot("/21695729938/cs_article_bnr", [[728, 90], [970, 250], [970, 90]], "div-gpt-ad-cs/article/bnr").addService(googletag.pubads());
+    // 20250507追記：広告サイズ修正
+    googletag.defineSlot("/21695729938/cs_article_1st_rect", [[300, 250], [200, 200], [250, 250], [300, 300], [300, 280], [300, 600]], "div-gpt-ad-cs/article/1st_rect").addService(googletag.pubads());
+    googletag.defineSlot("/21695729938/cs_article_footer_rect_left", [[250, 250], [336, 180], [300, 250], [200, 200], [300, 300], [300, 280]] , "div-gpt-ad-cs/article/footer_rect_left").addService(googletag.pubads());
+    googletag.defineSlot("/21695729938/cs_article_footer_rect_right", [[250, 250], [336, 180], [300, 250], [200, 200], [300, 300], [300, 280]] , "div-gpt-ad-cs/article/footer_rect_right").addService(googletag.pubads());
+    // 20240523追記：企画特集
+    googletag.defineSlot('/21695729938/cs_article_featurebnr_a', ['fluid'], 'div-gpt-ad-cs/article/featurebnr_a').addService(googletag.pubads());
+    googletag.defineSlot('/21695729938/cs_article_featurebnr_b', ['fluid'], 'div-gpt-ad-cs/article/featurebnr_b').addService(googletag.pubads());
+    // 20240523追記：PRイチオシ
+    googletag.defineSlot('/21695729938/cs_article_informationbnr_a', ['fluid'], 'div-gpt-ad-cs/article/informationbnr_a').addService(googletag.pubads());
+    googletag.defineSlot('/21695729938/cs_article_informationbnr_b', ['fluid'], 'div-gpt-ad-cs/article/informationbnr_b').addService(googletag.pubads());
+    // 20250523追記：オーバーレイ追加
+    googletag.defineSlot('/21695729938/cs_article_bnr_overlay', [[728, 90], [970, 90], [1280, 90]], 'div-gpt-ad-cs-article-bnr_overlay').addService(googletag.pubads());
+
+    var segmentKeys = window.__im_sids_1013362 || [];
+    googletag.pubads().setTargeting("fluct_ad_group", String(randomInt(1, 10)));
+    googletag.pubads().setTargeting('content_tags', ["中スポ-レース-競馬","中スポ-レース"]).setTargeting('content_tags_keys', ["chuspo-race-horse","chuspo-race"]).setTargeting('page_type', "spo_article").setTargeting('id', "1357187").setTargeting('category_type_id', "4").setTargeting('category_id', "99").setTargeting('login_flag', "0").setTargeting("aone_segment", aone_segments.split(",")).setTargeting("im_segments", segmentKeys);
+    googletag.pubads().enableSingleRequest();
+    googletag.pubads().disableInitialLoad();
+    googletag.enableServices();
+    bsttag.launchAuction();
+  });
+
+</script>
+
+
+<!-- インタースティシャル広告タグの読み込み -->
+			<script>
+  window.googletag = window.googletag || {cmd: []};
+  var google_interstitial_slot;
+  googletag.cmd.push(function() {
+    google_interstitial_slot = googletag.defineOutOfPageSlot('/21695729938/cs_article_interstitial', googletag.enums.OutOfPageFormat.INTERSTITIAL);
+    if(google_interstitial_slot) {
+        google_interstitial_slot.addService(googletag.pubads());
+    }
+    googletag.pubads().enableSingleRequest();
+    googletag.enableServices();
+    googletag.display(google_interstitial_slot);
+  });
+</script>
+	
+<!-- /インタースティシャル広告タグの読み込み -->
+
+<!-- /Fluct Tag -->
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<!--<link rel="manifest" href="/manifest-chuspo.json">-->
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon-precomposed" href="https://static.chunichi.co.jp/chuspo/appconfig/icon-128x128.png">
+<link rel="icon" href="https://static.chunichi.co.jp/chuspo/appconfig/favicon.ico">
+
+
+
+
+
+
+	
+
+		
+<!-- ページごとに設定:start -->
+
+<!-- ：metaタグにカテゴリ情報を挿入 -->
+
+
+
+
+
+
+    
+              
+          
+
+
+
+
+
+
+
+<title>【有馬記念・追い切り】栗東Cウッドで直線ゴール前伸びたロブチェン、ラスト11秒8でフィニッシュ　杉山晴師「今日は抱えたまま…、動きは良かったと思う」：中日スポーツ・東京中日スポーツ </title>
+<meta name="description" content="◇23日　第71回有馬記念（G1・27日・中山・芝2500メートル）　向正面から栗東Cウッドへ入ったロブチェンは3コーナー過ぎで一気に...">
+<meta property="og:title" content="【有馬記念・追い切り】栗東Cウッドで直線ゴール前伸びたロブチェン、ラスト11秒8でフィニッシュ　杉山晴師「今日は抱えたまま…、動きは良かったと思う」：中日スポーツ・東京中日スポーツ ">
+<meta property="og:site_name" content="中日スポーツ・東京中日スポーツ">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.chunichi.co.jp/article/1357187">
+<meta property="og:image" content="https://static.chunichi.co.jp/image/article/size1/5/5/e/5/55e585124edbbaa00a538e4d86f8f02b_1.jpg">
+<meta property="og:description" content="◇23日　第71回有馬記念（G1・27日・中山・芝2500メートル）　向正面から栗東Cウッドへ入ったロブチェンは3コーナー過ぎで一気に...">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chuspo">
+<meta name="twitter:description" content="◇23日　第71回有馬記念（G1・27日・中山・芝2500メートル）　向正面から栗東Cウッドへ入ったロブチェンは3コーナー過ぎで一気に...">
+<meta name="twitter:image" content="https://static.chunichi.co.jp/image/article/size1/5/5/e/5/55e585124edbbaa00a538e4d86f8f02b_1.jpg">
+<meta name="twitter:url" content="https://www.chunichi.co.jp/article/1357187" />
+<meta property="fb:app_id" content="860198627677954" />
+<meta name="category_key" content="chuspo-race-horse,chuspo-race">
+
+      
+<!-- 構造化マークアップ:Start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://www.chunichi.co.jp/article/1357187"
+  },
+  "headline": "【有馬記念・追い切り】栗東Cウッドで直線ゴール前伸びたロブチェン、ラスト11秒8でフィニッシュ　杉山晴師「今日は抱えたまま…、動きは良かったと思う」",
+  "image": "https://static.chunichi.co.jp/image/article/size1/5/5/e/5/55e585124edbbaa00a538e4d86f8f02b_1.jpg",
+  "datePublished": "2026-12-23T19:30:00+09:00",
+  "dateModified": "2026-12-23T19:30:06+09:00",
+  "author": {
+    "@type": "Organization",
+    "name": "中日スポーツ・東京中日スポーツ",
+    "url": "https://www.chunichi.co.jp/chuspo",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://static.chunichi.co.jp/chuspo/images/logo600-60.png",
+      "width": 600,
+      "height":60
+    }
+  },
+
+  
+  "publisher": {
+    "@type": "Organization",
+    "name": "中日スポーツ・東京中日スポーツ",
+    "url": "https://www.chunichi.co.jp/chuspo",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://static.chunichi.co.jp/chuspo/images/logo600-60.png",
+      "width": 600,
+      "height":60
+    }
+  },
+  "description": "◇23日　第71回有馬記念（G1・27日・中山・芝2500メートル）　向正面から栗東Cウッドへ入ったロブチェンは3コーナー過ぎで一気に...",
+  "articleSection":["中スポ","レース","競馬","中スポ","レース"]
+}
+</script>
+<!-- 構造化マークアップ:End -->
+
+
+
+<link rel="canonical" href="https://www.chunichi.co.jp/article/1357187">
+<meta name="robots" content="noarchive,max-image-preview:large">
+<!-- ページごとに設定:end -->
+
+<!-- headタグ内で読み込むリソース:start -->
+<link rel="stylesheet" href="https://static.chunichi.co.jp/chunichi/css/index.css?202404">
+<link rel="stylesheet" href="https://static.chunichi.co.jp/chunichi/css/index.pc.css?202404">
+<link rel="stylesheet" href="https://static.chunichi.co.jp/chunichi/css/index.chuspo.css?202404">
+<link rel="stylesheet" href="https://static.chunichi.co.jp/chunichi/css/font-chunichi.css?202404">
+<link href="https://fonts.googleapis.com/css?family=Arvo&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Noto+Sans+JP&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+<script src="https://static.chunichi.co.jp/chunichi/js/lib/modernizr-custom.js" async></script>
+<link rel="stylesheet" type="text/css" href="https://front.sports-digican.com/statics/css/common-sp.css">
+<link rel="stylesheet" type="text/css" href="https://front.sports-digican.com/statics/C00076/css/sdc-parts.css">
+<!-- アドセキュリティツール追加 -->
+<script src="https://one.adingo.jp/tag/chuspo/3802294a-d3ce-44da-9eaa-08c5bd31b5b0.js"></script>
+<!-- /アドセキュリティツール追加 -->
+<!-- レコメンド outbrain -->
+<!-- outbrain用（読み込みは記事ページのみで可） -->
+<script type="text/javascript" async="async" src="//widgets.outbrain.com/outbrain.js"></script>
+<!-- レコメンド outbrain -->
+
+
+
+
+
+
+    
+                    
+
+
+		
+
+
+
+			
+							
+				
+
+
+
+
+
+
+<script type='text/javascript'>
+   (function() {
+       /** CONFIGURATION START **/
+       var _sf_async_config = window._sf_async_config = (window._sf_async_config || {});
+       _sf_async_config.uid = 66943; //66943
+       _sf_async_config.domain = 'chuspo.chunichi.co.jp'; //
+       _sf_async_config.flickerControl = false;
+       _sf_async_config.useCanonical = true;
+       _sf_async_config.useCanonicalDomain = true;
+       _sf_async_config.sections = '中スポ-レース-競馬,中スポ-レース'; 
+       _sf_async_config.authors = ''; // 
+       /** CONFIGURATION END **/
+
+       function loadChartbeat() {
+           var e = document.createElement('script');
+           var n = document.getElementsByTagName('script')[0];
+           e.type = 'text/javascript';
+           e.async = true;
+           e.src = '//static.chartbeat.com/js/chartbeat.js';
+           n.parentNode.insertBefore(e, n);
+       }
+       loadChartbeat();
+    })();
+</script>
+<script async src="//static.chartbeat.com/js/chartbeat_mab.js"></script><!-- headタグ内で読み込むリソース:end -->
+
+</head>
+
+<body class="chuspo">
+
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVWM9PN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+
+
+    
+                            
+
+				
+
+<div id="document" class="top pc">
+	<div class="overlay"></div>
+
+	
+<!-- ヘッダー:start -->
+<div class="hide"><a href="#document-wrapper">本文へ移動</a></div>
+<header id="header">
+	<div class="header pc">
+		<div class="header-container">
+			<div class="header-logo">
+				<a href="/chuspo/">
+					<img src="https://static.chunichi.co.jp/chuspo/images/svg/logo-chuspo2.svg" alt="中日スポーツ　東京中日スポーツ">
+				</a>
+			</div>
+			<div class="header-list">
+							<!--
+<div class="header-list-item tag">
+	<ul>
+        <li><a href="/chuspo_sports_sokuho/npb/draft">ドラフト情報</a></li>
+    </ul>
+</div>
+-->
+	
+				<div class="header-list-item search">
+					<span class="js-open-sidewindow bg" data-window="search"><i class="far fa-search"></i></span>
+				</div>
+				<div class="header-list-item config">
+					<span class="js-open-sidewindow bg" data-window="config"><i class="far fa-cog"></i></span>
+				</div>
+				<div class="header-list-item subscription">
+					<a href="/koudoku/" target="_blank">新聞購読のご案内</a>
+				</div>
+
+				
+							<!-- SNS -->
+<<div class="header-list-item sns">
+	<ul>
+		<li><a href="https://www.facebook.com/chunichisports/" target="_blank"><img src="https://static.chunichi.co.jp/chunichi/images/logo-en-facebook.svg" alt="Facebook"></a></li>
+		<li><a href="https://x.com/chuspo" target="_blank"><img src="https://static.chunichi.co.jp/chunichi/images/logo-en-x.svg" alt="X"></a></li>
+		<li><a href="https://www.instagram.com/chunichi_sports/" target="_blank"><img src="https://static.chunichi.co.jp/chunichi/images/logo-sq-instagram.png" alt="Instagram"></a></li>
+		<li><a href="https://line.me/R/ti/p/@oa-chunichi-sport" target="_blank"><img src="https://static.chunichi.co.jp/chunichi/images/logo-en-line.svg" alt="LINE"></a></li>
+		<li><a href="https://www.youtube.com/channel/UCNLGx0SMJSRF7KJrQSXL7pw" target="_blank"><img src="https://static.chunichi.co.jp/chunichi/images/logo-en-youtube.png" alt="You Tube"></a></li>
+	</ul>
+</div>
+	
+
+			</div>
+		</div>
+		
+				
+
+
+
+    
+                    
+    
+
+            			<div class="cmp-bnr001">
+	<div class="wrp">
+
+<!-- ここから -->
+<!-- /21695729938/cs/article/bnr -->
+<div id='div-gpt-ad-cs/article/bnr' style="min-height:250px;text-align:center;">
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-cs/article/bnr'); });
+  </script>
+</div>
+<!-- ここまで -->
+
+	</div>
+</div>
+	
+    
+			</div>
+</header>
+<!-- ヘッダー:end -->
+	<nav>
+					<div class="pc-global-navi pc-global-navi-simple">
+	<div class="link-area">
+		<ul class="link-list">
+			<li class="link"><a href="/chuspo" data-click-type="click_gnb_pc">ホーム</a></li>
+			<li class="link">
+				<a href="/chuspo/dragons" class="js-pcmenu-link" data-menu-id="dragons" data-click-type="click_gnb_pc">中日ドラゴンズ</a>
+				<div class="link-list-wrap">
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/dragons/dragonsnews" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">ニュース</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/dragons/dragons_farm" class="link-list-lv2-item-link link-list-small" data-click-type="click_gnb_pc">ファームニュース</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/dragons/ryunose" class="link-list-lv2-item-link link-list-small" data-click-type="click_gnb_pc">龍の背に乗って</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/dragons/inouegoroku" class="link-list-lv2-item-link link-list-small" data-click-type="click_gnb_pc">井上監督ポジ語録</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/dragons/oredra" class="link-list-lv2-item-link link-list-small" data-click-type="click_gnb_pc">おれたちゃドラゴンズ</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/dragons/shinjidainokishu" class="link-list-lv2-item-link link-list-small" data-click-type="click_gnb_pc">工藤竜の一期生</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/gallery/dphoto" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">フォト</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/tags_chuspo/cate13/komodora" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">コモドラくん</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo_sports_sokuho/npb/schedule" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">試合速報・日程</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo_sports_sokuho/npb/standing" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">順位表</a></li>
+					</ul>
+<!--
+					<ul class="link-list-lv2 link-list-separate">
+						<li class="link-list-lv2-item"><a href="/sitemap" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">すべて</a></li>
+					</ul>
+					<div class="button-publish-wrap">
+						<a href="#" class="button-publish" target="_blank">中日新聞</a>
+						<a href="#" class="button-publish" target="_blank">東京新聞</a>
+					</div>
+-->
+				</div>
+			</li>
+			<li class="link">
+				<a href="/tags_chuspo/cate01/ohtanishohei" class="js-pcmenu-link" data-menu-id="dragons" data-click-type="click_gnb_pc">大谷翔平</a>
+			</li>
+			<li class="link">
+				<a href="/chuspo/dolphins" class="js-pcmenu-link" data-menu-id="dolphins" data-click-type="click_gnb_pc">ドルフィンズ</a>
+			</li>
+			<li class="link">
+				<a href="/chuspo/baseball" class="js-pcmenu-link" data-menu-id="baseball" data-click-type="click_gnb_pc">野球</a>
+				<div class="link-list-wrap">
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/baseball/npb" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">プロ野球</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/baseball/puronome" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">プロの目</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/chuspocolumn/tadokororyuichi" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">虎カルテ</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/baseball/mlb" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">大リーグ</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/baseball/highschool" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">高校野球</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/baseball/amateurbaseball" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">アマ野球</a></li>
+					</ul>
+<!--
+					<div class="button-publish-wrap">
+						<a href="#" class="button-publish" target="_blank">中日新聞</a>
+						<a href="#" class="button-publish" target="_blank">東京新聞</a>
+					</div>
+-->
+				</div>
+			</li>
+			<li class="link">
+				<a href="/chuspo/soccer" class="js-pcmenu-link" data-menu-id="soccer" data-click-type="click_gnb_pc">サッカー</a>
+				<div class="link-list-wrap">
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/grampus" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">名古屋グランパス</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/grampus/shachinobutaiura" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">鯱の舞台裏</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo_sports_sokuho/jleague/schedule_j1" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">J1試合速報・日程</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo_sports_sokuho/jleague/standing" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">J1順位表</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/soccer/soccernews" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">サッカー</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/fctokyo" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">FC東京</a></li>
+					</ul>
+				</div>
+			</li>
+			<li class="link">
+				<a href="/chuspo/entertainment" class="js-pcmenu-link" data-menu-id="geino" data-click-type="click_gnb_pc">芸能・社会</a>
+				<div class="link-list-wrap medium">
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/entertainment/entertainmentnews" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">芸能ニュース</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/gallery/ephoto" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">フォト</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/entertainment/societynews" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">社会ニュース</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/entertainment/program" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">テレビ・ラジオ</a></li>
+					</ul>
+				</div>
+			</li>
+			<li class="link">
+				<a href="/chuspo/f1exp" class="js-pcmenu-link" data-menu-id="sports general" data-click-type="click_gnb_pc">F1EXPRESS</a>
+				<!--
+				<div class="link-list-wrap is-right">
+				    <ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/f1exp" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">モータースポーツ</a></li>
+					</ul>
+				</div>
+				-->
+			</li>
+			<li class="link">
+				<a href="/chuspo/generalsports" class="js-pcmenu-link" data-menu-id="sports general" data-click-type="click_gnb_pc">スポーツ総合</a>
+				<div class="link-list-wrap is-right">
+				    <ul class="link-list-lv2">
+				        <li class="link-list-lv2-item"><a href="/tags_chuspo/cate12/asiangames" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">アジア大会</a></li>
+				    </ul>
+					<ul class="link-list-lv2">
+				        <li class="link-list-lv2-item"><a href="/chuspo/generalsports/sumo" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">大相撲</a></li>
+				        <li class="link-list-lv2-item"><a href="/chuspo/chuspocolumn/kitanofuji" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">北の富士コラム</a></li>
+				    </ul>
+				    <ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/generalsports/battle" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">格闘技</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/generalsports/boxing" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">ボクシング</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/generalsports/spo_basketball" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">バスケットボール</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/generalsports/spo_volleyball" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">バレーボール</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/generalsports/rugby" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">ラグビー</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/generalsports/golf" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">ゴルフ</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/generalsports/figure" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">フィギュア</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/generalsports/cycling" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">自転車競技</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/regionalsports" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">地域スポーツ</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/generalsports/othersports" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">スポーツ（その他）</a></li>
+					</ul>
+				</div>
+			</li>
+			<li class="link">
+				<a href="/chuspo/race" class="js-pcmenu-link" data-menu-id="race" data-click-type="click_gnb_pc">レース</a>
+				<div class="link-list-wrap medium is-right">
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/race/horse" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">競馬</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/race/keirin" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">競輪</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/race/autorace" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">オートレース</a></li>
+						<li class="link-list-lv2-item"><a href="/chuspo/race/raceother" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">レース（その他）</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/race/boat" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">ボート</a></li>
+					</ul>
+				</div>
+			</li>
+			<li class="link">
+				<a href="/chuspo/lifestyle" class="js-pcmenu-link" data-menu-id="colum" data-click-type="click_gnb_pc">ライフ</a>
+				<div class="link-list-wrap is-right small">
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/others" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">将棋（その他）</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspo/fishing" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">釣り</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspocolumnlist" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">コラム</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspofeaturelist" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">特集</a></li>
+					</ul>
+					<ul class="link-list-lv2">
+						<li class="link-list-lv2-item"><a href="/chuspolessonlist" class="link-list-lv2-item-link" data-click-type="click_gnb_pc">レッスン</a></li>
+					</ul>
+				</div>
+			</li>
+		</ul>
+	</div>
+</div>
+	
+	</nav>
+
+	
+	<div id="document-wrapper">
+		<main class="main-container">
+			
+<div class="heading-area">
+	<div class="l-wrapper">
+		<div class="l-container">
+			<div class="cmp-misc007">
+				<div class="breadcrumb">
+					<ul class="list">
+						<li class="item">
+							<a href="/chuspo/" class="lnk" title="home"><i class="fas fa-home"></i></a>
+						</li>
+						
+																			<li class="item">
+								<a href="/chuspo/race" class="lnk" title="レース">レース</a>
+							</li>
+		
+							<li class="item">
+								<a href="/chuspo/race/horse" class="lnk" title="競馬">競馬</a>
+							</li>
+																	</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="cscmp-hdg002 mt-0">
+		<div class="l-container">
+			<h1 class="ttl">【有馬記念・追い切り】栗東Cウッドで直線ゴール前伸びたロブチェン、ラスト11秒8でフィニッシュ　杉山晴師「今日は抱えたまま…、動きは良かったと思う」</h1>
+			<p class="sub-ttl">2026年12月23日 19時30分</p>
+		</div>
+	</div>
+</div>
+			<div class="l-container" id="entry">
+
+            
+																				
+			
+			 
+			
+			 
+			
+						
+			
+														
+				<div class="content-area">
+					<div class="cscmp-lst005">
+
+						<!-- ▼▼▼LINEボタン 追加分コード▼▼▼-->
+						<div class="item">
+							<a href="#" class="js-sns icn-wrp line" title="line">
+							<svg version="1.1" id="btn_sns_line" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
+									y="0px" width="50px" height="20px" viewBox="0 0 147.4 62.36" enable-background="new 0 0 147.4 62.36"
+									xml:space="preserve">
+							<g>
+								<g>
+									<path fill="#3AAE36" d="M146.233,51.081c0,5.5-4.5,10-10,10H10.669c-5.5,0-10-4.5-10-10v-40c0-5.5,4.5-10,10-10h125.564
+											c5.5,0,10,4.5,10,10V51.081z"/>
+								</g>
+								<g id="TYPE_A_2_">
+									<g>
+										<path fill="#FFFFFF" d="M54.166,27.897c0-10.082-10.106-18.283-22.53-18.283c-12.422,0-22.529,8.202-22.529,18.283
+												c0,9.038,8.015,16.607,18.842,18.038c0.734,0.158,1.732,0.484,1.985,1.111c0.227,0.569,0.148,1.462,0.072,2.037
+												c0,0-0.264,1.59-0.321,1.929c-0.098,0.569-0.452,2.228,1.951,1.215c2.405-1.014,12.976-7.641,17.702-13.081h-0.001
+												C52.603,35.566,54.166,31.933,54.166,27.897"/>
+										<g>
+											<path fill="#2BAC38" d="M27.059,23.026h-1.58c-0.242,0-0.439,0.196-0.439,0.438v9.817c0,0.241,0.197,0.438,0.439,0.438h1.58
+													c0.242,0,0.438-0.196,0.438-0.438v-9.817C27.497,23.222,27.301,23.026,27.059,23.026"/>
+											<path fill="#2BAC38" d="M37.936,23.026h-1.58c-0.242,0-0.438,0.196-0.438,0.438v5.833l-4.499-6.076
+													c-0.01-0.016-0.021-0.03-0.034-0.044c-0.001-0.001-0.002-0.002-0.003-0.003c-0.008-0.009-0.018-0.019-0.026-0.027
+													c-0.003-0.002-0.005-0.005-0.008-0.008c-0.008-0.006-0.016-0.013-0.023-0.019c-0.004-0.003-0.008-0.006-0.012-0.009
+													c-0.007-0.005-0.015-0.011-0.022-0.016c-0.004-0.003-0.009-0.005-0.014-0.008c-0.008-0.004-0.016-0.009-0.023-0.013
+													c-0.004-0.002-0.009-0.004-0.014-0.007c-0.008-0.003-0.016-0.007-0.025-0.01c-0.005-0.002-0.009-0.004-0.014-0.005
+													c-0.009-0.003-0.018-0.006-0.026-0.008c-0.005-0.001-0.01-0.002-0.015-0.004c-0.009-0.002-0.018-0.004-0.025-0.006
+													c-0.006-0.001-0.013-0.002-0.019-0.002c-0.008-0.001-0.016-0.002-0.023-0.003c-0.007,0-0.015-0.001-0.022-0.001
+													c-0.006,0-0.01,0-0.016,0h-1.58c-0.242,0-0.438,0.196-0.438,0.438v9.817c0,0.241,0.196,0.438,0.438,0.438h1.58
+													c0.242,0,0.439-0.196,0.439-0.438V27.45l4.504,6.084c0.031,0.043,0.069,0.079,0.111,0.107c0.002,0.001,0.004,0.002,0.005,0.004
+													c0.009,0.006,0.018,0.012,0.027,0.017c0.004,0.002,0.008,0.004,0.012,0.007c0.007,0.003,0.015,0.007,0.021,0.01
+													s0.014,0.006,0.021,0.009c0.004,0.002,0.008,0.004,0.013,0.005c0.011,0.004,0.021,0.007,0.03,0.01
+													c0.002,0.001,0.004,0.001,0.006,0.002c0.036,0.009,0.073,0.015,0.112,0.015h1.58c0.243,0,0.439-0.196,0.439-0.438v-9.817
+													C38.375,23.222,38.179,23.026,37.936,23.026"/>
+											<path fill="#2BAC38" d="M23.249,31.261h-4.294v-7.796c0-0.242-0.196-0.438-0.438-0.438h-1.58c-0.242,0-0.439,0.196-0.439,0.438
+													v9.816l0,0c0,0.118,0.047,0.225,0.123,0.304c0.002,0.002,0.003,0.005,0.006,0.007c0.002,0.002,0.004,0.004,0.007,0.006
+													c0.078,0.075,0.185,0.122,0.303,0.122h0.001h6.313c0.242,0,0.438-0.196,0.438-0.438v-1.581
+													C23.688,31.457,23.491,31.261,23.249,31.261"/>
+											<path fill="#2BAC38" d="M46.663,25.484c0.242,0,0.438-0.196,0.438-0.439v-1.58c0-0.242-0.196-0.439-0.438-0.439H40.35l0,0
+													c-0.118,0-0.226,0.047-0.305,0.124c-0.001,0.002-0.004,0.003-0.005,0.005c-0.003,0.003-0.005,0.005-0.007,0.008
+													c-0.075,0.079-0.122,0.185-0.122,0.302v0v9.815v0.001c0,0.117,0.047,0.224,0.123,0.303c0.002,0.002,0.004,0.005,0.006,0.007
+													s0.004,0.004,0.007,0.006c0.078,0.075,0.185,0.122,0.303,0.122l0,0h6.313c0.242,0,0.438-0.196,0.438-0.438v-1.581
+													c0-0.242-0.196-0.438-0.438-0.438h-4.294v-1.66h4.294c0.242,0,0.438-0.196,0.438-0.438v-1.58c0-0.243-0.196-0.439-0.438-0.439
+													h-4.294v-1.659H46.663z"/>
+										</g>
+									</g>
+								</g>
+								<g>
+									<path fill="#FFFFFF" d="M65.898,42.565V19.597h3.078v20.266h11.656v2.703H65.898z"/>
+									<path fill="#FFFFFF" d="M84.099,42.565V19.597h3.078v22.969H84.099z"/>
+									<path fill="#FFFFFF" d="M91.336,42.565V19.597h3.672l11.594,18.594V19.597h2.953v22.969h-3.484L94.305,23.972v18.594H91.336z"/>
+									<path fill="#FFFFFF" d="M114.095,42.565V19.597h16.766v2.688h-13.688v7.094h12.641v2.688h-12.641v7.797h13.906v2.703H114.095z"/>
+								</g>
+							</g>
+							</svg>
+							</a>
+						</div>
+						<!-- ▲▲▲LINEボタン 追加分コード▲▲-->
+
+
+						<!-- twitter -->
+						<div class="item">
+							<a href="https://twitter.com/share?ref_src=twsrc%5Etfw" class="twitter-share-button" data-show-count="false">Tweet</a>
+						</div>
+						<!-- はてなブックマーク -->
+						<div class="item">
+							<a href="https://b.hatena.ne.jp/entry/" class="hatena-bookmark-button" data-hatena-bookmark-layout="basic-counter" title="このエントリーをはてなブックマークに追加"><img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="このエントリーをはてなブックマークに追加" width="20" height="20" style="border: none;" /></a><script type="text/javascript" src="https://b.st-hatena.com/js/bookmark_button.js" charset="utf-8" async="async"></script>
+						</div>
+						<!-- facebook -->
+						<div class="item">
+							<script>document.write('<div class="fb-share-button" data-href="' + location.href + '" data-layout="button_count"></div>');</script>
+						</div>
+                    					</div>
+
+					
+
+
+
+
+
+
+	
+			<div class="block">
+			<div class="center">
+<div class="wrap">
+	<div class="image">
+		<a href="/article_photo_chuspo/list?article_id=1357187&pid=7862636&photoid=1">
+			<img src="//static.chunichi.co.jp/image/article/size1/5/5/e/5/55e585124edbbaa00a538e4d86f8f02b_1.jpg" alt="栗東Cウッドで追い切ったロブチェン">
+		</a>
+	</div>
+			<p class="caption">栗東Cウッドで追い切ったロブチェン</p>
+	</div></div><br>◇23日　第71回有馬記念（G1・27日・中山・芝2500メートル）
+		</div>
+			<div class="block">
+			　向正面から栗東Cウッドへ入ったロブチェンは3コーナー過ぎで一気にペースを上げた。直線に向きゴールが近づいたところで体が沈む。首を前へ突き出し、前脚を目いっぱいに伸ばしラスト11秒8（4F53秒1）。この馬らしい独特の存在感を示す好追い切りだった。
+		</div>
+			<div class="block">
+			　「菊花賞（14着）の敗戦を踏まえ、調教も少しアレンジして変えています。いつもはラストで伸ばして（追って）いたけど今日は抱えたまま（馬なり）という指示。動きは良かったと思います」。見届けた杉山晴師は満足げだった。
+		</div>
+			<div class="block">
+			　出遅れが影響し3冠を逃した菊花賞で、松山は「改めてスタートの大切さを感じた」という。それだけに、この中間は入念にゲート練習を行われた。「練習と本番は全然違うので難しいが、試行錯誤しながらやってきました」。そもそもロブチェンは皐月賞をレコードで逃げ切ったほどのスピード馬。スタートさえ決まれば、その先行力は他馬にとって脅威となるだろう。
+		</div>
+			<div class="block">
+			　これまで中山ではホープフルS、皐月賞とG1を連勝。有馬記念は3歳馬が強く、過去5年で4勝というデータもある。好条件がそろった舞台で、菊花賞の悪夢を振り払う。<br>
+		</div>
+	
+	
+	
+	
+
+
+
+		
+
+
+<div class="related_links">
+【読まれています】<br>
+<a href="https://www.chunichi.co.jp/article/1355664" id="relatedLink1">【画像】第71回有馬記念登録馬</a><br><a href="https://www.chunichi.co.jp/article/1357219" id="relatedLink2">【有馬記念・追い切り】アドマイヤテラは栗東Pコース6F82秒0―11秒4　友道師「トリッキーな中山の方が差は詰まる、『インは近道』の感じで」テン乗り岩田康騎手に託す</a><br><a href="https://www.chunichi.co.jp/article/1357335" id="relatedLink3">【阪神C】エコロブルーム出走回避　騎手との兼ね合いで来月4日の京都金杯目指す</a><br><a href="https://www.chunichi.co.jp/article/1357217" id="relatedLink4">【有馬記念・追い切り】秋初戦スティンガーグラス、栗東CW単走6F81秒2―12秒3　友道師「一番相性がいい舞台」中山芝2500メートルで一発期待</a><br><a href="https://www.chunichi.co.jp/article/1357209" id="relatedLink5">【有馬記念・追い切り】5歳オープン馬を2馬身追走したヘデントール、最後びったり併せる　プーシャン騎手「コントロールがとても楽な馬で状態がいいのが分かった」</a></div>
+
+
+
+		
+	
+<div id="spo-recruit-box-container"></div>
+<script src="https://static.chunichi.co.jp/chunichi/js/spo-recruit-box.js"></script>
+<script>
+  initRecruitBox({
+    jsonPath: 'https://static.chunichi.co.jp/chunichi/js/recruit_box/etc.json',
+    elementId: 'spo-recruit-box-container',
+    count: 2,
+  });
+</script>
+
+
+
+
+
+					
+					
+
+<div class="articletext2">
+	
+			
+		</div>
+
+					
+
+	<div id="read_to_end" style="height: 1px;"></div>
+
+			
+	<div class="block">
+	<div class="clear">
+<div class="cmp-lst003">
+<p class="hdg">関連キーワード</p>
+<ul class="list">
+	
+		<li class="item">
+		<div class="cmp-frm006">
+			<a href="/chuspo/race/horse/" class="btn small wide"><span class="txt">競馬</span></a>
+		</div>
+	</li>
+
+</ul>
+		</div>
+	</div>
+</div>
+
+
+                    
+				
+
+												<!-- OUTBRAIN -->
+<div class="OUTBRAIN" data-src="DROP_PERMALINK_HERE" data-widget-id="AR_1"></div>
+<!-- OUTBRAIN -->
+
+<!-- LOGLY -->
+<div id="logly-lift-4319765"></div>
+<script charset="UTF-8">
+  (function(){
+    var _lgy_lw = document.createElement("script");
+    _lgy_lw.type = "text/javascript";
+    _lgy_lw.charset = "UTF-8";
+    _lgy_lw.async = true;
+    _lgy_lw.src= "https://l.logly.co.jp/lift_widget.js?adspot_id=4319765";
+    var _lgy_lw_0 = document.getElementsByTagName("script")[0];
+    _lgy_lw_0.parentNode.insertBefore(_lgy_lw, _lgy_lw_0);
+  })();
+</script>
+<!-- LOGLY -->
+	
+								</div>
+
+                
+					
+								<div class="l-container">
+	<div class="csmp-m-cmp-txt001">
+		<div class="cmp-misc010">
+			<div class="txt pr">おすすめ情報</div>
+			<div class="txt lnk">
+<!-- /21695729938/cs_article_text_a -->
+<div id='div-gpt-ad-cs/article/text_a'>
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-cs/article/text_a'); });
+  </script>
+</div>
+			</div>
+			<div class="txt lnk">
+<!-- /21695729938/cs_article_text_b -->
+<div id='div-gpt-ad-cs/article/text_b'>
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-cs/article/text_b'); });
+  </script>
+</div>
+
+			</div>
+			<div class="txt lnk">
+<!-- /21695729938/cs_article_text_c -->
+<div id='div-gpt-ad-cs/article/text_c'>
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-cs/article/text_c'); });
+  </script>
+</div>
+			</div>
+		</div>
+	</div>
+</div>
+	
+
+
+				<div class="l-container">
+					
+					
+
+
+
+<div class="l-container">
+	<div class="cscmp-hdg003">
+		<h2><img src="https://static.chunichi.co.jp/chuspo/images/svg/hl-chuspo-news.svg" height="47" alt="NEWS"></h2>
+	</div>
+	<div class="cmp-m-catelst001 pt-0">
+		<div class="cmp-lst001 col-2 pt-0">
+			<div class="l-artlst001">
+				<ul class="list">
+																					<li class="item">
+							<div class="cmp-thmb001 js-link" data-href="/article/1357203">
+								<div class="wrp lv3-rect reverse">
+																			<div class="thumb">
+											<a href="/article/1357203" data-click-type = "click_articlelist_pc" class="thumb-wrp js-smartcrop" ><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/7/a/0/1/7a0134463774f0fd9ef80f1e6bb11430_1.jpg" alt="【有馬記念・一問一答】ダノンデサイル・安田翔伍調教師「難しいことは言えないけど…自信はあります」"></a>
+										</div>
+																		<div class="detail">
+										<p class="detail-ttl"><a href="/article/1357203" data-click-type = "click_articlelist_pc">【有馬記念・一問一答】ダノンデサイル・安田翔伍調教師「難しいことは言えないけど…自信はあります」</a></p>
+										<p class="detail-info"><span class="detail-info-txt splid">2026年12月23日</span>
+										</p>
+									</div>
+								</div>
+							</div>
+						</li>
+																											<li class="item">
+							<div class="cmp-thmb001 js-link" data-href="/article/1357268">
+								<div class="wrp lv3-rect reverse">
+																			<div class="thumb">
+											<a href="/article/1357268" data-click-type = "click_articlelist_pc" class="thumb-wrp js-smartcrop" ><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/3/9/1/9/391901c3af133c885f5c5c4943d3f79e_1.jpg" alt="【有馬記念・一問一答】ダノンデサイル・戸崎圭太騎手「騎手人生を変えてくれた馬…ファン投票1位で臨めるということを幸せに感じている」"></a>
+										</div>
+																		<div class="detail">
+										<p class="detail-ttl"><a href="/article/1357268" data-click-type = "click_articlelist_pc">【有馬記念・一問一答】ダノンデサイル・戸崎圭太騎手「騎手人生を変えてくれた馬…ファン投票1位で臨めるということを幸せに感じている」</a></p>
+										<p class="detail-info"><span class="detail-info-txt splid">2026年12月23日</span>
+										</p>
+									</div>
+								</div>
+							</div>
+						</li>
+																											<li class="item">
+							<div class="cmp-thmb001 js-link" data-href="/article/1357267">
+								<div class="wrp lv3-rect reverse">
+																			<div class="thumb">
+											<a href="/article/1357267" data-click-type = "click_articlelist_pc" class="thumb-wrp js-smartcrop" ><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/2/9/1/c/291cd04a8cbac5f75be84189e7419203_1.jpg" alt="【有馬記念・追い切り】ジャパンC6着フランス馬ゴリアットは僚馬とキャンターで調整　ダヴィ厩務員「馬の状態はパーフェクト」"></a>
+										</div>
+																		<div class="detail">
+										<p class="detail-ttl"><a href="/article/1357267" data-click-type = "click_articlelist_pc">【有馬記念・追い切り】ジャパンC6着フランス馬ゴリアットは僚馬とキャンターで調整　ダヴィ厩務員「馬の状態はパーフェクト」</a></p>
+										<p class="detail-info"><span class="detail-info-txt splid">2026年12月23日</span>
+										</p>
+									</div>
+								</div>
+							</div>
+						</li>
+																											<li class="item">
+							<div class="cmp-thmb001 js-link" data-href="/article/1357367">
+								<div class="wrp lv3-rect reverse">
+																			<div class="thumb">
+											<a href="/article/1357367" data-click-type = "click_articlelist_pc" class="thumb-wrp js-smartcrop" ><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/8/8/a/d/88adb3fc1c556be9abb3a67c3fe780d3_1.jpg" alt="【名古屋大賞典】3番人気ロンギングフォユーが直線の追い比べ制し交流重賞2連勝　1番人気ワンダーディーンは3着に敗れる"></a>
+										</div>
+																		<div class="detail">
+										<p class="detail-ttl"><a href="/article/1357367" data-click-type = "click_articlelist_pc">【名古屋大賞典】3番人気ロンギングフォユーが直線の追い比べ制し交流重賞2連勝　1番人気ワンダーディーンは3着に敗れる</a></p>
+										<p class="detail-info"><span class="detail-info-txt splid">2026年12月23日</span>
+										</p>
+									</div>
+								</div>
+							</div>
+						</li>
+																										
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+					
+								<div class="l-container">
+	<div class="l-container-wide">
+		<div class="l-column col-2 pt-20">
+			<div class="wrp">
+				<div class="cmp-thmb001">
+					<div class="wrp">
+    <!-- レクタングル×2_1 flux -->
+    <!-- /21695729938/cs/article/footer_rect_left -->
+<div id='div-gpt-ad-cs/article/footer_rect_left' style="text-align:center;">
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-cs/article/footer_rect_left'); });
+  </script>
+</div>
+					</div>
+				</div>
+			</div>
+			<div class="wrp">
+				<div class="cmp-thmb001">
+					<div class="wrp">
+    <!-- レクタングル×2_2 flux -->   
+  <!-- /21695729938/cs/article/footer_rect_right-->
+<div id='div-gpt-ad-cs/article/footer_rect_right' style="text-align:center;">
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-cs/article/footer_rect_right'); });
+  </script>
+</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- ヤフーテキスト広告 -->   
+<script type="text/javascript" src="//yads.c.yimg.jp/js/yads-async.js"></script>
+
+<div id="ad1"></div>
+
+<script type="text/javascript">
+yadsRequestAsync({
+yads_ad_ds : '54782_313564',
+yads_parent_element : "ad1"
+});
+</script>
+
+
+	<div class="cscmp-misc001 mt-20 mb-40">
+		<p class="hdg">購読試読のご案内</p>
+		<p class="txt">プロ野球はもとより、メジャーリーグ、サッカー、格闘技のほかF1をはじめとするモータースポーツ情報がとくに充実。<br>芸能情報や社会面ニュースにも定評あり。</p>
+		<div class="btn">
+			<div class="l-column col-2">
+				<div class="wrap"><a href="/koudoku/chuspo/" target="_blank"><img src="https://static.chunichi.co.jp/chuspo/images/svg/logo-chuspo3.svg" alt="中スポ"></a>
+				</div>
+				<div class="wrap"><a href="https://tochu-digital.tokyo-np.co.jp/lp/" target="_blank"><img src="https://static.chunichi.co.jp/chuspo/images/logo-tokyo-chuspo.png" alt="東京中日スポーツ　電子版"></a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+	
+
+
+				</div>
+			</div>
+
+		</main>
+
+		<aside class="sub-container">
+			
+<!-- バナー -->
+
+
+
+
+	
+					
+	
+
+						<!-- バナー ４６ -->
+<div class="widget cscmp-bnr">
+	<div class="l-container">
+		<div class="cmp-bnr001">
+			<div class="wrp">
+
+<!-- ここから -->
+<!-- /21695729938/cs_article_1st_rect -->
+<div id='div-gpt-ad-cs/article/1st_rect' style='min-width: 300px; min-height: 300px; text-align:center;'>
+	<script>
+	  googletag.cmd.push(function() { googletag.display('div-gpt-ad-cs/article/1st_rect'); });
+	</script>
+  </div>
+<!-- ここまで -->
+
+			</div>
+		</div>
+	</div>
+</div>
+	
+	
+<!-- 企業特集：広告 -->
+
+
+
+
+    
+                    
+    
+
+            			<!-- 企画特集 -->
+<!-- ここから -->
+<div class="cmp-hdg005"><h2 class="hdg">【PR】企画特集</h2></div>
+<div class="cmp-lst001">
+	<div class="l-artlst001">
+		<ul class="list">
+			<li class="item" style="min-height:92px;">
+<!-- /21695729938/cs_article_featurebnr_a -->
+<div id='div-gpt-ad-cs/article/featurebnr_a'>
+  <script>
+    googletag.cmd.push(function() { googletag.display('div-gpt-ad-cs/article/featurebnr_a'); });
+  </script>
+</div>
+			</li>
+			<li class="item" style="min-height:92px;">
+<!-- /21695729938/cs_article_featurebnr_b -->
+<div id='div-gpt-ad-cs/article/featurebnr_b'>
+	<script>
+	  googletag.cmd.push(function() { googletag.display('div-gpt-ad-cs/article/featurebnr_b'); });
+	</script>
+</div>
+			</li>
+		</ul>
+	</div>
+</div>
+<!-- ここまで -->
+	
+    
+
+<!-- ランキング -->
+
+
+											
+
+<div class="widget cscmp-ranking">
+	<div class="cmp-hdg005 mt-0 pl-15 pr-15">
+			<h2 class="hdg"><img src="https://static.chunichi.co.jp/chuspo/images/svg/hl-chuspo-ranking.svg" height="18" alt="RANKING"></h2>
+		<a class="sub" href="https://www.chunichi.co.jp/chuspo_ranking">もっと見る<span class="icon-wrp"><i class="fal fa-arrow-right"></i></span></a>
+		</div>
+	<div class="cmp-misc004">
+		<div class="head">
+			<div class="head-cnt col-2">
+				<div class="tab is-active" data-target="day" tabindex="0">
+					<span class="txt">3日間</span>
+				</div>
+				<div class="tab" data-target="week" tabindex="0">
+					<span class="txt">1週間</span>
+				</div>
+				<div class="tab" data-target="month" tabindex="0">
+					<span class="txt">1カ月</span>
+				</div>
+			</div>
+		</div>
+		<div class="body">
+
+
+
+	<div class="body-cnt is-active" data-tabid="day">
+	<div class="cmp-lst001 pt-0">
+		<div class="l-artlst001">
+			<ol class="list">
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1356290" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/b/4/d/d/b4dd1e60a00505f5674008deb05010c6_1.jpg" alt="【実際の投稿】「スカートはどうしたの！？」小倉あずさ、給湯室で衝撃の出で立ち"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1356290" data-click-type = "click_ranking_pc">【実際の投稿】「スカートはどうしたの！？」小倉あずさ、給湯室で衝撃の出で立ち</a></p>
+								<p class="detail-info">
+																																<a href="/chuspo/photomovie" class="detail-info-txt blue">写真・動画</a>
+			
+										<span class="detail-info-txt blue">
+											<i class="fas fa-video"></i>
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1356264" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/9/3/f/6/93f620c0b38c9dc9dd8172e11d45edf1_1.jpg" alt="「引越は工藤家より多い家はない」中日・工藤新監督の娘・遥加が回顧 移籍時はもちろん必要に応じ突然“マンション2部屋同時賃貸”も"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1356264" data-click-type = "click_ranking_pc">「引越は工藤家より多い家はない」中日・工藤新監督の娘・遥加が回顧 移籍時はもちろん必要に応じ突然“マンション2部屋同時賃貸”も</a></p>
+								<p class="detail-info">
+																	<a href="/chuspo/dragons/dragonsnews" class="detail-info-txt blue">中日ドラゴンズニュース</a>
+																		
+																		<a href="/tags_chuspo/cate01/KudoKimiyasu" class="detail-info-txt blue">工藤公康</a>
+																		
+						
+										<span class="detail-info-txt blue">
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1355583" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/e/5/9/1/e591d7f3c7b68355a069312cfff26f62_1.jpg" alt="三吉彩花「一生消えない」背中のタトゥー「人生一番の覚悟」アートブック「Selene」刊行"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1355583" data-click-type = "click_ranking_pc">三吉彩花「一生消えない」背中のタトゥー「人生一番の覚悟」アートブック「Selene」刊行</a></p>
+								<p class="detail-info">
+																				
+																		<a href="/chuspo/entertainment/entertainmentnews" class="detail-info-txt blue">芸能・エンタメニュース</a>
+			
+										<span class="detail-info-txt blue">
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1356230" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/e/7/a/b/e7aba8ccd73cf4b3886b1c155fae2e71_1.jpg" alt="【実際の投稿】「なんちゅう格好…」綾瀬はるか、膝上ワンピしゃがみで“擬態”！？"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1356230" data-click-type = "click_ranking_pc">【実際の投稿】「なんちゅう格好…」綾瀬はるか、膝上ワンピしゃがみで“擬態”！？</a></p>
+								<p class="detail-info">
+																																<a href="/chuspo/photomovie" class="detail-info-txt blue">写真・動画</a>
+			
+										<span class="detail-info-txt blue">
+											<i class="fas fa-video"></i>
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1355901" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/9/0/e/b/90ebbc971d90b6cfa2b6d4509b13b5aa_1.jpg" alt="【実際の投稿】「デカすぎて顔に目が行かない」なめテレアナ、胸に『ふかふか枕』？驚きのワンピ姿"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1355901" data-click-type = "click_ranking_pc">【実際の投稿】「デカすぎて顔に目が行かない」なめテレアナ、胸に『ふかふか枕』？驚きのワンピ姿</a></p>
+								<p class="detail-info">
+																																<a href="/chuspo/photomovie" class="detail-info-txt blue">写真・動画</a>
+			
+										<span class="detail-info-txt blue">
+											<i class="fas fa-video"></i>
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+	
+			</ol>
+		</div>
+	</div>
+</div>
+
+
+
+	<div class="body-cnt " data-tabid="week">
+	<div class="cmp-lst001 pt-0">
+		<div class="l-artlst001">
+			<ol class="list">
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1329146" data-click-type = "click_ranking_pc">【実際の動画】織田翔希、「めっちゃ美人」43歳・お母さんと熱いハグ</a></p>
+								<p class="detail-info">
+																																<a href="/chuspo/photomovie" class="detail-info-txt blue">写真・動画</a>
+															<a href="/tags_chuspo/cate01/OdaShoki" class="detail-info-txt blue">織田翔希</a>
+																		
+						
+										<span class="detail-info-txt blue">
+											<i class="fas fa-video"></i>
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1356290" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/b/4/d/d/b4dd1e60a00505f5674008deb05010c6_1.jpg" alt="【実際の投稿】「スカートはどうしたの！？」小倉あずさ、給湯室で衝撃の出で立ち"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1356290" data-click-type = "click_ranking_pc">【実際の投稿】「スカートはどうしたの！？」小倉あずさ、給湯室で衝撃の出で立ち</a></p>
+								<p class="detail-info">
+																																<a href="/chuspo/photomovie" class="detail-info-txt blue">写真・動画</a>
+			
+										<span class="detail-info-txt blue">
+											<i class="fas fa-video"></i>
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1354467" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/8/c/c/b/8ccb9c2c7be8b027c673505beb38bf91_1.jpg" alt="【実際の投稿】「変態仮面！」真中つぐ、もはや紐…スリリングすぎる『極細V字』"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1354467" data-click-type = "click_ranking_pc">【実際の投稿】「変態仮面！」真中つぐ、もはや紐…スリリングすぎる『極細V字』</a></p>
+								<p class="detail-info">
+																																<a href="/chuspo/photomovie" class="detail-info-txt blue">写真・動画</a>
+			
+										<span class="detail-info-txt blue">
+											<i class="fas fa-video"></i>
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1354325" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/0/0/2/9/00292ae7488825093cba6d5dd03f5d16_1.jpg" alt="横浜高・織田翔希、巨人決断の裏に母・祐子さんの不安　米国挑戦見通せない中で大きな葛藤、具体的な育成プランと熱意から翻意【解説】"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1354325" data-click-type = "click_ranking_pc">横浜高・織田翔希、巨人決断の裏に母・祐子さんの不安　米国挑戦見通せない中で大きな葛藤、具体的な育成プランと熱意から翻意【解説】</a></p>
+								<p class="detail-info">
+																				
+																		<a href="/tags_chuspo/cate01/OdaShoki" class="detail-info-txt blue">織田翔希</a>
+																		
+																		<a href="/tags_chuspo/cate01/giants" class="detail-info-txt blue">巨人</a>
+															<a href="/tags_chuspo/cate01/MatsuiHideki" class="detail-info-txt blue">松井秀喜</a>
+															<a href="/chuspo/baseball/npb" class="detail-info-txt blue">プロ野球</a>
+															<a href="/chuspo/baseball/mlb" class="detail-info-txt blue">大リーグ</a>
+			
+										<span class="detail-info-txt blue">
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1356264" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/9/3/f/6/93f620c0b38c9dc9dd8172e11d45edf1_1.jpg" alt="「引越は工藤家より多い家はない」中日・工藤新監督の娘・遥加が回顧 移籍時はもちろん必要に応じ突然“マンション2部屋同時賃貸”も"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1356264" data-click-type = "click_ranking_pc">「引越は工藤家より多い家はない」中日・工藤新監督の娘・遥加が回顧 移籍時はもちろん必要に応じ突然“マンション2部屋同時賃貸”も</a></p>
+								<p class="detail-info">
+																	<a href="/chuspo/dragons/dragonsnews" class="detail-info-txt blue">中日ドラゴンズニュース</a>
+																		
+																		<a href="/tags_chuspo/cate01/KudoKimiyasu" class="detail-info-txt blue">工藤公康</a>
+																		
+						
+										<span class="detail-info-txt blue">
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+	
+			</ol>
+		</div>
+	</div>
+</div>
+
+
+
+	<div class="body-cnt " data-tabid="month">
+	<div class="cmp-lst001 pt-0">
+		<div class="l-artlst001">
+			<ol class="list">
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1329146" data-click-type = "click_ranking_pc">【実際の動画】織田翔希、「めっちゃ美人」43歳・お母さんと熱いハグ</a></p>
+								<p class="detail-info">
+																																<a href="/chuspo/photomovie" class="detail-info-txt blue">写真・動画</a>
+															<a href="/tags_chuspo/cate01/OdaShoki" class="detail-info-txt blue">織田翔希</a>
+																		
+						
+										<span class="detail-info-txt blue">
+											<i class="fas fa-video"></i>
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1344693" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/2/9/2/d/292de5795dd9fa78e1dc4fbd2baf9ac3_1.jpg" alt="【実際の投稿】小林菜夏”マッスルキャスター”、美しい逆三角形シックスパックを披露、過去の大会の写真も"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1344693" data-click-type = "click_ranking_pc">【実際の投稿】小林菜夏”マッスルキャスター”、美しい逆三角形シックスパックを披露、過去の大会の写真も</a></p>
+								<p class="detail-info">
+																																<a href="/chuspo/photomovie" class="detail-info-txt blue">写真・動画</a>
+			
+										<span class="detail-info-txt blue">
+											<i class="fas fa-video"></i>
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1343537" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/1/2/e/9/12e9c433b7759338590339986693e8d1_1.jpg" alt="【実際の投稿】「なんで腕で隠すの？」谷まりあ、とても艶っぽい“絶妙ポーズ”"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1343537" data-click-type = "click_ranking_pc">【実際の投稿】「なんで腕で隠すの？」谷まりあ、とても艶っぽい“絶妙ポーズ”</a></p>
+								<p class="detail-info">
+																																<a href="/chuspo/photomovie" class="detail-info-txt blue">写真・動画</a>
+			
+										<span class="detail-info-txt blue">
+											<i class="fas fa-video"></i>
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1356290" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/b/4/d/d/b4dd1e60a00505f5674008deb05010c6_1.jpg" alt="【実際の投稿】「スカートはどうしたの！？」小倉あずさ、給湯室で衝撃の出で立ち"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1356290" data-click-type = "click_ranking_pc">【実際の投稿】「スカートはどうしたの！？」小倉あずさ、給湯室で衝撃の出で立ち</a></p>
+								<p class="detail-info">
+																																<a href="/chuspo/photomovie" class="detail-info-txt blue">写真・動画</a>
+			
+										<span class="detail-info-txt blue">
+											<i class="fas fa-video"></i>
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+					<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+									<div class="thumb">
+								<a href="/article/1354467" class="thumb-wrp js-smartcrop" data-click-type = "click_ranking_pc"><img class="thumb-img" crossorigin="Anonymous" src="//static.chunichi.co.jp/image/article/size3/8/c/c/b/8ccb9c2c7be8b027c673505beb38bf91_1.jpg" alt="【実際の投稿】「変態仮面！」真中つぐ、もはや紐…スリリングすぎる『極細V字』"></a>
+							</div>
+									<div class="detail">
+								<p class="detail-ttl"><a href="/article/1354467" data-click-type = "click_ranking_pc">【実際の投稿】「変態仮面！」真中つぐ、もはや紐…スリリングすぎる『極細V字』</a></p>
+								<p class="detail-info">
+																																<a href="/chuspo/photomovie" class="detail-info-txt blue">写真・動画</a>
+			
+										<span class="detail-info-txt blue">
+											<i class="fas fa-video"></i>
+										</span></p>
+							</div>
+						</div>
+					</div>
+				</li>
+	
+			</ol>
+		</div>
+	</div>
+</div>
+		</div>
+	</div>
+</div>
+
+
+
+<!-- スコア -->
+			<!-- スコア -->
+<div class="widget cscmp-score">
+	<div class="l-container pt-15">
+        
+		<!-- コンテンツ埋め込み -->
+		<div class="sdc_widgets">
+            <div class="live-widgets"></div>
+        </div>
+		<!-- コンテンツ埋め込み -->
+	</div>
+</div>
+	
+
+<!-- バナー -->
+			<!-- メディア管轄 ５３ -->
+<div class="widget cscmp-bnr">
+	<div class="l-container">
+		<div class="cmp-bnr001">
+			<div class="wrp">
+				<a href="/chuspo_sports_sokuho/npb/draft/" class="bnr"><img src="https://static.chunichi.co.jp/chuspo/images/banner/draft_banner.png" alt="" loading="lazy" width="300px" height="90px"></a>
+			</div>
+		</div>
+		<div class="cmp-bnr001">
+			<div class="wrp">
+				<a href="/info/mobile/dragons/" class="bnr" target="_blank"><img src="https://static.chunichi.co.jp/chuspo/images/banner/drasp_banner1.jpg" alt="" loading="lazy" width="300px" height="90px"></a>
+			</div>
+		</div>
+	  <div class="cmp-bnr001">
+			<div class="wrp">
+				<a href="/chuspo/generalsports/cycling/" class="bnr"><img src="https://static.chunichi.co.jp/chuspo/images/banner/cycling_banner.jpg" alt="" loading="lazy" width="300px" height="90px"></a>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- 各サイトへの導線 -->
+<div class="l-container">
+	<div class="cmp-misc001 no-color mt-15">
+		<div class="container">
+			<div class="block chuspo">
+				<a href="/" target="_blank">
+					<svg aria-label="中日新聞Web" class="logo-svg chunichi" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468.6 100"><path d="M8.1,32.1c.9.1.7.5,2.3.2,1.6-.2,7.4-.6,11.7-1.3,3.9-.6,18-2.2,23.8-2.1,1.9,0,3.2-.1,3.8-.6.6-.5.8-3.1.6-5-.2-1.9-.1-8.6-.1-10.1s-.2-3.3-.9-4.2c-.7-.9-.2-1.9.2-2.5.5-.6.8-.9.8-1.7s.6-1.7,1.1-2.1c.6-.3,1.1-.8,2.2-1.7,1-.9,1.8-1.9,3.7.1,1.8,2.1,2.3,3,2.3,3.7s-.5,1.5-.2,2.6c.2,1.1.3,3.5.3,8.1s-.3,9.3-.5,11.6c-.1,2.3,1,1.9,1.6,1.9s5-.3,6.1-.5c1-.1,5,.3,5.9.2.9-.1,7.2.2,8.8.2s5,.2,6.4.8c1.4.6,2.9.6,3.5.6s2.9.1,4.1.5c1.3.3,4.2.6,4.8.1s2.2-.1,2.4.6c.2.7,2.6,2.5,3.8,4,1.1,1.5.8,1.7.3,2.4-.5.7-.2.8-1,1.1-.8.3-1.1.7-1.1,1.9s-.9,8.3-1.4,10.5c-.5,2.2.8,3.8,1.3,5.2.5,1.4.7,1.6-.3,2.3-1,.7-1.1,1.8-1.4,2.7-.2.9-1.1.8-1.9.9-.8.1-2.5,1.5-3.2,2.2-.7.7-1.3.1-2.2-.6-.9-.7-4.6-.6-6.2-.6s-11,.1-13.4.2c-2.4.1-9.2.7-11.8.9-2.6.2-3.4,1-4,2.1-.6,1-.6,4.2-.6,5.8s.6,4.8.5,6.2c-.1,1.4-.6,3.7-.7,4.3-.1.7.2,1.9.2,2.7s-.5,1.7-.7,3.9c-.2,2.2-1,3.8-1.5,4.3-.5.6-2.3,1.7-3.4,2.9-1.1,1.1-2.9,1.7-3.5,1.5-.7-.2-1.3-.1-1.3-1.3s-.5-2.3-.7-3.1-1-2.5-1.4-4.7c-.3-2.2-.2-5.3.1-8,.3-2.7.5-4.7.2-6.1-.2-1.4-.3-5.7,0-8.9l-.7-.5h-.8c-6.4,0-25.4,2.4-29.6,4.1l-.9.8-.8,1-1.9.9-.7,1.9-1,.3c-.8-.3-2.9-.3-4.1-.6-1.2-.2,0,0-.8-.5-.8-.5-1.8-1.3-1.9-1.7,0-.4-.7-.9-.5-2.4l-1.3-2.9s.8-1.1,1.6-1.9c.8-.8.9-1.6.9-2.5s-.2-5,0-6.5c.2-1.5-.2-6.1-.5-7.6-.2-1.5-1-5.3-1.1-9.1-.8-.5-2.5-2.6-2.5-2.6l-1-1.4,1.9-2.3,4-2.4c.9-.3,1.3,1,2.2,1.1h0ZM18.5,57.4c1.1.1,8.9,0,11.2,0s7.5-.5,8.5-.7c.9-.2,6.2-.3,7.7-.7,1.5-.3,2.3-2.2,2.3-2.9s.1-3.1.3-4.3c.2-1.3.5-4.1.5-6.3s-.9-1.5-2.3-1.5-5.3.6-6.4.8c-1.1.2-4.1.9-5.4,1-1.3.1-3.8.5-10.6,2.6-6.9,2.2-8.9,4.8-8.9,8.2-.5,2.9,2.1,3.6,3.2,3.7h0ZM59.8,40c-1.4,1.4-1.3,3.3-1.3,4.4s.1,3.1.5,4.2c.3,1.1.5,3.2.5,4.1s-.2,1.8,1.4,2.1c1.6.2,8.1,0,10.6-.1,2.5-.1,10.6-.3,13.2-.2,2.5.1,5.7.3,6.6.5.9.1,2.5.2,2.7-1.4s.3-5.7.6-7c.2-1.3.5-2.6.7-3.3.2-1,.3-2.6-.1-3-.5-.3-2.2-.8-3.9-.8s-6.9-.3-7.7-.3-4.2-.3-6.5-.1c-2.7.2-8.9,0-10.3.1-1.6.1-5.6.3-7,.9h0Z"/><path d="M150.4,22.2c3.9.4,21.5-1.3,25.3-1.5,3.7-.1,16.7-.6,26.5,1l1.8.8h1.8c0-.1,1.2-.7,1.2-.7l1,.5,6.6,7.2.5.9-.6.9-1,1.6c0,3.1-1.2,18-.6,21.2.7,4.3,0,12.4.4,19,0,0,.5,1.8,1.2,3,.8,1.2.6,1.8.3,2.2-.3.5-.6.6-.4,1.7.1,1-1,1.3-1.9,1.6-.9.3-1.6.2-3,.9-1.3.7-3.1.9-3.9.7-.7-.2-1.9-1-3-1.6-1-.6-2.5-1.3-4.3-1.5-1.8-.1-9.4-.1-12.7-.1s-17,1.5-24.1,1.9c-7,.4-21.8,3.9-23.9,4.8-2.1.9-.9-.3-.7-1,.2-.7.6-3.4.3-4.2-.3-.7-.1-2.7,1.8-5.1-.1-1.2.2-10.6.5-14.2.3-3.6.3-14.2.3-16.4s-1.5-3.6-2.7-4.8c-1.2-1.2-.9-3-.7-4.6.1-1.6-.6-5.1-.7-8.1l3.9-.3,1.2-.9,1.8-.9-.3-2.8.9-1c1.8-.2,7.6,0,7.6,0h0ZM153.3,32.7c-1.2,2.2-2.1,3.4-3,4.2-.9.7-2.5,1.8-2.8,2.7-.3.9-.5,1.5.3,2.1.8.6.8,2.2.5,3.7-.3,1.5-1.2,9.1-1.2,11.1s-.9,8.4-.8,9.7c.2,1.3,0,5.2-.3,6.6-.3,1.3-.6,2.2,1,1.8,1.6-.5,17.8-1.2,20.8-1.5,3-.3,19.6-.9,23.8-.4,4.2.4,7.2.3,7.8.3s1.8-.6,1.8-.6l1.8-.8,1.2-1.2c0-6.4.3-16.6.8-20.8.3-3.1.3-15.5-.3-18.2l-.6-1.2-4.2-.5c-10-.9-21.2-.3-24.5.3-3.3.6-12,1.5-13.8,1.6-1.8.2-3.1.7-4,.9-.9.2-4.2.2-4.2.2h0ZM154.8,46.8l-1.5,1.3v.9s.7,2.1.6,3c-.1.9-.8,2.2-1.6,3.4-.9,1.2-1.6,2.5-1.2,3.4.5.9,1.2,1.8,2.1,1.9.9.1,1.6.6,2.1,1.2.4.6.9,0,2.1-.5,1.2-.4,3.1-1.3,4.3-2.1,1.2-.7,1.8-1.9,2.4-2.2.6-.3,8.2-1.9,10.3-1.9s9.1-.1,11.4.2c2.2.3,3-.6,3.6-.9.6-.3,1.5-.7,2.1-.9.6-.1,1-1,1.8-1s2.4-.4,2.4-2.1-5.1-4.9-6-5.2c-.9-.3-.9.6-1.6.6s-5.8-.6-8.7-.9c-2.8-.3-10.9.4-12.7,1-1.8.6-7.5,1.8-8.8,1.6-1.3-.1-2.4-1-3-.9h0Z"/><path d="M249.5,10.6l1.8-.5s.8.9,1.8,1.5c1.1.6,4.7.8,6.6.6,1.8-.2,3.5-.5,4.6-.5s4.3-.9,5.8-1.2c1.5-.3,8.1-.3,11.9.6,3.8.9,8.5,2.6,10.5,2.6s1.7.5,1.5,1.2c-.2.8-.6,1.1-1.4,1.2-.8.2-1.7.8-1.7,1.4s-.6,1.7-1.1,2.1c-.5.5-.8,1.2-.8,1.7s-1.7,1.4-2.7,1.4-7.1-.9-10.4-1.2c-1.7-.1-9.8-1.1-11.6-.3-1.8.8-7,2.4-8.8,3.2-1.8.8-2.6,1.2-3.7,1.4-1.1.2-2.6-1.2-3.2-2.3-.6-1.1-1.4-3.2-.3-4.1,1.1-.9,1.8-2,1.8-2.7s.2-1.4.5-1.8c.3-.5.2-2.4-.3-3l-.9-1.2h0Z"/><path d="M261.7,30.2c1.2,0,5.4-.8,8.2-1.3,2.7-.5,9.2-.8,14.3-.7,5,.2,8.2,3.7,8.6,4.2.5.5.8,1,.6,1.4-.2.4-.7.8-1.6.6-.9-.2-2.2.7-4,1.4s-1.9,2.1-2.1,2.8c-.2.7-.1,2-1.8,3.4-1.6,1.4-1.4,1.9-.9,2.3.5.4,5,1.5,6.7,1.2,0,0,1.6,2.2,2.1,3.1.5.9.5,1.6-.5,2.3-1,.7-1.9,1-3.4,1.4-1.5.4-4.6.6-6.1.3-1.5-.3-5.6-.4-6.3-.4s-3.1-.5-1.4,1.1c1.7,1.7,2.7,4,2.5,7.9l.5.5.6.4c2.1.2,6.9-.6,7.8-.7,2.4-.3,4.1,2.4,4.9,3.4.8,1,.4,1.6-.6,2.3-1,.7-1.6,1.2-2.3,1.4-.7.2-3.2.7-4.3.4-1-.3-4.4,0-5.5,0s-2.2.5-2.4,1.1c-.2.7-.2,5.4.1,10.3.3,4.9-.3,9-1,12.8-.7,3.8-1.1,4.3-1.9,5s-1.8.5-3.5,1.5c-1.7,1-2.4-.7-2.6-1.9-.2-1.3-.6-3.4-.3-5.3.2-1.8,0-3.9.3-6,.3-2.1.5-6.9.5-8.8s.8-5.8.8-6.4-.3-.8-.8-.9c-.5-.1-2.1.1-2.5.8-.5.7-2.1.8-3.2.9s-1,1-.6,1.3c.5.2,1.4,1.3,1.9,2.2.6.9.2,1.5-.6,1.6-.8.1-1.1.6-1.3,2.4.2,3.8-1.5,8.1-2.4,9.8-.9,1.7-2.6,2.6-3.3,2.6s-2.1.1-2.9.5c-.8.3-1.4.3-2.2.2-.8-.1-1.5-.3-1.9-.8-.5-.5-1.8-.2-2.3,0s-1,.9-1.5,1c-.5.1-.8.1-1.4.2s-1.5-.5-1.8-.6c-.3-.1-.9-.5-1-.9-.1-.5,1.9-.5,2.9-.7.9-.2,7.8-5.8,8.5-6.5.7-.7,1.8-1.3,3-6.9l-.5-.7v-.8c1.8-1.9,1.3-2.7,1.3-2.7-.3-.1-3.5-.2-5.6.2-2.1.5-3,.6-3.7.1-.7-.5.1-1,.2-1.9.1-.9,1.7-1.9,2.1-2.4s2.5-3,2.6-3.5c.1-.6-.5-1.3.6-2.2,1-.9,1.4-1,3.5.3,2.2,1.4,4.9,1,6.6.4,1.3-.5,3.1-.6,5.7-.8l.5-1.1c.2-.8.2-4.3-.5-4.7-.6-.5-1.1-1.2-1.1-1.8s.2-2.1.2-2.1c-1.2-.3-4.3.6-4.9,1.1-.6.5-2.9.9-4.9,1.4-2,.5-2.6,1.2-3.4,2-.8.8-2.4,1.5-3.2,1.5s-1.4-.9-2.4-2c-1.1-1.1-1.2-1.5-1.4-2.4-.2-.9.2-2.6,1.1-3.4.9-.8,1.4-2.3,1.7-4.3l.9-.8c3.7,1.2,8.4-.2,9.5-.3,1.1-.2.9-1.2.3-1.7-.6-.5-.5-2.7-.6-4.3-.2-1.5-2.1-.9-2.7-.9s-2.6-.2-3.4-.6c-.8-.5-.5-2,0-2.4.5-.5.6-1.7.6-1.7v-3.5l.3-.8,3.8-2.7s1.8,2.1,4.1,2.1h0ZM265.9,45.5c.5,0,3.9-.5,4.5-.6.6-.1,3.2-.5,5.6-.7.6-.5,1.4-1.6,1.7-2.4s.8-2.1.7-2.5c-.1-.5-.2-2.9-1.4-3-1.1-.1-9,.7-10.9,1.7-1.1.9-.2,4.9-.2,7.4h0Z"/><path d="M277.4,76.2c.2-2.2.3-2.3,1.6-3.2,1.3-.9,2.7-.8,3.4-.2.7.5,1.7,1.1,2.1,1.5.4.4,1,1.5,1.1,2.1,0,.7,1.3,3,1.5,3.9.2.9,0,1.4.3,2.1.2.6.2,1.8-.5,2.8-.6,1-1.7,2.7-2,3-.3.4-.8,1.1-1.2,1.1-.4,0-1.3-1.5-1.5-2.4-.2-1-1.2-3.3-1.4-3.9-.1-.6.5-1.4-.2-2.7s-1.7-2.1-2.2-2.4c-.5-.3-1.1-1.2-.9-1.7h0Z"/><path d="M325.6,11l-.9,4.3c-.3.5-1.2.8-2.1,1.2-.9.5-16.3,6.4-17.8,6.9-1.5.5-3.1.8-3.7,1.2s-1.8.6-2.9.6-2.7,0-3,.6c-.3.6,1.5,2.6,2.9,3.1s4.4,1.5,4.4,2.7h-5.2c-.6,0-1.1.8-1.5,1.7-.5.9-.5,1.4-.8,1.8-.3.5.1,1.1,1.4,1.5,1.2.5,4.4,3,4.4,4.9s1.1,5.2,1.1,6.4-.5,9.2-2.9,15.1c-2.4,6-3.2,8.5-4.3,10.1-1.1,1.5-2.4,3.2-6.3,3.8-3.8.6-2.4.9-2.4.9v.6l1.5.6,1.1,1.1s1.5.6,2.1,1.2c.6.6,2.6,2.9,2.6,2.9,3.7.3,7-.5,8.4-1.1,1.4-.6,2.7-1.5,3.1-2.6.3-1.1,1.4-1.1,1.2-2.3-.2-1.2-1.4-6.3-1.4-8.2s1.5-5,1.5-6.7.3-3.8.9-4.9c.6-1.1.9-1.7,1.1-3,.2-1.4,1.3-3.5,5.4-4.9,4.1-1.4,8.2-2.4,8.8.2.6,2.6.8,4.1.9,4.9.1.8,0,20.9,0,23.5s-.9,4.3-1.4,5.5c-.5,1.2-1.1,3.2.1,5,1.2,1.8.5,2.6.5,3.4s.3,1.8.6,2.6c.3.8,1.1,1.5,2.4,1.1,1.4-.5,4-1.7,4.3-3.7.3-2,.1-3.4,1.2-4.3,1.1-.9.9-5.5.8-8.1-.2-2.6-1.1-7.5-.6-9.2.5-1.7,0-6.7-.2-8.5-.2-1.8,0-7,.6-8.7.6-1.7.2-2.4.3-3.4.2-.9,1.5-2,2.8-1.7,1.3.3,3.1.5,4.4.6,1.3.2,2.8.9,3.9,1.1,1.1.1,2.4.6,4.6-.6,2.1-1.2.5-.8,1.6-1.3,1.1-.5,1.2-1.8.9-2.9-.3-1.1-.5-4.4.1-5.6.7-1.2,1.5-2.4,1.5-2.4l-.4-.9-.5-.6c-3.6,2.9-2.9,2.2-4.4,2.4-1.5.2-3.9.8-4.7,1.1-.8.3-6.6.9-11.8.5-5.2-.5-14.2,1-15.7,1.1-1.5.2-2.7.7-3.6.8-.9.2-2.9.6-2.6-.8.3-1.4,2.4-4.4,3.1-5.2.2-.9-2.1-3.2-2.1-3.2l.5-.6s5.5.6,8.1-.9c2.6-1.5,9.5-6.1,11-7.2,1.5-1.1,3.5-2.3,4.7-2.7,1.2-.5,1.5-2.1.8-4.7-.8-2.6-1.4-3.4-3.1-4.1-1.7-.8-3.8-2.4-5.3-1.8h0Z"/><path d="M382.1,9.2c1.4.1,2.8-.1,6.5-1.2,3.8-1,19.4-1.6,19.4-1.6l1.5.3.4,1.2,4.8,4.5v1c.1,0,0,1,0,1,0,0-1.2,1-1.7,1.4-2.5,1.9-1.9,11.9-1.7,13.3.1,1.4.4,2.9,0,3.5l-1.7,1.6-.9,1.4-.3,2-.6.6s-3-.1-3.9.1c-.9.3-2.9.4-3.8.6-.9.1-3.3.9-4.5,1.2-1.2.3-7.7,2.6-10.7,5.4.4,5.7-.1,26.1-1,29.7-.4,1.5-3,13.2-4.5,14.9-1.3,1.5-1.7,2.9-2.5,3.2-.7.3-.9.4-1.4,1.2-.6.7-1.2.7-1.7.9-.6.1-1.6-.6-2.2-1.3-.6-.7-2.3-1.2-4.6-.7l-1.3.3h-1l-.4-.6c9.1-8.6,13.6-30.3,14.2-34.8.6-4.5.7-16.4.4-25.5-.3-9.1-.4-12.9-3.8-14.9l-.3-1.2.6-.7s3.5-.3,4.1-.3.9-.9.6-1.7c-.3-.9-1.9-4.1-1.9-4.1l.6-.9h3.5c0,.1,0,.1,0,.1ZM405.3,24l-1.4.4-1.3.3-.6,1-1,1.3s-1.5.3-4.5.4c-3,.1-7.1,1.9-7.1,1.9l-1.3-.7v-1.2l-.9-.7,1.4-1.9.3-1.6,1.2-.9h1.6c0,.1,1.9-.3,1.9-.3l4.5-.9h4.3c0,.1,1.4.9,1.4.9l1.6,1.2h.6c0-2.9,0-6.1.2-6.8.2-1.2-.3-1.4-1.3-2.2-1-.7-4.8-.3-8.5-.1-3.8.1-7.5,3.9-9.9,5.5,0,0-1,1.2-1.2,6.8-.1,1.9-.4,8.7.7,9.6,1.2.9,2.8.1,3.3-.1.6-.3,2-1.2,3.9-1.3,1.9-.1,8.7-2.3,12-2.7l.4-.9s0-2,.1-3.5c0-.5,0-1.6.1-3l-.7-.4h0Z"/><path d="M456.1,34.7h-.8c0,0-1,1.7-1.9,2.4-.9.7-1.7.6-2.2.4-.4-.1-1.5-.3-2.4-.8-.9-.4-6-.3-8.6-.3s-7.7.7-8.5,1.3c-.9.6-2.3,1.3-3.2,1.2-.9-.1-.6-2.6-.6-3.3s-1.2-2.9-1.2-2.9l.3-.9c.7-.9,1.3-4.9,1.4-8.1.1-3.2-.1-8.7-.4-9.4-.3-.7-1.7-3-1.7-3v-.7c.1,0,1.6-1.2,1.6-1.2l.9-2.6.9-.4h1.3c.7.6,3.9.9,5.5.7,1.6-.1,6.5-1.2,8.8-1.3.6.1,9.6,1,11.9,2.3,2.3,1.3,3.4.7,4.2,0l1.3-1.1h1.5c0,.1-.1.9.5,1.3,1.2.8,3,3.3,3,3.3l.7.4v1.2c.1,0-4.1,3.8-4.1,3.8l-.6,2.1s-.7,2.5-.5,3.7c.6,4.5.8,31.8,1,34.1.1,2.3,1.9,18.8,2.9,23.5,1,4.6,1.4,8.6.9,12-.6,3.5-2,5.2-3.5,5.5-1.4.3-3.3-1.7-4.2-3.3-.9-1.6-1.3-4.6-1.3-4.6l-.6-2.8-.7-2.9.7-1c.3-2-.4-7.2-.4-8.8s.3-15.7-.4-19.9c-.4-2.3-.7-11.2-.8-19.8h-.7c0-.1,0-.1,0-.1ZM452.6,15.3c-1.2-.1-4.5-.1-7-.2-2.5-.1-7.6.4-8.8.8-1.2.3-1.7,1-2.7,2.5-1,1.5-.2,2.1-.2,2.1,0,0,2.2.1,4.2-.1,2.1-.2,9.2-.2,10.5,0,1.3.2,5.9.4,5.8,1.3-.1.9-.5,1-1.5,1.2-1,.2-1.4,1.6-1.5,2.4-.1.8-1.3,1.6-2,2.1-.7.4-1.5,0-2.8-.3-1.3-.3-6.2-.5-11.3,0l-1.1.3-.4.7-.3,3.6.4.5h1.5c5.6-.9,18.8-.1,18.8-.1l1,.3,1.7.9c0-6.2,0-12.4.1-15.1-.3-2.3-3.3-2.6-4.5-2.8h0Z"/><path d="M398.6,44.1c.9,0,4.8-.4,9.3-1.3,4.5-.9,17.8-1.7,22.2-2,4.3-.3,10.4-.1,11.6.6,1.2.7,2.9,2.2,4.3,2.6,1.4.4,3.2.7,3.2,2.2s-1.9,2.2-3.2,2.9c-1.3.7-2.5,1-3,.7-.6-.3-1.6-.3-2.5-.6-.9-.3-1.3-.3-1.7.7-.4,1-1,2-2.2,2.9-1.2.9-1.2,1.9-1,3.6.1,1.7.1,11.9-.1,14.3-.3,2.5.1,4.2.1,6.1s.9,4.8,1.2,6.4c.3,1.6-.3,5.7-.9,6.4-.6.7-2,3.3-2,3.9s-.6,1.7-.6,1.7c0,0-.6.1-2.8.9s-1.9-1.7-2-2.8c-.1-1-.4-3.2-.7-4.2-.3-1,.1-3.5-.4-4.3-.6-.9-.9-1.7.3-3.3,1.2-1.6.9-2.6.6-3.4-11.5.7-20.6,5.4-21.1,6.3-.4.9-1.5,1.3-2.8,2.2-1.3.9-5.2,2.4-6.3,1.7-1.1-.6-1.1-1.7-.4-3.5.7-1.7,1.3-3,1.3-5.2s1.7-3.7,3.5-3.5c1.7.2,1.3-1.3,1.3-2.4s.2-3.3.2-4.6-.4-7.2-.2-9.1c.2-2-.2-3.3-1.5-4.3-1.3-1.1-.9-2-.2-2.8.7-.9,1.3-.9.7-1.5-.7-.7-2.2-.9-5.9,2.4l-.6,1.3-1.3.9-2.4.4-1.5-2.2.7-2.2-.2-2.8.4-2,3.3-3.5s2.8.4,3.7.4h0ZM412,49.7l-.9.4v1.9c-.1,0,.1,1.7.1,1.7,0,0,.4.9,2,.3,1.6-.6,6.4-1.5,7.5-1.3,1.2.1,3.2.7,3.9.7s2.3-.7,2.2.1c-.1.9-.3,1.3-.9,1.6-.6.3-.9,1-.9,1.4s-.4,1.2-2,1c-1.6-.2-5.4.9-6.8,1.3-1.4.4-4.9.9-5.7,1-.7.1-.6,1.9-.6,1.9,0,0-.6,2.3,1.9,1.7,2.5-.6,5.6-.6,7.5-1,1.9-.4,6.7-.4,7.5-.1l.6.6v.7c-.1,0-1.4.3-1.4.3v.7c-.1,0-.1,1.2-.1,1.2l-.9.9-1.3.6c-2.6,1.2-5.2,1.3-7.2,1.4-2,.1-5.4.9-6.1,1.2-.7.3-1.3,1-1.7,1.2-.4.1-.7.9-.7,1.5s-.1,1.4-.9,1.7c-.7.3-1.4,1.2-1,1.7.4.6,1.6.7,3.2.1,1.6-.6,10.1-2.3,14.1-2.2l1.2-.7h1c0,.1.9.7.9.7l1.9-.3s.1-15.8.3-17.5c.1-1.7-.6-2-1-2.6-.4-.6-.6-1.7.1-2.5.7-.7.4-2.3.4-2.3,0,0-.7-.9-2.2-.4-1.4.4-11,1.2-14.1,1.3h0Z"/></svg>
+				</a>
+			</div>
+			<div class="block">
+				<a href="/tokai/" class="lnk-item" target="_blank">中日新聞しずおか</a>
+				<a href="/hokuriku/" class="lnk-item" target="_blank">北陸中日新聞</a>
+				<a href="/kenmin_fukui/" class="lnk-item" target="_blank">日刊県民福井</a>
+			</div>
+			<div class="block chunichi">
+				<a href="https://www.tokyo-np.co.jp/" target="_blank">
+					<svg aria-label="東京新聞デジタル" class="logo-svg tokyo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326.1 61.5"><g><path d="M78,47.6c-4.6,1.4-6.1,2.9-11.2,0.4c-5.2-2.5-11.4-7.1-13-8.2c-0.7-0.5-1.4-1.1-2.1-1.7c2,0.1,4,0.2,6,0.4l3.7,1.4l5.2-3.6l-0.9-1.8L65,26.9l3.9-3.7l-6.2-4.6L59.3,20c0,0-5.2-1.9-13-2l0-2.9c3.1,0.2,7.2,0.4,9.3,0.7c3.6,0.4,6.1,1.6,6.1,1.6c3.7,1.1,6.9-1.1,6.9-1.1l6.2-10l-1.1,0.5c0,0-4.3,2.1-6.9,3c-2.7,0.9-5.5,1.8-6.4,1.8c-0.9,0-3.2-0.4-7.3-1.2c-1.3-0.3-3.6-0.4-6.3-0.4l0.1-0.8l1.4-2.9c0,0,1.4-0.5-0.4-2.3C46.1,2.1,43.1,0,43.1,0L41,0.9l-2.7,2.7l-1.6,1.8l2.1,1.4l0,3.3c-3.7,0.2-7.5,0.5-10.6,0.9c-7.8,1.1-9.4-2.5-9.4-2.5s-0.9,1.6-1.2,2.1c-0.4,0.5-3,2.3-4.1,3c-1.1,0.7-1.4,2-1.4,2s0.5,1.2,2.9,3.7c2.3,2.5,5.7-0.5,7.1-1.8c1.4-1.2,5.2-1.6,8.2-2.5c1.8-0.5,5.8-0.6,8.7-0.5l0.1,3.6C31.6,18.9,27.8,20,27.8,20l-2.9-1.8l-7.3,7.3l2.5,2l0.2,0.5c0,0,0.6,5,0.3,6c-0.2,0.8-0.1,0.8-0.1,0.9L20,36.5l3.9,4.5c0,0,0.4,0,2.1-0.5c1.8-0.5,3.2-1.1,3.2-1.1s1-0.1,2.6-0.3c-1.8,2.5-5.6,7.1-9.4,8.4c-5.3,1.8-9.4,2-13.5-1.2C4.8,42.9,0,39.2,0,39.2s8.7,13.9,14.3,16.4c5.5,2.5,5,3.4,10-1.2c5-4.6,7.7-7,10.5-10.9c1.7-2.3,2.8-4,3.4-5.1c0.4,0,0.7-0.1,1.1-0.1l0.1,8.3L39,58.8c0,0,1.4,3.9,3.9,0.9c2.5-3,4.4-5.5,4.4-5.5s0.5-0.9-0.2-3.2c-0.7-2.3-0.7-10.9-0.7-10.9l0-1.5c2,2.2,8,8.6,12.7,11.5c5.7,3.6,8.4,5.7,9.6,6.2c1.2,0.5,2.9,5.2,9.4-2.3c6.6-7.5,7.7-9.4,7.7-9.4S82.7,46.2,78,47.6z M56.5,33.8l-10.4,0.1l0-3.7c4.6,0.2,10.2,0.7,10.2,0.7L56.5,33.8z M56.7,24.7c1.4,1.4-0.5-0.2-0.5-0.2v1.4H46.1l0-3.4C50.1,22.9,55.6,23.6,56.7,24.7z M28.5,24c0,0,5.8-0.9,10.2-1.3l0,3.3l-10.1,0.5L28.5,24zM28.5,34.1l0.2-3.3c0,0,5.9-0.4,10.1-0.7l0.1,3.9L28.5,34.1z"/><g><path d="M91.4,20.5c0,0,0,1.9,3.8,0.4c3.8-1.5,16.6-7,25.9-7.1c9.3-0.1,16.8,0.4,19.5,0.8c2.7,0.4,10.6,2.7,13.5,4l0.4,0.1l11-12.3c0,0-3.4,1.6-7.6,2.9c-4.2,1.2-6.3,1.9-12.5,1.2c-3.7-0.4-10.1-1.2-16.6-1.5c0.1-0.4,0.6-1.6,1.9-2.2c1.5-0.7,0.4-2.2,0.4-2.2s-1.8-1.6-4-3c-2.2-1.4-2.2-1.5-4.2-0.5c-2,1-5.6,4-5.6,4l3.4,2.2l-0.1,1.9c-1.5,0.1-2.9,0.2-4.3,0.5c-9.1,1.5-13.1,1.5-15.4,1.9c-2.3,0.4-3.3,0.5-4.5-0.3C95.2,10.5,94,9.8,94,9.8s0.7,2.6-0.5,4c-1.2,1.4-0.8,1.5-1.6,2.2c-0.8,0.7-1.9,0.8-1.1,3L91.4,20.5z"/><path d="M139,35.1l1.6,1.4c0,0,1.9-0.4,2.7-1c0.8-0.5,2-2.2,2-2.2l0.1-5.7l4.1-2.2l-5-5.7l-3.8,1.6c0,0,0.7-0.3-6.8-0.8c-7.5-0.5-15.1-0.4-17.3-0.4c-2.2,0-5.6-0.1-5.6-0.1s-5,4.2-5.6,5c-0.5,0.8-0.5,0.8-0.5,0.8v1.6l2.2,1.1v3.5l-1.6,2c0,0-0.3,0.3,1.9,2c2.2,1.8,2.7,3.4,4.8,1.9c2-1.5,3.4-2.3,5.3-2.6l4.9-0.1l-0.3,21.8c0,0,0.5,1.6,1.4,2.5c0.8,0.8,1.6,1.5,3-0.1c1.4-1.6,3.5-5.2,3.5-5.2l-0.8-19.2H139z M125.6,29.8c-2.6-0.1-11.4,0.8-11.4,0.8v-5c0,0,5.9-1.1,11.6-1.4c5.7-0.3,12.3,1.6,12.3,1.6v4.1C137.4,29.7,128.2,29.9,125.6,29.8z"/><path d="M95,46.4c-4-0.4-7.7-1.1-7.7-1.1s6.3,2.6,7.9,3.7c1.6,1.1,3.3,1.9,4.6,3.1c1.4,1.2,1.2,3.1,5.3,0.8c4.1-2.3,10.4-5.6,10.4-5.6s0.8-1,1.4-3.3c0.5-2.3,0.7-2.6,0.7-2.6l2.2-4.8c0,0-6.7,5.6-12,7.5C102.5,46.2,98.9,46.9,95,46.4z"/><path d="M160.9,44.8c-3.5,1.4-7.5,1.9-11.2,0.1c-3.7-1.8-8.5-4.4-10.5-5.5s-7.1-3.7-7.1-3.7s5.9,8.4,10.2,11.9c4.4,3.4,7.5,5.3,8.5,6c1,0.7,3,2.7,6.1,0.1c3.1-2.6,7.6-7.9,7.6-7.9l3.8-4.6C168.4,41.3,164.5,43.4,160.9,44.8z"/></g><g><path d="M195.2,9.8c1.8-0.4,5-0.8,7-0.8c1.9,0,6.7,0.4,6.7,0.4l4.5-3.5l-2.9-2.3l-13.9,0.1L195.1,3l-1.9-0.8l-4.9,4.9c0,0,1.2,1.2,2.5,2.2C192,10.2,193.5,10.2,195.2,9.8z"/><path d="M204,46.2c0,0-0.7-0.3-1.2-0.5c0-1.5,0-3.2,0-4.9c0.8,0.5,1.9,1.2,2.8,2.4c1.8,2.2,1.6,2.9,3.1,2c1.5-0.8,2.9-1.8,2.9-1.8s0.8-0.4-0.7-1.9c-1.4-1.4-5.3-4.1-8.1-5.2c1.4-0.1,2.7-0.2,3.5-0.1c2.9,0.3,5.6,0.8,5.6,0.8l4.9-5.7c0,0-4.9,0.1-7.8,0.1c-1.3,0-3.6,0-6.3,0c0-2.1,0-3.4,0-3.4s4.8-0.8,6.8-0.4c2,0.4,2.9,0.4,2.9,0.4s3-5.3,3.8-5.9l-8.2,0.4l2.2-2.7l-0.5-2.2l1.4-0.1l3.5-4.9c0,0-3.8,0.4-7,0.3c-3.1-0.1-7.6-1.1-10.4-0.4c-2.7,0.7-4.8,1.5-6.5,0.5c-1.8-1-3-2.3-3-2.3s-4.6,4.6-6.1,7.1c0,0-0.5,1.2,0.5,2c1.1,0.8,1.4,1.2,4.1,0.5c2.7-0.7,4.4-0.8,4.4-0.8l1,3.8l-2.2,0.5c0,0-1.8-0.3-2.9-0.8c-1.1-0.5-1.1-0.5-1.1-0.5l-3.4,5.9c0,0,2.2,0.1,3.3,1.1c1.1,1,2,1.9,3.8,0.8c0,0,1.4-1,3-1.4c1.6-0.4,4.2-0.7,4.2-0.7l-0.1,3.6c-1.3,0.1-2.5,0.3-3.6,0.5c-5.2,1.1-5.7,0.7-7.6,0.3c-1.9-0.4-3-0.4-3-0.4v3l-1.9,1.9c0,0-0.4,1.5-0.3,2.7c0.1,1.2,0.8,2.2,2.7,1.1c1.9-1.1,5.2-2.3,6-2.5c0.8-0.1,1.9-0.1,1.9-0.1s-3,5.2-4.6,6.1c-1.6,1-4.5,3-7,1.5c-2.5-1.5-5.7-3-5.7-3s1.5,3.7,2.2,4.4c0.7,0.7,1.5,2.2,1.5,2.2l0.3,1.8l2.6,1.6c0,0,2,1.4,3.3,1c1.2-0.4,4.6-3.7,6.3-5.7c1.6-2,3.5-4.4,3.5-4.4l-0.1-2.2l2.9-2l-0.7-2.2c0,0,0.5-0.1,1.3-0.2l-0.2,11.9l0.5,6.1l1.5,1.4c0,0,1.2-0.8,2.7-2.5c1.5-1.6,2.3-1.9,2.2-3.8c0-0.5-0.1-2.2-0.1-4.5c0.1,0,0.1,0.1,0.2,0.1c-0.1-0.2-0.1-0.3-0.1-0.3L204,46.2z M202.1,21.5l-0.8,0.8H197l-0.7-3.7c3.4-0.8,6-0.4,6-0.4L202.1,21.5z"/><path d="M248.8,23.8c-1.8,0.4-4,0.4-4,0.4c-6.2-1.1-17,0.1-20.9,0.6c-0.2-2.8-0.8-5.5-2-8.2c0,0,4.8-0.3,8.2-1.4c3.4-1.1,6.5-3.4,6.5-3.4s3.3,1.9,4.4,1.8c1.1-0.1,1.8-1.8,2.2-2.5c0.4-0.7,1.2-2.2,1.2-2.2s-4.4-4.2-5.2-4.9c-0.8-0.7-2.2,0-3.3,0.4c-1.1,0.4-5,0.5-5,0.5l1.8,1.5c0,0-4.6,2.9-6.8,4.2c-2.2,1.4-3.4,1.2-4.8,0.7c-1.4-0.5-3.1-1.2-3.1-1.2l-3,2.7c0,0,1.4,2,0.5,2.7c-0.8,0.7-1,1.4,0.4,3.1c1.4,1.8,3.4,7.2,2,14.2c-1.4,7-3.1,11.9-4.9,12.8c-1.8,1-5.5,2.9-9.1,0.8c-0.4-0.2-0.7-0.4-0.9-0.5c0.5,0.9,2.1,3.5,4.2,4.9c2.6,1.6,6,2.9,8.9,0.8c0,0,5.5-3.1,6.7-11.9c0.5-3.8,1-7.4,1.2-10.7c1.7-0.1,4.7-0.1,7.6-0.1c0.2,3.3,0.8,14.9,0.1,20l-0.4,4l2.7,1.9c0,0,3,1.5,3.9-0.8c1-2.3,1.4-3.3,1.4-3.3s-0.5-5.2-1.1-9.4c-0.4-3.1-0.4-9.1-0.4-12.2c3.3,0.1,3.4,0.4,7.2,1.7c4.2,1.5,4.4,0,5.9-2.5c1.5-2.5,3.5-6.1,3.5-6.1S250.6,23.4,248.8,23.8z"/></g><g><path d="M274.9,21.9c1.9-0.3,6.3,0.7,8.9,1.4c2.6,0.7,3.3-0.1,4.4-1.4c1.1-1.2,2.9-3.7,2.9-3.7s-0.3-2.6-0.4-4.1c-0.1-1.5,0.3-4.6,1.2-5.3c1-0.7,1.6-0.8,1.1-2.2c-0.5-1.4-4.6-4.5-4.6-4.5l-3.4,1.2c-3.2-0.1-13.1,0-16.5,0c-0.6-0.7-1.2-1.2-1.6-1.6l-1.9,2.3v1.4c0,0-1.8,3.3-2.9,4.2c-1.1,1,1.5,1.9,2.5,3.4c1,1.5,4.1,7,3.3,14.7c-0.8,7.8-2.5,15-3.7,16.4c-1.2,1.4-1.5,1.8-3,0.5c-1.5-1.2-3.4-2.9-3.4-2.9s-0.1,3.1,0.4,5c0.5,1.9,1.9,4.2,1.6,4.5c-0.3,0.3,0.7,1.2,0.4,3c-0.3,1.8,1.4,3.8,4.4,1.6c3-2.2,7.9-9.4,8.3-21.4c0.2-4.6,0.2-9,0.1-12.7C273.4,22,274.1,22,274.9,21.9zM272.1,9.9c-0.1-0.8-0.5-1.6-0.9-2.5c0.5-0.2,1.1-0.3,1.9-0.4c2-0.1,10.8,0.3,10.8,0.3v2.5c-0.6,0-9,0.2-11.7,0.3C272.1,10,272.1,10,272.1,9.9z M272.7,18.2c0-1.5-0.1-2.8-0.2-4h11.3l-0.3,4H272.7z"/><path d="M324.7,5.6c-1.5-2.2-3.4-3.3-3.4-3.3s-1.6,0.8-2.7,0.8c-1.1,0-2.6-0.4-5.3-0.7c-2.7-0.3-8.6-1.2-8.6-1.2s0,0-0.5,0.7c-0.5,0.7-4.9,2.3-4.9,2.3l-2.9,2.6l0.8,0.1l-0.3,0l-0.5-0.1c0,0,2.5,2.5,2.6,4.2c0.1,1.8,0.1,5.9,0.1,5.9l-2.5,2.7l4.5,4.2l3-2l10.1,0.1c0,0.1,0,0.2,0,0.3c-0.1,1.4-0.5,14.7-0.5,21.7c0,7,1.5,15.1,2.3,16.8c0.8,1.6,2.9,0.7,4.5-1.2c1.6-1.9,1.1-3.4,1.1-3.4s0,0,0.8-1.2c0.8-1.2,0.3-3.4-0.3-5.5c-0.5-2-1.1-6.9-1.5-11.6c-0.4-4.6,0.1-18,0.8-24.1c0.7-6.1,2.2-3.7,3.7-4.5C326.6,8.3,326.2,7.7,324.7,5.6z M314.6,18.1h-9.5l-0.1-3.5c0,0,6.2-0.2,10-0.1C314.9,15.7,314.7,17,314.6,18.1z M315.4,10.4c-2.9-0.1-9-0.2-10.8,0l0.1-2.6l10.9-0.1C315.6,7.7,315.5,8.8,315.4,10.4z"/><path d="M308.2,25.7c-2.3,0.8-3-0.3-7-0.4c-4-0.1-9.7-0.8-13.6-0.3c-4,0.5-6.5,1-7.5,0.7c-1-0.3-2.7-2.5-2.7-2.5l-3,4.8l-0.5,1.6l0.5,2c0,0,1.1,1.4,2.7,0.5c1.6-0.8,4.1-1.8,4.1-1.8s1,6.7-1.4,9.9c-2.3,3.3-4.9,5.7-4.9,5.7l4.8,4.2c0,0,4.9-3,8.4-3.1c3.5-0.1,9.5,0,9.5,0s-0.4,4.4-0.5,6.3c-0.1,1.9,0.7,2.9,1.1,3.4c0.4,0.5,2,1.8,2,1.8s1.1-1.4,2.2-3.1c1.1-1.8,2.2-4.1,2.2-4.1s-0.5-2.7-0.8-6.3c-0.3-3.5,0.1-8.2,0.1-8.2l3.1-3l-6.1-3.4l-2.5,1.5l-10.6,0.3l0.1-1.6l1-1.5c0,0,8.2-0.5,11,0.4c2.9,1,7.6,1.5,8.2,1.5c0.5,0,0.5,0,0.5,0l4.6-6C313.4,25.2,310.6,24.9,308.2,25.7z M298.2,42.8c0,0-0.4-0.1-1.6-0.1c-1.2,0-10.5,0-10.5,0l0.7-2.5c0,0,1.9,0,3.4,0c1.5,0,8.2,0.1,8.2,0.1L298.2,42.8z M298.2,35.3l0.1,1.8h-11l0.4-2L298.2,35.3z"/></g></g></svg>
+				</a>
+			</div>
+		</div>
+	</div>
+</div>
+	
+
+<!-- 東京中日スポーツ紙面から -->
+			<!-- 東京管轄５５（－５６） -->
+<div class="widget cscmp-info">
+	<div class="cmp-hdg005 pl-15 pr-15">
+		<h2 class="hdg">特集</h2>
+	</div>
+	<div class="cmp-lst001">
+		<div class="l-artlst001">
+			<ul class="list">
+				<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+							<div class="thumb">
+								<a href="https://www.tokyo-np.co.jp/f/photo/square/" target="_blank" class="thumb-wrp"><img src="https://static.chunichi.co.jp/chuspo/images/aside/photo-square_sp50.jpg" alt=""></a>
+							</div>
+							<div class="detail">
+								<p class="detail-ttl"><a href="https://www.tokyo-np.co.jp/f/photo/square/" target="_blank">写真広場</a></p>
+								<p class="detail-sub"><a href="https://www.tokyo-np.co.jp/f/photo/square/" target="_blank">写真部のカメラマンが撮影した数々のカットから、お薦めのもう１枚を紹介します</a></p>
+							</div>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+</div>
+
+<!-- 東京管轄５６ -->
+<div class="widget cscmp-info">
+	<div class="cmp-hdg005 mt-0 pl-15 pr-15">
+		<h2 class="hdg">東京中日スポーツ紙面から</h2>
+	</div>
+	<div class="cmp-lst001">
+		<div class="l-artlst001">
+			<ul class="list">
+				<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv5">
+							<div class="thumb">
+								<a href="https://www.tokyo-np.co.jp/f/minspo/" target="_blank" class="thumb-wrp"><img src="https://static.chunichi.co.jp/chuspo/images/aside/min-icon50.jpg" alt=""></a>
+							</div>
+							<div class="detail">
+								<p class="detail-ttl"><a href="https://www.tokyo-np.co.jp/f/minspo/" target="_blank">みんなのスポーツ</a></p>
+								<p class="detail-sub"><a href="https://www.tokyo-np.co.jp/f/minspo/" target="_blank">小、中学生を中心に草の根スポーツを独自取材。熱戦の模様や結果を掲載しています</a></p>
+							</div>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+</div>
+	
+
+<!-- イベント情報 -->
+			<!-- 首都圏のイベント情報 -->
+<div class="widget cscmp-info">
+	<div class="cmp-hdg005 mt-0 pl-15 pr-15">
+		<h2 class="hdg">首都圏のイベント情報</h2>
+	</div>
+	<div class="l-container">
+		<div class="js-slider hover-arrow" data-slide="1">
+
+			<div class="cmp-thmb001 js-link" data-href="#">
+				<div class="wrp lv5 reverse">
+					<div class="thumb">
+						<a href="https://www.tokyo-np.co.jp/event/251" class="thumb-wrp" target="_blank"><img src="https://static.tokyo-np.co.jp/tokyo-np/pages/image/60shinshin.jpg" alt="日本の新進作家 vol.23"></a>
+					</div>
+					<div class="detail">
+						<p class="detail-ttl"><a href="https://topmuseum.jp/exhibition/5423/" target="_blank">日本の新進作家 vol.23</a></p>
+						<p class="detail-sub"><a href="https://topmuseum.jp/exhibition/5423/" target="_blank">写真・映像の可能性に挑戦する将来性のある作家を発掘。いま注目の5人を紹介。</a></p>
+					</div>
+				</div>
+			</div>
+			
+			<div class="cmp-thmb001 js-link" data-href="#">
+				<div class="wrp lv5 reverse">
+					<div class="thumb">
+						<a href="https://www.tokyo-np.co.jp/event/252" class="thumb-wrp" target="_blank"><img src="https://static.tokyo-np.co.jp/tokyo-np/pages/image/60uchima.jpg" alt="内間安瑆・俊子展"></a>
+					</div>
+					<div class="detail">
+						<p class="detail-ttl"><a href="https://pref.spec.ed.jp/momas/2026uchima" target="_blank">内間安瑆・俊子展</a></p>
+						<p class="detail-sub"><a href="https://pref.spec.ed.jp/momas/2026uchima" target="_blank">戦後美術に新たな一面を残した内間夫妻の創作活動を振り返る展覧会。</a></p>
+					</div>
+				</div>
+			</div>
+
+			<div class="cmp-thmb001 js-link" data-href="#">
+				<div class="wrp lv5 reverse">
+					<div class="thumb">
+						<a href="https://www.tokyo-np.co.jp/event/244" class="thumb-wrp" target="_blank"><img src="https://static.tokyo-np.co.jp/tokyo-np/pages/image/60cincinnati.jpg" alt="シンシナティ美術館展"></a>
+					</div>
+					<div class="detail">
+						<p class="detail-ttl"><a href="https://www.cincinnati-art2026.jp/" target="_blank">シンシナティ美術館展</a></p>
+						<p class="detail-sub"><a href="https://www.cincinnati-art2026.jp/" target="_blank">ゴッホ最晩年の傑作やモネ、セザンヌら巨匠の作品が一堂に！</a></p>
+					</div>
+				</div>
+			</div>
+
+			<div class="cmp-thmb001 js-link" data-href="#">
+				<div class="wrp lv5 reverse">
+					<div class="thumb">
+						<a href="https://www.tokyo-np.co.jp/event/249" class="thumb-wrp" target="_blank"><img src="https://static.tokyo-np.co.jp/tokyo-np/pages/image/60komai2.jpg" alt="銅版画家・駒井哲郎"></a>
+					</div>
+					<div class="detail">
+						<p class="detail-ttl"><a href="https://www.setagayaartmuseum.or.jp/" target="_blank">銅版画家・駒井哲郎</a></p>
+						<p class="detail-sub"><a href="https://www.setagayaartmuseum.or.jp/" target="_blank">銅版画家・駒井哲郎の多岐にわたる創作と人間像に迫る展覧会。</a></p>
+					</div>
+				</div>
+			</div>
+
+			<div class="cmp-thmb001 js-link" data-href="#">
+				<div class="wrp lv5 reverse">
+					<div class="thumb">
+						<a href="https://www.tokyo-np.co.jp/towntrek" class="thumb-wrp" target="_blank"><img src="https://static.tokyo-np.co.jp/tokyo-np/pages/image/60towntrek.jpg" alt="タウントレック"></a>
+					</div>
+					<div class="detail">
+						<p class="detail-ttl"><a href="https://www.tokyo-np.co.jp/towntrek" target="_blank">タウントレック</a></p>
+						<p class="detail-sub"><a href="https://www.tokyo-np.co.jp/towntrek" target="_blank">東京発の「体験型街歩き」イベント。ゲーム感覚で街を観光しよう。</a></p>
+					</div>
+				</div>
+			</div>
+
+			<!--<div class="cmp-thmb001 js-link" data-href="#">
+				<div class="wrp lv5 reverse">
+					<div class="thumb">
+						<a href="https://www.tokyo-np.co.jp/greenribbonrun" class="thumb-wrp" target="_blank"><img src="https://static.tokyo-np.co.jp/tokyo-np/pages/image/60green2026-2.jpg" alt="グリーンリボン ランニング フェスティバル"></a>
+					</div>
+					<div class="detail">
+						<p class="detail-ttl"><a href="https://www.tokyo-np.co.jp/greenribbonrun" target="_blank">グリーンリボンランニングフェス</a></p>
+						<p class="detail-sub"><a href="https://www.tokyo-np.co.jp/greenribbonrun" target="_blank">10月12日（月・祝）駒沢オリンピック公園で開催されます。</a></p>
+					</div>
+				</div>
+			</div>-->
+
+			<!--<div class="cmp-thmb001 js-link" data-href="#">
+				<div class="wrp lv5 reverse">
+					<div class="thumb">
+						<a href="https://www.tokyo-np.co.jp/event/236" class="thumb-wrp" target="_blank"><img src="https://static.tokyo-np.co.jp/tokyo-np/pages/image/60kenjimiyazawa.jpg" alt="俳優座演劇講座 宮沢賢治『銀河鉄道の夜』"></a>
+					</div>
+					<div class="detail">
+						<p class="detail-ttl"><a href="https://www.tokyo-np.co.jp/jigyo/kenjimiyazawa" target="_blank">演劇講座 宮沢賢治『銀河鉄道の夜』</a></p>
+						<p class="detail-sub"><a href="https://www.tokyo-np.co.jp/jigyo/kenjimiyazawa" target="_blank">俳優座と東京新聞による演劇講座。宮沢賢治の代表作『銀河鉄道の夜』に挑戦！</a></p>
+					</div>
+				</div>
+			</div>-->
+
+			<!--<div class="cmp-thmb001 js-link" data-href="#">
+        			<div class="wrp lv5 reverse">
+            				<div class="thumb">
+                				<a href="https://static.tokyo-np.co.jp/tokyo-np/pages/event/buyocon/" class="thumb-wrp" target="_blank"><img src="https://static.tokyo-np.co.jp/tokyo-np/pages/image/buyocon60.gif" alt="全国舞踊コンクールアンコール公演"></a>
+            				</div>
+            				<div class="detail">
+                				<p class="detail-ttl"><a href="https://static.tokyo-np.co.jp/tokyo-np/pages/event/buyocon/" target="_blank">第81回全国舞踊コンクール</a></p>
+               					 <p class="detail-sub"><a href="https://static.tokyo-np.co.jp/tokyo-np/pages/event/buyocon/" target="_blank">6/15　上位入賞者によるアンコール公演を開催。めぐろパーシモンホール</a></p>
+           		    	 </div>
+      			  </div>
+   			 </div>-->
+
+			<!--<div class="cmp-thmb001 js-link" data-href="#">
+				<div class="wrp lv5 reverse">
+					<div class="thumb">
+						<a href="https://www.tokyo-np.co.jp/event/170" class="thumb-wrp" target="_blank"><img src=" https://static.tokyo-np.co.jp/tokyo-np/pages/image/60marathon2024.jpg" alt="東京マラソン2024"></a>
+					</div>
+					<div class="detail">
+					<p class="detail-ttl"><a href="https://www.marathon.tokyo/" target="_blank">東京マラソン2024</a></p>
+<p class="detail-sub"><a href="https://www.marathon.tokyo/" target="_blank">3月3日（日）開催。約3万8千人のランナーが都心を駆け抜ける！</a></p>
+					</div>
+				</div>
+			</div>-->
+
+		</div>
+	</div>
+</div>
+	
+
+<!-- バナー -->
+
+
+
+
+
+	
+					
+	
+
+
+<!-- PRイチオシ情報 -->
+
+
+
+
+    
+                    
+	
+
+						<!-- PRイチオシ情報 -->
+<div class="widget">
+	<div class="cscmp-info reverse">
+		<div class="cmp-hdg005 mt-0 pl-15 pr-15">
+			<h2 class="hdg">【PR】イチオシ情報</h2>
+		</div>
+		<div class="cmp-lst001">
+			<div class="l-artlst001">
+				<ul class="list">
+
+<!-- ここから -->
+			<li class="item" style="min-height:92px;">
+			<!-- /21695729938/cs_article_informationbnr_a -->
+            <div id='div-gpt-ad-cs/article/informationbnr_a'>
+              <script>
+                googletag.cmd.push(function() { googletag.display('div-gpt-ad-cs/article/informationbnr_a'); });
+              </script>
+            </div>
+			</li>
+			
+			<li class="item" style="min-height:92px;">
+			<!-- /21695729938/cs_article_informationbnr_b -->
+            <div id='div-gpt-ad-cs/article/informationbnr_b'>
+              <script>
+                googletag.cmd.push(function() { googletag.display('div-gpt-ad-cs/article/informationbnr_b'); });
+              </script>
+            </div>
+			</li>
+<!-- ここまで -->
+<!--
+					<li class="item">
+						<div class="cmp-thmb001 js-link" data-href="#">
+							<div class="wrp lv5 reverse">
+								<div class="thumb">
+									<a href="/chuspo_pages/k/otonaband2019/" class="thumb-wrp"><img src="https://static.chunichi.co.jp/chuspo/images/aside/50_otonaband2019.gif" alt=""></a>
+								</div>
+								<div class="detail">
+									<p class="detail-ttl"><a href="/chuspo_pages/k/otonaband2019/">第7回社会人バンド合戦</a></p>
+									<p class="detail-sub"><a href="/chuspo_pages/k/otonaband2019/">社会人のバンド合戦<br>ライブ当日の臨場感あふれる音源を公開</a></p>
+								</div>
+							</div>
+						</div>
+					</li>
+ -->
+					<li class="item">
+						<div class="cmp-thmb001 js-link" data-href="#">
+							<div class="wrp lv5 reverse">
+								<div class="thumb">
+									<a href="https://chuspokeirin.com/" class="thumb-wrp" target="_blank"><img src="https://static.chunichi.co.jp/chuspo/images/aside/50_midnightbicyclerace2018.gif" alt="" loading="lazy"></a>
+								</div>
+								<div class="detail">
+									<p class="detail-ttl"><a href="https://chuspokeirin.com/" target="_blank">中スポ競輪記者予想</a></p>
+									<p class="detail-sub"><a href="https://chuspokeirin.com/" target="_blank">豊橋・名古屋・四日市・岐阜競輪他で開催されるミッドナイト競輪などの記者予想</a></p>
+								</div>
+							</div>
+						</div>
+					</li>
+					
+						<li class="item">
+						<div class="cmp-thmb001 js-link" data-href="#">
+							<div class="wrp lv5 reverse">
+								<div class="thumb">
+									<a href="https://nagoyakeirin.com/" class="thumb-wrp" target="_blank"><img src="https://static.chunichi.co.jp/chuspo/images/aside/nagoyakeirin.jpg" alt="" loading="lazy"></a>
+								</div>
+								<div class="detail">
+									<p class="detail-ttl"><a href="https://nagoyakeirin.com/" target="_blank">名古屋けいりん</a></p>
+									<p class="detail-sub"><a href="https://nagoyakeirin.com/" target="_blank">中ス記者の展開予想、狙い目を公開<br>開催前日の１７時頃更新予定</a></p>
+								</div>
+							</div>
+						</div>	
+                        </li>
+					<li class="item">
+						<div class="cmp-thmb001 js-link" data-href="#">
+							<div class="wrp lv5 reverse">
+								<div class="thumb">
+									<a href="https://oshiete.chunichi.co.jp/" class="thumb-wrp" target="_blank"><img src="https://static.chunichi.co.jp/chuspo/images/aside/oshiete50_50.jpg" alt="" loading="lazy"></a>
+								</div>
+								<div class="detail">
+									<p class="detail-ttl"><a href="https://oshiete.chunichi.co.jp/" target="_blank">中日教えてナビ</a></p>
+									<p class="detail-sub"><a href="https://oshiete.chunichi.co.jp/" target="_blank">愛知・岐阜・三重の専門家サイト<br>さまざまな専門家がお悩みを解決！</a></p>
+								</div>
+							</div>
+						</div>
+					</li>
+
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- アワード -->
+<div class="widget">
+	<div class="cmp-lst001 pt-0 bt-gray">
+		<div class="l-artlst001">
+			<ul class="list">
+				<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv7">
+							<div class="thumb">
+								<a href="/chuspo_pages/k/crown/" class="thumb-wrp"><img src="https://static.chunichi.co.jp/chuspo/images/aside/thumb_crown.jpg" alt="" loading="lazy"></a>
+							</div>
+							<div class="detail">
+								<p class="detail-ttl"><a href="/chuspo_pages/k/crown/">ドラゴンズクラウン賞</a></p>
+								<p class="detail-sub"><a href="/chuspo_pages/k/crown/">ドラゴンズ愛に溢れる者よ、<br>クラウン賞に投票せよ。</a></p>
+							</div>
+						</div>
+					</div>
+				</li>
+				<li class="item">
+					<div class="cmp-thmb001 js-link" data-href="#">
+						<div class="wrp lv7">
+							<div class="thumb">
+								<a href="/chuspo_pages/k/gracrown" class="thumb-wrp"><img src="https://static.chunichi.co.jp/chuspo/images/aside/thumb_gracrown_w.jpg" alt="" loading="lazy"></a>
+							</div>
+							<div class="detail">
+								<p class="detail-ttl"><a href="/chuspo_pages/k/gracrown">グランパスクラウン賞</a></p>
+								<p class="detail-sub"><a href="/chuspo_pages/k/gracrown">あなたが選ぶ！<br>今年のグランパスの最優秀選手は！？</a></p>
+							</div>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+</div>
+
+
+<!-- テキストリンク -->
+<div class="widget">
+	<div class="cmp-lst002 pt-0">
+		<div class="l-artlst001">
+			<ul class="list">
+				<li class="item">
+					<div class="cmp-txt004">
+						<a href="https://job.chunichi.co.jp/" class="txt" target="_blank">中日しごと情報</a>
+					</div>
+				</li>
+				<li class="item">
+					<div class="cmp-txt004">
+						<a href="https://edu.chunichi.co.jp/" class="txt" target="_blank">中部の大学・教育情報</a>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+</div>
+	
+	
+
+<!-- リンク -->
+			<!-- メディア局管轄６１－６４ -->
+<!-- 自社リンク -->
+<div class="widget">
+	<div class="cmp-lst002 pt-0">
+		<div class="l-artlst001">
+			<ul class="list">
+				<li class="item">
+					<div class="cmp-txt004">
+						<a href="/info/mobile/" class="txt" target="_blank">スマホ向け情報サービス</a>
+					</div>
+				</li>
+				<li class="item">
+					<div class="cmp-txt004">
+						<a href="https://dragons.jp/fanclub/" class="txt" target="_blank">中日ドラゴンズ公式ファンクラブ</a>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+</div>
+
+<!-- 自社バナー枠 -->
+<div class="widget cscmp-bnr">
+	<div class="l-container">
+		<div class="cmp-bnr001">
+			<div class="wrp">
+				<a href="https://www.chunichi.co.jp/info/photo" class="bnr"><img src="https://static.chunichi.co.jp/chunichi/images/bnr-photo.jpg" alt="中日新聞フォトサービス" loading="lazy"></a>
+			</div>
+		</div>
+		<div class="cmp-bnr001">
+			<div class="wrp">
+				<a href="https://www.chs-shop.jp/" class="bnr" target="_blank"><img src="https://static.chunichi.co.jp/chunichi/images/bnr-chunichisuppor.jpg" alt="中日販売サポート" loading="lazy"></a>
+			</div>
+		</div>
+	</div>
+</div>
+	
+
+
+			<style>
+	#___gcse_0 {
+		font-size: 1.6rem;
+		font-weight: 400;
+		-webkit-box-flex: 0;
+		flex: 0 1 100%;
+		padding: 0 15px;
+	}
+	.gsc-control-cse {
+		background-color: inherit;
+		border: 0;
+		padding: 0;
+	}
+	table.gsc-search-box td.gsc-input {
+		background-color: #fff;
+		height: 40px;
+		border-radius: 5px 0 0 5px;
+		padding: 0 15px 0 0;
+		width: calc(100% - 55px);
+	}
+	.gsc-input-box {
+		border: 0;
+		color: #000;
+	}
+	.gsc-search-button-v2 {
+		background-color: #15447e;
+		border-radius: 0 5px 5px 0;
+		height: 40px;
+		width: 55px;
+		border: 0;
+		margin: 0;
+		padding: 0;
+	}
+	.gsc-search-button-v2:hover {
+		background-color: #15447e;
+	}
+	.gsc-selected-option-container{
+		max-width: none;
+	}
+  .gsc-input-box {
+    padding: 0 !important;
+  }
+</style>
+	
+<div class="js-sidewindow side-window search" data-windowid="search">
+	
+	<div class="hdg">
+		<script async src="https://cse.google.com/cse.js?cx=001739771653228343839:pwqh-bnpw8a"></script>
+		<div class="gcse-searchbox-only"></div>
+	</div>
+</div>
+
+
+
+<div class="js-sidewindow side-window config" data-windowid="config">
+	<div class="hdg">
+		<span class="hdg-icn js-close-sidewindow"><i class="far fa-arrow-left"></i></span>
+		<span class="hdg-ttl">スタイルの設定</span>
+	</div>
+	<div class="body">
+		<p class="body-ttl">文字の大きさ</p>
+		<div class="js-config" data-config="font">
+			<div class="l-artlst001">
+				<ul class="list">
+					<li class="item">
+						<span class="value js-fontsize" data-size="small">小</span>
+					</li>
+					<li class="item">
+						<span class="value js-fontsize" data-size="medium">中</span>
+					</li>
+					<li class="item">
+						<span class="value js-fontsize" data-size="large">大</span>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<p class="body-ttl">デバイスモード</p>
+		<!-- CMSで現在のデバイスの方にis-checkedクラスを付与してください。 -->
+		<div class="js-config" data-config="device">
+			<div class="l-artlst001">
+				<ul class="list">
+					<li class="item">
+						<a href="javascript:void(0)" onclick="document.cookie='template_device_type=1; domain=chunichi.co.jp; path=/';location.href='/article/1357187 ';"
+ class="value is-checked" data-device="pc">PC</a>
+					</li>
+					<li class="item">
+						<a href="javascript:void(0)" onclick="document.cookie='template_device_type=2; domain=chunichi.co.jp; path=/';location.href='/article/1357187 ';"
+ class="value" data-device="sp">スマートフォン</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+		</aside>
+
+	</div>
+	
+
+				<!-- audience one Code End Start : chunichi.co.jp -->
+<!-- 2022/04/04
+<script type="text/javascript">
+(function(d,u){var b=d.getElementsByTagName("script")[0],j=d.createElement("script");j.async=true;j.src=u;b.parentNode.insertBefore(j,b);})(document,"//img.ak.impact-ad.jp/ut/a8a32a42e519ae8d_4367.js");</script>
+<noscript>
+<iframe src="//nspt.unitag.jp/a8a32a42e519ae8d_4367.php" width="0" height="0" frameborder="0"></iframe>
+</noscript>
+
+<script>
+var fone_aone_ = true;
+</script>
+2022/04/04 -->
+<!-- audience one Code End : chunichi.co.jp -->
+
+<!-- Publisher向け1PlusXタガー -->
+<!--<script src="https://tagger.opecloud.com/mediaconsortium/v2/tagger.js" async
+type="text/javascript"></script>
+<noscript><img src="https://tagger.opecloud.com/mediaconsortium/v2/noscript-image.gif"
+alt=""></noscript>-->
+<!-- Publisher向け1PlusXタガー -->
+	
+			<!-- User Insight PCDF Code Start : chunichi.co.jp -->
+<script type="text/javascript"> var _uic = _uic ||{}; var _uih = _uih ||{};_uih['id'] = 52376; _uih['lg_id'] = ''; _uih['fb_id'] = ''; _uih['tw_id'] = ''; _uih['uigr_1'] = 'chuspo'; _uih['uigr_2'] = ''; _uih['uigr_3'] = ''; _uih['uigr_4'] = ''; _uih['uigr_5'] = ''; _uih['uigr_6'] = ''; _uih['uigr_7'] = ''; _uih['uigr_8'] = ''; _uih['uigr_9'] = ''; _uih['uigr_10'] = '';
+
+/* DO NOT ALTER BELOW THIS LINE */
+/* WITH FIRST PARTY COOKIE */
+(function() {
+var bi = document.createElement('script');bi.type = 'text/javascript'; bi.async = true; bi.src = '//cs.nakanohito.jp/b3/bi.js'; var s = document.getElementsByTagName('script')[0];s.parentNode.insertBefore(bi, s); })(); </script>
+<!-- User Insight PCDF Code End : chunichi.co.jp -->
+	
+			<!-- フッター:start -->
+<footer>
+	<div class="footer">
+		<div class="footer-cnt">
+			<div class="wrp">
+				<p class="hdg">中日スポーツ・東京中日スポーツから</p>
+				<ul class="list">
+					<li class="item">
+						<a href="/info/" target="_blank">会社案内</a>
+					</li>
+					<li class="item">
+						<a href="/info/saiyou/" target="_blank">採用情報</a>
+					</li>
+					<li class="item">
+						<a href="/koudoku/" target="_blank">新聞購読申込</a>
+					</li>
+					<li class="item">
+						<a href="/info/advertising/" target="_blank">ウェブ広告掲載</a>
+					</li>
+					<li class="item">
+						<a href="/info/group/" target="_blank">関連企業</a>
+					</li>
+					<li class="item">
+						<a href="/info/privacy/" target="_blank">個人情報</a>
+					</li>
+					<li class="item">
+						<a href="/info/copyrights/" target="_blank">著作権</a>
+					</li>
+					<li class="item">
+						<a href="https://plus.chunichi.co.jp/entry/index.php?form_id=l9cAjvC7BLPiiUjsrr%2FJpA%3D%3D&pager_flg=0&mem_chk=0&sort_flg=&comment_id=0&category_id=0" target="_blank">ご意見・お問い合わせ</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-cnt">
+			<div class="wrp">
+				<p class="hdg">リンク</p>
+				<ul class="list">
+					<li class="item">
+						<a href="https://dragons.jp/" target="_blank">中日ドラゴンズ球団公式サイト</a>
+					</li>
+					<li class="item">
+						<a href="https://dragons.jp/fanclub/" target="_blank">中日ドラゴンズ公式ファンクラブ</a>
+					</li>
+					<li class="item">
+						<a href="/info/mobile/" target="_blank">スマホ向け情報サービス</a>
+					</li>
+					<li class="item">
+						<a href="/corporate/nbook/nbook_dra/" target="_blank">月刊ドラゴンズ</a>
+					</li>
+					<li class="item">
+						<a href="/corporate/nbook/nbook_gran/" target="_blank">月刊グラン</a>
+					</li>
+					<li class="item">
+						<a href="https://www.chunichi.co.jp/info/photo">中日新聞フォトサービス</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-cnt">
+			<div class="wrp">
+				<p class="hdg">サイトのご利用について</p>
+				<ul class="list">
+					<li class="item">
+						<a href="/policy/" target="_blank">サイトポリシー</a>
+					</li>
+					<li class="item">
+						<a href="/sitemap/#chuspo" target="_blank">サイトマップ</a>
+					</li>
+					<li class="item">
+						<a href="/policy/link/" target="_blank">当サイトへのリンクについて</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-cnt">
+			<div class="wrp">
+				<div class="footer-cnt-prt">
+					<div class="footer-logo">
+						<a href="/chuspo">
+							<img src="https://static.chunichi.co.jp/chuspo/images/svg/logo-chuspo2.svg" alt="中日スポーツ　東京中日スポーツ">
+						</a>
+					</div>
+					<p class="footer-copy">Copyright &copy; The Chunichi Shimbun, All Rights Reserved.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+<!--COINSプッシュ通知-->
+<!--
+<script src="https://cdn.webpush.jp/js/pushone.js" charset="utf-8" data-bptoken="ca6e62ad0f0a5b60388f067b663fcfd02efef13771be165edf6f29f769f28148" data-sw="https://www.chunichi.co.jp/files/chuspo/coins_js/serviceworker_push.js"></script>
+-->
+<!--COINSプッシュ通知-->
+</footer>
+<!-- フッター:end -->
+	
+</div>
+
+
+
+					<!-- 中スWebオーバーレイ広告 Start -->
+<!-- /21695729938/cs_article_bnr_overlay -->
+<style type="text/css">
+#fluct-pc-sticky-ad-close-button {
+  width: 24px;
+  height: 24px;
+  background-size: 24px;
+  position: absolute;
+  top: -26px;
+  left: 10px;
+  background-repeat: no-repeat;
+  background-image: url(https://pdn.adingo.jp/asset/close-16b-3.svg);
+  }
+  
+#fluct-pc-sticky-ad {
+  width: 100%;
+  height: 90px;
+  position: fixed;
+  bottom: 0px;
+  left: 0px;
+  z-index: 1999999;
+  border: 0px;
+  background: rgba(40, 40, 40, 0.3);
+  opacity: 1;
+  padding-top: 3px;
+  }
+
+#div-gpt-ad-cs-article-bnr_overlay {
+  text-align: center;
+  margin: 0px;
+  }
+</style>
+
+<script>
+  window.addEventListener('DOMContentLoaded', function() {
+    var closeBtnEl = document.getElementById('fluct-pc-sticky-ad-close-button');
+    if (closeBtnEl) {
+      closeBtnEl.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const closeBtnEl = document.getElementById('fluct-pc-sticky-ad-close-button');
+        const overLayWrapperEl = document.getElementById('fluct-pc-sticky-ad');
+        const menuBtn = document.getElementsByClassName('js-globalnavi-trigger floating-menu');
+        if (closeBtnEl) {
+          closeBtnEl.textContent = '';
+          closeBtnEl.style.display = 'none';
+        }
+        if (overLayWrapperEl) {
+          overLayWrapperEl.textContent = '';
+          overLayWrapperEl.style.display = 'none';
+        }
+        if (menuBtn && menuBtn.length > 0) {
+          menuBtn[0].style.bottom = '15px'
+        }
+      }, true);
+    }
+    var menuEl = document.querySelector('.floating-menu');
+    if (menuEl) {
+      menuEl.style.bottom = '115px';
+    }
+  });
+</script>
+
+<!-- 広告コード -->
+
+<div id="fluct-pc-sticky-ad">
+  <div id="fluct-pc-sticky-ad-close-button"></div>
+  <div id='div-gpt-ad-cs-article-bnr_overlay'>
+    <script>
+      googletag.cmd.push(function() {
+        googletag.display('div-gpt-ad-cs-article-bnr_overlay');
+      })
+    </script>
+  </div>
+</div>
+<!-- 中スWebオーバーレイ広告 End -->
+	
+
+<!-- twitter -->
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<!-- facebook -->
+<div id="fb-root"></div>
+<script defer crossorigin="anonymous" src="https://connect.facebook.net/ja_JP/sdk.js#xfbml=1&version=v4.0"></script>
+
+
+<script src="https://static.chunichi.co.jp/chunichi/js/lib/jquery.min.js" defer></script>
+<script src="https://static.chunichi.co.jp/chunichi/js/lib/jquery.matchHeight-min.js" defer></script>
+<script src="https://static.chunichi.co.jp/chunichi/js/lib/lazyload.js" defer></script>
+<script src="https://static.chunichi.co.jp/chunichi/js/lib/jquery.cookie.js" defer></script>
+<script src="https://static.chunichi.co.jp/chunichi/js/lib/lightcase.js" defer></script>
+<script src="https://static.chunichi.co.jp/chunichi/js/lib/slick.min.js" defer></script>
+<script src="https://static.chunichi.co.jp/chunichi/js/vendor.bundle.js" charset="utf-8" defer></script>
+<script src="https://static.chunichi.co.jp/chunichi/js/image.bundle.js" charset="utf-8" defer></script>
+<script src="https://static.chunichi.co.jp/chunichi/js/index.bundle.js" charset="utf-8" defer></script>
+<script type="text/javascript" src="https://front.sports-digican.com/statics/js/sdcSports.js" charset="UTF-8" defer></script>
+
+<script>
+window.addEventListener('DOMContentLoaded', function(){
+  $('.sdc_contents .live-top').sportsController({
+    key : 'C00076',
+    media_code : 'pc',
+    lang : 'jp',
+    sports_code : 'sbnpb',
+    sdc_page_code : 'GameTop',
+    sdc_subpage_code : '',
+  });
+  $('.sdc_contents .live-ga').sportsController({
+    sports_code: 'ga',
+  });
+  $('.sdc_widgets .live-widgets').sportsController({
+    key: 'C00076',
+    lang: 'jp',
+    sports_code: 'widget',
+    sdc_page_code: 'Index',
+    sdc_default_tab: 'npb',
+    sdc_link_transition_url: '',
+  });
+});
+</script>
+
+
+<!-- service worker:start -->
+<script>
+  window.addEventListener('load', function() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register("/service-worker.js").then(function(registration) {
+        console.log("serviceWorker registed.");
+        }).catch(function(error) {
+          console.warn("serviceWorker error.", error);
+        });
+      }
+    });
+</script>
+<!-- service worker:end -->
+
+</body>
+</html>
