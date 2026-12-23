@@ -1,0 +1,42 @@
+name: Year results (JRA all races)
+
+# 年末のまとめ動画用に、1年分の JRA 全レースの結果と払戻を netkeiba から集める（投稿はしない）。
+# data/year_results/run.json を更新すると動く。取得済みは research-output の sim/year<年>_races.jsonl に
+# たまっていき、次の実行は続きから取る（開催が増えたらもう一度動かせば追加分だけ取る）。
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/year_results/**
+      - scripts/year_results_fetch.py
+      - .github/workflows/year_results.yml
+
+concurrency:
+  group: year-results
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests beautifulsoup4
+      - name: Fetch (60分ごとに保存)
+        run: |
+          Y=$(python -c "import json;print(json.load(open('data/year_results/run.json'))['year'])")
+          mkdir -p out
+          git fetch -q origin research-output
+          git show "FETCH_HEAD:sim/year${Y}_races.jsonl" > out/races.jsonl 2>/dev/null || rm -f out/races.jsonl
+          for k in 1 2 3 4 5; do
+            python -u scripts/year_results_fetch.py "$Y" out 60 | tee out/log.txt
+            cp out/races.jsonl "year${Y}_races.jsonl"
+            bash .github/scripts/save_sim_outputs.sh "年間レース結果 ${Y}" "year${Y}_races.jsonl"
+            grep -q "^完了" out/log.txt && break
+          done
