@@ -9,6 +9,7 @@ on:
     paths:
       - data/story/lovcen_arima.json
       - scripts/lovcen_arima_video.py
+      - scripts/cine.py
       - scripts/yutaka_arima_video.py
       - scripts/race_trend_video.py
       - .github/workflows/lovcen_arima.yml
@@ -31,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-noto-cjk-extra
           pip install requests==2.32.3 beautifulsoup4 edge-tts certifi
       - name: Make videos
         run: |

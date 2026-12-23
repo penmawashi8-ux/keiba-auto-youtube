@@ -19,43 +19,49 @@ from seat_odds_video import YEL, dim  # noqa: E402
 from sire_ranking_video import Text, fit, run  # noqa: E402
 from sim_dream_race import find_font  # noqa: E402
 from yutaka_arima_video import fetch_photos  # noqa: E402
+from cine import ACC, SUB, RED, WHITE, Cine  # noqa: E402,F811
 
 SIM = Path("sim")
 DARK = "0x101010"
 ORANGE = "0xFF3B30"
 
 # 記事にあるとおりの言葉（出典キーは json の sources）
+# 「|」は改行してよい切れ目（表示するときだけ使う。言葉は記事のまま）
 Q = {
-    "cause": ("杉山晴紀 調教師", "（敗因は）大きく言えばスタートに尽きると思う。あとは距離も。両方ですね。"
-              "後手で、なかなかリカバリーできないまま、競馬が終わってしまった", "hochi_int"),
-    "matsuyama": ("松山弘平 騎手", "改めてスタートの大切さを感じた", "chunichi"),
-    "back": ("杉山晴紀 調教師", "菊花賞があれだけ負けているので課題も多いですし、"
-             "課題をクリアした先に有馬記念が見えてくれば", "hochi_back"),
-    "pressure": ("杉山晴紀 調教師", "２回続けて惨敗はできないなという変なプレッシャーを感じています", "hochi_int"),
-    "go": ("杉山晴紀 調教師", "一番負荷のかかる１週前追い切りを終えて、今日乗り出しても問題なかったので出走させます", "hochi_go"),
-    "gate": ("杉山晴紀 調教師", "前走でゲートを変な出方をしたので中間は入念に練習をしている", "tospo"),
-    "train": ("杉山晴紀 調教師", "菊花賞（14着）の敗戦を踏まえ、調教も少しアレンジして変えています。"
-              "いつもはラストで伸ばして（追って）いたけど今日は抱えたまま（馬なり）という指示", "chunichi"),
-    "nakayama": ("杉山晴紀 調教師", "競馬が上手なタイプの馬。小回りの中山は向いている", "netkeiba"),
-    "again": ("杉山晴紀 調教師", "当然、勝ちたいとは思いますけど、また強いロブチェンの走りをお見せできるかどうか", "hochi_int"),
+    "cause": ("杉山晴紀 調教師", "（敗因は）|大きく言えば|スタートに|尽きると思う。|あとは距離も。|両方ですね。|"
+              "後手で、|なかなか|リカバリーできないまま、|競馬が|終わってしまった", "hochi_int"),
+    "matsuyama": ("松山弘平 騎手", "改めて|スタートの大切さを|感じた", "chunichi"),
+    "back": ("杉山晴紀 調教師", "菊花賞が|あれだけ負けているので|課題も多いですし、|"
+             "課題をクリアした先に|有馬記念が|見えてくれば", "hochi_back"),
+    "pressure": ("杉山晴紀 調教師", "２回続けて|惨敗はできないなという|変なプレッシャーを|感じています", "hochi_int"),
+    "go": ("杉山晴紀 調教師", "一番負荷のかかる|１週前追い切りを終えて、|今日乗り出しても|問題なかったので|出走させます", "hochi_go"),
+    "gate": ("杉山晴紀 調教師", "前走で|ゲートを変な出方をしたので|中間は|入念に練習をしている", "tospo"),
+    "train": ("杉山晴紀 調教師", "菊花賞（14着）の|敗戦を踏まえ、|調教も少し|アレンジして|変えています。|"
+              "いつもは|ラストで伸ばして|（追って）いたけど|今日は|抱えたまま（馬なり）|という指示", "chunichi"),
+    "nakayama": ("杉山晴紀 調教師", "競馬が上手な|タイプの馬。|小回りの中山は|向いている", "netkeiba"),
+    "again": ("杉山晴紀 調教師", "当然、|勝ちたいとは|思いますけど、|また強い|ロブチェンの走りを|お見せできるかどうか", "hochi_int"),
 }
 
 
+def said(key: str) -> str:
+    """読み上げ・概要欄用（切れ目の印を消す）"""
+    return Q[key][1].replace("|", "")
+
+
 def wrap(s: str, n: int) -> list[str]:
-    """句読点のあとで切りやすくしながら n 文字ずつ"""
+    """「|」の切れ目ごとに、1行 n 文字までつめる。。で終わる切れ目のあとは改行"""
     out, cur = [], ""
-    for ch in s:
-        cur += ch
-        if len(cur) >= n or (ch in "。、" and len(cur) >= n * 0.6):
+    for seg in s.split("|"):
+        if cur and len(cur) + len(seg) > n:
+            out.append(cur)
+            cur = ""
+        cur += seg
+        if cur.endswith("。") and len(cur) >= n * 0.5:
             out.append(cur)
             cur = ""
     if cur:
         out.append(cur)
-    for i in range(1, len(out)):          # 行頭に句読点・閉じかっこが来ないように前の行へ
-        while out[i] and out[i][0] in "。、」）":
-            out[i - 1] += out[i][0]
-            out[i] = out[i][1:]
-    return [x for x in out if x]
+    return out
 
 
 def credit(s, ph, x, y, size=22, color=SUB):
@@ -72,125 +78,166 @@ def bg_photo(s, ph, w, h):
 
 
 # ---------------------------------------------------------------- 場面（size で横・縦を描き分ける）
+# 見た目は cine.py の決まりごと（写真の背景・金のアクセント・極太ゴシックと明朝・下から上がる文字）
+def _c(size, dur, work, out):
+    return Cine(size[0], size[1], dur, work, out.stem)
+
+
+def _ph(P, *keys):
+    for k in keys:
+        if P.get(k):
+            return P[k]
+    return None
+
+
+def _src(c, txt, hz):
+    c.text(txt, 80 if hz else 60, c.h - 56 if hz else c.h - 330, 22, SUB, "bold", None, maxw=c.w - 140, shadow=False)
+
+
+def _credit(c, ph, hz):
+    if ph:
+        cr = ph[2]
+        cap = f"{ph[1]['caption']}　" if ph[1].get("caption") else ""
+        c.text(f"{cap}Photo: {cr['author'][:40]} / {cr['license']}（Wikimedia Commons）",
+               "w-text_w-40" if hz else 60, c.h - 34 if hz else c.h - 300, 18, SUB, "bold", None, shadow=False)
+
+
 def sc_title(d, dur, out, T, work, P, size):
-    w, h = size
-    s = Scene(w, h, dur, T, work)
-    ph = P.get("title")
-    bg_photo(s, ph, w, h)
-    hz = w > h
-    x = 100 if hz else "(w-text_w)/2"
-    s.text(" 有馬記念2026 ", x, 120 if hz else 380, 64, WHITE, box="0xD7261E")
-    s.text("2冠馬ロブチェン", x, 270 if hz else 560, 120 if hz else 110, WHITE, at=0.2, maxw=w - 160)
-    s.text("菊花賞 14着から", x, 450 if hz else 760, 110 if hz else 100, WHITE, at=0.6, maxw=w - 160)
-    s.text("陣営が出した答えは？", x, 640 if hz else 960, 120 if hz else 96, YEL, at=1.0, maxw=w - 160)
-    credit(s, ph, 60, h - 50, 22, WHITE)
-    s.render(out)
+    c = _c(size, dur, work, out)
+    hz = size[0] > size[1]
+    ph = _ph(P, "title")
+    c.bg(ph[0] if ph else None, ph[1].get("x", 0.5) if ph else 0.5, ph[1].get("y", 0.4) if ph else 0.5, "sharp", 0.18)
+    c.gradient(0.25 if hz else 0.3, 0.92)
+    if hz:
+        c.text("有馬記念2026　12.27 中山", 100, 560, 40, ACC, "bold", 0.2)
+        c.bar(ACC, 140, 4, 100, 620, 0.3)
+        c.text("2冠馬 ロブチェン", 100, 650, 120, WHITE, "black", 0.4)
+        c.text("菊花賞14着から、陣営が出した答えは？", 100, 820, 64, WHITE, "serif", 0.9, maxw=1720)
+    else:
+        c.text("有馬記念2026　12.27 中山", "(w-text_w)/2", 980, 44, ACC, "bold", 0.2)
+        c.text("2冠馬", "(w-text_w)/2", 1060, 110, WHITE, "black", 0.4)
+        c.text("ロブチェン", "(w-text_w)/2", 1190, 150, WHITE, "black", 0.5, maxw=980)
+        c.text("菊花賞14着から", "(w-text_w)/2", 1390, 76, WHITE, "serif", 0.9)
+        c.text("陣営が出した答えは？", "(w-text_w)/2", 1490, 80, ACC, "serif", 1.2, maxw=980)
+    _credit(c, ph, hz)
+    c.render(out)
 
 
 def sc_record(d, dur, out, T, work, P, size):
-    w, h = size
-    s = Scene(w, h, dur, T, work)
-    hz = w > h
-    ph = P.get("paddock")
-    if ph and hz:
-        s.photo(ph[0], 700, 1080, 1220, 0, ph[1].get("x", 0.5), ph[1].get("y", 0.5))
-    s.text("ロブチェンの全成績", 80 if hz else "(w-text_w)/2", 60 if hz else 260, 70, GREEN)
+    c = _c(size, dur, work, out)
+    hz = size[0] > size[1]
+    ph = _ph(P, "paddock", "title")
+    c.bg(ph[0] if ph else None, mode="blur", dim=0.5)
+    if hz and ph:
+        c.photo_card(ph[0], 1220, 140, 600, 800, ph[1].get("x", 0.5), ph[1].get("y", 0.4))
+    x0 = 100 if hz else 80
+    c.chapter("01", "これまでの7戦", x0, 70 if hz else 300, 0.1)
     rows = d["record"]
-    top, gap = (200, 110) if hz else (420, 150)
+    top, gap = (200, 112) if hz else (430, 140)
     for j, r in enumerate(rows):
         y = top + j * gap
-        at = 0.4 + 0.35 * j
+        at = 0.5 + 0.3 * j
         bad = r["pos"] == "14着"
-        if j % 2 == 0:
-            s.rect("0xE8E2D5", (1100 if hz else 1000), gap - 16, 60 if hz else 40, y - 14)
-        s.text(r["date"], 90 if hz else 70, y + 8, 40 if hz else 38, SUB, at=at)
-        s.text(r["race"], 380 if hz else 320, y, 50 if hz else 48, INK, at=at, maxw=520 if hz else 540)
-        s.text(r["pos"], 960 if hz else 890, y, 56, RED if bad else (GREEN if r["pos"] == "1着" else INK), at=at)
-    if ph and hz:
-        credit(s, ph, 1220, 1040, 18)
-    s.text("出典：Wikipedia「ロブチェン」", 80 if hz else 60, h - 60 if hz else h - 330, 26, SUB)
-    s.render(out)
+        win = r["pos"] == "1着"
+        c.bar("0x000000", 1000 if hz else 920, gap - 18, x0 - 20, y - 10, at - 0.05, grow=False, alpha=0.35)
+        c.text(r["date"], x0, y + 10, 32 if hz else 32, SUB, "bold", at, shadow=False)
+        c.text(r["race"], x0 + (260 if hz else 230), y, 50 if hz else 46, WHITE, "bold", at, maxw=520 if hz else 470)
+        c.text(r["pos"], x0 + (820 if hz else 740), y - 4, 58, RED if bad else (ACC if win else WHITE), "black", at + 0.1)
+    _src(c, "出典：Wikipedia「ロブチェン」", hz)
+    _credit(c, ph if hz else None, hz)
+    c.render(out)
 
 
 def sc_kikka(d, dur, out, T, work, P, size):
-    w, h = size
-    s = Scene(w, h, dur, T, work)
-    s.rect(DARK, w, h, 0, 0)
-    hz = w > h
+    c = _c(size, dur, work, out)
+    hz = size[0] > size[1]
+    ph = _ph(P, "paddock", "title")
+    c.bg(ph[0] if ph else None, mode="blur", dim=0.62)
     x = 100 if hz else "(w-text_w)/2"
-    s.text("10月 菊花賞", x, 90 if hz else 340, 70, WHITE)
-    s.text("単勝 1.8倍", x, 220 if hz else 480, 90, WHITE, at=0.4)
-    s.text("スタートで立ち上がって 出遅れ", x, 380 if hz else 640, 64 if hz else 56, WHITE, at=1.2, maxw=w - 160)
-    s.text("14着", x, 520 if hz else 800, 300 if hz else 280, ORANGE, at=2.2)
-    s.text("3冠を逃した2冠馬で いちばん下の着順", x, 880 if hz else 1150, 54 if hz else 48, YEL, at=3.0, maxw=w - 160)
-    s.text("出典：Wikipedia「ロブチェン」", 80 if hz else 60, h - 60 if hz else h - 330, 26, "0x9A9A9A")
-    s.render(out)
+    c.chapter("02", "10月 菊花賞", 100, 90 if hz else 330, 0.1, center=not hz)
+    c.text("単勝 1.8倍", x, 220 if hz else 480, 80, WHITE, "black", 0.4)
+    c.text("スタートで立ち上がり、出遅れ", x, 360 if hz else 630, 60 if hz else 54, WHITE, "serif", 1.2, maxw=c.w - 160)
+    c.text("14着", x, 470 if hz else 760, 320 if hz else 300, RED, "black", 2.0, rise=60)
+    c.text("3冠を逃した2冠馬で、いちばん下の着順", x, 870 if hz else 1150, 50 if hz else 46, ACC, "serif", 2.8, maxw=c.w - 160)
+    _src(c, "出典：Wikipedia「ロブチェン」", hz)
+    c.render(out)
 
 
 def sc_quote(d, dur, out, T, work, P, size, key, head=None):
-    w, h = size
-    s = Scene(w, h, dur, T, work)
-    hz = w > h
+    c = _c(size, dur, work, out)
+    hz = size[0] > size[1]
     who, text, src = Q[key]
+    ph = _ph(P, "end", "title") if key in ("again", "go") else _ph(P, "paddock", "title")
+    c.bg(ph[0] if ph else None, mode="blur", dim=0.6)
+    n, sz, gap = (19, 68, 104) if hz else (11, 76, 116)
+    lines = wrap(text, n)
+    y0 = (300 if hz else 560) if len(lines) <= 4 else (250 if hz else 500)
     if head:
-        s.text(f" {head} ", 100 if hz else "(w-text_w)/2", 80 if hz else 300, 56, WHITE, box=GREEN)
-    s.text(who, 100 if hz else "(w-text_w)/2", 190 if hz else 420, 52, SUB, at=0.2)
-    n, sz, gap = (20, 72, 108) if hz else (12, 74, 112)
-    lines = wrap("「" + text + "」", n)
-    y = (300 if hz else 560) if len(lines) <= 5 else (280 if hz else 520)
+        c.text(head, 160 if hz else 90, y0 - (130 if hz else 150), 40, ACC, "bold", 0.1)
+    c.bar(ACC, 6, len(lines) * gap - 20, (120 if hz else 50), y0 + 6, 0.2, grow=False, alpha=0.9)
+    from cine import fit as cfit
+    sz = min(cfit(ln, c.w - (260 if hz else 150), sz) for ln in lines)     # 行ごとに大きさを変えない
     for k, ln in enumerate(lines):
-        s.text(ln, 100 if hz else 80, y + k * gap, sz, INK, at=0.4 + 0.25 * k, maxw=w - 180)
-    s.text(f"出典：{d['sources'][src]}", 100 if hz else 60, h - 60 if hz else h - 330, 26 if hz else 24, SUB, maxw=w - 120)
-    s.render(out)
+        c.text(ln, 160 if hz else 90, y0 + k * gap, sz, WHITE, "serif", 0.4 + 0.3 * k)
+    yl = y0 + len(lines) * gap + (50 if hz else 70)
+    c.lower_third(who, f"出典：{d['sources'][src]}", 160 if hz else 90, min(yl, c.h - 200 if hz else c.h - 480),
+                  0.6 + 0.3 * len(lines))
+    c.render(out)
 
 
 def sc_answer(d, dur, out, T, work, P, size):
-    w, h = size
-    s = Scene(w, h, dur, T, work)
-    hz = w > h
-    x = 100 if hz else "(w-text_w)/2"
-    s.text("陣営が出した答え", x, 70 if hz else 300, 80, GREEN)
-    s.text(" 有馬記念に出走 ", x, 200 if hz else 450, 130 if hz else 110, WHITE, at=0.5, box=RED)
-    if hz:
-        items = ["① ゲートの練習を入念に", "② 追い切りを変えた（最後は追わずに馬なり）", "③ 1週前追い切りを見てから出走を決めた"]
-    else:
-        items = ["① ゲート練習を入念に", "② 追い切りは", "　 最後まで馬なりに", "③ 1週前追い切りを見て", "　 出走を決めた"]
-    for k, t in enumerate(items):
-        s.text(t, 100 if hz else 70, (500 if hz else 720) + k * (130 if hz else 120), 60 if hz else 66, INK,
-               at=1.5 + 0.6 * k, maxw=w - 140)
-    s.text("出典：スポーツ報知・中日スポーツ・東スポ競馬", 100 if hz else 60, h - 60 if hz else h - 330, 26, SUB)
-    s.render(out)
+    c = _c(size, dur, work, out)
+    hz = size[0] > size[1]
+    ph = _ph(P, "end", "title")
+    c.bg(ph[0] if ph else None, mode="blur", dim=0.55)
+    x = 100 if hz else 80
+    c.chapter("03", "陣営が出した答え", x, 70 if hz else 300, 0.1)
+    c.text("有馬記念へ", x, 160 if hz else 400, 170 if hz else 160, ACC, "black", 0.5, rise=50)
+    items = [("ゲート練習を入念に", ""), ("追い切りを変えた", "最後は追わずに、抱えたまま（馬なり）"),
+             ("1週前追い切りを見て決断", "出否は「ギリギリ」まで考えた")]
+    y = 460 if hz else 700
+    for k, (t, sub) in enumerate(items):
+        at = 1.6 + 0.8 * k
+        c.text(f"0{k + 1}", x, y, 64, ACC, "black", at)
+        c.text(t, x + 120, y + 2, 60 if hz else 58, WHITE, "black", at + 0.1, maxw=c.w - x - 160)
+        if sub:
+            c.text(sub, x + 120, y + 82, 34 if hz else 34, SUB, "bold", at + 0.3, maxw=c.w - x - 160)
+        y += 175 if hz else 230
+    _src(c, "出典：スポーツ報知・中日スポーツ・東スポ競馬", hz)
+    c.render(out)
 
 
 def sc_nakayama(d, dur, out, T, work, P, size):
-    w, h = size
-    s = Scene(w, h, dur, T, work)
-    hz = w > h
+    c = _c(size, dur, work, out)
+    hz = size[0] > size[1]
+    ph = _ph(P, "title")
+    c.bg(ph[0] if ph else None, mode="blur", dim=0.55)
     x = 100 if hz else "(w-text_w)/2"
-    s.text("有馬記念は 中山競馬場", x, 80 if hz else 320, 70, GREEN)
-    s.text("中山では", x, 220 if hz else 480, 80, INK, at=0.3)
-    s.text("2戦2勝", x, 330 if hz else 600, 200, RED, at=0.6)
-    s.text("ホープフルS 1着 ／ 皐月賞 1着（レコード）", x, 580 if hz else 860, 54 if hz else 44, INK, at=1.0, maxw=w - 160)
+    c.chapter("04", "舞台は中山", 100, 80 if hz else 320, 0.1, center=not hz)
+    c.text("中山では", x, 200 if hz else 460, 64, WHITE, "bold", 0.3)
+    c.text("2戦2勝", x, 280 if hz else 550, 220, ACC, "black", 0.6, rise=50)
+    c.text("ホープフルS 1着　皐月賞 1着（レコード）", x, 540 if hz else 830, 46 if hz else 40, WHITE, "bold", 1.0, maxw=c.w - 160)
     who, text, src = Q["nakayama"]
-    for k, ln in enumerate(wrap("「" + text + "」", 26 if hz else 11)):
-        s.text(ln, x, (720 if hz else 1000) + k * 90, 64 if hz else 76, at=1.8 + 0.3 * k, maxw=w - 160)
-    s.text(f"{who}（出典：{d['sources'][src]}／Wikipedia）", 100 if hz else 60, h - 60 if hz else h - 330, 24, SUB, maxw=w - 120)
-    s.render(out)
+    for k, ln in enumerate(wrap("「|" + text + "|」", 26 if hz else 11)):
+        c.text(ln, x, (680 if hz else 960) + k * (90 if hz else 100), 62 if hz else 70, WHITE, "serif", 1.8 + 0.3 * k)
+    _src(c, f"{who}（出典：{d['sources'][src]}／Wikipedia）", hz)
+    c.render(out)
 
 
 def sc_end(d, dur, out, T, work, P, size):
-    w, h = size
-    s = Scene(w, h, dur, T, work)
-    ph = P.get("end") or P.get("title")
-    bg_photo(s, ph, w, h)
-    hz = w > h
+    c = _c(size, dur, work, out)
+    hz = size[0] > size[1]
+    ph = _ph(P, "end", "title")
+    c.bg(ph[0] if ph else None, ph[1].get("x", 0.5) if ph else 0.5, ph[1].get("y", 0.4) if ph else 0.5, "sharp", 0.2)
+    c.gradient(0.2 if hz else 0.3, 0.92)
     x = 100 if hz else "(w-text_w)/2"
-    s.text("有馬記念　12月27日（日）中山", x, 160 if hz else 420, 60 if hz else 54, WHITE, maxw=w - 160)
-    s.text("ダービー馬 3頭が出走", x, 300 if hz else 560, 80 if hz else 70, WHITE, at=0.4, maxw=w - 160)
-    s.text("ロブチェン　ダノンデサイル　クロワデュノール", x, 440 if hz else 700, 54 if hz else 44, WHITE, at=0.8, maxw=w - 160)
-    s.text("2冠馬の巻き返しなるか", x, 620 if hz else 900, 110 if hz else 90, YEL, at=1.3, maxw=w - 160)
-    credit(s, ph, 60, h - 50, 22, WHITE)
-    s.render(out)
+    y0 = 480 if hz else 960
+    c.text("有馬記念　12月27日（日）中山", x, y0, 44, ACC, "bold", 0.2)
+    c.text("ダービー馬3頭が出走", x, y0 + 80, 76 if hz else 70, WHITE, "black", 0.5)
+    c.text("ロブチェン　ダノンデサイル　クロワデュノール", x, y0 + 190, 44 if hz else 38, WHITE, "bold", 0.9, maxw=c.w - 160)
+    c.text("2冠馬は、巻き返せるか。", x, y0 + 300, 96 if hz else 84, WHITE, "serif", 1.4, maxw=c.w - 160)
+    _credit(c, ph, hz)
+    c.render(out)
 
 
 # ---------------------------------------------------------------- 台本
@@ -202,18 +249,18 @@ def plan_long():
                                   "負けたのは共同通信杯の3着と、菊花賞の14着だけです。", 9.0),
         ("kikka", sc_kikka, (), "菊花賞は単勝1.8倍。ところがスタートで立ち上がって出遅れ、14着。"
                                 "3冠を逃した2冠馬の中で、いちばん下の着順でした。", 8.0),
-        ("quote", sc_quote, ("cause", "敗因"), "杉山晴紀調教師は、敗因をこう話しています。" + Q["cause"][1], 8.0),
+        ("quote", sc_quote, ("cause", "敗因"), "杉山晴紀調教師は、敗因をこう話しています。" + said("cause"), 8.0),
         ("quote", sc_quote, ("matsuyama", "騎手"), "鞍上の松山弘平騎手も、改めてスタートの大切さを感じた、と話しました。", 5.0),
-        ("quote", sc_quote, ("back", "12月3日 帰厩"), "12月3日、ロブチェンは栗東に戻ってきます。このときは、" + Q["back"][1] + "、と、まだ慎重でした。", 8.0),
-        ("quote", sc_quote, ("pressure", "迷い"), "インタビューでは、" + Q["pressure"][1] + "、とも話していて、出るかどうかはぎりぎりまで考えたそうです。", 8.0),
+        ("quote", sc_quote, ("back", "12月3日 帰厩"), "12月3日、ロブチェンは栗東に戻ってきます。このときは、" + said("back") + "、と、まだ慎重でした。", 8.0),
+        ("quote", sc_quote, ("pressure", "迷い"), "インタビューでは、" + said("pressure") + "、とも話していて、出るかどうかはぎりぎりまで考えたそうです。", 8.0),
         ("answer", sc_answer, (), "そして陣営が出した答えは、有馬記念に出走。そのために、ゲートの練習を入念に重ね、"
                                   "追い切りも変えました。いつもは最後に追うところを、今回は抱えたまま、馬なり。"
                                   "1週前の追い切りを終えて、出走を決めました。", 9.0),
-        ("quote", sc_quote, ("go", "出走決定"), "杉山調教師は、" + Q["go"][1] + "、と説明しています。", 7.0),
-        ("quote", sc_quote, ("train", "追い切り"), "最終追い切りのあとには、" + Q["train"][1] + "、と話しました。", 9.0),
+        ("quote", sc_quote, ("go", "出走決定"), "杉山調教師は、" + said("go") + "、と説明しています。", 7.0),
+        ("quote", sc_quote, ("train", "追い切り"), "最終追い切りのあとには、" + said("train") + "、と話しました。", 9.0),
         ("nakayama", sc_nakayama, (), "有馬記念の舞台、中山競馬場では、ホープフルステークスと皐月賞で2戦2勝。"
-                                      "杉山調教師も、" + Q["nakayama"][1] + "、と自信を見せています。", 8.0),
-        ("quote", sc_quote, ("again", "有馬記念へ"), "最後に、" + Q["again"][1] + "。", 6.0),
+                                      "杉山調教師も、" + said("nakayama") + "、と自信を見せています。", 8.0),
+        ("quote", sc_quote, ("again", "有馬記念へ"), "最後に、" + said("again") + "。", 6.0),
         ("end", sc_end, (), "有馬記念は12月27日、中山競馬場。ダービー馬3頭がそろうグランプリで、2冠馬は巻き返せるか。", 6.0),
     ]
 
@@ -346,6 +393,10 @@ def main() -> None:
     work.mkdir(parents=True, exist_ok=True)
     T = Text(work, find_font())
     P = {} if no_voice else fetch_photos(d, work)
+    import os
+    if os.environ.get("LOCAL_PHOTO"):      # 手元で見た目を確かめる用（写真の代わり）
+        fake = {"author": "test", "license": "test", "title": "test", "license_url": ""}
+        P = {k: (Path(os.environ["LOCAL_PHOTO"]), v, fake) for k, v in d["photos"].items()}
     build(d, plan_long(), "long", (1920, 1080), work, speaker(work, no_voice), T, P)
     build(d, plan_short(), "short", (1080, 1920), work, speaker(work, no_voice, "+22%"), T, P)
     thumb(d, (1920, 1080), P, SIM / f"{d['prefix']}_thumb.jpg", T, work)
