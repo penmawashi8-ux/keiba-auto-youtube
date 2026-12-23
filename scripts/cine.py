@@ -7,7 +7,7 @@
 - 文字は2書体だけ: 見出し・数字は極太ゴシック、引用（人の言葉）は明朝。文字には薄い影
 - 文字は下から少しだけ上がりながらフェードイン（0.45秒・最後にゆっくり止まる）。1行ずつ時間をずらす
 - 見出しの前に「01」のような章番号と、伸びていく細い金の線（下三分の一の名前表示も同じ線）
-- 仕上げに周辺減光（ビネット）と細かい粒子、場面の頭と終わりに短い暗転
+- 仕上げに周辺減光（ビネット）、場面の頭と終わりに短い暗転（粒子ノイズは動画が重くなりすぎるので入れない）
 - 1画面に言うことは1つ。読む時間は「1秒4文字」を目安に（ナレーションの長さで場面の長さが決まる）
 Pillow / numpy / drawbox は使わない（板は color 入力の overlay、グラデーションは geq）。
 """
@@ -179,7 +179,7 @@ class Cine:
         chains = list(self.chains)
         end = max(self.dur - 0.3, 0)
         tail = ",".join(self.texts + [
-            "vignette=PI/5", "noise=alls=5:allf=t",
+            "vignette=PI/5",
             "fade=t=in:st=0:d=0.3", f"fade=t=out:st={end:.2f}:d=0.3", "format=yuv420p"])
         chains.append(f"[{self.cur}]{tail}[out]")
         script = self.work / f"{out.stem}_f.txt"
