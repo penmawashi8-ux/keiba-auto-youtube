@@ -71,7 +71,41 @@ def waku_tag(c, h, x, y, size, at):
     c.text(f" {h['waku']}枠{h['umaban']}番 ", x, y, size, WAKU_FG[w], "black", at, box=WAKU[w], shadow=False)
 
 
+def wr(d, h) -> str:
+    return "－".join(map(str, d["wrec"]["waku"][str(h["waku"])]))
+
+
+def wr_say(d, w: int) -> str:
+    a = d["wrec"]["waku"][str(w)]
+    hit = "、".join(f"{k}着{n}回" for k, n in zip((1, 2, 3), a) if n)
+    return f"{w}枠は過去{d['wrec']['n_years']}年で、" + ("" if a[0] else "勝ちがなく、") + hit + "。"
+
+
 # ---------------------------------------------------------------- 横
+def l_waku(d, dur, out, T, work, P, size):
+    """枠ごとの成績の一覧"""
+    c = Cine(*size, dur, work, out.stem)
+    ph = P.get("title")
+    c.bg(ph[0] if ph else None, mode="blur", dim=0.6)
+    r = d["wrec"]
+    c.text(f"{d['race_name']} 枠ごとの成績", 100, 56, 60, WHITE, "serif", 0.0)
+    c.text(f"{r['from']}〜{r['to']}年の{r['n_years']}回", 800, 76, 36, SUB, "bold", 0.1)
+    c.bar(ACC, 140, 4, 100, 146, 0.2)
+    for x, t in ((480, "1着"), (680, "2着"), (880, "3着"), (1080, "着外"), (1360, "3着以内に入った割合")):
+        c.text(t, x, 172, 32, SUB, "bold", 0.2)
+    best = max(v[0] for v in r["waku"].values())
+    for k in range(8):
+        v, y, at = r["waku"][str(k + 1)], 226 + 102 * k, 0.4 + 0.15 * k
+        rate = sum(v[:3]) / sum(v)
+        c.text(f" {k + 1}枠 ", 130, y + 14, 46, WAKU_FG[k], "black", at, box=WAKU[k], shadow=False)
+        for j, (x, n) in enumerate(zip((480, 680, 880, 1080), v)):
+            col = RED if j == 0 and n == 0 else ACC if j == 0 and n == best else WHITE if j < 3 else SUB
+            c.text(str(n), x, y, 66, col, "black", at + 0.05)
+        c.bar(ACC if rate == max(sum(q[:3]) / sum(q) for q in r["waku"].values()) else "0x6B665C", int(900 * rate), 40, 1360, y + 22, at + 0.1)
+        c.text(f"{rate * 100:.0f}%", 1360 + int(900 * rate) + 20, y + 14, 46, WHITE, "black", at + 0.3)
+    c.render(out)
+
+
 def l_title(d, dur, out, T, work, P, size):
     c = Cine(*size, dur, work, out.stem)
     ph = P.get("title")
@@ -116,6 +150,9 @@ def l_horse(d, dur, out, T, work, P, size, name, cue):
         c.text(num, f"({PW}-text_w)/2", 270, 420, WAKU_FG[w], "black", 0.1, shadow=False)
     c.bar(ACC, 6, 1080, PW, 0, 0.0, grow=False)
     waku_tag(c, h, X + 14, 70, 44, 0.1)
+    c.text(f"{d['race_name']}の{h['waku']}枠　過去{d['wrec']['n_years']}年", X + 290, 56, 28, SUB, "bold", 0.3)
+    c.text(wr(d, h), X + 290, 92, 52, ACC, "black", 0.35)
+    c.text("1着－2着－3着－着外", X + 640, 112, 26, SUB, "bold", 0.4)
     c.text(name, X, 150, 118, WHITE, "black", 0.2, maxw=1030)
     who = f"{h['sex']}{h['age']}　{h['jockey']}"
     c.text(who + (f"　{h['trainer']}" if h["trainer"] else ""), X, 300, 38, SUB, "bold", 0.35)
@@ -208,6 +245,8 @@ def s_horse(d, dur, out, T, work, P, size, name):
         c.bar(WAKU[w], 1080, 900, 0, 0, 0.0, grow=False)
         c.text(str(h["umaban"]), CX, 220, 480, WAKU_FG[w], "black", None, shadow=False)
     waku_tag(c, h, 90, 1000, 58, None)
+    c.text(f"{h['waku']}枠の過去{d['wrec']['n_years']}年", 400, 962, 34, WHITE, "bold", 0.05)
+    c.text(wr(d, h), 400, 1010, 56, ACC, "black", 0.1)
     c.text(name, 76, 1100, 130, WHITE, "black", 0.05, maxw=930, rise=30)
     c.text(h["jockey"], 80, 1260, 50, SUB, "bold", 0.1)
     c.bar(ACC, 220, 5, 80, 1345, 0.1)
@@ -233,6 +272,12 @@ def plan_long(d, only):
     p = [("title", l_title, (), "有馬記念、枠順が確定しました。出走する16頭すべての、強みと不安を、データと陣営の言葉で見ていきます。", 5),
          ("rule", l_rule, (), "その前に、ひとつ物差しを。過去10年の勝ち馬は、全員がこの5つを満たしていました。"
                              "前走がGI。前走5着以内。近5走で重賞勝ち。3歳から5歳。そして、1枠から6枠。各馬がいくつ満たすかも、あわせて見ていきます。", 12)]
+    R = d["wrec"]["waku"]
+    top = max(R, key=lambda w: (R[w][0], sum(R[w][:3])))
+    zero = "と".join(f"{w}枠" for w in R if R[w][0] == 0)
+    p.append(("waku", l_waku, (), f"枠ごとの成績はこうです。一番勝っているのは{top}枠の{R[top][0]}勝で、3着以内も{sum(R[top][:3])}回。"
+                                  f"逆に、{zero}からは、過去{d['wrec']['n_years']}年で勝ち馬が出ていません。それでは、内枠から順番に見ていきます。", 10))
+    seen_w = set()
     for h in sorted(d["H"].values(), key=lambda h: h["umaban"]):
         if only and h["umaban"] not in only:
             continue
@@ -240,7 +285,9 @@ def plan_long(d, only):
         k = sum(checks(h))
         miss = [a for (a, _), v in zip(CK, checks(h)) if not v]
         say = q["quote"].replace("(", "").replace(")", "")
-        parts = [("head", f"{h['waku']}枠{h['umaban']}番、{n}。"), ("good", s["good_say"] + "。"), ("bad", s["bad_say"] + "。"),
+        head = f"{h['waku']}枠{h['umaban']}番、{n}。" + ("" if h["waku"] in seen_w else wr_say(d, h["waku"]))   # 枠の成績は同じ枠の1頭目で読む
+        seen_w.add(h["waku"])
+        parts = [("head", head), ("good", s["good_say"] + "。"), ("bad", s["bad_say"] + "。"),
                  ("quote", f"{q['who_say']}は、「{say}」"), ("check", f"条件は、5つすべてクリアです。" if k == 5 else f"条件は、5つのうち{k}つ。")]
         p.append((f"h{h['umaban']}", l_horse, (n, [(a, len(b)) for a, b in parts]), "".join(b for _, b in parts), 12))
     full = [h["horse"] for h in sorted(d["H"].values(), key=lambda h: h["umaban"]) if sum(checks(h)) == 5]
@@ -307,6 +354,7 @@ def main():
     d["H"] = {h["horse"]: h for h in json.loads(Path(d.get("data", "data/allhorse/arima2026_data.json")).read_text(encoding="utf-8"))}
     d["quotes"] = json.loads(Path(d.get("comments", "data/allhorse/arima2026_comments.json")).read_text(encoding="utf-8"))["comments"]
     d["conds"] = json.loads(Path("data/story/arima_final.json").read_text(encoding="utf-8"))["conditions"]
+    d["wrec"] = json.loads(Path(d.get("waku_record", "data/allhorse/arima2026_waku.json")).read_text(encoding="utf-8"))
     lack = [n for n in d["H"] if n not in d["quotes"] or n not in d["horses"]]
     if lack and not no_voice:
         sys.exit(f"コメントか文が無い馬がいる: {lack}")
