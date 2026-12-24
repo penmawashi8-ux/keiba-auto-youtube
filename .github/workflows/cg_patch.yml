@@ -1,0 +1,184 @@
+name: CG patch gate frames
+
+# 描き終わった CG 動画のうち、冒頭（空からの映像・ゲート・スタート直後）だけを今のコードで描き直して、仕上げ直す（投稿はしない）。
+# ほかのコマは、描画した実行（run_id）のものを使う（2日間残る）。
+# data/cg/patch.json: {"run_id": 描画した実行の番号, "prefix": "auto...", "short": false}
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/cg/patch.json
+
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run: ${{ steps.req.outputs.run }}
+      suffix: ${{ steps.req.outputs.suffix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - id: req
+        run: |
+          python3 -c "
+          import json
+          r = json.load(open('data/cg/patch.json'))
+          print('run=' + str(r['run_id']))
+          print('suffix=' + ('_cg_short' if r.get('short') else '_cg'))" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: cgwork${{ steps.req.outputs.suffix }}
+          path: cgwork
+          run-id: ${{ steps.req.outputs.run }}
+          github-token: ${{ github.token }}
+      - run: python3 scripts/cg/patch_spec.py cgwork
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patchwork
+          path: cgwork
+          retention-days: 2
+
+  render:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender xvfb libegl1 libgl1-mesa-dri
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 5 -o data/cg/BIZUDPGothic-Bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/BIZUDPGothic-Bold.ttf
+      - uses: actions/download-artifact@v4
+        with:
+          name: patchwork
+          path: cgwork
+      - name: Render frames
+        run: |
+          PICK=$(python3 -c "
+          f = open('cgwork/patch.txt').read().split(',')
+          k, N = ${{ matrix.chunk }}, 14
+          print(','.join(f[len(f) * k // N: len(f) * (k + 1) // N]))")
+          mkdir -p patched
+          xvfb-run -a -s "-screen 0 1920x1920x24" blender -b -P scripts/cg/race3d.py -- cgwork/spec.json patched "$PICK" 2>&1 \
+            | grep -E "^Saved|Error|Traceback|line [0-9]+" | tail -n 30
+          [ "$(ls patched | wc -l)" = "$(echo "$PICK" | tr ',' '\n' | wc -l)" ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patched-${{ matrix.chunk }}
+          path: patched
+          retention-days: 2
+
+  compose:
+    needs: [prep, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - id: req
+        run: |
+          python3 -c "
+          import json
+          r = json.load(open('data/cg/patch.json'))
+          print('run=' + str(r['run_id'])); print('prefix=' + r['prefix'])
+          print('suffix=' + ('_cg_short' if r.get('short') else '_cg'))" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -q requests          # 実写サムネ（photo_thumb.py）が使う
+          mkdir -p fonts
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 5 -o fonts/BIZUDPGothic-Bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/BIZUDPGothic-Bold.ttf
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 5 -o fonts/DelaGothicOne-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf
+      - uses: actions/download-artifact@v4
+        with:
+          name: cgwork${{ steps.req.outputs.suffix }}
+          path: cgwork
+          run-id: ${{ steps.req.outputs.run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames${{ steps.req.outputs.suffix }}-*
+          path: frames
+          merge-multiple: true
+          run-id: ${{ steps.req.outputs.run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4      # 描き直したコマで上書き（カメラの台本は映像にしか使わない）
+        with:
+          pattern: patched-*
+          path: patched
+          merge-multiple: true
+      - name: Overlay patched frames
+        run: |
+          want=$(tr ',' '\n' < <(python3 scripts/cg/patch_spec.py cgwork >&2; cat cgwork/patch.txt) | wc -l)
+          got=$(ls patched | wc -l)
+          echo "描き直し $got / $want 枚"
+          [ "$want" = "$got" ]
+          cp patched/*.jpg frames/
+      - name: Compose
+        run: |
+          ls frames | wc -l
+          python3 - <<'PY'
+          # 試し描き（間引き）のときは、描いたフレームを番号順に詰め直し、台本の時刻も合わせる
+          import json, os
+          from pathlib import Path
+          s = json.load(open("cgwork/spec.json"))
+          step = s.get("preview_step", 1)
+          if step > 1:
+              fr = sorted(Path("frames").glob("f*.jpg"))
+              for j, p in enumerate(fr):
+                  p.rename(p.with_name(f"g{j:05d}.jpg"))
+              for p in sorted(Path("frames").glob("g*.jpg")):
+                  p.rename(p.with_name("f" + p.name[1:]))
+              plan = json.load(open("cgwork/plan.json"))
+              plan["fps"] = plan["fps"] / step
+              json.dump(plan, open("cgwork/plan.json", "w"), ensure_ascii=False)
+          PY
+          python scripts/cg/compose.py frames cgwork "out.mp4" fonts/BIZUDPGothic-Bold.ttf
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out.mp4
+      - name: Save to research-output
+        run: |
+          P="${{ steps.req.outputs.prefix }}${{ steps.req.outputs.suffix }}"
+          mkdir -p save
+          cp out.mp4 "save/${P}.mp4"
+          cp cgwork/plan.json "save/${P}_plan.json"
+          # サムネは実写（勝率上位の馬の自由ライセンスの写真。無ければ競馬場の写真）。CG のコマは使わない
+          V=""; [ "${{ steps.req.outputs.suffix }}" = "_cg" ] || V="--vertical"
+          if python scripts/cg/photo_thumb.py cgwork/plan.json "save/${P}_thumb.jpg" fonts/DelaGothicOne-Regular.ttf $V; then
+            python - "$P" <<'PY'
+          import json, sys
+          p = sys.argv[1]
+          plan = json.load(open(f"save/{p}_plan.json"))
+          plan["thumb_credit"] = open(f"save/{p}_thumb.jpg.credit.txt").read().strip()
+          json.dump(plan, open(f"save/{p}_plan.json", "w"), ensure_ascii=False)
+          PY
+            rm -f "save/${P}_thumb.jpg.credit.txt"
+          else
+            echo "::warning::実写のサムネが作れなかった（CG のサムネは使わないので、サムネなしで投稿される）"
+          fi
+          for t in 5 20 40 60 80 100 115 125; do
+            ffmpeg -v error -y -ss $t -i out.mp4 -vframes 1 -q:v 3 "save/${P}_frame_${t}.jpg" || true
+          done
+          bash .github/scripts/save_sim_outputs.sh "CG動画 ${P}" save/*

@@ -351,7 +351,8 @@ def build_course():
         ribbon("Dirt", -26.0, -3.0, 0.0, 0.0, dirt)
         ribbon("TurfEdgeIn", -3.0, 0.0, 0.0, 0.0, infield)
     # 内馬場・外側の地面
-    disk("InfieldGround", 0, 0, ST / 2 + R + 60, R + 30, -0.03, infield)
+    # 内馬場はダートの下に敷かない（高さの差がわずかで、空からの映像に緑の縞が出る）
+    ribbon("InfieldGround", -R + 0.5, -3.0 if DIRT else -26.0, -0.03, -0.03, infield)
     g = disk("Ground", 0, 0, 6000, 6000, -0.06, outer)
     # 内馬場の池（京都名物）
     if C.get("name") in ("京都", "阪神", "札幌", "函館"):
@@ -642,6 +643,7 @@ def animate(horses):
     cam = link(bpy.data.objects.new("Cam", cam_data))
     sc.camera = cam
     cam_data.clip_end = 12000
+    cam_data.clip_start = 1.5             # 小さすぎると、遠くの芝とダートの重なりがちらつく
     cam_data.sensor_width = 36
     cam_data.sensor_fit = SPEC.get("sensor_fit", "AUTO")     # 縦長は横幅を基準にする
     lens_mult = SPEC.get("lens_mult", 1.0)

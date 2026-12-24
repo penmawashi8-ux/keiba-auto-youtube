@@ -322,8 +322,8 @@ def main() -> None:
             u = f / (rest * FPS)
             if u < 0.45:                                 # 上空からスタート地点へ
                 a = ease(u / 0.45)
-                cam = lerp(P(start_s + 190, TW + 190, 95), P(start_s + 95, TW + 75, 34), a)
-                add(0.0, (cam, lerp(P(start_s + 60, -40, 0), P(start_s, TW / 2, 1), a), 26 + 8 * a), run=False)
+                cam = lerp(P(start_s + 210, 4, 62), P(start_s + 85, TW / 2, 17), a)      # コースの真上から（外側からだとスタンドの屋根が前をふさぐ）
+                add(0.0, (cam, lerp(P(start_s + 40, 0, 0), P(start_s, TW / 2, 1), a), 28 + 8 * a), run=False)
             else:                                        # ゲートの前
                 a = ease((u - 0.45) / 0.55)
                 add(0.0, (lerp(P(start_s + 42, TW + 5, 5.5), P(start_s + 27, TW / 2 + 5, 2.6), a),
