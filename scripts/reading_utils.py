@@ -92,7 +92,12 @@ def _build_rules() -> tuple[list, list]:
     for j in persons:
         surname_kanas.setdefault(j["surname"], set()).add(j["surname_kana"])
 
-    regex_rules: list[tuple[re.Pattern, str]] = []
+    # 格付け: そのまま渡すと「GI」が「ジーアイ」と読まれる。長いものを先に
+    regex_rules: list[tuple[re.Pattern, str]] = [
+        (re.compile(rf"(?<![A-Za-z]){g}(?![A-Za-z])"), kana) for g, kana in (
+            (r"J[・･.]?(?:GIII|GⅢ|G3(?!\d))", "ジェイ・ジースリー"), (r"J[・･.]?(?:GII|GⅡ|G2(?!\d))", "ジェイ・ジーツー"),
+            (r"J[・･.]?(?:GI|GⅠ|G1(?!\d))", "ジェイ・ジーワン"),
+            (r"(?:GIII|GⅢ|G3(?!\d))", "ジースリー"), (r"(?:GII|GⅡ|G2(?!\d))", "ジーツー"), (r"(?:GI|GⅠ|G1(?!\d))", "ジーワン"))]
     for key in sorted(abbrevs, key=len, reverse=True):
         pat = re.compile(
             rf"(?<![{_KANJI}]){re.escape(key)}(?={_NAME_SUFFIX}|$|[^{_KANJI}])")

@@ -26,7 +26,8 @@ FPS = 30
 SIM = Path("sim")
 PAPER, INK, SUB, LINE = "0xF3EFE6", "0x1C1C1C", "0x6B6B6B", "0xD9D2C3"
 GREEN, RED, WHITE = "0x1F6B4A", "0xB8322A", "0xFFFFFF"
-READ = {"GI": "ジーワン", "GII": "ジーツー", "GIII": "ジースリー", "〜": "から", "・秋": "あき", "・春": "はる"}
+READ = {"GIII": "ジースリー", "GII": "ジーツー", "GI": "ジーワン",      # 長いものを先に（逆だと GII が「ジーワンI」になる）
+         "〜": "から", "・秋": "あき", "・春": "はる"}
 
 
 class Scene:
