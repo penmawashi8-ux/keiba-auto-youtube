@@ -1,0 +1,100 @@
+name: CG compose only
+
+# 描き終わったコマ（2日間残る）を使って、CG 動画の仕上げ（テロップ・音声・保存）だけをやり直す。
+# data/cg/compose.json: {"run_id": 描画した実行の番号, "prefix": "auto...", "short": false}
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/cg/compose.json
+
+jobs:
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - id: req
+        run: |
+          python3 -c "
+          import json
+          r = json.load(open('data/cg/compose.json'))
+          print('run=' + str(r['run_id'])); print('prefix=' + r['prefix'])
+          print('suffix=' + ('_cg_short' if r.get('short') else '_cg'))" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -q requests          # 実写サムネ（photo_thumb.py）が使う
+          mkdir -p fonts
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 5 -o fonts/BIZUDPGothic-Bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/BIZUDPGothic-Bold.ttf
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 5 -o fonts/DelaGothicOne-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf
+      - uses: actions/download-artifact@v4
+        with:
+          name: cgwork${{ steps.req.outputs.suffix }}
+          path: cgwork
+          run-id: ${{ steps.req.outputs.run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames${{ steps.req.outputs.suffix }}-*
+          path: frames
+          merge-multiple: true
+          run-id: ${{ steps.req.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: Compose
+        run: |
+          ls frames | wc -l
+          python3 - <<'PY'
+          # 試し描き（間引き）のときは、描いたフレームを番号順に詰め直し、台本の時刻も合わせる
+          import json, os
+          from pathlib import Path
+          s = json.load(open("cgwork/spec.json"))
+          step = s.get("preview_step", 1)
+          if step > 1:
+              fr = sorted(Path("frames").glob("f*.jpg"))
+              for j, p in enumerate(fr):
+                  p.rename(p.with_name(f"g{j:05d}.jpg"))
+              for p in sorted(Path("frames").glob("g*.jpg")):
+                  p.rename(p.with_name("f" + p.name[1:]))
+              plan = json.load(open("cgwork/plan.json"))
+              plan["fps"] = plan["fps"] / step
+              json.dump(plan, open("cgwork/plan.json", "w"), ensure_ascii=False)
+          PY
+          python scripts/cg/compose.py frames cgwork "out.mp4" fonts/BIZUDPGothic-Bold.ttf
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out.mp4
+      - name: Save to research-output
+        run: |
+          P="${{ steps.req.outputs.prefix }}${{ steps.req.outputs.suffix }}"
+          mkdir -p save
+          cp out.mp4 "save/${P}.mp4"
+          cp cgwork/plan.json "save/${P}_plan.json"
+          # サムネは実写（勝率上位の馬の自由ライセンスの写真。無ければ競馬場の写真）。CG のコマは使わない
+          V=""; [ "${{ steps.req.outputs.suffix }}" = "_cg" ] || V="--vertical"
+          if python scripts/cg/photo_thumb.py cgwork/plan.json "save/${P}_thumb.jpg" fonts/DelaGothicOne-Regular.ttf $V; then
+            python - "$P" <<'PY'
+          import json, sys
+          p = sys.argv[1]
+          plan = json.load(open(f"save/{p}_plan.json"))
+          plan["thumb_credit"] = open(f"save/{p}_thumb.jpg.credit.txt").read().strip()
+          json.dump(plan, open(f"save/{p}_plan.json", "w"), ensure_ascii=False)
+          PY
+            rm -f "save/${P}_thumb.jpg.credit.txt"
+          else
+            echo "::warning::実写のサムネが作れなかった（CG のサムネは使わないので、サムネなしで投稿される）"
+          fi
+          for t in 5 20 40 60 80 100 115 125; do
+            ffmpeg -v error -y -ss $t -i out.mp4 -vframes 1 -q:v 3 "save/${P}_frame_${t}.jpg" || true
+          done
+          bash .github/scripts/save_sim_outputs.sh "CG動画 ${P}" save/*
