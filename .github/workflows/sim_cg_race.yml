@@ -41,8 +41,7 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          bash .github/scripts/apt_install.sh ffmpeg
           pip install requests==2.32.3 beautifulsoup4 edge-tts certifi
       - id: req
         env:
@@ -118,8 +117,7 @@ jobs:
           ref: ${{ inputs.ref || github.ref }}
       - name: Install Blender
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends blender xvfb libegl1 libgl1-mesa-dri
+          bash .github/scripts/apt_install.sh blender xvfb libegl1 libgl1-mesa-dri
           curl -sfL --retry 6 --retry-all-errors --retry-delay 5 -o data/cg/BIZUDPGothic-Bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/BIZUDPGothic-Bold.ttf
       - uses: actions/download-artifact@v4
         with:
@@ -166,8 +164,7 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          bash .github/scripts/apt_install.sh ffmpeg
           pip install -q requests          # 実写サムネ（photo_thumb.py）が使う
           mkdir -p fonts
           curl -sfL --retry 6 --retry-all-errors --retry-delay 5 -o fonts/BIZUDPGothic-Bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/BIZUDPGothic-Bold.ttf

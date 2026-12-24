@@ -20,8 +20,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          bash .github/scripts/apt_install.sh ffmpeg
           pip install -q requests
           curl -sfL -o dela.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf
           mkdir -p save
