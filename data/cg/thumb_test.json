@@ -1,132 +1,97 @@
 {
+ "replace_short": "auto202606050811",
  "race": {
-  "race_id": "202606050711",
-  "date": "2026-12-26",
-  "race_name": "ホープフルS",
+  "race_id": "202606050811",
+  "date": "2026-12-27",
+  "race_name": "有馬記念",
   "venue": "中山",
   "surface": "芝",
-  "distance": 2000,
-  "direction": "",
+  "distance": 2500,
+  "direction": "右",
   "course": "",
-  "post_time": "15:45",
-  "source": "JRA",
+  "post_time": "15:40",
   "drawn": true
- },
- "spot": {
-  "horse": "オンユアマークス",
-  "lead": "JRA平地GI完全制覇がかかる、武豊騎手の",
-  "source": "https://news.yahoo.co.jp/articles/5c38867c0e247315ec5c4258b26513d0f150e69f",
-  "photo": "File:Yutaka Take 2024.jpg",
-  "photo_y": 0.25,
-  "who": "武豊",
-  "thumb_top": "武豊の",
-  "thumb_main": "勝率は？",
-  "short_top": "枠順確定で",
-  "short_main": "1万回"
  },
  "horses": [
   {
    "num": 1,
-   "name": "ノヴァヴェローチェ",
-   "rank": 3,
-   "win": 0.1209
+   "name": "クロワデュノール",
+   "rank": 2
   },
   {
    "num": 2,
-   "name": "オンユアマークス",
-   "rank": 1,
-   "win": 0.1619
+   "name": "ダノンデサイル",
+   "rank": 1
   },
   {
    "num": 3,
-   "name": "デアグランツ",
-   "rank": 5,
-   "win": 0.0862
+   "name": "エコロディノス",
+   "rank": 12
   },
   {
    "num": 4,
-   "name": "ショウナンガレオン",
-   "rank": 2,
-   "win": 0.1216
+   "name": "アドマイヤテラ",
+   "rank": 11
   },
   {
    "num": 5,
-   "name": "トロカアニマダ",
-   "rank": 11,
-   "win": 0.0319
+   "name": "ファミリータイム",
+   "rank": 16
   },
   {
    "num": 6,
-   "name": "サトノセブンス",
-   "rank": 8,
-   "win": 0.0494
+   "name": "ヴェルテンベルク",
+   "rank": 15
   },
   {
    "num": 7,
-   "name": "ベルウッドディープ",
-   "rank": 12,
-   "win": 0.0212
+   "name": "コスモキュランダ",
+   "rank": 13
   },
   {
    "num": 8,
-   "name": "ポルトブルー",
-   "rank": 10,
-   "win": 0.0354
+   "name": "メイショウタバル",
+   "rank": 6
   },
   {
    "num": 9,
-   "name": "オンザボー",
-   "rank": 15,
-   "win": 0.0147
+   "name": "スティンガーグラス",
+   "rank": 14
   },
   {
    "num": 10,
-   "name": "キャピタルストーン",
-   "rank": 13,
-   "win": 0.0194
+   "name": "マスカレードボール",
+   "rank": 3
   },
   {
    "num": 11,
-   "name": "スタースポット",
-   "rank": 6,
-   "win": 0.0735
+   "name": "レガレイラ",
+   "rank": 9
   },
   {
    "num": 12,
-   "name": "ショウナンバトレニ",
-   "rank": 9,
-   "win": 0.0474
+   "name": "ヘデントール",
+   "rank": 8
   },
   {
    "num": 13,
-   "name": "アゴルディーノ",
-   "rank": 7,
-   "win": 0.0654
+   "name": "ロブチェン",
+   "rank": 5
   },
   {
    "num": 14,
-   "name": "ダノンカンタービレ",
-   "rank": 14,
-   "win": 0.0157
+   "name": "ジュウリョクピエロ",
+   "rank": 10
   },
   {
    "num": 15,
-   "name": "ソブリオ",
-   "rank": 4,
-   "win": 0.1207
+   "name": "バステール",
+   "rank": 7
   },
   {
    "num": 16,
-   "name": "アラータス",
-   "rank": 16,
-   "win": 0.01
-  },
-  {
-   "num": 17,
-   "name": "イドム",
-   "rank": 17,
-   "win": 0.0047
+   "name": "ゴリアット",
+   "rank": 4
   }
- ],
- "n": 2
+ ]
 }

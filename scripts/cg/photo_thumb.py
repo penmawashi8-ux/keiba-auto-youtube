@@ -78,6 +78,10 @@ def main():
     hs = sorted(plan["horses"], key=lambda h: h["rank"])
     pick, who = None, None
     spot = plan.get("spot") or {}
+    if not spot:                             # 描画を始めたあとに写真を指定した場合も拾う
+        f = Path(__file__).resolve().parents[2] / "data" / "cg" / "spotlight.json"
+        if f.exists():
+            spot = json.loads(f.read_text(encoding="utf-8")).get(str(race.get("race_id")), {})
     if spot.get("photo"):                    # 話題の人・馬の写真（data/cg/spotlight.json）を最優先
         c = [x for x in cs.info([spot["photo"]]) if cs.OK.match(x.get("license") or "")]
         if c:

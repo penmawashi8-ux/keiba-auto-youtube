@@ -27,4 +27,12 @@ jobs:
           mkdir -p save
           python scripts/cg/photo_thumb.py data/cg/thumb_test.json save/thumb_test_long.jpg dela.ttf
           python scripts/cg/photo_thumb.py data/cg/thumb_test.json save/thumb_test_short.jpg dela.ttf --vertical
+          # {"replace_short": "<prefix>"} があれば、投稿前のショートのサムネと写真の出典を差し替える
+          R=$(python -c "import json;print(json.load(open('data/cg/thumb_test.json')).get('replace_short',''))")
+          if [ -n "$R" ]; then
+            git fetch -q origin research-output
+            git show "FETCH_HEAD:sim/${R}_cg_short_plan.json" > "save/${R}_cg_short_plan.json"
+            cp save/thumb_test_short.jpg "save/${R}_cg_short_thumb.jpg"
+            python -c "import json,sys;f=sys.argv[1];d=json.load(open(f));d['thumb_credit']=open('save/thumb_test_short.jpg.credit.txt').read().strip();json.dump(d,open(f,'w'),ensure_ascii=False)" "save/${R}_cg_short_plan.json"
+          fi
           bash .github/scripts/save_sim_outputs.sh "サムネ確認" save/*
