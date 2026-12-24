@@ -133,7 +133,8 @@ def l_horse(d, dur, out, T, work, P, size, name, cue):
             c.text(ln, X + 160, y - 4 + 68 * j + (0 if "|" in s[key] else 30), 58, WHITE, "black", at + 0.1 + 0.15 * j, maxw=870)
     q = d["quotes"][name]
     c.bar("0x55524B", 1030, 2, X, 846, cue["quote"])
-    lines = wrap("「" + q["quote"] + "」", 27)
+    # 最後の行に「です」」だけ残るような改行を避けて、1行の文字数を選ぶ
+    lines = min((wrap("「" + q["quote"] + "」", n) for n in (27, 28, 26, 25, 24, 23)), key=lambda v: (len(v) > 3, len(v[-1]) < 6))
     fs = 36 if len(lines) <= 3 else 30
     if len(lines) > 3:
         lines = wrap("「" + q["quote"] + "」", 33)
@@ -210,7 +211,7 @@ def s_horse(d, dur, out, T, work, P, size, name):
     c.text(name, 76, 1100, 130, WHITE, "black", 0.05, maxw=930, rise=30)
     c.text(h["jockey"], 80, 1260, 50, SUB, "bold", 0.1)
     c.bar(ACC, 220, 5, 80, 1345, 0.1)
-    for j, ln in enumerate(wrap(d["horses"][name]["one"], 12)):
+    for j, ln in enumerate(d["horses"][name]["one"].split("|")):
         c.text(ln, 80, 1375 + 100 * j, 78, ACC, "black", 0.25 + 0.1 * j, maxw=930)
     credit(c, ph, 60, 1600)
     c.render(out)
@@ -254,7 +255,7 @@ def plan_short(d, only):
         if only and h["umaban"] not in only:
             continue
         p.append(("answer" if len(p) == 1 else f"h{h['umaban']}", s_horse, (h["horse"],),
-                  f"{h['umaban']}番、{h['horse']}。{d['horses'][h['horse']]['one']}。", 2.4))
+                  f"{h['umaban']}番、{h['horse']}。{d['horses'][h['horse']]['one'].replace('|', '')}。", 2.4))
     p.append(("end", s_end, (), "あなたの本命は、どの馬ですか？", 3.0))
     return p
 
