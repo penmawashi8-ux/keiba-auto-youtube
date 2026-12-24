@@ -111,7 +111,7 @@ def main() -> None:
         """障害の真横に置いたカメラ。馬群を追って首を振る"""
         off = W + far if side > 0 else -far
         c = CP(u + 7 + back, off, h)
-        return lambda lead, mid: (c, P(u + max(min(mid - u, 16), -14) * 0.55 + 1, W / 2, 1.5), lens)
+        return lambda lead, mid: (c, P(u + max(min(mid - u, 36), -14) * 0.55 + 1, W / 2, 1.5), lens)
 
     def front(u, ahead=26, off=W + 3.5, h=5.6, lens=42):
         """障害の先に置いたカメラ。飛んでこちらへ向かってくる"""
@@ -241,7 +241,7 @@ def main() -> None:
             fr["tags"] = tag_on
         if capn:
             last = plan["overlays"][-1]
-            if last["type"] == "caption" and last["label"] == capn[0] and abs(last["t1"] - t0) < 0.2:
+            if last["type"] == "caption" and (last["label"], last["sub"]) == capn and abs(last["t1"] - t0) < 0.2:
                 last["t1"] = round(now(), 3)
             else:
                 overlay("caption", t0 + 0.05, now(), label=capn[0], sub=capn[1])
@@ -334,7 +334,8 @@ def main() -> None:
         for k, h in enumerate(by_rank[:3]):
             i = names.index(h["name"])
             t0 = now()
-            lp = f"{re.sub(r'[(].*', '', h['last']['race'])}で{h['last']['pos']}着" if h.get("last") else ""
+            flat = "平地の" if re.search(r"[1-3]勝クラス|万下", (h.get("last") or {}).get("race", "")) else ""     # 障害にこの条件のレースはない
+            lp = f"{flat}{re.sub(r'[(].*', '', h['last']['race'])}で{h['last']['pos']}着" if h.get("last") else ""
             bits = ([f"前走は{lp}"] if lp else []) + [f"{s[0]}は、{s[1]}" for s in h["strong"][:1]]
             body = "。".join(bits) or f"障害は{h['starts']}戦{h['wins']}勝"
             dur = say(f"勝率{k + 1}位、{h['name']}。{body}。", t0 + 0.3)
@@ -344,11 +345,12 @@ def main() -> None:
             lat = at(t_i)[1][i]
             nb = {sg: sum(abs(at(t_i)[0][j] - u) < 7 and (at(t_i)[1][j] - lat) * sg > 0 for j in range(n) if j != i) for sg in (1, -1)}
             sg = 1 if nb[1] <= nb[-1] else -1
-            rate = 0.34
+            rate = 0.24
             tau = t_i - L * rate * 0.45
             for f in range(int(L * FPS)):
                 s = at(tau)[0][i]
-                add(tau, (CP(u + 8.5, W + 6 if sg > 0 else -6, 2.4), P(s + 0.6, lat, 1.7), 40))
+                add(tau, (CP(u + 8.5, W + 6 if sg > 0 else -6, 2.4), P(s + 0.6, lat, 1.1), 40))            # 少し下を見て、馬を紹介の札より上に置く
+                frames[-1]["tags"] = [int(j == i) for j in range(n)]
                 tau += rate / FPS
             segment(f"focus{k + 1}", t0, now())
             overlay("focus", t0 + 0.3, now() - 0.2, rank=k + 1, num=h["num"], waku=h["waku"], name=h["name"], jockey=h["jockey"], win=round(h["win"], 4),
