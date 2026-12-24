@@ -34,6 +34,7 @@ concurrency:
 
 env:
   WORK_REF: claude/youtube-keiba-video-research-x6jdvw
+  G1_JRA: "1"              # netkeiba が取れないとき、JRA公式の出馬表を使う
 
 jobs:
   detect:
@@ -91,14 +92,17 @@ jobs:
         run: |
           mkdir -p sim
           git fetch -q origin research-output
-          bash .github/scripts/restore_sim_file.sh races_cache.json races.json horses_cache.json gate_cache.json
+          bash .github/scripts/restore_sim_file.sh races_cache.json races.json horses_cache.json gate_cache.json year2022_races.jsonl year2023_races.jsonl year2024_races.jsonl year2025_races.jsonl year2026_races.jsonl
       - name: Entries and entrants' careers
         run: |
-          python scripts/sim_entries.py "$RACE_DATE" "$RACE_NAME"
+          # 出馬表は netkeiba、取れなければ JRA公式（直近4走つき）から
+          python scripts/sim_entries.py "$RACE_DATE" "$RACE_NAME" || python scripts/sim_jra.py "$RACE_NAME" "$RACE_DATE"
           ids=$(python -c "import json; print(' '.join(h['horse_id'] for h in json.load(open('sim/entries.json'))['horses']))")
           python scripts/sim_fetch_horses.py 10 --refresh $ids
           # netkeiba の馬の成績ページが取れないとき（403）の代わり: 出馬表の過去5走ページから直近の成績を入れる
           python scripts/sim_shutuba_past.py "$(python -c "import json; print(json.load(open('sim/entries.json'))['race_id'])")" || echo "過去5走ページも取れなかった"
+          # 毛色・騎手のフルネームは JRA公式にしかないので、最後に JRA公式の出馬表でそろえる（取れなければそのまま）
+          python scripts/sim_jra.py "$RACE_NAME" "$RACE_DATE" || echo "JRA公式の出馬表は使わない"
       - name: Opponents' careers and course history in parallel (time-boxed)
         run: |
           python scripts/sim_gate_effect.py 20 > gate_log.txt 2>&1 &

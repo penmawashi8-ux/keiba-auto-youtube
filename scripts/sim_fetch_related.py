@@ -41,6 +41,9 @@ def main() -> None:
             res = fetch_race(session, rid)
         except requests.RequestException as e:
             print(f"  {rid}: 取得失敗 {e}")
+            if getattr(getattr(e, "response", None), "status_code", None) == 403:
+                print("サイトに断られたので、残りは取りにいかない")
+                break
             continue
         if res and any(x["pos"] for x in res["runners"]):
             cache[rid] = res

@@ -127,7 +127,21 @@ def turf_mat():
     mix2.inputs[0].default_value = 0.35
     nt.links.new(mix.outputs[2], mix2.inputs[6])
     nt.links.new(noise.outputs["Color"], mix2.inputs[7])
-    nt.links.new(mix2.outputs[2], b.inputs["Base Color"])
+    fine = nt.nodes.new("ShaderNodeTexNoise")            # 近くで見たときの芝目
+    fine.inputs["Scale"].default_value = 2.6
+    fine.inputs["Detail"].default_value = 8
+    fine.inputs["Roughness"].default_value = 0.75
+    nt.links.new(tc2.outputs["Object"], fine.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.32, 0.68
+    ramp.color_ramp.elements[0].color, ramp.color_ramp.elements[1].color = (0.62, 0.62, 0.55, 1), (1.18, 1.15, 1.0, 1)
+    nt.links.new(fine.outputs["Fac"], ramp.inputs[0])
+    mix3 = nt.nodes.new("ShaderNodeMix")
+    mix3.data_type, mix3.blend_type = "RGBA", "MULTIPLY"
+    mix3.inputs[0].default_value = 0.8
+    nt.links.new(mix2.outputs[2], mix3.inputs[6])
+    nt.links.new(ramp.outputs[0], mix3.inputs[7])
+    nt.links.new(mix3.outputs[2], b.inputs["Base Color"])
     return m
 
 
@@ -334,7 +348,8 @@ def build_course():
     disk("InfieldGround", 0, 0, ST / 2 + R + 60, R + 30, -0.03, infield)
     g = disk("Ground", 0, 0, 6000, 6000, -0.06, outer)
     # 内馬場の池（京都名物）
-    disk("Pond", (-1 if RIGHT else 1) * 60, 10, 120, R - 75, 0.01, water)
+    if C.get("name") in ("京都", "阪神", "札幌", "函館"):
+        disk("Pond", (-1 if RIGHT else 1) * 60, 10, 120, R - 75, 0.01, water)
     # ラチ（内・外）。上の横木＋支柱
     for nm, off in rails:
         ribbon(nm + "Top", off, off, 0.92, 1.06, white, step=1.5)
@@ -388,10 +403,12 @@ def build_course():
     me_l = bpy.data.meshes.new("Trees")
     bm = bmesh.new()
     def add_tree(x, y, h):
-        r = h * 0.32
-        ico = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
-        for v in ico["verts"]:
-            v.co = Vector((v.co.x + x, v.co.y + y, v.co.z * 1.25 + h * 0.62))
+        # 葉のかたまりを4つ重ねた丸い樹形（表面を少しでこぼこに）
+        for dx, dy, dz, k in ((0, 0, 0.66, 0.30), (0.17, 0.08, 0.5, 0.23), (-0.16, 0.1, 0.52, 0.22), (0.02, -0.17, 0.48, 0.22)):
+            ico = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=h * k)
+            for v in ico["verts"]:
+                j = 1 + 0.16 * math.sin(v.co.x * 9 / h * 3 + x) * math.cos(v.co.y * 8 / h * 3 + y)
+                v.co = Vector((v.co.x * j + x + dx * h, v.co.y * j + y + dy * h, v.co.z * j * 1.05 + h * dz))
     for i in range(260):
         a = rnd.uniform(0, 2 * math.pi)
         rr = rnd.uniform(1.0, 1.25)
@@ -407,6 +424,8 @@ def build_course():
         add_tree(x, y, rnd.uniform(6, 10))
     bm.to_mesh(me_l)
     bm.free()
+    for poly in me_l.polygons:
+        poly.use_smooth = True
     t = link(bpy.data.objects.new("Trees", me_l))
     t.data.materials.append(tree_leaf)
     # 遠くの山（京都盆地を囲む山並み）
@@ -414,10 +433,12 @@ def build_course():
     me = bpy.data.meshes.new("Hills")
     bm = bmesh.new()
     seg, rad = 180, 6500
+    flat = 0.35 if C.get("name") in ("中山", "東京", "新潟", "札幌", "函館", "中京") else 1.0      # 平野の競馬場は低い稜線だけ
     ring = []
     for i in range(seg):
         a = 2 * math.pi * i / seg
         h = 70 + 170 * (0.5 + 0.5 * math.sin(3 * a + 1.0)) * (0.6 + 0.4 * math.sin(7 * a)) + rnd.uniform(0, 35)
+        h *= flat
         lo = bm.verts.new((rad * math.cos(a), rad * math.sin(a), -5))
         hi = bm.verts.new((rad * 0.97 * math.cos(a), rad * 0.97 * math.sin(a), h))
         ring.append((lo, hi))
@@ -433,8 +454,8 @@ def build_course():
 # ---------------------------------------------------------------------------
 # 馬と騎手
 # ---------------------------------------------------------------------------
-COATS = [(0.30, 0.13, 0.05), (0.42, 0.18, 0.06), (0.14, 0.07, 0.04), (0.36, 0.16, 0.07), (0.07, 0.05, 0.04),
-         (0.55, 0.26, 0.09), (0.6, 0.58, 0.55)]
+COATS = [(0.17, 0.062, 0.024), (0.42, 0.18, 0.06), (0.075, 0.036, 0.022), (0.40, 0.145, 0.04), (0.028, 0.022, 0.022),
+         (0.55, 0.26, 0.09), (0.27, 0.265, 0.26), (0.22, 0.065, 0.026), (0.018, 0.017, 0.019), (0.85, 0.83, 0.8)]
 GALLOP_STRIDE = 7.0                      # 1完歩の距離[m]
 
 
@@ -487,12 +508,14 @@ def jockey_parts(silk, cap):
 def coat_mats(ci):
     """毛色ごとの Main / Main_Dark / Main_Light / Hair"""
     base = COATS[ci % len(COATS)]
-    grey = ci % len(COATS) == 6
+    grey = ci % len(COATS) in (6, 9)
     out = {"Main": mat(f"Coat{ci}", base, 0.42, spec=0.5),
            "Main_Dark": mat(f"Coat{ci}D", tuple(c * 0.55 for c in base), 0.45, spec=0.45),
            "Main_Light": mat(f"Coat{ci}L", tuple(min(c * 1.45, 1) for c in base), 0.42, spec=0.5)}
     if grey:
-        out["Hair"] = mat("HairGrey", (0.45, 0.44, 0.42), 0.6)
+        out["Hair"] = mat("HairGrey", (0.13, 0.13, 0.135) if ci % len(COATS) == 6 else (0.7, 0.69, 0.66), 0.6)
+    elif ci % len(COATS) in (3, 7):                  # 栗毛・栃栗毛はたてがみと尾も体と同じ色あい
+        out["Hair"] = mat(f"Hair{ci}", tuple(c * 0.8 for c in base), 0.6)
     return out
 
 
@@ -509,10 +532,12 @@ def build_horses():
             a2.animation_data_clear()
             link(a2)
             a2.scale = (k, k, k)
-            cm = coat_mats(h["coat"])
+            cm = coat_mats(COAT_IDX.get(h["coat"], 0) if isinstance(h["coat"], str) else h["coat"])
             for m in meshes:
                 m2 = m.copy()
                 m2.data = m.data.copy()
+                for poly in m2.data.polygons:
+                    poly.use_smooth = True
                 link(m2)
                 m2.parent = a2
                 for mod in m2.modifiers:
@@ -652,7 +677,7 @@ def animate(horses):
             hp = P(fr["s"][i], fr["lat"][i], 0.0)
             dist_c = (Vector(c["loc"]) - Vector((hp.x, hp.y, 2.6))).length
             k = (1.15 * SPEC.get("tag_scale", 1.0) * dist_c / max(c.get("lens", 50) * lens_mult, 1)
-                 if fr.get("tags") else 0.0)
+                 if (fr["tags"][i] if isinstance(fr.get("tags"), list) else fr.get("tags")) else 0.0)
             lane = (fr["lat"][i] - 1.4) / 1.235          # 横に並んだ馬の名札は上下にずらす（列が変わると滑らかに）
             tg.location = (hp.x, hp.y, 2.55 + 0.62 * k * (0.5 - 0.5 * math.cos(math.pi * lane)))
             tg.scale = (k, k, k)
@@ -702,6 +727,9 @@ def build_gate():
 TAGS, TAG_ROW = [], []
 WAKU_RGB = [(0.95, 0.95, 0.95), (0.05, 0.05, 0.05), (0.85, 0.08, 0.08), (0.1, 0.35, 0.85), (0.98, 0.84, 0.1),
             (0.1, 0.6, 0.2), (1.0, 0.5, 0.08), (1.0, 0.6, 0.72)]
+
+
+COAT_IDX = {"栗": 3, "栃栗": 7, "鹿": 0, "黒鹿": 2, "青鹿": 4, "青": 8, "芦": 6, "白": 9}      # 毛色 → COATS の番号
 
 
 def emit_mat(name, color, alpha=1.0):

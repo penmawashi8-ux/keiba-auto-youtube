@@ -200,12 +200,33 @@ def make_bgm(sections: list[tuple[str, float]], out: Path, xfade: float = 1.2) -
         try:
             import datetime
             import free_audio as fa
-            kinds = {k for k, _ in sections}
-            pool = FREE_TRACKS["race"] if "race" in kinds else FREE_TRACKS["calm"]
-            track = pool[datetime.date.today().toordinal() % len(pool)]
-            total = sum(sec for _, sec in sections)
-            print(f"  BGM: 魔王魂 {track}")
-            return fa.bed(fa.maou(track), total, Path(out))
+            day = datetime.date.today().toordinal()
+            # 続く区間をまとめる: レースはオーケストラ、その前後は落ち着いた曲（ファンファーレの区間はレースの曲のまま）
+            parts = []
+            for kind, sec in sections:
+                mood = "race" if kind == "race" or (kind == "fanfare" and parts and parts[-1][0] == "race") else "calm"
+                if parts and parts[-1][0] == mood:
+                    parts[-1][1] += sec
+                else:
+                    parts.append([mood, sec])
+            with tempfile.TemporaryDirectory(prefix="freebgm_") as tmp:
+                beds = []
+                for i, (mood, sec) in enumerate(parts):
+                    pool = FREE_TRACKS[mood]
+                    track = pool[(day + (i > 0)) % len(pool)]
+                    print(f"  BGM: 魔王魂 {track}（{sec:.0f}秒）")
+                    beds.append(fa.bed(fa.maou(track), sec + (xfade if i + 1 < len(parts) else 0), Path(tmp) / f"b{i}.wav"))
+                if len(beds) == 1:
+                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(beds[0]), str(out)], check=True)
+                else:
+                    chain, cur = [], "0:a"
+                    for i in range(1, len(beds)):
+                        chain.append(f"[{cur}][{i}:a]acrossfade=d={xfade}:c1=tri:c2=tri[x{i}]")
+                        cur = f"x{i}"
+                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *[a for b in beds for a in ("-i", str(b))],
+                                    "-filter_complex", ";".join(chain), "-map", f"[{cur}]", str(out)], check=True)
+            Path(str(out) + ".credit").write_text(fa.CREDIT, encoding="utf-8")
+            return Path(out)
         except Exception as e:  # noqa: BLE001
             print(f"  フリーBGMが使えないので自作BGMにする: {e}")
     makers = {"calm": calm_loop, "race": race_loop, "fanfare": fanfare, "result": result_loop}

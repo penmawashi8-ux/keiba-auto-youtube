@@ -208,6 +208,10 @@ def pace_effect(races: list[dict], typ: dict, coef: dict) -> dict | None:
             tau = t0 if s1 == s0 or obs <= s0 else t0 + (t1 - t0) * (obs - s0) / (s1 - s0)
             break
     print(f"  展開のばらつきの推定: 実際 {obs:.3f} ／ 模擬 " + " ".join(f"tau{t}:{v:.3f}" for t, v in zip(grid, sims)))
+    # レースが少ないと推定が荒れるので、他のG1コース（450〜970レース）で測った値の平均 0.92 に寄せる
+    raw = tau
+    tau = (len(info) * tau + 400 * 0.92) / (len(info) + 400)
+    print(f"  展開のばらつき: 測った値 {raw:.2f} → 他コースの平均に寄せて {tau:.2f}")
     var_between = tau * tau
     return {"n_races": len(info), "front_share_mean": fs_mean, "front_threshold": FRONT,
             "style_x_front_share": w[4], "style_x_front_share_se": se[4],
@@ -237,6 +241,31 @@ def cross_table(races: list[dict], typ: dict) -> list[dict]:
              "win": c[1] / c[0], "top3": c[2] / c[0]} for (g, s), c in sorted(cells.items())]
 
 
+def from_year_files(cache: dict, ent: dict) -> set[str]:
+    """年間レース結果（year_results_fetch.py の sim/year<年>_races.jsonl）にある同じコースのレースを、取りにいかずに使う"""
+    ids, new = set(), 0
+    for p in sorted(SIM_DIR.glob("year*_races.jsonl")):
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if (r["venue"], r["surface"], r["distance"]) != (ent["venue"], ent["surface"], ent["distance"]) \
+                    or r["date"] >= ent["date"]:
+                continue
+            ids.add(r["race_id"])
+            if r["race_id"] in cache:
+                continue
+            new += 1
+            cache[r["race_id"]] = {
+                "distance_page": r["distance"], "surface_page": r["surface"], "going": r.get("going") or "良", "date": r["date"],
+                "pace_cum": [], "runners": [{"pos": x["pos"], "horse_id": x["horse_id"], "horse": x["horse"], "passing": "",
+                                             "last3f": x["last3f"], "odds": x["odds"], "pop": x.get("rank"), "waku": x["waku"],
+                                             "umaban": x["umaban"], "weight": x["weight"]} for x in r["runners"]]}
+    if ids:
+        print(f"年間レース結果から同じコースの {len(ids)}レース（うち新しく使う {new}）")
+    return ids
+
+
 def main() -> None:
     budget = float(sys.argv[1]) if len(sys.argv) > 1 else 40.0
     ent = json.loads((SIM_DIR / "entries.json").read_text(encoding="utf-8"))
@@ -246,6 +275,7 @@ def main() -> None:
                   if r.get("venue") == venue and r.get("surface") == surf and r.get("distance") == dist
                   and int(r["race_id"][:4]) >= FROM_YEAR and r.get("date", "") < ent["date"]})
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+    ids = sorted(set(ids) | from_year_files(cache, ent))
     todo = [i for i in ids if i not in cache]
     print(f"{venue}{surf}{dist}m（{FROM_YEAR}年〜）{len(ids)}レース / 取得 {len(todo)}（制限 {budget:.0f}分）")
     session = requests.Session()
@@ -258,6 +288,9 @@ def main() -> None:
             res = fetch_race(session, rid)
         except requests.RequestException as e:
             print(f"  {rid}: 取得失敗 {e}")
+            if getattr(getattr(e, "response", None), "status_code", None) == 403:
+                print("サイトに断られたので、取得はやめて手元のデータで測る")
+                break
             continue
         if res and any(x.get("umaban") for x in res["runners"]):
             cache[rid] = res

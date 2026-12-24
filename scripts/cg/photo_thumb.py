@@ -77,7 +77,17 @@ def main():
     race = plan["race"]
     hs = sorted(plan["horses"], key=lambda h: h["rank"])
     pick, who = None, None
-    for h in hs[:6]:
+    spot = plan.get("spot") or {}
+    if spot.get("photo"):                    # 話題の人・馬の写真（data/cg/spotlight.json）を最優先
+        c = [x for x in cs.info([spot["photo"]]) if cs.OK.match(x.get("license") or "")]
+        if c:
+            pick, who = c[0], spot.get("who", "")
+        else:
+            print("  話題の写真が使えない:", spot["photo"])
+            spot = {}
+    else:
+        spot = {}
+    for h in ([] if pick else hs[:6]):
         c = horse_photo(h["name"])
         print(f"  {h['name']}: 候補 {len(c)}")
         if c:
@@ -128,7 +138,34 @@ def main():
             d("year", 44 if not vertical else 60, "white", 40, ny + size + 10, ":borderw=6:bordercolor=0x111111"),
             d("q", 84 if not vertical else 110, "white", 40, qy, ":borderw=9:bordercolor=0xD7141A"),
         ])
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", vf, "-q:v", "2", str(out)], check=True)
+        if spot and vertical and spot.get("short_main"):      # ショートは中で答えない問いかけをサムネに書かない
+            spot = {**spot, "thumb_top": spot["short_top"], "thumb_main": spot["short_main"]}
+        if spot:                             # 黒い背景に人物写真、画面の半分を超える大きな文字
+            for k, v in (("top", spot["thumb_top"]), ("main", spot["thumb_main"]), ("race", f"{name} {year}")):
+                (tmp / f"{k}.txt").write_text(v, encoding="utf-8")
+            py = spot.get("photo_y", 0.25)
+            nm = max(len(spot["thumb_main"]), 1)
+            if vertical:
+                ms, pos = min(300, int((W - 60) / nm * 1.08)), "0:0"
+                ph = f"scale={W}:1400:force_original_aspect_ratio=increase,crop={W}:1400:(iw-ow)/2:(ih-oh)*{py}"
+                ys = (150, 1000, 1190, 1190 + ms + 40)
+            else:
+                ms, pos = min(250, int((W - 330) / nm * 1.02)), f"{W - 640}:0"
+                ph = f"scale=640:{H}:force_original_aspect_ratio=increase,crop=640:{H}:(iw-ow)/2:(ih-oh)*{py}"
+                ys = (34, 130, 285, 590)
+            ts = int(ms * 0.62)
+
+            def st(k, size, color, x, y):           # 白フチ＋黒フチの極太文字
+                return ",".join([d(k, size, color, x, y, f":borderw={size // 7}:bordercolor=white"),
+                                 d(k, size, color, x, y, f":borderw={size // 13}:bordercolor=0x111111")])
+            graph = (f"color=c=0x0A0A0A:s={W}x{H}:d=1[bg];[0:v]{ph},eq=saturation=1.15:contrast=1.08[ph];[bg][ph]overlay={pos},"
+                     + d("banner", 46 if not vertical else 60, "white", 36, ys[0], ":box=1:boxcolor=0xD7141A:boxborderw=14") + ","
+                     + st("top", ts, "white", 34, ys[1]) + "," + st("main", ms, "0xFFE14D", 30, ys[2]) + ","
+                     + st("race", 84 if not vertical else 100, "0xFF4B3E", 38, ys[3]) + "[v]")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter_complex", graph, "-map", "[v]",
+                            "-frames:v", "1", "-q:v", "2", str(out)], check=True)
+        else:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", vf, "-q:v", "2", str(out)], check=True)
     credit = f"サムネの写真：\"{pick['title'].replace('File:', '')}\" by {pick['author'] or '不明'}, {pick['license']}, Wikimedia Commons {pick['page']}"
     Path(str(out) + ".credit.txt").write_text(credit, encoding="utf-8")
     print(f"サムネイル: {out}（{who}）\n{credit}")

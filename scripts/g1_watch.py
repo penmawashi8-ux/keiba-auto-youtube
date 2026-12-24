@@ -20,6 +20,7 @@ from bs4 import BeautifulSoup
 sys.path.insert(0, str(Path(__file__).parent))
 import race_names as rn                     # noqa: E402
 import sim_entries as se                     # noqa: E402
+import sim_jra as sj                         # noqa: E402
 import sim_render as sr                      # noqa: E402
 from sim_fetch import get                    # noqa: E402
 
@@ -41,7 +42,13 @@ def out(**kw):
 
 
 def check(session, race_id: str, date: str, force: bool = False) -> dict | None:
-    ent = se.fetch_entries(session, race_id, date)
+    try:
+        ent = se.fetch_entries(session, race_id, date)
+    except Exception as e:      # noqa: BLE001
+        if not os.environ.get("G1_JRA"):
+            raise
+        print(f"  netkeiba の出馬表が取れない（{e}）→ JRA公式を使う")
+        ent = sj.parse(sj.fetch(race_id, date), race_id, date)[0]
     name = ent["race_name"]
     print(f"  {date} {race_id} {name} {ent['venue']} {ent['surface']}{ent['distance']} 枠順{'確定' if ent['drawn'] else '未確定'}")
     if not ent["drawn"]:
@@ -93,6 +100,22 @@ def main():
                 continue
             print(f"G1 候補: {date} {rid} {text[:40]}")
             ent = check(session, rid, date)
+            if ent:
+                return out(found="true", race_id=rid, date=date, prefix=f"auto{rid}", name=ent["race_name"])
+    # netkeiba の一覧が取れない日のために、JRA公式の G1 の出馬表も見る
+    # （データ集めの手順も JRA公式に対応している g1_auto.yml だけが G1_JRA=1 を付ける）
+    if not os.environ.get("G1_JRA"):
+        return out(found="false")
+    last = today + dt.timedelta(days=4)
+    for month in sorted({today.month, last.month}):
+        for rid, (date, _) in sorted(sj.links(month).items(), key=lambda t: t[1][0]):
+            if not today.strftime("%Y%m%d") <= date <= last.strftime("%Y%m%d") or done(rid):
+                continue
+            try:
+                ent = check(session, rid, date)
+            except Exception as e:      # noqa: BLE001
+                print(f"  {rid}: {e}")
+                continue
             if ent:
                 return out(found="true", race_id=rid, date=date, prefix=f"auto{rid}", name=ent["race_name"])
     out(found="false")

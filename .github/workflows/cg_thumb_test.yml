@@ -1,0 +1,30 @@
+name: CG thumbnail test
+
+# data/cg/thumb_test.json（plan.json と同じ形）でサムネだけを作り、research-output の sim/thumb_test_*.jpg に置く（投稿はしない）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/cg/thumb_test.json
+
+jobs:
+  thumb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -q requests
+          curl -sfL -o dela.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf
+          mkdir -p save
+          python scripts/cg/photo_thumb.py data/cg/thumb_test.json save/thumb_test_long.jpg dela.ttf
+          python scripts/cg/photo_thumb.py data/cg/thumb_test.json save/thumb_test_short.jpg dela.ttf --vertical
+          bash .github/scripts/save_sim_outputs.sh "サムネ確認" save/*

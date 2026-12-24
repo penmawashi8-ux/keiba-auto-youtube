@@ -34,8 +34,18 @@ def main():
     rnum = int(race["race_id"][-2:])
     hs = sorted(plan["horses"], key=lambda h: h["rank"])
     sw = "ダート" if race.get("surface") == "ダ" else "芝"
-    rates = "\n".join(f"{h['rank']}位 {h['num']}番 {h['name']} {h['win'] * 100:.1f}%" for h in hs[:5])
+    rates = "\n".join(f"{h['rank']}位 {h['num']}番 {h['name']} {h['win'] * 100:.1f}%" for h in hs)
     fav = hs[0]
+    how = ("""・2歳馬はデータが少ないので、過去の2歳G1・G2だけで作った2歳戦専用の式を使っています
+・手がかりは、前走と上位2走の時計（馬場とコースの差をならした値）、重賞での着差、勝ち数と負け数、距離の経験
+・確定した枠順と、このコースの過去のレースから測った枠と脚質の有利不利を反映
+・1回ごとに「前が残る流れ／後ろが届く流れ」をランダムに決めています""" if plan.get("two") else
+           """・各馬の過去の走りを、一緒に走った馬の実力と着差から点数にしています
+・このコースの過去のレースから、枠と脚質の有利不利を測って反映
+・1回ごとに「前が残る流れ／後ろが届く流れ」をランダムに決めています
+・成績の少ない馬は、たまたまの好走・凡走に引っぱられないよう出走馬の平均に寄せています
+・JRAでの出走が少ない馬（海外の馬など）は、JRAが公表する国際レーティングから力を見積もっています""")
+    bgm = plan.get("bgm_credit") or "BGM：オリジナル"
     hashtag = "#" + short.replace("（", "").replace("）", "").replace("(", "").replace(")", "")
     tags = ",".join(dict.fromkeys(["競馬", "競馬予想", short, full, f"{short}{year}", "シミュレーション", "3DCG",
                                    fav["name"], race["venue"] + "競馬場", "G1"]))
@@ -63,11 +73,7 @@ def main():
 {rates}
 
 ■ 計算で考えたこと
-・各馬の過去の走りを、一緒に走った馬の実力と着差から点数にしています
-・このコースの過去のレースから、枠と脚質の有利不利を測って反映
-・1回ごとに「前が残る流れ／後ろが届く流れ」をランダムに決めています
-・成績の少ない馬は、たまたまの好走・凡走に引っぱられないよう出走馬の平均に寄せています
-・JRAでの出走が少ない馬（海外の馬など）は、JRAが公表する国際レーティングから力を見積もっています
+{how}
 ・馬場は良を想定。調教や当日の状態は計算に入っていません
 
 映像は1万回のうちの代表的な1回で、毎回この着順になるわけではありません。
@@ -77,7 +83,7 @@ def main():
 
 ■ 使用素材
 馬の3Dモデル：Quaternius「Ultimate Animated Animal Pack」（CC0）
-BGM：オリジナル{credit}
+{bgm}{credit}
 
 {hashtag} #競馬 #競馬予想 #シミュレーション #3DCG #{fav['name']}"""
         long_url = upload(d / f"{prefix}_cg.mp4", title, desc, tags, d / f"{prefix}_cg_thumb.jpg", privacy, long_file)
@@ -90,11 +96,11 @@ BGM：オリジナル{credit}
     title = f"【{short} {year}】1万回シミュレーションした結果を3D CGで再現 #Shorts"
     desc = f"""{full}（{race['venue']} {sw}{race['distance']}m）を、出走{len(hs)}頭の過去の成績から1万回シミュレーション。その代表的な1回を3D CGで再現しました。
 
-▶ 1万回走らせた勝率・上位3頭の紹介は本編で
+▶ 全頭の勝率・上位3頭の紹介は本編で
 {long_url}
 
 ※データによるシミュレーションです。馬券の購入を勧めるものではありません
-馬の3Dモデル：Quaternius（CC0）／BGM：オリジナル{s_credit}
+馬の3Dモデル：Quaternius（CC0）／{bgm}{s_credit}
 
 #Shorts {hashtag} #競馬 #競馬予想 #シミュレーション"""
     url = upload(d / f"{prefix}_cg_short.mp4", title, desc, tags + ",Shorts", d / f"{prefix}_cg_short_thumb.jpg",

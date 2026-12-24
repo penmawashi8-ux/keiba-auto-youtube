@@ -94,6 +94,9 @@ def main() -> None:
             cache[hid] = fetch_horse_rows(session, hid) or []
         except requests.RequestException as e:
             print(f"  {hid}: 取得失敗 {e}")
+            if getattr(getattr(e, "response", None), "status_code", None) == 403:
+                print("サイトに断られたので、残りは取りにいかない")
+                break
             continue
         if i % 100 == 0:
             CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")

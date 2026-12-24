@@ -318,6 +318,7 @@ def export_cg(ent: dict, horses: dict, counts: dict, shown: list, upsets: dict, 
     order = sorted(names, key=lambda m: -counts[m][0])
     rated = sorted((horses[m]["rating"] for m in names if horses[m].get("rating")), reverse=True)
     out = {"race": {k: v for k, v in ent.items() if k != "horses"}, "going": going, "n_runs": N_RUNS,
+           "two": all(h.get("age") == 2 for h in ent["horses"]),
            "pace": (gate or {}).get("pace"), "horses": []}
     for m in names:
         h = horses[m]
@@ -329,7 +330,7 @@ def export_cg(ent: dict, horses: dict, counts: dict, shown: list, upsets: dict, 
             "win": counts[m][0] / N_RUNS, "top2": sum(counts[m][:2]) / N_RUNS, "top3": sum(counts[m][:3]) / N_RUNS,
             "rank": order.index(m) + 1, "n_history": len(h["history"]),
             "best": {"ym": sd.ym(best[0]), "race": best[2]["race_name"], "pos": best[3]["pos"]} if best else None,
-            "strong": strong[:3], "weak": weak[:2],
+            "strong": strong[:3], "weak": weak[:2], "coat": h.get("coat", ""), "last": h.get("last"),
             # 国際レーティング（JRA の成績が少ない外国馬は、主にこれで力を見積もっている）
             "rating": h.get("rating"), "rating_rank": rated.index(h["rating"]) + 1 if h.get("rating") else None,
             "rating_n": len(rated), "intl": h.get("rating_w", 0) >= 0.5})
@@ -374,7 +375,11 @@ def main() -> None:
         hist = [x for x in kit["rel"].get(hid, []) if x[0] < date]
         styles = [x[3]["style"] for x in hist if x[3].get("style") is not None]
         num = h["umaban"] if drawn else i + 1
-        horses[h["horse"]] = {"id": hid, "name": h["horse"], "num": num, "waku": h["waku"] if drawn else sr.waku_of(num, n),
+        prev = max((r for r in careers.get(hid, []) if r.get("date", "") < date and r.get("pos")),
+                   key=lambda r: r["date"], default=None)
+        horses[h["horse"]] = {"coat": h.get("coat", ""),
+                              "last": {"date": prev["date"], "race": prev["race_name"], "pos": prev["pos"]} if prev else None,
+                              "id": hid, "name": h["horse"], "num": num, "waku": h["waku"] if drawn else sr.waku_of(num, n),
                               "feats": f, "score": kit["pm"].score(f) if f else None, "history": hist,
                               "style": statistics.mean(styles) if styles else 0.5, "jockey": h["jockey"],
                               "weight": h["weight"], "stats": sd.career_stats(hid, careers, graded, venue, dist, date, "出走したレース", surf)}

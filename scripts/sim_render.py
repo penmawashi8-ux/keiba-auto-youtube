@@ -559,7 +559,10 @@ def commentary(names: list[str], D, LAT, taus, finish, dist: int) -> list[tuple[
     k = k_at(dist - min(200, STRAIGHT_M * 0.6))                     # 残り200m（短い直線では手前）
     o = order(k)
     a, b = o[0], o[1]
-    if D[a][k] - D[b][k] < 2.4:
+    if COURSE["name"] == "中山競馬場":
+        a_ = f"残り200メートル、中山の急坂！{names[a]}と{names[b]}！"
+        out.append((taus[k], a_, a_))
+    elif D[a][k] - D[b][k] < 2.4:
         out.append((taus[k], f"{names[a]}と{names[b]}、激しい叩き合い！", f"{names[a]}と{names[b]}！激しい叩き合い！"))
     else:
         out.append((taus[k], f"{names[a]}が抜け出した！", f"{names[a]}が抜け出した！{names[b]}も追う！"))

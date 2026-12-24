@@ -23,6 +23,10 @@ import sim_dream_race as sd      # noqa: E402
 import race_names as rn           # noqa: E402
 
 FPS = 24
+RES = [1920, 1080]
+# レースごとの話題の馬（data/cg/spotlight.json。{レースID: {"horse": 馬名, "lead": "〜の"}}）。事実だけを書く
+_sp = Path(__file__).resolve().parent.parent / "data" / "cg" / "spotlight.json"
+SPOT = json.loads(_sp.read_text(encoding="utf-8")) if _sp.exists() else {}
 SHORT, SP_HI, SP_LO = False, 1.6, 1.0
 SIM = Path(__file__).resolve().parent.parent / "sim"
 SILKS = [(0.75, 0.08, 0.08), (0.08, 0.16, 0.55), (0.95, 0.75, 0.05), (0.05, 0.4, 0.18), (0.92, 0.92, 0.92),
@@ -41,9 +45,43 @@ def lerp(a, b, u):
     return [x + (y - x) * u for x, y in zip(a, b)]
 
 
+def pick_tags(cam, pos, order, allow, P, prev) -> list[int]:
+    """名札を出す馬を選ぶ。画面上の位置を計算し、前の馬から順に、既に出した名札と重なるものは外す"""
+    loc, look, lens = cam
+    f = [b - a for a, b in zip(loc, look)]
+    m = math.sqrt(sum(v * v for v in f))
+    f = [v / m for v in f]
+    r = [f[1], -f[0], 0.0]
+    m = math.hypot(r[0], r[1])
+    r = [v / m for v in r]
+    u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+    k = lens / 36.0 * (1.7 if SHORT else 1.0)   # 画面の幅を1としたときの倍率
+    out, used = [0] * len(pos), []
+    for i in sorted(order, key=lambda i: order.index(i) - 1.5 * prev[i]):       # いま出ている名札を優先（ちらつき防止）
+        if not allow[i]:
+            continue
+        p = list(P(pos[i][0], pos[i][1], 2.6))
+        kk = 1.15 * (1.6 if SHORT else 1.0) * math.dist(p, loc) / (lens * (1.7 if SHORT else 1.0))
+        p[2] += 0.25 * kk + 0.62 * kk * (0.5 - 0.5 * math.cos(math.pi * (pos[i][1] - 1.4) / 1.235))    # race3d.py と同じずらし方
+        v = [a - b for a, b in zip(p, loc)]
+        z = sum(a * b for a, b in zip(v, f))
+        if z <= 1:
+            continue
+        x, y = k * sum(a * b for a, b in zip(v, r)) / z, k * sum(a * b for a, b in zip(v, u)) / z
+        w, h = (0.135, 0.018) if not SHORT else (0.23, 0.03)
+        if abs(x) > 0.5 - w * 0.4 or any(abs(x - a) < w and abs(y - b) < h for a, b in used):
+            continue
+        used.append((x, y))
+        out[i] = 1
+    return out
+
+
 def speech(text: str) -> str:
     """読み上げ用: かっこ書きを外す"""
     text = re.sub(r"（[^）]*）", "", text)
+    for a, b in (("東スポ2歳S", "東スポ杯2歳ステークス"), ("サウジRC", "サウジアラビアロイヤルカップ")):
+        text = text.replace(a, b)
+    text = re.sub(r"(?<=[ぁ-んァ-ヶ一-龥歳])S(?![A-Za-z])", "ステークス", text)
     text = re.sub(r"(\d)m", r"\1メートル", text)          # 1600m → 1600メートル
     return text.replace("%", "パーセント")
 
@@ -230,6 +268,8 @@ def main() -> None:
     frames, plan = [], {"fps": FPS, "segments": [], "overlays": [], "voice": [], "order_strip": [],
                         "remaining": [], "horses": hs, "race": race}
 
+    tag_on, tag_shot = [0] * n, None
+
     def add(tau, cam, run=True, d_override=None):
         d, la = at(tau)
         if d_override is not None:
@@ -261,29 +301,30 @@ def main() -> None:
     if not SHORT:
         # ---- オープニング: コース全景 → スタート地点
         t0 = now()
-        narr = (f"{rn.spoken(race['race_name'])}。{venue}の{surf_word}{dist}メートルを、出走{n}頭の過去の成績から"
-                f"1万回シミュレーションしました。まずは、その中の代表的な1回です。")
-        dur = say(narr, t0 + 0.6)
-        intro_len = max(9.0, dur + 1.6)
-        gx = P(start_s, TW / 2)
-        for f in range(int(intro_len * FPS)):
-            u = f / (intro_len * FPS)
-            a = ease(u / 0.55)
-            b = ease((u - 0.55) / 0.45)
-            cam_a = [0.0, -(sr.CURVE_R_M + TW + 380), 170.0]
-            look_a = [0.0, 0.0, 0.0]
-            cam_b = P(start_s - 120, TW + 70, 55)
-            cam_c = P(start_s + 40, TW + 22, 7)
-            look_c = P(start_s, TW / 2, 1.2)
-            if u < 0.55:
-                cam = lerp(cam_a, cam_b, a)
-                look = lerp(look_a, gx, a)
-                lens = 24 + 8 * a
-            else:
-                cam = lerp(cam_b, cam_c, b)
-                look = lerp(gx, look_c, b)
-                lens = 32 + 8 * b
-            add(0.0, (cam, look, lens), run=False)
+        narr = (f"{rn.spoken(race['race_name'])}。確定した枠順で、出走{n}頭を1万回走らせました。"
+                f"勝率1位の馬は、レースのあとで発表します。まずは、代表的な1回です。")
+        dur = say(narr, t0 + 0.5)
+        intro_len = max(8.0, dur + 0.9)
+        cut = 3.6                                       # つかみ: 馬群のアップ（名札なし）→ コース全景 → ゲート
+        tau = 24.0
+        for f in range(int(cut * FPS)):
+            d, la = at(tau)
+            o = sorted(range(n), key=lambda i: -d[i])
+            u = f / (cut * FPS)
+            c = start_s + d[o[1]] - 9.0 * u
+            add(tau, (P(c + 6.5, TW * 0.36 + 4.0, 1.5), P(c - 1.0, 3.0, 1.35), 38))
+            tau += 0.8 / FPS
+        rest = intro_len - cut
+        for f in range(int(rest * FPS)):
+            u = f / (rest * FPS)
+            if u < 0.45:                                 # 上空からスタート地点へ
+                a = ease(u / 0.45)
+                cam = lerp(P(start_s + 190, TW + 190, 95), P(start_s + 95, TW + 75, 34), a)
+                add(0.0, (cam, lerp(P(start_s + 60, -40, 0), P(start_s, TW / 2, 1), a), 26 + 8 * a), run=False)
+            else:                                        # ゲートの前
+                a = ease((u - 0.45) / 0.55)
+                add(0.0, (lerp(P(start_s + 42, TW + 5, 5.5), P(start_s + 27, TW / 2 + 5, 2.6), a),
+                          P(start_s, TW / 2, 1.4), 34 + 6 * a), run=False)
         segment("intro", t0, now())
         plan["overlays"].append({"type": "title", "t0": round(t0 + 0.8, 3), "t1": round(now() - 0.4, 3)})
 
@@ -316,27 +357,46 @@ def main() -> None:
         lead_s = start_s + lead
         s_on_lap = (start_s + lead) % LAP
         in_straight = lead >= dist - ST + 5
+        cs = start_s + sum(d[i] for i in order[:8]) / 8          # 前の8頭の真ん中
+        tail = start_s + d[order[-2]]
+        crn = math.pi * sr.CURVE_R_M
+        tags = [1] * n
         if lead < 110:                                         # スタート: 斜め前から
             cam = (start_cam, P(sc, 7, 1.1), 62 + lead * 0.25)
-            shot = "start"
-        elif not in_straight and (s_on_lap > LAP - math.pi * sr.CURVE_R_M - 40 or lead > dist - ST - 260):
-            cam = (P(sc - 20, 15, 13), P(sc + 6, 3, 0.5), 34)        # 3〜4コーナー: 斜め後ろの上から
-            shot = "heli"
-        elif not in_straight:
-            cam = (P(sc + 3, 19, 6.5), P(sc, 3, 1.0), 40)            # 向こう正面: 外から並走（カメラ車）
-            shot = "side"
-        elif rem > 230:
+            shot, tags = "start", [0] * n
+        elif in_straight and rem > 215:                        # 直線: 先頭の前から（移動車）
             ll = sum(la[i] for i in order[:4]) / 4
-            cam = (P(lead_s + 30, ll + 1.5, 3.0), P(lead_s - 6, ll, 1.3), 58)   # 直線: 先頭の前から（移動車）
+            cam = (P(lead_s + 23, ll + 3.2, 2.7), P(lead_s - 5, ll + 0.6, 1.4), 62 if not SHORT else 40)
             shot = "headon"
-        else:
-            cam = (P(lead_s - 4, TW + 26, 9), P(lead_s - 5, 7, 1.1), 62)   # ゴール前: スタンド側から並走
+            tags = [1 if i in order[:5] else 0 for i in range(n)]
+        elif in_straight:                                      # ゴール前: スタンド側から並走
+            cam = ((P(lead_s - 6, TW + 24, 7.5), P(lead_s - 7.5, 6, 1.1), 74) if not SHORT else
+                   (P(lead_s - 4, TW + 24, 7.5), P(lead_s - 5, 6, 0.4), 56))
             shot = "finish"
+        elif s_on_lap > LAP - crn - 40 or lead > dist - ST - 260:          # 3〜4コーナー: 外の斜め前・上から
+            cam = (P(cs + 25, 27, 9.5), P(cs - 2 if not SHORT else cs + 5, 4, 0.6), 40)
+            shot = "corner34"
+        elif ST + 15 < s_on_lap < ST + crn:                     # 1〜2コーナー: 外の斜め後ろ・上から
+            cam = (P(cs - 27, 25, 10), P(cs + 3, 3, 0.8), 42)
+            shot = "corner12"
+        elif s_on_lap >= ST + crn:                              # 向こう正面: 後ろの馬から先頭へ順に映す
+            b0, b1 = ST + crn, LAP - crn - 40
+            w = ease(((s_on_lap - b0) / max(b1 - b0, 1) - 0.08) / 0.72)
+            c = tail + (cs + 4 - tail) * w
+            cam = (P(c + 3, 18, 5.2), P(c, 3, 1.1), 42)
+            shot = "back"
+        else:                                                   # スタンド前: 外から並走
+            c = (cs * 2 + lead_s) / 3 if not SHORT else lead_s - 6
+            cam = (P(c + 6, 27, 6.0), P(c + 0.5, 3.5, 1.1), 42)
+            shot = "side"
         if not shot_log or shot_log[-1][0] != shot:
             shot_log.append((shot, now()))
         add(tau, cam)
         frames[-1]["shot"] = shot
-        frames[-1]["tags"] = 1
+        if shot != tag_shot or len(frames) % FPS == 0:        # 名札は重ならないものだけ（1秒ごとに選び直す）
+            tag_on, tag_shot = pick_tags(cam, [(start_s + d[i], la[i]) for i in range(n)], order, tags, P, tag_on
+                                         if shot == tag_shot else [0] * n), shot
+        frames[-1]["tags"] = tag_on
         tau += sp / FPS
     race_t1 = now()
     # 同じショットの中ではカメラをならす（先頭が入れ替わるたびにカメラが揺れないように）
@@ -346,7 +406,7 @@ def main() -> None:
         k1 = k
         while k1 + 1 < len(frames) and frames[k1 + 1].get("shot") == frames[k].get("shot"):
             k1 += 1
-        if frames[k].get("shot") in ("side", "heli", "finish", "headon"):
+        if frames[k].get("shot") in ("side", "corner12", "back", "corner34", "finish", "headon"):
             src = [dict(frames[q]["cam"]) for q in range(k, k1 + 1)]
             h = 18
             for q in range(len(src)):
@@ -416,9 +476,14 @@ def main() -> None:
             u = (tau - a_tau) / (b_tau - a_tau)
             dd, _ = at(tau)
             ls = start_s + max(dd)
-            cam = (P(ls - 1, TW + 10, 1.5), P(ls - 3, 6, 1.2), 42)
+            cam = (P(ls - 2, TW + 12, 2.6), P(ls - 5, 6, 1.3), 58)
             add(tau, cam)
-            frames[-1]["tags"] = 1
+            if len(frames) % FPS == 1 or not isinstance(tag_on, list) or tag_shot != "replay":
+                d_, la_ = at(tau)
+                od = sorted(range(n), key=lambda i: -d_[i])
+                tag_on, tag_shot = pick_tags(cam, [(start_s + d_[i], la_[i]) for i in range(n)], od, [1] * n, P,
+                                             tag_on if tag_shot == "replay" else [0] * n), "replay"
+            frames[-1]["tags"] = tag_on
             tau += 0.3 / FPS
         segment("replay", t0, now())
         plan["overlays"].append({"type": "replay", "t0": round(t0, 3), "t1": round(now(), 3)})
@@ -461,11 +526,33 @@ def main() -> None:
                                  "rows": [{"num": h["num"], "waku": h["waku"], "name": h["name"],
                                            "win": round(h["win"], 4)} for h in by_rank[:5]]})
 
+        # ---- 全頭の勝率（ゴール前からスタンドを見上げる）
+        t0 = now()
+        spot = SPOT.get(race["race_id"])
+        sh = next((h for h in hs if spot and h["name"] == spot["horse"]), None)
+        narr = f"全{n}頭の勝率は、こちらです。あなたの本命は、何位でしたか？"
+        if sh:
+            narr = (f"全{n}頭の勝率は、こちらです。{spot['lead']}{sh['name']}は、"
+                    f"{sh['rank']}位の{sh['win'] * 100:.1f}%でした。")
+        dur = say(narr, t0 + 0.4)
+        blen = max(9.0, dur + 2.2)
+        for f in range(int(blen * FPS)):
+            u = f / (blen * FPS)
+            add(tau_hold, (P(ST - 40 - 60 * u, -30, 20), P(ST - 10 - 60 * u, TW + 45, 8), 30), run=False)
+        segment("board", t0, now())
+        plan["overlays"].append({"type": "board", "t0": round(t0 + 0.3, 3), "t1": round(now() - 0.2, 3),
+                                 "rows": [{"num": h["num"], "waku": h["waku"], "name": h["name"], "jockey": h["jockey"],
+                                           "win": round(h["win"], 4), "top3": round(h["top3"], 4)} for h in by_rank],
+                                 "mark": sh["num"] if sh else None})
+
         # ---- 勝率上位3頭の紹介（道中を走る姿のアップ）
         for k, h in enumerate(by_rank[:3]):
             i = names.index(h["name"])
             t0 = now()
             pts = [s[1] for s in h["strong"][:2]]
+            lp = f"{re.sub(r'[(].*', '', h['last']['race'])}で{h['last']['pos']}着" if h.get("last") else ""
+            if lp:
+                pts = [f"前走は{lp}"] + pts[:1]
             body = "。".join(pts) if pts else "目立った弱点がなく、バランスのとれた成績"
             if h.get("intl"):                  # JRA の成績が少ない外国馬: 国際レーティングで紹介する
                 body = (f"国際レーティング{h['rating']}は、出走馬の中で{h['rating_rank']}位"
@@ -505,7 +592,8 @@ def main() -> None:
                                                                                    if h["starts"] else "（JRA初出走）"))
                                                if h.get("intl") else f"JRA{surf_word} {h['starts']}戦{h['wins']}勝",
                                      "points": ([f"国際レーティング：{h['rating']}（{h['rating_n']}頭中{h['rating_rank']}位）"]
-                                                if h.get("intl") else [f"{s[0]}：{s[1]}" for s in h["strong"][:2]])})
+                                                if h.get("intl") else ([f"前走：{lp}"] if lp else [])
+                                                + [f"{s[0]}：{s[1]}" for s in h["strong"][:1 if lp else 2]])})
 
         # ---- エンディング（スタンドとゴール板を上空へ引いていく）
         t0 = now()
@@ -513,8 +601,8 @@ def main() -> None:
         end_len = max(6.0, dur + 1.5)
         for f in range(int(end_len * FPS)):
             u = ease(f / (end_len * FPS))
-            cam = lerp(P(ST - 10, TW + 30, 6), P(ST - 140, TW + 260, 140), u)
-            add(tau_hold, (cam, P(ST, TW / 2, 2 + 30 * u), 35 - 10 * u), run=False)
+            cam = lerp(P(ST - 25, -12, 5), P(ST - 150, -170, 85), u)
+            add(tau_hold, (cam, P(ST - 15, TW * 0.7 + 10 * u, 3), 32 - 4 * u), run=False)
         segment("outro", t0, now())
         plan["overlays"].append({"type": "outro", "t0": round(t0 + 0.4, 3), "t1": round(now(), 3)})
     else:
@@ -533,19 +621,21 @@ def main() -> None:
         plan["overlays"].append({"type": "end_card", "t0": round(t0 + 0.2, 3), "t1": round(now(), 3)})
 
     plan["total"] = round(now(), 3)
-    plan["res"] = [1080, 1920] if SHORT else [1280, 720]
+    plan["res"] = [1080, 1920] if SHORT else RES
     plan["n_frames"] = len(frames)
+    plan["two"] = bool(inp.get("two"))
+    plan["spot"] = SPOT.get(race["race_id"])
 
     spec = {
         "course": {"lap": LAP, "straight": ST, "right": sr.RIGHT, "track_w": TW, "dist": dist, "start_s": start_s,
                    "name": venue, "surface": surf},
-        "horses": [{"num": h["num"], "waku": h["waku"], "name": h["name"], "coat": (h["num"] * 5 + 3) % 6,
+        "horses": [{"num": h["num"], "waku": h["waku"], "name": h["name"], "coat": h.get("coat") or (h["num"] * 5 + 3) % 6,
                     "silk": SILKS[(h["num"] * 7) % len(SILKS)], "cap": CAP[h["waku"] - 1]} for h in hs],
         "horse_model": "data/cg/horse_quaternius.blend",
         "horse_scale": 0.5, "model_yaw": math.pi / 2, "gallop_frames": 18, "gallop_stride": 7.2,
         "rider_bone": "Torso2", "rider_pos": [0.0, -0.25, 3.0],
         "label_font": "data/cg/BIZUDPGothic-Bold.ttf",
-        "fps": FPS, "res": [1080, 1920] if SHORT else [1280, 720], "samples": 12,
+        "fps": FPS, "res": [1080, 1920] if SHORT else RES, "samples": 12,
         "sensor_fit": "HORIZONTAL" if SHORT else "AUTO", "lens_mult": 1.7 if SHORT else 1.0,
         "tag_scale": 1.6 if SHORT else 1.0,
         "frames": frames,

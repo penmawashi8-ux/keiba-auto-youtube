@@ -18,6 +18,7 @@ import sim_bgm as sb         # noqa: E402
 import race_names as rn      # noqa: E402
 
 W, H = 1280, 720
+SC = 1.0          # 横動画のテロップは 1280×720 で配置を書き、書き出すときに SC 倍する（1920×1080 なら 1.5）
 PLATE = "0x0B0F14@0.74"
 ACCENT = "0x1B8F4A"
 WHITE = "0xFFFFFF"
@@ -49,14 +50,19 @@ class Card:
         return k
 
     def save(self, path: Path):
-        args = ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=black@0.0:s={W}x{H}:d=1,format=rgba"]
+        k_ = SC
+        args = ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
+                f"color=c=black@0.0:s={int(W * k_)}x{int(H * k_)}:d=1,format=rgba"]
         chain, cur = [], "[0]"
         for j, (x, y, w, h, c) in enumerate(self.rects, 1):
+            x, y = round(x * k_), round(y * k_)
+            w, h = max(round(w * k_), 2) // 2 * 2, max(round(h * k_), 2) // 2 * 2
             args += ["-f", "lavfi", "-i", f"color=c={c}:s={w}x{h}:d=1,format=rgba"]
             chain.append(f"{cur}[{j}]overlay={x}:{y}:format=auto[r{j}]")
             cur = f"[r{j}]"
         dts = []
         for k, (s, x, y, size, color, anchor, shadow) in enumerate(self.texts):
+            x, y, size = x * k_, y * k_, round(size * k_)
             tf = self.tmp / f"{path.stem}_{k}.txt"
             tf.write_text(s, encoding="utf-8")
             xs = f"{x}-text_w/2" if anchor == "c" else (f"{x}-text_w" if anchor == "r" else f"{x}")
@@ -200,13 +206,33 @@ def draw(card: Card, items: list[dict], plan: dict, t: float):
                 bw = 80 * r["win"] / top
                 card.rect(x0 + 300, y + 10, bw, 14, "0xE8C547" if j == 0 else "0x9AA7B2")
                 card.text(f"{r['win'] * 100:.1f}%", x0 + w - 22, y + 2, 26, WHITE, anchor="r")
+        elif ty == "board":                                # 全頭の勝率（左右2列）
+            rows = it["rows"]
+            half = (len(rows) + 1) // 2
+            rh = min(58, 540 // half)
+            top = max(r["win"] for r in rows)
+            card.rect(30, 74, W - 60, 76 + rh * half, PLATE)
+            card.rect(30, 74, W - 60, 4, ACCENT)
+            card.text(f"1万回走らせた勝率　全{len(rows)}頭", 54, 92, 28, WHITE)
+            card.text("（）は3着以内の率", W - 54, 98, 18, SUB, anchor="r")
+            for j, r in enumerate(rows):
+                x0, y = 54 + (j // half) * 600, 142 + (j % half) * rh
+                if r["num"] == it.get("mark"):
+                    card.rect(x0 - 8, y - 6, 584, rh - 4, "0x1B8F4A@0.55")
+                card.text(str(j + 1), x0 + 26, y + 6, 22, "0xE8C547" if j < 3 else SUB, anchor="r")
+                card.num(r["num"], r["waku"], x0 + 38, y + 1, 24)
+                card.text(r["name"], x0 + 78, y - 1, 23, WHITE)
+                card.text(r["jockey"], x0 + 78, y + 27, 14, SUB)
+                card.rect(x0 + 318, y + 10, 84 * r["win"] / top, 14, "0xE8C547" if j < 3 else "0x9AA7B2")
+                card.text(f"{r['win'] * 100:.1f}%", x0 + 500, y + 2, 25, WHITE, anchor="r")
+                card.text(f"（{r['top3'] * 100:.0f}%）", x0 + 574, y + 7, 18, SUB, anchor="r")
         elif ty == "focus":
             x0, y0 = 40, H - 220
-            card.rect(x0, y0, 700, 176, PLATE)
+            card.rect(x0, y0, 780, 176, PLATE)
             card.rect(x0, y0, 6, 176, ACCENT)
             k = card.num(it["num"], it["waku"], x0 + 26, y0 + 22, 30)
             card.text(it["name"], x0 + 40 + k, y0 + 18, 38, WHITE)
-            card.text(f"勝率 {it['win'] * 100:.1f}%（{it['rank']}位）", x0 + 676, y0 + 28, 26, "0xE8C547", anchor="r")
+            card.text(f"勝率 {it['win'] * 100:.1f}%（{it['rank']}位）", x0 + 756, y0 + 28, 26, "0xE8C547", anchor="r")
             card.text(f"{it['record']}　{it['style']}　{it['jockey']}", x0 + 28, y0 + 76, 22, SUB)
             for j, p in enumerate(it["points"][:2]):
                 card.text("・" + p, x0 + 28, y0 + 110 + j * 30, 21, WHITE)
@@ -258,6 +284,11 @@ def build_overlay(plan: dict, tmp: Path, font: str) -> Path:
     return out
 
 
+def bgm_credit(bgm: Path) -> str:
+    p = Path(str(bgm) + ".credit")
+    return p.read_text(encoding="utf-8") if p.exists() else ""
+
+
 def build_audio(plan: dict, voice_dir: Path, tmp: Path) -> Path:
     """BGM（場面で切り替え・ナレーション中は下げる）＋歓声＋ナレーション・実況"""
     seg = {s["name"]: s for s in plan["segments"]}
@@ -266,6 +297,8 @@ def build_audio(plan: dict, voice_dir: Path, tmp: Path) -> Path:
     sections = [("calm", race["t0"]), ("race", race["t1"] - race["t0"]), ("fanfare", 3.0),
                 ("result", max(total - race["t1"] - 3.0, 1.0))]
     bgm = sb.make_bgm(sections, tmp / "bgm.m4a")
+    if bgm_credit(bgm):
+        plan["bgm_credit"] = "音楽：魔王魂"          # 概要欄に載せる（auto_upload.py）
     goal_t = next((t for s, t in race.get("shots", []) if s == "finish"), race["t1"] - 3.0) + 4.0
     pts = sorted({t: v for t, v in [(0.0, 0.12), (race["t0"] - 0.5, 0.12), (race["t0"] + 0.2, 0.5), (race["t0"] + 3, 0.22),
                         (goal_t - 8, 0.3), (goal_t - 1, 0.95), (race["t1"], 1.0), (race["t1"] + 4, 0.3),
@@ -303,8 +336,10 @@ def main():
     frames, pdir, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
     font = sys.argv[4] if len(sys.argv) > 4 else "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
     plan = json.loads((pdir / "plan.json").read_text(encoding="utf-8"))
-    global W, H
+    global W, H, SC
     W, H = plan.get("res", [1280, 720])
+    if W > H:
+        SC, W, H = W / 1280, 1280, 720
     with tempfile.TemporaryDirectory(prefix="cgcomp_") as tmp:
         tmp = Path(tmp)
         ov = build_overlay(plan, tmp, font)
@@ -314,6 +349,7 @@ def main():
                         "-filter_complex", "[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v]",
                         "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
                         "-c:a", "copy", "-movflags", "+faststart", "-shortest", str(out)], check=True)
+    (pdir / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
     print(f"→ {out}")
 
 
