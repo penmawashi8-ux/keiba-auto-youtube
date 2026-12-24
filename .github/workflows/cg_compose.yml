@@ -2,6 +2,7 @@ name: CG compose only
 
 # 描き終わったコマ（2日間残る）を使って、CG 動画の仕上げ（テロップ・音声・保存）だけをやり直す。
 # data/cg/compose.json: {"run_id": 描画した実行の番号, "prefix": "auto...", "short": false}
+# "patched_run" を足すと、cg_patch.yml のその実行で描き直した冒頭のコマで上書きしてから仕上げる
 on:
   push:
     branches:
@@ -27,7 +28,7 @@ jobs:
           python3 -c "
           import json
           r = json.load(open('data/cg/compose.json'))
-          print('run=' + str(r['run_id'])); print('prefix=' + r['prefix'])
+          print('run=' + str(r['run_id'])); print('patched=' + str(r.get('patched_run', ''))); print('prefix=' + r['prefix'])
           print('suffix=' + ('_cg_short' if r.get('short') else '_cg'))" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
@@ -53,6 +54,23 @@ jobs:
           merge-multiple: true
           run-id: ${{ steps.req.outputs.run }}
           github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        if: steps.req.outputs.patched != ''
+        with:
+          pattern: patched-*
+          path: patched
+          merge-multiple: true
+          run-id: ${{ steps.req.outputs.patched }}
+          github-token: ${{ github.token }}
+      - name: Overlay patched frames
+        if: steps.req.outputs.patched != ''
+        run: |
+          python3 scripts/cg/patch_spec.py cgwork
+          want=$(python3 -c "print(len(open('cgwork/patch.txt').read().split(',')))")
+          got=$(ls patched | wc -l)
+          echo "描き直し $got / $want 枚"
+          [ "$want" = "$got" ]
+          cp patched/*.jpg frames/
       - name: Compose
         run: |
           ls frames | wc -l

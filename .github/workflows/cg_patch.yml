@@ -132,7 +132,8 @@ jobs:
           merge-multiple: true
       - name: Overlay patched frames
         run: |
-          want=$(tr ',' '\n' < <(python3 scripts/cg/patch_spec.py cgwork >&2; cat cgwork/patch.txt) | wc -l)
+          python3 scripts/cg/patch_spec.py cgwork
+          want=$(python3 -c "print(len(open('cgwork/patch.txt').read().split(',')))")
           got=$(ls patched | wc -l)
           echo "描き直し $got / $want 枚"
           [ "$want" = "$got" ]
