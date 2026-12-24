@@ -41,7 +41,10 @@ LAP, ST, RIGHT, TW = C["lap"], C["straight"], C["right"], C.get("track_w", 25.0)
 R = (LAP - 2 * ST) / (2 * math.pi)
 DIRT = C.get("surface") == "ダ"
 OUTER_EXTRA = 29.0 if DIRT else 0.0          # ダート戦は外側に芝コースがあるぶん、スタンドが遠い
-FINISH_S = ST                     # ゴールは直線の終わり
+JUMP = C.get("kind") == "jump"               # 中山の大障害コース（scripts/cg/jump_course.py の形を使う）
+if JUMP:
+    import jump_course as jc     # noqa: E402
+FINISH_S = ST / 2 - jc.GOAL_X if JUMP else ST          # ゴール（平地は直線の終わり）
 rnd = random.Random(7)
 
 
@@ -77,6 +80,15 @@ def P(s, off=0.0, z=0.0):
 def heading(s, off=0.0):
     a, b = P(s - 0.5, off), P(s + 0.5, off)
     return math.atan2(b.y - a.y, b.x - a.x)
+
+
+def HP(s, off=0.0, z=0.0):
+    """馬が走る線の上の点（障害コースは専用の道のり。平地は P と同じ）"""
+    return Vector(jc.P(s, off, z)) if JUMP else P(s, off, z)
+
+
+def hheading(s, off=0.0):
+    return jc.direction(s) if JUMP else heading(s, off)
 
 
 # ---------------------------------------------------------------------------
@@ -328,6 +340,226 @@ def build_world():
     so.rotation_euler = Euler((math.radians(90 - 24), 0, math.radians(215 + 90)))
 
 
+def strip(name, line, half, z, material, floor=True, across=5, skip=None):
+    """点の列 line（1mごと）に沿った帯。地面の起伏に沿わせる"""
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new()
+    prev = None
+    for i in range(0, len(line), 2):
+        a, b = line[max(i - 2, 0)], line[min(i + 2, len(line) - 1)]
+        h = math.atan2(b[1] - a[1], b[0] - a[0])
+        row = []
+        for k in range(across + 1):
+            o = -half + 2 * half * k / across
+            x, y = line[i][0] - math.sin(h) * o, line[i][1] + math.cos(h) * o
+            row.append((x, y))
+        vs = [bm.verts.new((x, y, z + (jc.ground(x, y) if floor else 0.0))) for x, y in row]
+        ok = not (skip and skip(*line[i]))
+        if prev and ok and prev[1]:
+            for k in range(across):
+                f = bm.faces.new((prev[0][k], vs[k], vs[k + 1], prev[0][k + 1]))
+                f.smooth = True
+                for l, (u, v) in zip(f.loops, [(i - 2, k), (i, k), (i, k + 1), (i - 2, k + 1)]):
+                    l[uv].uv = (u, v)
+        prev = (vs, ok)
+    bm.normal_update()
+    if sum(f.normal.z for f in bm.faces) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    ob = link(bpy.data.objects.new(name, me))
+    ob.data.materials.append(material)
+    return ob
+
+
+def oval_off(x, y):
+    """点が内回りの長円の内ラチからどれだけ外にあるか[m]"""
+    dx = max(abs(x) - ST / 2, 0.0)
+    return math.hypot(dx, y) - R
+
+
+def build_jump_course(turf, dirt, infield, outer, white):
+    """中山の大障害コース: 地面（坂路の谷つき）・芝とダートの長円・障害コースの通り道・障害物"""
+    # 地面: 近くは起伏のある網、遠くは平らな輪
+    me = bpy.data.meshes.new("Terrain")
+    bm = bmesh.new()
+    x0, x1, y0, y1, st = -480, 480, -260, 480, 4
+    grid = {}
+    for ix in range((x1 - x0) // st + 1):
+        for iy in range((y1 - y0) // st + 1):
+            x, y = x0 + ix * st, y0 + iy * st
+            grid[ix, iy] = bm.verts.new((x, y, jc.ground(x, y) - 0.16))
+    for ix in range((x1 - x0) // st):
+        for iy in range((y1 - y0) // st):
+            f = bm.faces.new((grid[ix, iy], grid[ix + 1, iy], grid[ix + 1, iy + 1], grid[ix, iy + 1]))
+            f.smooth = True
+    far = 6000
+    o = [bm.verts.new((sx * far, sy * far, -0.16)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    c = [bm.verts.new((x, y, -0.16)) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+    for i in range(4):
+        bm.faces.new((o[i], o[(i + 1) % 4], c[(i + 1) % 4], c[i]))
+    bm.to_mesh(me)
+    bm.free()
+    link(bpy.data.objects.new("Terrain", me)).data.materials.append(infield)
+    strip("OuterTurf", jc.spline(jc.OUTER_TURF), 13.0, -0.06, turf, across=2)
+    ribbon("Turf", 0.0, TW, 0.0, 0.0, turf)
+    ribbon("Dirt", -29.0, -3.0, 0.0, 0.0, dirt)
+    ribbon("TurfEdgeIn", -3.0, 0.0, 0.0, 0.0, infield)
+    lines = [(jc.spline(ps), z) for ps, z in jc.NET]
+    on_oval = lambda x, y: -29.5 < oval_off(x, y) < TW + 0.5        # noqa: E731  （芝・ダートを横切る所には敷かない）
+    half = jc.WIDTH / 2 + 1.5
+    for i, (ln, z) in enumerate(lines):
+        strip(f"JumpTrack{i}", ln, half, z - 0.05, turf, skip=on_oval)
+    # ラチ: 通り道の両側と芝コースの両側。他の通り道と交わる所は切る
+    runs = []
+    for i, (ln, _) in enumerate(lines):
+        for sgn in (-1, 1):
+            pts = []
+            for k in range(0, len(ln), 2):
+                a, b = ln[max(k - 2, 0)], ln[min(k + 2, len(ln) - 1)]
+                h = math.atan2(b[1] - a[1], b[0] - a[0])
+                pts.append((ln[k][0] - math.sin(h) * sgn * (half + 0.3), ln[k][1] + math.cos(h) * sgn * (half + 0.3)))
+            runs.append((pts, i))
+    for off in (-0.6, TW + 0.6):
+        runs.append(([tuple(P(s, off))[:2] for s in range(0, int(LAP) + 1, 2)], -1))
+    near = [q for ln, _ in lines for q in ln[::3]]
+    cell = {}
+    for q in near:
+        cell.setdefault((int(q[0] // 16), int(q[1] // 16)), []).append(q)
+
+    first = [ln[::3] for ln, _ in lines]
+
+    def free(x, y, idx):
+        if idx > 0 and any((x - a) ** 2 + (y - b) ** 2 < (half + 3.5) ** 2 for ln in first[:idx] for a, b in ln):
+            return False                                 # 先に描いた通り道のラチと二重にしない
+        if idx >= 0 and -31 < oval_off(x, y) < TW + 2:
+            return False
+        cx, cy = int(x // 16), int(y // 16)
+        return all((x - a) ** 2 + (y - b) ** 2 > (half - 0.1) ** 2 for i in (-1, 0, 1) for j in (-1, 0, 1)
+                   for a, b in cell.get((cx + i, cy + j), ()))
+    me = bpy.data.meshes.new("Rails")
+    bm = bmesh.new()
+
+    def bar(a, b, z0, z1, w):
+        """a→b の角材（上面と両側）"""
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        m = math.hypot(dx, dy) or 1
+        nx, ny = -dy / m * w, dx / m * w
+        ga, gb = jc.ground(*a), jc.ground(*b)
+        v = [bm.verts.new((p[0] + s_ * nx, p[1] + s_ * ny, g + z)) for p, g in ((a, ga), (b, gb)) for s_ in (-1, 1) for z in (z0, z1)]
+        for q in ((0, 4, 5, 1), (2, 3, 7, 6), (1, 5, 7, 3)):
+            bm.faces.new([v[j] for j in q])
+    for pts, cut in runs:
+        for k in range(len(pts) - 1):
+            a, b = pts[k], pts[k + 1]
+            if math.dist(a, b) > 4 or not (free(*a, cut) and free(*b, cut)):
+                continue
+            bar(a, b, 0.92, 1.06, 0.07)
+            m = math.dist(a, b) or 1
+            bar(a, (a[0] + (b[0] - a[0]) / m * 0.1, a[1] + (b[1] - a[1]) / m * 0.1), -0.1, 0.95, 0.05)
+    bm.to_mesh(me)
+    bm.free()
+    link(bpy.data.objects.new("Rails", me)).data.materials.append(white)
+    seen = set()
+    for f in jc.jumps():
+        c0 = jc.centre(f["u"])
+        key = (round(c0[0] / 12), round(c0[1] / 12), f["no"])
+        if f["no"] in seen or key in seen:
+            continue
+        seen.add(f["no"])
+        build_fence(f)
+
+
+def leaf_mat(name, dark, light, scale=9.0, stretch=1.0):
+    """生け垣・竹柵の表面（細かいムラ）"""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 1.0
+    b.inputs["Specular IOR Level"].default_value = 0.05
+    tc, mp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1, 1, stretch)
+    no = nt.nodes.new("ShaderNodeTexNoise")
+    no.inputs["Scale"].default_value = scale
+    no.inputs["Detail"].default_value = 5
+    rp = nt.nodes.new("ShaderNodeValToRGB")
+    rp.color_ramp.elements[0].position, rp.color_ramp.elements[1].position = 0.38, 0.62
+    rp.color_ramp.elements[0].color, rp.color_ramp.elements[1].color = (*dark, 1), (*light, 1)
+    nt.links.new(tc.outputs["Object"], mp.inputs[0])
+    nt.links.new(mp.outputs[0], no.inputs["Vector"])
+    nt.links.new(no.outputs["Fac"], rp.inputs[0])
+    nt.links.new(rp.outputs[0], b.inputs["Base Color"])
+    return m
+
+
+def build_fence(f):
+    """障害1つ。手前（飛ぶ側）が低く、奥が高い。幅いっぱいに置き、両端に白い袖を立てる"""
+    hd = jc.direction(f["u"])
+    c0 = jc.centre(f["u"])
+    g = jc.ground(*c0)
+    hw = jc.WIDTH / 2 + 0.9
+    leaf = bpy.data.materials.get("HedgeLeaf") or leaf_mat("HedgeLeaf", (0.012, 0.045, 0.01), (0.05, 0.13, 0.03))
+    bam = bpy.data.materials.get("Bamboo") or leaf_mat("Bamboo", (0.16, 0.085, 0.03), (0.42, 0.27, 0.11), 7.0, 0.06)
+    wood = mat("FenceWood", (0.5, 0.36, 0.2), 0.7)
+    white = mat("Rail", (0.92, 0.92, 0.9), 0.4)
+    ca, sa = math.cos(hd), math.sin(hd)
+
+    def at(x, y, z):                                   # x: 進む向き, y: 左, z: 高さ
+        return (c0[0] + x * ca - y * sa, c0[1] + x * sa + y * ca, g + z)
+
+    def prism(name, prof, m, rough=0.0, n=60):
+        """断面 prof（x, z の列）を幅方向にのばした形。rough で表面をでこぼこに"""
+        me = bpy.data.meshes.new(name)
+        bm = bmesh.new()
+        rows = []
+        for k in range(n + 1):
+            y = -hw + 2 * hw * k / n
+            rows.append([bm.verts.new(at(x + rnd.uniform(-rough, rough), y, max(z + (rnd.uniform(-rough, rough) if z > 0.1 else 0), -0.1)))
+                         for x, z in prof])
+        for a, b in zip(rows, rows[1:]):
+            for i in range(len(prof) - 1):
+                bm.faces.new((a[i], b[i], b[i + 1], a[i + 1]))
+        if len(prof) > 2:
+            bm.faces.new(rows[0])
+            bm.faces.new(rows[-1][::-1])
+        bm.normal_update()
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(me)
+        bm.free()
+        link(bpy.data.objects.new(name, me)).data.materials.append(m)
+
+    h, w, nm = f["h"], f["w"], f"Fence{f['no']}"
+    if f["kind"] == "water":                          # 水ごう: 低い生け垣の向こうに水
+        a = -w / 2
+        prism(nm, [(a, 0), (a + 0.1, 0.6), (a + 0.35, 0.95), (a + 0.8, 1.0), (a + 1.0, 0.8), (a + 1.05, 0)], leaf, 0.05)
+        prism(nm + "W", [(a + 1.05, 0.03), (w / 2, 0.03)], mat("FenceWater", (0.04, 0.2, 0.36), 0.4, spec=0.3), 0, 4)
+        prism(nm + "E", [(w / 2, 0), (w / 2, 0.08), (w / 2 + 0.25, 0.08), (w / 2 + 0.25, 0)], white, 0, 2)
+    elif f["kind"] == "bamboo":                       # 竹柵: 竹の束を立てたもの。手前に低い土台
+        prism(nm + "B", [(-w / 2, 0), (-w / 2, 0.35), (-w / 2 + 0.5, 0.45), (0.1, 0.5), (0.1, 0)], leaf, 0.04)
+        prism(nm, [(-0.35, 0), (-0.2, h * 0.6), (0.1, h), (0.45, h), (0.6, 0)], bam, 0.03, 120)
+        prism(nm + "R", [(-0.4, 0.5), (-0.32, 0.72), (-0.22, 0.72), (-0.22, 0.5)], wood, 0, 2)
+    else:
+        if f["kind"] == "hedge2":                      # 両側から飛べる
+            pr = [(-w / 2, 0), (-w / 2 + 0.15, h * 0.55), (-0.45, h * 0.95), (0, h), (0.45, h * 0.95), (w / 2 - 0.15, h * 0.55), (w / 2, 0)]
+        else:
+            pr = [(-w / 2, 0), (-w / 2 + 0.15, h * 0.45), (-w * 0.1, h * 0.85), (w * 0.15, h), (w * 0.38, h), (w / 2, h * 0.7), (w / 2, 0)]
+        prism(nm, pr, leaf, 0.07, 90)
+        prism(nm + "R", [(-w / 2 - 0.1, 0), (-w / 2 - 0.1, 0.3), (-w / 2 + 0.05, 0.3), (-w / 2 + 0.05, 0)], wood, 0, 2)
+    for sg in (-1, 1):                                 # 袖（手前に向かって外へ開く白い板）
+        for x0_, x1_, y0_, y1_, z_ in ((-w / 2, w / 2, 0, 0, h + 0.35), (-w / 2 - 4.5, -w / 2, 1.3, 0, h + 0.1)):
+            me = bpy.data.meshes.new(nm + "Wing")
+            bm = bmesh.new()
+            for lo, hi in ((0.25, 0.5), (0.75, 1.0), (z_ - 0.25, z_)):
+                bm.faces.new([bm.verts.new(at(x, sg * (hw + y), z)) for x, y, z in ((x0_, y0_, lo), (x1_, y1_, lo), (x1_, y1_, hi), (x0_, y0_, hi))])
+            for x, y in ((x0_, y0_), (x1_, y1_)):
+                bm.faces.new([bm.verts.new(at(x + d, sg * (hw + y), z)) for d, z in ((-0.06, 0), (0.06, 0), (0.06, z_), (-0.06, z_))])
+            bm.to_mesh(me)
+            bm.free()
+            link(bpy.data.objects.new(nm + "Wing", me)).data.materials.append(white)
+
+
 def build_course():
     turf = turf_mat()
     dirt = mat("Dirt", (0.25, 0.16, 0.09), 1.0, spec=0.1)
@@ -340,7 +572,10 @@ def build_course():
     glass = mat("Glass", (0.15, 0.2, 0.25), 0.1, spec=0.8)
 
     rails = [("InnerRail", -0.6), ("OuterRail", TW + 0.6)]
-    if DIRT:                                           # ダート戦: 走るのは内側のダート。芝コースはその外側
+    if JUMP:
+        build_jump_course(turf, dirt, infield, outer, white)
+        rails = []
+    elif DIRT:                                           # ダート戦: 走るのは内側のダート。芝コースはその外側
         ribbon("Dirt", 0.0, TW, 0.0, 0.0, dirt_mat())
         ribbon("TurfEdgeIn", -3.0, 0.0, 0.0, 0.0, infield)
         ribbon("Turf", TW + 3.0, TW + 3.0 + 25.0, 0.0, 0.0, turf, uv_scale=1.0)
@@ -352,8 +587,9 @@ def build_course():
         ribbon("TurfEdgeIn", -3.0, 0.0, 0.0, 0.0, infield)
     # 内馬場・外側の地面
     # 内馬場はダートの下に敷かない（高さの差がわずかで、空からの映像に緑の縞が出る）
-    ribbon("InfieldGround", -R + 0.5, -3.0 if DIRT else -26.0, -0.03, -0.03, infield)
-    g = disk("Ground", 0, 0, 6000, 6000, -0.06, outer)
+    if not JUMP:
+        ribbon("InfieldGround", -R + 0.5, -3.0 if DIRT else -26.0, -0.03, -0.03, infield)
+        disk("Ground", 0, 0, 6000, 6000, -0.06, outer)
     # 内馬場の池（京都名物）
     if C.get("name") in ("京都", "阪神", "札幌", "函館"):
         disk("Pond", (-1 if RIGHT else 1) * 60, 10, 120, R - 75, 0.01, water)
@@ -371,7 +607,7 @@ def build_course():
     bpy.context.active_object.data.materials.append(goal)
     ribbon("GoalLine", 0, TW, 0.012, 0.012, white, s_from=FINISH_S - 0.15, s_to=FINISH_S + 0.15, step=0.3)
     red = mat("PoleRed", (0.7, 0.06, 0.05), 0.5)
-    for k in range(1, int(C["dist"] / 200) + 2):
+    for k in range(1, 3 if JUMP else int(C["dist"] / 200) + 2):
         s = FINISH_S - 200 * k
         p = P(s, -1.4)
         box(f"Furlong{k}", (p.x, p.y, 1.6), (0.18, 0.18, 3.2), red if k % 2 else white)
@@ -409,7 +645,10 @@ def build_course():
     trunk = mat("Trunk", (0.2, 0.13, 0.08), 1.0)
     me_l = bpy.data.meshes.new("Trees")
     bm = bmesh.new()
+    net = [p for ps, _ in jc.NET for p in jc.spline(ps, 8.0, 1)] + jc.spline(jc.OUTER_TURF, 8.0, 1) if JUMP else []
     def add_tree(x, y, h):
+        if any((x - a) ** 2 + (y - b) ** 2 < 30 ** 2 for a, b in net):
+            return                                       # 障害コースの上には植えない
         # 葉のかたまりを4つ重ねた丸い樹形（表面を少しでこぼこに）
         for dx, dy, dz, k in ((0, 0, 0.66, 0.30), (0.17, 0.08, 0.5, 0.23), (-0.16, 0.1, 0.52, 0.22), (0.02, -0.17, 0.48, 0.22)):
             ico = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=h * k)
@@ -571,6 +810,15 @@ def build_horses():
                 st.extrapolation = "HOLD"
                 st.frame_end = 100000
                 st.blend_type = "REPLACE"
+                jact = next((a for a in bpy.data.actions if a.name.split(".")[0] == "Gallop_Jump"), None) if JUMP else None
+                if jact:                                       # いちばん上: 飛越。障害の前後だけ影響を出す
+                    tj = ad.nla_tracks.new()
+                    sj = tj.strips.new("jump", 0, jact)
+                    sj.use_animated_time = True
+                    sj.use_animated_influence = True
+                    sj.extrapolation = "HOLD"
+                    sj.frame_end = 100000
+                    sj.blend_type = "REPLACE"
             root = a2
         else:
             root = simple_horse(f"H{i}", mat(f"Coat{h['coat']}", COATS[h["coat"] % len(COATS)], 0.45))
@@ -636,6 +884,23 @@ def simple_horse(name, coat):
 # ---------------------------------------------------------------------------
 # アニメーションとカメラ
 # ---------------------------------------------------------------------------
+JFENCES = [(f["u"], f["h"]) for f in jc.jumps()] if JUMP else []
+JKEY = [(-9.0, 4.0), (-6.0, 8.0), (-3.9, 13.0), (0.0, 22.0), (3.7, 30.0), (6.5, 37.0), (9.5, 43.0)]    # 障害からの距離[m] → 飛越の動きのコマ
+
+
+def jump_state(s):
+    """位置 s の馬の飛越: (影響 0〜1, 動きのコマ, 体を持ち上げる高さ[m])"""
+    for u, h in JFENCES:
+        x = (s - u) * jc.K
+        if -9.0 < x < 9.5:
+            inf = min((x + 9.0) / 2.6, (9.5 - x) / 2.6, 1.0)
+            fr = next(a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) for a, b in zip(JKEY, JKEY[1:]) if x <= b[0])
+            v = (x + 3.9) / 7.8
+            up = SPEC.get("jump_lift", 0.32) * h * 4 * v * (1 - v) if 0 < v < 1 else 0.0
+            return inf * inf * (3 - 2 * inf), fr, up
+    return 0.0, 0.0, 0.0
+
+
 def animate(horses):
     sc = bpy.context.scene
     frames = SPEC["frames"]
@@ -656,15 +921,20 @@ def animate(horses):
         fr = frames[f]
         for i, ob in enumerate(horses):
             s, lat = fr["s"][i], fr["lat"][i]
-            p = P(s, lat, ground_z)
+            ji, jf, jz = jump_state(s) if JUMP else (0.0, 0.0, 0.0)
+            p = HP(s, lat, ground_z + jz)
             ob.location = p
-            hd = heading(s, lat)
+            hd = hheading(s, lat)
             fa, fb = frames[max(f - 1, 0)], frames[min(f + 1, len(frames) - 1)]
             if (fb is not fa and abs(fb["tau"] - fa["tau"]) < 0.6 and fb["s"][i] - fa["s"][i] > 0.05
                     and fa["run"][i] and fb["run"][i]):
-                a, b = P(fa["s"][i], fa["lat"][i]), P(fb["s"][i], fb["lat"][i])
+                a, b = HP(fa["s"][i], fa["lat"][i]), HP(fb["s"][i], fb["lat"][i])
                 hd = math.atan2(b.y - a.y, b.x - a.x)        # 斜めに進むときは体もその向きに
-            ob.rotation_euler = (0, 0, hd + SPEC.get("model_yaw", 0.0))
+            pitch = 0.0
+            if JUMP:                                         # 坂路: 体を坂の傾きに合わせる
+                a, b = HP(s - 1.2, lat), HP(s + 1.2, lat)
+                pitch = math.atan2(b.z - a.z, math.hypot(b.x - a.x, b.y - a.y))
+            ob.rotation_euler = (-pitch, 0, hd + SPEC.get("model_yaw", 0.0))
             ob.keyframe_insert("location", frame=f + 1)
             ob.keyframe_insert("rotation_euler", frame=f + 1)
             if ob.animation_data and len(ob.animation_data.nla_tracks) >= 2:
@@ -674,7 +944,12 @@ def animate(horses):
                 gal.influence = 1.0 if run else 0.0
                 gal.strip_time = (fr["dist"][i] / stride * cyc) % cyc if run else 0.0
                 idle.strip_time = (f * 0.5 + i * 7) % max(idle.action_frame_end - 1, 1)
-                for stp, prop in ((gal, "influence"), (gal, "strip_time"), (idle, "strip_time")):
+                keys = [(gal, "influence"), (gal, "strip_time"), (idle, "strip_time")]
+                if len(ob.animation_data.nla_tracks) >= 3:
+                    js = ob.animation_data.nla_tracks[2].strips[0]
+                    js.influence, js.strip_time = (ji if run else 0.0), jf
+                    keys += [(js, "influence"), (js, "strip_time")]
+                for stp, prop in keys:
                     stp.keyframe_insert(prop, frame=f + 1)
         gone = fr["tau"] > 4.0 and any(fr.get("run", [1]))      # スタート後しばらくでゲートは片付ける
         for g in GATE:
@@ -682,12 +957,13 @@ def animate(horses):
             g.keyframe_insert("hide_render", frame=f + 1)
         c = fr["cam"]
         for i, tg in enumerate(TAGS):
-            hp = P(fr["s"][i], fr["lat"][i], 0.0)
+            hp = HP(fr["s"][i], fr["lat"][i], 0.0)
+            top = hp.z + (1.3 if JUMP and jump_state(fr["s"][i])[0] > 0 else 0.0) * jump_state(fr["s"][i])[0] if JUMP else 0.0
             dist_c = (Vector(c["loc"]) - Vector((hp.x, hp.y, 2.6))).length
             k = (1.15 * SPEC.get("tag_scale", 1.0) * dist_c / max(c.get("lens", 50) * lens_mult, 1)
                  if (fr["tags"][i] if isinstance(fr.get("tags"), list) else fr.get("tags")) else 0.0)
             lane = (fr["lat"][i] - 1.4) / 1.235          # 横に並んだ馬の名札は上下にずらす（列が変わると滑らかに）
-            tg.location = (hp.x, hp.y, 2.55 + 0.62 * k * (0.5 - 0.5 * math.cos(math.pi * lane)))
+            tg.location = (hp.x, hp.y, top + 2.55 + 0.62 * k * (0.5 - 0.5 * math.cos(math.pi * lane)))
             tg.scale = (k, k, k)
             tg.keyframe_insert("location", frame=f + 1)
             tg.keyframe_insert("scale", frame=f + 1)
@@ -718,18 +994,18 @@ def build_gate():
     fr = min(SPEC["frames"], key=lambda x: x["tau"])
     lats = sorted(fr["lat"])
     s0 = C["start_s"]
-    hd = heading(s0)
+    hd = hheading(s0)
     green = mat("GateGreen", (0.05, 0.3, 0.16), 0.5)
     white = mat("Rail", (0.92, 0.92, 0.9), 0.4)
     bounds = [lats[0] - 0.65] + [(a + b) / 2 for a, b in zip(lats, lats[1:])] + [lats[-1] + 0.65]
     for j, off in enumerate(bounds):
-        p = P(s0, off)
+        p = HP(s0, off)
         GATE.append(box(f"GatePost{j}", (p.x, p.y, 1.35), (3.2, 0.14, 2.7), green, rot_z=hd))
-    a, b = P(s0, bounds[0]), P(s0, bounds[-1])
+    a, b = HP(s0, bounds[0]), HP(s0, bounds[-1])
     mid = (a + b) / 2
     span = (b - a).length
     GATE.append(box("GateBeam", (mid.x, mid.y, 2.85), (0.5, span + 0.6, 0.4), white, rot_z=hd))
-    GATE.append(box("GateBeamF", ((P(s0 + 1.5, (bounds[0] + bounds[-1]) / 2)).x, (P(s0 + 1.5, (bounds[0] + bounds[-1]) / 2)).y, 2.85),
+    GATE.append(box("GateBeamF", ((HP(s0 + 1.5, (bounds[0] + bounds[-1]) / 2)).x, (HP(s0 + 1.5, (bounds[0] + bounds[-1]) / 2)).y, 2.85),
         (0.3, span + 0.6, 0.3), green, rot_z=hd))
 
 
