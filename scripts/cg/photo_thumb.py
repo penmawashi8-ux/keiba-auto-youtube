@@ -146,9 +146,9 @@ def main():
             py = spot.get("photo_y", 0.25)
             nm = max(len(spot["thumb_main"]), 1)
             if vertical:
-                ms, pos = min(300, int((W - 60) / nm * 1.08)), "0:0"
-                ph = f"scale={W}:1400:force_original_aspect_ratio=increase,crop={W}:1400:(iw-ow)/2:(ih-oh)*{py}"
-                ys = (150, 1000, 1190, 1190 + ms + 40)
+                ms, pos = min(300, int((W - 60) / nm * 1.08)), "0:270"
+                ph = f"scale={W}:1240:force_original_aspect_ratio=increase,crop={W}:1240:(iw-ow)/2:(ih-oh)*{py}"
+                ys = (160, 1040, 1230, 1230 + ms + 40)
             else:
                 ms, pos = min(250, int((W - 330) / nm * 1.02)), f"{W - 640}:0"
                 ph = f"scale=640:{H}:force_original_aspect_ratio=increase,crop=640:{H}:(iw-ow)/2:(ih-oh)*{py}"
