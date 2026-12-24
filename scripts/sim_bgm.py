@@ -185,8 +185,29 @@ def _write(path: Path, lp: Loop) -> None:
         w.writeframes(bytes(frames))
 
 
+FREE_TRACKS = {"calm": ["bgm_piano41", "bgm_acoustic52"], "race": ["bgm_orchestra12"]}
+
+
 def make_bgm(sections: list[tuple[str, float]], out: Path, xfade: float = 1.2) -> Path:
-    """sections = [("calm", 秒), ("race", 秒), ("fanfare", 秒), ("result", 秒)] の順につないだBGMを作る"""
+    """sections = [("calm", 秒), ("race", 秒), ("fanfare", 秒), ("result", 秒)] の順につないだBGMを作る
+
+    標準では一般的なフリー音源（魔王魂）を使う（scripts/free_audio.py）。
+    レースの区間があればオーケストラ、なければピアノ／アコースティックを日替わりで。
+    取れなかったとき、または FREE_AUDIO=0 のときだけ、下の自作BGMにする。
+    """
+    import os
+    if os.environ.get("FREE_AUDIO", "1") != "0":
+        try:
+            import datetime
+            import free_audio as fa
+            kinds = {k for k, _ in sections}
+            pool = FREE_TRACKS["race"] if "race" in kinds else FREE_TRACKS["calm"]
+            track = pool[datetime.date.today().toordinal() % len(pool)]
+            total = sum(sec for _, sec in sections)
+            print(f"  BGM: 魔王魂 {track}")
+            return fa.bed(fa.maou(track), total, Path(out))
+        except Exception as e:  # noqa: BLE001
+            print(f"  フリーBGMが使えないので自作BGMにする: {e}")
     makers = {"calm": calm_loop, "race": race_loop, "fanfare": fanfare, "result": result_loop}
     with tempfile.TemporaryDirectory(prefix="simbgm_") as tmp:
         tmp = Path(tmp)

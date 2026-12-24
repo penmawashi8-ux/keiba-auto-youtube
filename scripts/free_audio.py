@@ -44,8 +44,12 @@ def selab(path: str) -> Path:
 
 
 def bed(track_file: Path, total: float, out: Path) -> Path:
-    """BGM を動画の長さに合わせる（足りなければループ）。頭と終わりはフェード"""
+    """BGM を動画の長さに合わせる（足りなければループ）。音量をそろえ、頭と終わりはフェード"""
+    ext = Path(out).suffix.lower()
+    codec = ["-c:a", "pcm_s16le"] if ext == ".wav" else ["-c:a", "libmp3lame", "-q:a", "2"] if ext == ".mp3" \
+        else ["-c:a", "aac", "-b:a", "192k"]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(track_file),
-                    "-t", f"{total:.2f}", "-af", f"afade=t=in:d=0.8,afade=t=out:st={max(total - 2.0, 0):.2f}:d=2.0",
-                    "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(out)], check=True)
+                    "-t", f"{total:.2f}", "-af",
+                    f"loudnorm=I=-20:TP=-2,afade=t=in:d=0.8,afade=t=out:st={max(total - 2.0, 0):.2f}:d=2.0",
+                    "-ar", "48000", "-ac", "2", *codec, str(out)], check=True)
     return out
