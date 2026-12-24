@@ -26,6 +26,10 @@ def upload(video, title, desc, tags, thumb, privacy, url_out):
 def main():
     prefix, d = sys.argv[1], Path(sys.argv[2])
     privacy = sys.argv[3] if len(sys.argv) > 3 else "public"
+    hold = Path("data/g1_auto/hold.json")               # {prefix: 理由}。直してから出したい動画は、ここに書くと投稿しない
+    if hold.exists() and prefix in (h := json.loads(hold.read_text(encoding="utf-8"))):
+        print(f"::notice::{prefix} は投稿を保留中: {h[prefix]}")
+        return
     plan = json.loads((d / f"{prefix}_cg_plan.json").read_text(encoding="utf-8"))
     race = plan["race"]
     name, full, short = race["race_name"], rn.full_name(race["race_name"]), rn.short_name(race["race_name"])

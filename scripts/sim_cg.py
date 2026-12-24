@@ -82,7 +82,10 @@ def speech(text: str) -> str:
     text = re.sub(r"（[^）]*）", "", text)
     for a, b in (("東スポ2歳S", "東スポ杯2歳ステークス"), ("サウジRC", "サウジアラビアロイヤルカップ")):
         text = text.replace(a, b)
-    text = re.sub(r"(?<=[ぁ-んァ-ヶ一-龥歳])S(?![A-Za-z])", "ステークス", text)
+    # レース名の略称: そのままだと「ジャパンシー」のように読まれる
+    for ab, full in (("CS", "チャンピオンシップ"), ("JF", "ジュベナイルフィリーズ"), ("FS", "フューチュリティステークス"),
+                     ("ハイJ", "ハイジャンプ"), ("SJ", "スプリングジャンプ"), ("C", "カップ"), ("S", "ステークス")):
+        text = re.sub(rf"(?<=[ぁ-んァ-ヶー一-龥歳]){ab}(?![A-Za-z.．・])", full, text)
     text = re.sub(r"(\d)m", r"\1メートル", text)          # 1600m → 1600メートル
     return text.replace("%", "パーセント")
 

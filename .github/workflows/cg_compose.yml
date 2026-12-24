@@ -70,6 +70,12 @@ jobs:
           echo "描き直し $got / $want 枚"
           [ "$want" = "$got" ]
           cp patched/*.jpg frames/
+      - name: Redo voices whose reading changed
+        run: |
+          if [ "$(python -c "import json;print(json.load(open('data/cg/compose.json')).get('revoice', False))")" = True ]; then
+            pip install -q edge-tts certifi
+            python scripts/cg/revoice.py cgwork
+          fi
       - name: Compose
         run: |
           ls frames | wc -l
