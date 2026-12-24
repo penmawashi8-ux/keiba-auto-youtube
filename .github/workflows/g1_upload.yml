@@ -43,7 +43,7 @@ jobs:
           mkdir -p up
           for f in "${PREFIX}_cg.mp4" "${PREFIX}_cg_plan.json" "${PREFIX}_cg_thumb.jpg" \
                    "${PREFIX}_cg_short.mp4" "${PREFIX}_cg_short_thumb.jpg" "uploaded_${PREFIX}cg.txt" "uploaded_${PREFIX}short.txt"; do
-            git show "FETCH_HEAD:sim/$f" > "up/$f" 2>/dev/null || rm -f "up/$f"
+            bash .github/scripts/restore_big.sh "$f" "up/$f"
           done
           ls -la up
       - name: Upload

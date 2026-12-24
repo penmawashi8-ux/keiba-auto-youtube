@@ -18,11 +18,17 @@ for f in "$@"; do
   if [ "${b##*.}" = json ] && [ "$(wc -c < "$f")" -gt 20000000 ]; then
     gzip -9 -c "$f" > "$wt/sim/$b.gz"
     git -C "$wt" rm -q --cached --ignore-unmatch "sim/$b"; rm -f "$wt/sim/$b"
+  elif [ "$(wc -c < "$f")" -gt 95000000 ]; then
+    # 100MB を超える動画は画質を落とさず 90MB ずつに分けて保存する（<名前>.part00, .part01 …。つなぐのは restore_big.sh）
+    rm -f "$wt/sim/$b" "$wt/sim/$b".part*
+    split -b 90000000 -d "$f" "$wt/sim/$b.part"
+    ls -la "$wt/sim/$b".part*
   else
+    rm -f "$wt/sim/$b".part*
     cp "$f" "$wt/sim/"
   fi
 done
-git -C "$wt" add -f sim
+git -C "$wt" add -A -f sim
 git -C "$wt" commit -q -m "${title} (run ${GITHUB_RUN_ID}) [skip ci]" || echo "変更なし"
 # 別のワークフローが同時に保存していると push が拒否されるので、取り込み直して再試行する
 ok=0
