@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - main
+      - claude/youtube-keiba-video-research-x6jdvw
     paths:
       - data/tts_reading_test.txt
       - data/jockeys.json
