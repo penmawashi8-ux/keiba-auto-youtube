@@ -33,10 +33,17 @@ def main():
     m, dd = int(race["date"][5:7]), int(race["date"][8:10])
     rnum = int(race["race_id"][-2:])
     hs = sorted(plan["horses"], key=lambda h: h["rank"])
-    sw = "ダート" if race.get("surface") == "ダ" else "芝"
+    jump = race.get("surface") == "障"
+    sw = {"ダ": "ダート", "障": "障害"}.get(race.get("surface"), "芝")
+    grade = "J・GI" if jump else "GI"
     rates = "\n".join(f"{h['rank']}位 {h['num']}番 {h['name']} {h['win'] * 100:.1f}%" for h in hs)
     fav = hs[0]
-    how = ("""・2歳馬はデータが少ないので、過去の2歳G1・G2だけで作った2歳戦専用の式を使っています
+    how = ("""・2022年以降の障害レース約600戦の着順だけから、馬と騎手の力を見積もっています
+・新しいレースほど重く、中山の大障害コース（中山大障害・中山グランドジャンプ）の結果はとくに重く見ています
+・走った数が少ない馬は、障害馬全体の平均に寄せています
+・落馬などの競走中止は計算に入れていません
+・コースはJRA公式のコース図をもとに再現しました（細かい寸法は実物と違います。道中は障害と坂路を中心に、一部を飛ばして映しています）""" if jump else
+           """・2歳馬はデータが少ないので、過去の2歳G1・G2だけで作った2歳戦専用の式を使っています
 ・手がかりは、前走と上位2走の時計（馬場とコースの差をならした値）、重賞での着差、勝ち数と負け数、距離の経験
 ・確定した枠順と、このコースの過去のレースから測った枠と脚質の有利不利を反映
 ・1回ごとに「前が残る流れ／後ろが届く流れ」をランダムに決めています""" if plan.get("two") else
@@ -47,7 +54,7 @@ def main():
 ・JRAでの出走が少ない馬（海外の馬など）は、JRAが公表する国際レーティングから力を見積もっています""")
     bgm = plan.get("bgm_credit") or "BGM：オリジナル"
     hashtag = "#" + short.replace("（", "").replace("）", "").replace("(", "").replace(")", "")
-    tags = ",".join(dict.fromkeys(["競馬", "競馬予想", short, full, f"{short}{year}", "シミュレーション", "3DCG",
+    tags = ",".join(dict.fromkeys([*(["障害レース", "障害競走"] if jump else []), "競馬", "競馬予想", short, full, f"{short}{year}", "シミュレーション", "3DCG",
                                    fav["name"], race["venue"] + "競馬場", "G1"]))
 
     credit = ("\n" + plan["thumb_credit"]) if plan.get("thumb_credit") else ""
@@ -66,7 +73,7 @@ def main():
         print("本編は投稿済み:", long_url)
     else:
         title = f"【{short} {year}】1万回シミュレーションした結果｜3D CGでレース再現"
-        desc = f"""{m}月{dd}日 {race['venue']}{rnum}R {full}（GI・{sw}{race['distance']}m）。
+        desc = f"""{m}月{dd}日 {race['venue']}{rnum}R {full}（{grade}・{sw}{race['distance']}m）。
 確定した枠順で、出走{len(hs)}頭を過去の成績から1万回走らせ、その代表的な1回を3D CGで再現しました。
 
 ■ 1万回走らせた勝率

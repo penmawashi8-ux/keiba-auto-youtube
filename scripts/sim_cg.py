@@ -87,7 +87,7 @@ def speech(text: str) -> str:
     return text.replace("%", "パーセント")
 
 
-def formation3d(finish: list[float], styles: list[float], dist: int, taus: list[float], track_w: float):
+def formation3d(finish: list[float], styles: list[float], dist: int, taus: list[float], track_w: float, spread: float = 1.0):
     """3D 用の隊列。実際のレースに近い動きにする（2D の sim_render.formation より詰まった馬群）。
 
     縦: 道中は脚質の順に、前の馬から 1/3〜1馬身ずつ後ろ（馬群の長さは最大 約14馬身）。逃げ馬は少し離す。
@@ -114,6 +114,7 @@ def formation3d(finish: list[float], styles: list[float], dist: int, taus: list[
         gap[i] = acc
     if acc > 34.0:
         gap = [g * 34.0 / acc for g in gap]
+    gap = [g * spread for g in gap]                     # 障害戦は馬群がばらける
 
     def D_at(tau):
         u = tau / win_t

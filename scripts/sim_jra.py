@@ -22,7 +22,7 @@ from sim_fetch import HEADERS, JRA_VENUES, parse_time, to_float  # noqa: E402
 SIM_DIR = Path("sim")
 BASE = "https://www.jra.go.jp"
 PAGE = BASE + "/keiba/g1/{slug}/syutsuba.html"          # 本当の出馬表へ転送するページ
-SHORT = {"ホープフルステークス": "ホープフルS", "フェブラリーステークス": "フェブラリーS", "ジャパンカップ": "ジャパンC",
+SHORT = {"中山大障害": "中山大障害", "中山グランドジャンプ": "中山グランドジャンプ", "ホープフルステークス": "ホープフルS", "フェブラリーステークス": "フェブラリーS", "ジャパンカップ": "ジャパンC",
          "スプリンターズステークス": "スプリンターズS", "マイルチャンピオンシップ": "マイルCS", "チャンピオンズカップ": "チャンピオンズC",
          "阪神ジュベナイルフィリーズ": "阪神JF", "朝日杯フューチュリティステークス": "朝日杯FS", "NHKマイルカップ": "NHKマイルC"}
 VENUES = dict(zip(["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"],
@@ -124,6 +124,7 @@ def parse(html: str, race_id: str, date: str) -> tuple[dict, dict]:
         full = m.group(1) if m else ""
     cm = re.search(r"コース：\s*([\d,]+)\s*メートル\s*（(芝|ダート)[^）]*?(右|左)?[^）]*）", text)
     post = re.search(r"発走時刻：\s*(\d+)時(\d+)分", text)
+    jump = "障害" in head                               # 障害戦もコース欄は「芝」と書かれる
     horses, careers = [], {}
     for tr in soup.select("tr"):
         a = tr.select_one("td.horse .name")
@@ -147,7 +148,7 @@ def parse(html: str, race_id: str, date: str) -> tuple[dict, dict]:
     if not horses or not cm:
         raise RuntimeError("JRA公式の出馬表を読めない（ページの形が変わった可能性）")
     ent = {"race_id": race_id, "date": f"{date[:4]}-{date[4:6]}-{date[6:]}", "race_name": SHORT.get(full, full),
-           "venue": VENUES[race_id[4:6]], "surface": cm.group(2)[0],
+           "venue": VENUES[race_id[4:6]], "surface": "障" if jump else cm.group(2)[0],
            "distance": int(cm.group(1).replace(",", "")), "direction": cm.group(3) or "", "course": cm.group(3) or "",
            "post_time": f"{post.group(1)}:{post.group(2)}" if post else "", "source": "JRA",
            "drawn": all(h["umaban"] for h in horses), "horses": horses}

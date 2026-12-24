@@ -32,7 +32,7 @@ TASUKI_IN_R = [(700, 128), (650, 116), (607, 124), (574, 158)]                  
 HEDGE = [(597, 362), (607, 402), (616, 445), (608, 495), (580, 532), (535, 550)]                 # 大いけ垣を通って左へ
 TOP_R = [(520, 93), (569, 106), (640, 120), (700, 130)]
 FINAL = [(857, 285), (890, 338), (922, 393), (940, 440), (938, 500), (910, 560), (860, 605), (790, 622), (700, 624), (560, 624), (470, 624),
-         (380, 624), (330, 618)]
+         (417, 624), (343, 612), (265, 568), (212, 490), (205, 420)]
 
 ROUTE = (START + RSIDE + HOME + LSIDE + LBANK + TOP_L + TASUKI_IN_L + TASUKI + BAMBOO + RSIDE[::-1][:-1] + [(857, 285), (822, 226)] + RBANK
          + TASUKI_IN_R + TASUKI + HEDGE + HOME[4:] + LSIDE + LBANK + TOP_L + TOP_R + RBANK[::-1] + [(822, 226)] + FINAL)
@@ -114,7 +114,7 @@ def _sm(v):
 
 
 _L = spline(ROUTE)
-_end = min(range(len(_L) - 400, len(_L)), key=lambda i: abs(_L[i][0] - GOAL_X))       # ゴール板の真横になる点
+_end = min((i for i in range(len(_L) - 700, len(_L)) if _L[i][1] < -165), key=lambda i: abs(_L[i][0] - GOAL_X))       # ゴール板の真横になる点
 K = _end / DIST                    # CG の道のり ÷ 公式の距離（1に近いほど実寸に近い）
 
 

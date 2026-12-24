@@ -79,8 +79,16 @@ jobs:
           SIM_NO_POP: "1"
           RACE_GOING: ${{ steps.req.outputs.going }}
         run: |
+          P="${{ steps.req.outputs.prefix }}"
+          if python -c "import json,sys;sys.exit('$P' not in json.load(open('data/cg/jump_races.json')))"; then
+            # 障害レース: 専用のコース・計算（scripts/cg/jump_prep.py）。試し描きのときだけ枠順確定前でも作る
+            bash .github/scripts/restore_sim_file.sh year2022_races.jsonl year2023_races.jsonl year2024_races.jsonl year2025_races.jsonl year2026_races.jsonl
+            X=""; [ -n "${{ steps.req.outputs.preview }}" ] && X="--allow-undrawn"
+            python scripts/cg/jump_prep.py "$P" cgwork ${{ steps.req.outputs.short }} $X
+          else
           python scripts/sim_real_race.py --no-video --cg-export --prefix "${{ steps.req.outputs.prefix }}"
           python scripts/sim_cg.py "${{ steps.req.outputs.prefix }}" cgwork ${{ steps.req.outputs.short }}
+          fi
           PREVIEW="${{ steps.req.outputs.preview }}" python - <<'PY'
           import json, os
           if os.environ.get("PREVIEW"):

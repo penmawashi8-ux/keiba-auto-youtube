@@ -5,11 +5,14 @@
  ・新しいレースほど重く見る（half: 重みが半分になる日数）
  ・走った数が少ない馬は、障害馬全体の平均へ寄せる（prior）
  ・騎手の力も同じ計算の中で少しだけ見る（jprior）
-使い方: python scripts/sim_jump.py eval <年間結果のフォルダ>    過去の重賞で、その日より前の成績だけを使ってどれだけ当たるか
+使い方: python scripts/sim_jump.py make <prefix> <年間結果のフォルダ>   sim/<prefix>_entries.json → sim/<prefix>_cg_input.json
+        python scripts/sim_jump.py eval <年間結果のフォルダ>    過去の重賞で、その日より前の成績だけを使ってどれだけ当たるか
 """
 import datetime as dt
 import json
 import math
+import random
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -20,7 +23,7 @@ GRADED = ("中山大障害", "中山グランドJ", "中山グランドジャン
 
 def load(folder) -> list[dict]:
     out = []
-    for p in sorted(Path(folder).glob("20*.jsonl")):
+    for p in sorted(Path(folder).glob("*20*.jsonl")):
         for x in p.read_text(encoding="utf-8").splitlines():
             if '"surface": "障"' in x:
                 r = json.loads(x)
@@ -37,9 +40,10 @@ def is_graded(r) -> bool:
     return any(g in r["race_name"] for g in GRADED)
 
 
-def fit(races, day, half=540.0, prior=1.0, jprior=0.25, depth=6, long_w=1.0, iters=120):
+def fit(races, day, half=540.0, prior=1.0, jprior=0.25, depth=6, long_w=1.0, iters=120, big_w=1.0):
     """day より前のレースだけで、馬と騎手の力を求める。depth: 上位何着までの並びを使うか"""
-    use = [(r, 0.5 ** ((day - r["day"]) / half) * (long_w if r["distance"] >= 3300 else 1.0)) for r in races if r["day"] < day]
+    use = [(r, 0.5 ** ((day - r["day"]) / half) * (long_w if r["distance"] >= 3300 else 1.0)
+            * (big_w if r["venue"] == "中山" and r["distance"] >= 4000 else 1.0)) for r in races if r["day"] < day]
     H, J = {}, {}
     for r, _ in use:
         for h, j in r["order"]:
@@ -100,6 +104,93 @@ def evaluate(races, kw, since="2024-01-01", pool=None):
     return [sum(x[k] for x in res) / n for k in range(7)] + [n]
 
 
+PARAM = dict(half=900.0, prior=2.0, jprior=0.25, depth=6, long_w=1.5, big_w=4.0, iters=80)
+# ↑ 2024年以降の障害124レースで比べて決めた。big_w（中山の大障害・グランドJの結果を重く見る）は過去7回の大レースで
+#   外れの大きさが 1.94 → 1.64（均等なら 2.27）、重賞32レースでも 1.79 → 1.73 に下がった
+N_RUNS = 10000
+BASE_TIME = 287.0                     # 勝ち時計の目安（2025年 4分46秒8、2024〜26年の中山の大障害・グランドJと同じくらい）
+
+
+def is_jump(r) -> bool:
+    n = r.get("race_name", "")
+    return "障害" in n or "ジャンプ" in n or bool(re.search(r"J(\(|$)|JS", n))
+
+
+def make(prefix: str, folder: str) -> None:
+    ent = json.loads(Path(f"sim/{prefix}_entries.json").read_text(encoding="utf-8"))
+    careers = json.loads(Path(f"sim/{prefix}_careers.json").read_text(encoding="utf-8"))
+    races = load(folder)
+    day = dt.date.fromisoformat(ent["date"]).toordinal()
+    races = [r for r in races if r["day"] < day]
+    H, J = fit(races, day, **PARAM)
+    jid = {}
+    for r in races:                                       # 騎手: 出馬表はフルネーム、年間結果は短い名前＋番号
+        for h in r["runners"]:
+            jid[h["jockey"]] = h["jockey_id"]
+    hs = ent["horses"]
+    drawn = ent["drawn"]
+    hs = sorted(hs, key=lambda h: h["umaban"]) if drawn else hs
+    n = len(hs)
+    rows = []
+    for i, h in enumerate(hs):
+        num = h["umaban"] if drawn else i + 1
+        waku = h["waku"] if drawn else (num if n <= 8 else min(8, num) if num <= 16 - n else 8 - (n - num) // 2)
+        mine = [(r, x) for r in races for x in r["runners"] if x["horse_id"] == h["horse_id"]]
+        ran = [(r, x) for r, x in mine if x["pos"] or x.get("status") == "中止"]
+        big = [(r, x) for r, x in ran if r["venue"] == "中山" and r["distance"] >= 4000]
+        gr = [(r, x) for r, x in ran if is_graded(r)]
+        key = max((k for k in jid if h["jockey"].startswith(k)), key=len, default=None)
+        past = [r for r in careers.get(h["horse_id"], []) if is_jump(r) and r.get("passing") and r.get("field")]
+        st = []
+        for r in past:
+            p1 = [int(v) for v in r["passing"].split("-") if v.isdigit()]
+            if p1:
+                st.append((p1[0] - 1) / max(r["field"] - 1, 1))
+        style = sum(st) / len(st) if st else 0.5
+        last = max(careers.get(h["horse_id"], []), key=lambda r: r["date"], default=None)
+        strong = []
+        if big:
+            b3 = sum((x["pos"] or 99) <= 3 for _, x in big)
+            w = sum(x["pos"] == 1 for _, x in big)
+            strong.append(["中山の大障害・グランドジャンプ", f"{len(big)}回走って{w}勝・3着以内{b3}回"])
+        if gr:
+            strong.append(["障害の重賞", f"{len(gr)}回走って3着以内{sum((x['pos'] or 99) <= 3 for _, x in gr)}回"])
+        rows.append({"name": h["horse"], "num": num, "waku": waku, "jockey": h["jockey"], "style": style,
+                     "style_name": "逃げ・先行" if style < 0.25 else "先行〜好位" if style < 0.45 else "中団" if style < 0.7 else "後方",
+                     "starts": len(ran), "wins": sum(x["pos"] == 1 for _, x in ran), "coat": h.get("coat", ""),
+                     "score": H.get(h["horse_id"], -0.3) + J.get(jid.get(key), 0.0), "n_history": len(ran), "strong": strong, "weak": [],
+                     "last": {"date": last["date"], "race": last["race_name"], "pos": last["pos"]} if last and last.get("pos") else None,
+                     "rating": None, "intl": False})
+        print(f"{num:>2} {h['horse']:<10} 点 {rows[-1]['score']:+.2f}（馬 {H.get(h['horse_id'], float('nan')):+.2f} 騎手 {key} {J.get(jid.get(key), 0):+.2f}）"
+              f" 障害{len(ran)}戦{rows[-1]['wins']}勝 位置取り {style:.2f}")
+    rnd = random.Random(20261226)
+    cnt = [[0] * n for _ in range(n)]
+    best, exp = None, sorted(range(n), key=lambda i: -rows[i]["score"])
+    for _ in range(N_RUNS):
+        perf = [r["score"] - math.log(-math.log(rnd.random() or 1e-12)) for r in rows]
+        o = sorted(range(n), key=lambda i: -perf[i])
+        for k, i in enumerate(o):
+            cnt[i][k] += 1
+        gap = perf[o[0]] - perf[o[-1]]
+        if o[0] == exp[0] and perf[o[0]] - perf[o[1]] < 0.8:            # 見せる1回: 評価の順に最も近い回
+            d = sum(abs(o.index(i) - exp.index(i)) for i in range(n)) + abs(gap - 4.5)
+            if best is None or d < best[0]:
+                best = (d, perf, o)
+    _, perf, o = best
+    k = 8.0 / (perf[o[0]] - perf[o[-1]])                                 # 1着から最下位まで約8秒（障害の大レースのばらけ方）
+    order = sorted(range(n), key=lambda i: -cnt[i][0])
+    for i, r in enumerate(rows):
+        r.update(win=cnt[i][0] / N_RUNS, top2=sum(cnt[i][:2]) / N_RUNS, top3=sum(cnt[i][:3]) / N_RUNS, rank=order.index(i) + 1)
+    out = {"race": {**{a: b for a, b in ent.items() if a != "horses"}, "surface": "障"}, "going": "良", "n_runs": N_RUNS, "two": False,
+           "jump": True, "horses": rows, "shown": [[rows[i]["name"], round(BASE_TIME + k * (perf[o[0]] - perf[i]), 2)] for i in o]}
+    Path(f"sim/{prefix}_cg_input.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    for i in order:
+        print(f"{rows[i]['rank']:>2}位 {rows[i]['name']} 勝率 {rows[i]['win']:.1%} 3着内 {rows[i]['top3']:.1%}")
+    print("見せる回:", [(m, t) for m, t in out["shown"]])
+
+
+if __name__ == "__main__" and sys.argv[1] == "make":
+    make(sys.argv[2], sys.argv[3])
 if __name__ == "__main__" and sys.argv[1] == "eval":
     R = load(sys.argv[2])
     print(len(R), "レース / 重賞", sum(map(is_graded, R)), "/ 中止", sum(len(r["dnf"]) for r in R))

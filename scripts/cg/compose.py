@@ -77,7 +77,7 @@ class Card:
 
 
 def surf_word(race: dict) -> str:
-    return "ダート" if race.get("surface") == "ダ" else "芝"
+    return {"ダ": "ダート", "障": "障害"}.get(race.get("surface"), "芝")
 
 
 def text_w(s: str, size: int) -> float:
@@ -105,6 +105,12 @@ def draw_vertical(card: Card, items: list[dict], plan: dict):
             card.rect(40, 230, 7, 64, ACCENT)
             card.text(label, 64, 262, 36, WHITE, anchor="l")
             card.texts[-1] = (label, 64, 243, 36, WHITE, "l", False)
+        elif ty == "caption":
+            w = max(text_w(it["label"], 52), text_w(it["sub"], 32)) + 70
+            card.rect(40, 330, w, 150, PLATE)
+            card.rect(40, 330, 7, 150, "0xE8C547")
+            card.text(it["label"], 70, 346, 52, WHITE)
+            card.text(it["sub"], 70, 424, 32, SUB)
         elif ty == "remaining":
             m = it["m"]
             label = "ゴール" if m == 0 else f"残り {m}m"
@@ -178,6 +184,12 @@ def draw(card: Card, items: list[dict], plan: dict, t: float):
                 card.num(num, hs[num]["waku"], x, H - 80, 24)
                 x += k + gap
             card.text("先頭 →", x0 + 74, H - 106, 15, SUB)
+        elif ty == "caption":                              # 障害・坂路の名前（左下）
+            w = max(text_w(it["label"], 34), text_w(it["sub"], 20)) + 56
+            card.rect(32, H - 218, w, 100, PLATE)
+            card.rect(32, H - 218, 5, 100, "0xE8C547")
+            card.text(it["label"], 56, H - 206, 34, WHITE)
+            card.text(it["sub"], 56, H - 156, 20, SUB)
         elif ty == "replay":
             card.rect(32, 28, 210, 44, "0xB71C1C@0.88")
             card.text("リプレイ　ゴール前", 137, 50, 22, WHITE, anchor="c")

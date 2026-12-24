@@ -638,8 +638,9 @@ def build_course():
         box(f"Pillar{i}", (sx * (xs0 + 8 + i * (width - 16) / 9), back_y - 0.5, roof_z / 2), (1.0, 1.0, roof_z), concrete)
     box("Apron", (cx, y0 + 2, 0.15), (width, 10, 0.3), concrete)
     # 内馬場の大型ビジョン（スタンドの向かい）
-    box("VisionFrame", (sx * 20, R - 40, 9), (52, 2, 16), roof)
-    box("Vision", (sx * 20, R - 41.2, 9.5), (48, 0.3, 13), mat("Screen", (0.05, 0.08, 0.12), 0.2, emit=0.3))
+    if not JUMP:                                       # 障害コースの襷の通り道にかかるので置かない
+        box("VisionFrame", (sx * 20, R - 40, 9), (52, 2, 16), roof)
+        box("Vision", (sx * 20, R - 41.2, 9.5), (48, 0.3, 13), mat("Screen", (0.05, 0.08, 0.12), 0.2, emit=0.3))
     # 木（外周と内馬場）
     tree_leaf = mat("Leaf", (0.07, 0.17, 0.06), 1.0, spec=0.05)
     trunk = mat("Trunk", (0.2, 0.13, 0.08), 1.0)
