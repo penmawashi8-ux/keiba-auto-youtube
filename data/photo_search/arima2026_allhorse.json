@@ -1,47 +1,6 @@
 {
  "items": [
   {
-   "key": "aquavernal",
-   "name": "アクアヴァーナル",
-   "must": [
-    "vernal",
-    "アクアヴァーナル"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "アクアヴァーナル"
-    ],
-    [
-     "en",
-     "Aqua Vernal (horse)"
-    ]
-   ],
-   "categories": [
-    "Aqua Vernal",
-    "Category:Aqua Vernal (horse)"
-   ],
-   "queries": [
-    "Aqua Vernal",
-    "Aqua Vernal horse",
-    "アクアヴァーナル",
-    "Aqua Vernal 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
-   ]
-  },
-  {
    "key": "admireterra",
    "name": "アドマイヤテラ",
    "must": [
@@ -149,47 +108,6 @@
     "Ecoro Dinos horse",
     "エコロディノス",
     "Ecoro Dinos 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
-   ]
-  },
-  {
-   "key": "kingscall",
-   "name": "キングスコール",
-   "must": [
-    "kings call",
-    "キングスコール"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "キングスコール"
-    ],
-    [
-     "en",
-     "Kings Call (horse)"
-    ]
-   ],
-   "categories": [
-    "Kings Call",
-    "Category:Kings Call (horse)"
-   ],
-   "queries": [
-    "Kings Call",
-    "Kings Call horse",
-    "キングスコール",
-    "Kings Call 2026"
    ],
    "also": [
     "horse",
@@ -370,47 +288,6 @@
    ]
   },
   {
-   "key": "seatosummit",
-   "name": "シートゥサミット",
-   "must": [
-    "summit",
-    "シートゥサミット"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "シートゥサミット"
-    ],
-    [
-     "en",
-     "Sea to Summit (horse)"
-    ]
-   ],
-   "categories": [
-    "Sea to Summit",
-    "Category:Sea to Summit (horse)"
-   ],
-   "queries": [
-    "Sea to Summit",
-    "Sea to Summit horse",
-    "シートゥサミット",
-    "Sea to Summit 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
-   ]
-  },
-  {
    "key": "stingerglass",
    "name": "スティンガーグラス",
    "must": [
@@ -436,47 +313,6 @@
     "Stinger Glass horse",
     "スティンガーグラス",
     "Stinger Glass 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
-   ]
-  },
-  {
-   "key": "taganodude",
-   "name": "タガノデュード",
-   "must": [
-    "tagano",
-    "タガノデュード"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "タガノデュード"
-    ],
-    [
-     "en",
-     "Tagano Dude (horse)"
-    ]
-   ],
-   "categories": [
-    "Tagano Dude",
-    "Category:Tagano Dude (horse)"
-   ],
-   "queries": [
-    "Tagano Dude",
-    "Tagano Dude horse",
-    "タガノデュード",
-    "Tagano Dude 2026"
    ],
    "also": [
     "horse",
@@ -641,47 +477,6 @@
     "Hedentor horse",
     "ヘデントール",
     "Hedentor 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
-   ]
-  },
-  {
-   "key": "meineremperor",
-   "name": "マイネルエンペラー",
-   "must": [
-    "meiner emperor",
-    "マイネルエンペラー"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "マイネルエンペラー"
-    ],
-    [
-     "en",
-     "Meiner Emperor (horse)"
-    ]
-   ],
-   "categories": [
-    "Meiner Emperor",
-    "Category:Meiner Emperor (horse)"
-   ],
-   "queries": [
-    "Meiner Emperor",
-    "Meiner Emperor horse",
-    "マイネルエンペラー",
-    "Meiner Emperor 2026"
    ],
    "also": [
     "horse",
