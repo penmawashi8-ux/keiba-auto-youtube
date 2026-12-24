@@ -13,6 +13,7 @@
 """
 import json
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -286,6 +287,8 @@ def main() -> None:
 
     def say(text: str, t0: float, kind: str = "narr"):
         clip = tts(speech(text))
+        if not clip and os.environ.get("GITHUB_ACTIONS"):          # 途中から無音の動画を投稿しない
+            sys.exit(f"読み上げを作れなかったので中止: {text[:40]}")
         if clip:
             plan["voice"].append({"t": round(t0, 3), "file": Path(clip[0]).name, "dur": round(clip[1], 3),
                                   "kind": kind, "text": text})

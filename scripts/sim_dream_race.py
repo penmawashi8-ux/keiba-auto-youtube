@@ -451,6 +451,7 @@ def make_tts(work: Path):
     import hashlib
     import os
     import ssl
+    import time
     try:
         import edge_tts
         import edge_tts.communicate as ec
@@ -479,9 +480,18 @@ def make_tts(work: Path):
         text = speech_text(text)
         out = work / f"voice_{hashlib.md5(text.encode()).hexdigest()[:10]}.mp3"
         try:
-            if not out.exists():
-                comm = edge_tts.Communicate(text, VOICE, rate="+18%", pitch="+4Hz")
-                asyncio.run(comm.save(str(out)))
+            for k in range(6):                 # サービス側が一時的に切れることがあるので、待って取り直す
+                if out.exists() and out.stat().st_size > 1000:
+                    break
+                try:
+                    comm = edge_tts.Communicate(text, VOICE, rate="+18%", pitch="+4Hz")
+                    asyncio.run(comm.save(str(out)))
+                except Exception as e:     # noqa: BLE001
+                    out.unlink(missing_ok=True)
+                    if k == 5 or not os.environ.get("GITHUB_ACTIONS"):
+                        raise
+                    print(f"  読み上げを取り直す（{k + 1}回目）: {str(e)[:80]}")
+                    time.sleep(5 * 2 ** k)
             dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
                                         "default=noprint_wrappers=1:nokey=1", str(out)],
                                        capture_output=True, text=True, check=True).stdout)
