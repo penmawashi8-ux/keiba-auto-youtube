@@ -1,0 +1,338 @@
+{
+ "prefix": "arima2026_waku",
+ "race_name": "有馬記念",
+ "year": 2026,
+ "when": "12月27日（日）中山 15時40分",
+ "n_years": 10,
+ "n_current": 16,
+ "n_runners": 160,
+ "past": [
+  {
+   "year": 2016,
+   "horse": "サトノダイヤモンド",
+   "age": 3,
+   "sex": "牡",
+   "waku": 6,
+   "prev": "菊花賞",
+   "prev_pos": 1
+  },
+  {
+   "year": 2017,
+   "horse": "キタサンブラック",
+   "age": 5,
+   "sex": "牡",
+   "waku": 1,
+   "prev": "ジャパンカップ",
+   "prev_pos": 3
+  },
+  {
+   "year": 2018,
+   "horse": "ブラストワンピース",
+   "age": 3,
+   "sex": "牡",
+   "waku": 4,
+   "prev": "菊花賞",
+   "prev_pos": 4
+  },
+  {
+   "year": 2019,
+   "horse": "リスグラシュー",
+   "age": 5,
+   "sex": "牝",
+   "waku": 3,
+   "prev": "コックスプレート",
+   "prev_pos": 1
+  },
+  {
+   "year": 2020,
+   "horse": "クロノジェネシス",
+   "age": 4,
+   "sex": "牝",
+   "waku": 5,
+   "prev": "天皇賞・秋",
+   "prev_pos": 3
+  },
+  {
+   "year": 2021,
+   "horse": "エフフォーリア",
+   "age": 3,
+   "sex": "牡",
+   "waku": 5,
+   "prev": "天皇賞・秋",
+   "prev_pos": 1
+  },
+  {
+   "year": 2022,
+   "horse": "イクイノックス",
+   "age": 3,
+   "sex": "牡",
+   "waku": 5,
+   "prev": "天皇賞・秋",
+   "prev_pos": 1
+  },
+  {
+   "year": 2023,
+   "horse": "ドウデュース",
+   "age": 4,
+   "sex": "牡",
+   "waku": 3,
+   "prev": "ジャパンカップ",
+   "prev_pos": 4
+  },
+  {
+   "year": 2024,
+   "horse": "レガレイラ",
+   "age": 3,
+   "sex": "牝",
+   "waku": 4,
+   "prev": "エリザベス女王杯",
+   "prev_pos": 5
+  },
+  {
+   "year": 2025,
+   "horse": "ミュージアムマイル",
+   "age": 3,
+   "sex": "牡",
+   "waku": 2,
+   "prev": "天皇賞・秋",
+   "prev_pos": 2
+  }
+ ],
+ "conditions": [
+  {
+   "key": "prev_g1",
+   "label": "前走がGI",
+   "narration": "前のレースがGIだったこと",
+   "pending": false,
+   "win_ok": 10,
+   "win_n": 10,
+   "top3_ok": 30,
+   "top3_n": 30,
+   "sat_n": 130,
+   "sat_win": 10,
+   "uns_n": 30,
+   "uns_win": 0,
+   "past_before": 160,
+   "past_after": 130,
+   "out_now": [
+    "エコロディノス",
+    "ファミリータイム"
+   ],
+   "alive_now": [
+    "クロワデュノール",
+    "ダノンデサイル",
+    "アドマイヤテラ",
+    "ヴェルテンベルク",
+    "コスモキュランダ",
+    "メイショウタバル",
+    "スティンガーグラス",
+    "マスカレードボール",
+    "レガレイラ",
+    "ヘデントール",
+    "ロブチェン",
+    "ジュウリョクピエロ",
+    "バステール",
+    "ゴリアット"
+   ],
+   "say": "前走がGIだった馬"
+  },
+  {
+   "key": "prev_top5",
+   "label": "前走5着以内",
+   "narration": "前のレースで5着以内だったこと",
+   "pending": false,
+   "win_ok": 10,
+   "win_n": 10,
+   "top3_ok": 24,
+   "top3_n": 30,
+   "sat_n": 92,
+   "sat_win": 10,
+   "uns_n": 68,
+   "uns_win": 0,
+   "past_before": 130,
+   "past_after": 66,
+   "out_now": [
+    "アドマイヤテラ",
+    "ヴェルテンベルク",
+    "コスモキュランダ",
+    "メイショウタバル",
+    "スティンガーグラス",
+    "ヘデントール",
+    "ロブチェン",
+    "ジュウリョクピエロ",
+    "ゴリアット"
+   ],
+   "alive_now": [
+    "クロワデュノール",
+    "ダノンデサイル",
+    "マスカレードボール",
+    "レガレイラ",
+    "バステール"
+   ],
+   "say": "その前走で5着以内"
+  },
+  {
+   "key": "graded_win5",
+   "label": "直近5走で重賞勝ち",
+   "narration": "直近5走の中に、重賞の勝利があること",
+   "pending": false,
+   "win_ok": 10,
+   "win_n": 10,
+   "top3_ok": 25,
+   "top3_n": 30,
+   "sat_n": 106,
+   "sat_win": 10,
+   "uns_n": 54,
+   "uns_win": 0,
+   "past_before": 66,
+   "past_after": 48,
+   "out_now": [
+    "マスカレードボール"
+   ],
+   "alive_now": [
+    "クロワデュノール",
+    "ダノンデサイル",
+    "レガレイラ",
+    "バステール"
+   ],
+   "say": "直近5走で重賞勝ち"
+  },
+  {
+   "key": "age3to5",
+   "label": "3〜5歳",
+   "narration": "年齢が3歳から5歳であること",
+   "pending": false,
+   "win_ok": 10,
+   "win_n": 10,
+   "top3_ok": 28,
+   "top3_n": 30,
+   "sat_n": 123,
+   "sat_win": 10,
+   "uns_n": 37,
+   "uns_win": 0,
+   "past_before": 48,
+   "past_after": 46,
+   "out_now": [],
+   "alive_now": [
+    "クロワデュノール",
+    "ダノンデサイル",
+    "レガレイラ",
+    "バステール"
+   ],
+   "say": "3歳から5歳"
+  },
+  {
+   "key": "waku1to6",
+   "label": "1〜6枠（7・8枠ではない）",
+   "narration": "7枠と8枠ではないこと",
+   "pending": false,
+   "win_ok": 10,
+   "win_n": 10,
+   "top3_ok": 25,
+   "top3_n": 30,
+   "sat_n": 120,
+   "sat_win": 10,
+   "uns_n": 40,
+   "uns_win": 0,
+   "past_before": 46,
+   "past_after": 36,
+   "out_now": [
+    "バステール"
+   ],
+   "alive_now": [
+    "クロワデュノール",
+    "ダノンデサイル",
+    "レガレイラ"
+   ],
+   "out_info": [
+    {
+     "horse": "バステール",
+     "waku": 8,
+     "umaban": 15
+    }
+   ]
+  }
+ ],
+ "survivors": [
+  {
+   "horse": "クロワデュノール",
+   "age": 4,
+   "sex": "牡",
+   "waku": 1,
+   "umaban": 1,
+   "jockey": "C.デムーロ",
+   "sire": "キタサンブラック",
+   "trainer": "栗東・斉藤崇",
+   "prev": "ジャパンカップ",
+   "prev_pos": 5,
+   "runs": 5,
+   "wins": 2,
+   "graded_wins": [
+    "2026年 天皇賞・春",
+    "2026年 大阪杯"
+   ]
+  },
+  {
+   "horse": "ダノンデサイル",
+   "age": 5,
+   "sex": "牡",
+   "waku": 1,
+   "umaban": 2,
+   "jockey": "戸崎圭太",
+   "sire": "エピファネイア",
+   "trainer": "栗東・安田",
+   "prev": "ジャパンカップ",
+   "prev_pos": 3,
+   "runs": 5,
+   "wins": 1,
+   "graded_wins": [
+    "2026年 天皇賞・秋"
+   ]
+  },
+  {
+   "horse": "レガレイラ",
+   "age": 5,
+   "sex": "牝",
+   "waku": 6,
+   "umaban": 11,
+   "jockey": "岩田望来",
+   "sire": "スワーヴリチャード",
+   "trainer": "美浦・木村",
+   "prev": "天皇賞・秋",
+   "prev_pos": 3,
+   "runs": 5,
+   "wins": 1,
+   "graded_wins": [
+    "2025年 エリザベス女王杯"
+   ]
+  }
+ ],
+ "photos": {
+  "title": {
+   "file": "レガレイラ 有馬記念優勝時.jpg",
+   "x": 0.12,
+   "y": 0.5,
+   "thumb_x": 0.0,
+   "thumb_y": 0.4
+  },
+  "クロワデュノール": {
+   "file": "174th Tenno Sho (Autumn) Paddock 01 Croix du Nord.jpg",
+   "x": 0.4,
+   "y": 0.5
+  },
+  "ダノンデサイル": {
+   "file": "Danon Decile 174th Tenno Sho (Autumn) 01.jpg",
+   "x": 0.6,
+   "y": 0.5,
+   "thumb_x": 0.5,
+   "thumb_y": 0.45
+  },
+  "レガレイラ": {
+   "file": "レガレイラ 有馬記念優勝時.jpg",
+   "x": 0.12,
+   "y": 0.5,
+   "thumb_x": 0.0,
+   "thumb_y": 0.4
+  }
+ }
+}

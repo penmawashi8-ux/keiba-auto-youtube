@@ -103,6 +103,17 @@ def past_row(td) -> dict | None:
             "last3f": float(f3.group(1)) if f3 else None, "pop": int(num["pop"].group()) if num["pop"] else None}
 
 
+def foreign_id(name: str) -> str:
+    """外国馬は JRA のページに馬の番号が無いので、保存済みの年間結果（netkeiba の馬ID）から名前で探す"""
+    for p in sorted(SIM_DIR.glob("year*_races.jsonl"), reverse=True):
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if f'"{name}"' in line:
+                for x in json.loads(line)["runners"]:
+                    if x["horse"] == name:
+                        return x["horse_id"]
+    return "jra_" + name
+
+
 def parse(html: str, race_id: str, date: str) -> tuple[dict, dict]:
     soup = BeautifulSoup(html, "html.parser")
     text = _t(soup)
@@ -115,10 +126,12 @@ def parse(html: str, race_id: str, date: str) -> tuple[dict, dict]:
     post = re.search(r"発走時刻：\s*(\d+)時(\d+)分", text)
     horses, careers = [], {}
     for tr in soup.select("tr"):
-        a = tr.select_one("td.horse .name a[href]")
-        if not a or not tr.select_one("td.num"):
+        a = tr.select_one("td.horse .name")
+        if not a or not _t(a) or not tr.select_one("td.num"):
             continue
-        hid = re.search(r"pw01dud\d{2}(\d{10})", a["href"]).group(1)
+        link = a.select_one("a[href]")
+        m = re.search(r"pw01dud\d{2}(\w{10})", link["href"]) if link else None
+        hid = m.group(1) if m else foreign_id(_t(a))
         w = re.search(r"(\d)", (tr.select_one("td.waku img") or {}).get("alt", "") if tr.select_one("td.waku img") else "")
         num = _t(tr.select_one("td.num"))
         age = re.match(r"(牡|牝|セン|せん|セ)(\d+)/(\S+)", _t(tr.select_one("td.jockey p.age")))
