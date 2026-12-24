@@ -45,6 +45,13 @@ jobs:
                    "${PREFIX}_cg_short.mp4" "${PREFIX}_cg_short_plan.json" "${PREFIX}_cg_short_thumb.jpg" "uploaded_${PREFIX}cg.txt" "uploaded_${PREFIX}short.txt"; do
             bash .github/scripts/restore_big.sh "$f" "up/$f"
           done
+          # "replaces": 作り直した動画を上げ直すとき、差し替える古い動画のURL（この記録だけ消して、もう一度投稿する）
+          OLD="$(python3 -c "import json;print(json.load(open('data/g1_auto/upload.json')).get('replaces',''))")"
+          if [ -n "$OLD" ]; then
+            for r in up/uploaded_*.txt; do
+              if [ -f "$r" ] && [ "$(tr -d '[:space:]' < "$r")" = "$OLD" ]; then echo "差し替え: $OLD"; rm "$r"; fi
+            done
+          fi
           ls -la up
       - name: Upload
         run: python scripts/auto_upload.py "$PREFIX" up "public"
