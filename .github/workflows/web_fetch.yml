@@ -40,6 +40,11 @@ jobs:
                       open(f"out/{name}.pdf", "wb").write(r.content)
                       log.append(f"{r.status_code} pdf {len(r.content)} {u}")
                       continue
+                  if r.headers.get("content-type", "").startswith("image/"):
+                      ext = u.split("?")[0].rsplit(".", 1)[-1].lower()
+                      open(f"out/{name}.{ext}", "wb").write(r.content)
+                      log.append(f"{r.status_code} image {len(r.content)} {u}")
+                      continue
                   r.encoding = r.apparent_encoding if r.encoding in (None, "ISO-8859-1") else r.encoding
                   open(f"out/{name}.html", "w", encoding="utf-8").write(r.text)   # 生のHTMLも残す（JS で読み込むページの調査用）
                   soup = BeautifulSoup(r.text, "html.parser")
