@@ -26,4 +26,14 @@ for k, v in enumerate(vs):
     if clip[1] > room - 0.1:
         sys.exit("次の読み上げに重なる")
     v["file"], v["dur"] = Path(clip[0]).name, round(clip[1], 3)
+# ショートの締めが実況の最後に重なっている古い台本は、短い文にして実況のあとへずらす
+if len(vs) > 1 and vs[-1]["t"] < vs[-2]["t"] + vs[-2]["dur"]:
+    v, start = vs[-1], vs[-2]["t"] + vs[-2]["dur"] + 0.1
+    clip = tts(sc.speech(sc.SHORT_END))
+    if not clip:
+        sys.exit("締めの読み上げを作れない")
+    print(f"締め {v['t']:.1f}→{start:.1f}秒 長さ {clip[1]:.1f}秒（全体 {plan['total']:.1f}秒） {sc.SHORT_END}")
+    if start + clip[1] > plan["total"] - 0.1:
+        sys.exit("締めが動画の終わりに入りきらない")
+    v.update(t=round(start, 3), file=Path(clip[0]).name, dur=round(clip[1], 3), text=sc.SHORT_END)
 (work / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")

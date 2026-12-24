@@ -367,9 +367,10 @@ def main() -> None:
         overlay("outro", t0 + 0.4, now())
     else:
         t0, k0 = now(), len(frames)
-        dur = say("1万回走らせた勝率1位の馬は？答えは本編でチェック！", t0 + 0.3)
+        t_say = max(t0 + 0.3, cur)                       # 実況の最後が終わってから読む
+        dur = say(sc.SHORT_END, t_say)
         tau = win_t + 3.4
-        for f in range(int(max(4.5, dur + 1.0) * FPS)):
+        for f in range(int(max(4.5, t_say - t0 + dur + 0.7) * FPS)):
             c = sum(sorted(at(tau)[0], reverse=True)[:3]) / 3
             add(tau, (CP(c - 18, W + 18, 10), P(c, W / 2, 1.0), 40))
             tau += 0.7 / FPS

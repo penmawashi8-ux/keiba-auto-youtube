@@ -29,6 +29,7 @@ RES = [1920, 1080]
 _sp = Path(__file__).resolve().parent.parent / "data" / "cg" / "spotlight.json"
 SPOT = json.loads(_sp.read_text(encoding="utf-8")) if _sp.exists() else {}
 SHORT, SP_HI, SP_LO = False, 1.6, 1.0
+SHORT_END = "勝率1位の馬は、本編で！"
 SIM = Path(__file__).resolve().parent.parent / "sim"
 SILKS = [(0.75, 0.08, 0.08), (0.08, 0.16, 0.55), (0.95, 0.75, 0.05), (0.05, 0.4, 0.18), (0.92, 0.92, 0.92),
          (0.45, 0.08, 0.45), (0.95, 0.4, 0.05), (0.05, 0.05, 0.05), (0.1, 0.55, 0.75), (0.85, 0.45, 0.6),
@@ -615,8 +616,9 @@ def main() -> None:
     else:
         # ---- ショート: 締め（本編への誘導）
         t0 = now()
-        dur = say("1万回走らせた勝率1位の馬は？答えは本編でチェック！", t0 + 0.3)
-        end_len = max(4.5, dur + 1.0)
+        t_say = max(t0 + 0.3, cur)                       # 実況の最後（2着・3着）が終わってから読む
+        dur = say(SHORT_END, t_say)
+        end_len = max(4.5, t_say - t0 + dur + 0.7)
         tau = win_t + 1.0
         for f in range(int(end_len * FPS)):
             d, la = at(tau)
