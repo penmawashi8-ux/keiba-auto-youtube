@@ -127,43 +127,46 @@ def l_horse(d, dur, out, T, work, P, size, name, cue):
         num = str(h["umaban"])
         c.text(num, f"({PW}-text_w)/2", 270, 420, WAKU_FG[w], "black", 0.1, shadow=False)
     c.bar(ACC, 6, 1080, PW, 0, 0.0, grow=False)
-    waku_tag(c, h, X + 14, 70, 44, 0.1)
-    c.text(f"{d['race_name']}の{h['waku']}枠　過去{d['wrec']['n_years']}年", X + 290, 56, 28, SUB, "bold", 0.3)
-    c.text(wr(d, h), X + 290, 92, 52, ACC, "black", 0.35)
-    c.text("1着－2着－3着－着外", X + 640, 112, 26, SUB, "bold", 0.4)
-    c.text(name, X, 150, 118, WHITE, "black", 0.2, maxw=1030)
-    who = f"{h['sex']}{h['age']}　{h['jockey']}"
-    c.text(who + (f"　{h['trainer']}" if h["trainer"] else ""), X, 300, 38, SUB, "bold", 0.35)
-    # 近4走
-    for k, r in enumerate(h["past4"][:4]):
-        x = X + 262 * k
-        pos = int(re.sub(r"\D", "", r["place"]) or 0)
-        c.bar(ACC if pos == 1 else "0x4A463E", 240, 4, x, 384, 0.5 + 0.12 * k)
-        c.text(("前走 " if k == 0 else f"{k + 1}走前 ") + r["race"], x, 398, 26, SUB, "bold", 0.5 + 0.12 * k, maxw=244)
-        c.text(r["place"] or "中止", x, 432, 54, ACC if pos == 1 else WHITE, "black", 0.55 + 0.12 * k)
+    credit(c, ph, 40, 1040)
+    # 1画面に1つだけ見せて、読み上げに合わせてめくる: 馬名と枠の成績 → 強み・不安 → 陣営の言葉 → 条件
+    c.until = cue["good"] - 0.1
+    waku_tag(c, h, X + 16, 210, 60, 0.1)
+    c.text(name, X, 320, 140, WHITE, "black", 0.2, maxw=1030)
+    c.text(f"{h['sex']}{h['age']}　{h['jockey']}", X + 4, 500, 48, SUB, "bold", 0.35)
+    c.bar(ACC, 140, 4, X + 4, 620, 0.5)
+    c.text(f"{h['waku']}枠の過去{d['wrec']['n_years']}年", X + 4, 660, 46, SUB, "bold", 0.6)
+    c.text(wr(d, h), X, 725, 130, ACC, "black", 0.8)
+    c.text("1着 － 2着 － 3着 － 着外", X + 4, 890, 34, SUB, "bold", 1.0)
+
+    c.until = None                              # 2ページ目からは、馬名を上に小さく残す
+    waku_tag(c, h, X + 12, 84, 38, cue["good"])
+    c.text(name, X + 220, 68, 64, SUB, "black", cue["good"], maxw=800)
+
+    c.until = cue["quote"] - 0.1
     for k, (lab, key, col) in enumerate((("強み", "good", GOOD), ("不安", "bad", RED))):
-        y, at = 540 + 150 * k, cue[key]
-        c.text(f" {lab} ", X + 14, y + 26, 38, "0x101010", "black", at, box=col, shadow=False)
+        y, at = 230 + 400 * k, cue[key]
+        c.text(f" {lab} ", X + 14, y, 46, "0x101010", "black", at, box=col, shadow=False)
         for j, ln in enumerate(s[key].split("|")):
-            c.text(ln, X + 160, y - 4 + 68 * j + (0 if "|" in s[key] else 30), 58, WHITE, "black", at + 0.1 + 0.15 * j, maxw=870)
+            c.text(ln, X, y + 90 + 104 * j, 84, WHITE, "black", at + 0.1 + 0.15 * j, maxw=1020)
+
+    c.until = cue["check"] - 0.1
     q = d["quotes"][name]
-    c.bar("0x55524B", 1030, 2, X, 846, cue["quote"])
     # 最後の行に「です」」だけ残るような改行を避けて、1行の文字数を選ぶ
-    lines = min((wrap("「" + q["quote"] + "」", n) for n in (27, 28, 26, 25, 24, 23)), key=lambda v: (len(v) > 3, len(v[-1]) < 6))
-    fs = 36 if len(lines) <= 3 else 30
-    if len(lines) > 3:
-        lines = wrap("「" + q["quote"] + "」", 33)
+    lines = min((wrap("「" + q["quote"] + "」", n) for n in (17, 18, 16, 15)), key=lambda v: (len(v) > 5, len(v[-1]) < 5))
+    fs, lh = (58, 92) if len(lines) <= 5 else (52, 82)
+    y0 = 560 - lh * len(lines) // 2 - 30
     for j, ln in enumerate(lines):
-        c.text(ln, X, 862 + (fs + 14) * j, fs, WHITE, "serif", cue["quote"] + 0.1 * j)
-    c.text(f"{q['who']}（{q['short']}）", X, 1022, 24, SUB, "bold", cue["quote"] + 0.2, shadow=False)
-    # 条件
-    ok = checks(h)
-    c.bar("black", PW, 210, 0, 870, cue["check"], grow=False, alpha=0.72)
-    c.text(f"勝ち馬の条件　{sum(ok)}/5", 40, 884, 50, ACC if all(ok) else WHITE, "black", cue["check"])
+        c.text(ln, X, y0 + lh * j, fs, WHITE, "serif", cue["quote"] + 0.12 * j, maxw=1050)
+    c.text(q["who"], X + 4, y0 + lh * len(lines) + 36, 42, ACC, "bold", cue["quote"] + 0.3)
+    c.text(q["short"], X + 4, y0 + lh * len(lines) + 96, 26, SUB, "bold", cue["quote"] + 0.4, shadow=False)
+
+    c.until = None
+    ok, at = checks(h), cue["check"]
+    c.text("勝ち馬の条件", X + 4, 230, 50, SUB, "bold", at)
+    c.text(f"{sum(ok)}/5", X + 420, 170, 130, ACC if all(ok) else WHITE, "black", at)
     for k, ((lab, _), v) in enumerate(zip(CK, ok)):
-        x, y = 40 + 236 * (k % 3), 960 + 46 * (k // 3)
-        c.text(("○ " if v else "× ") + lab, x, y, 27, GOOD if v else RED, "black", cue["check"] + 0.1 * k, shadow=False)
-    credit(c, ph, 40, 1054)
+        c.text("○" if v else "×", X + 4, 390 + 112 * k, 70, GOOD if v else RED, "black", at + 0.08 * k)
+        c.text(lab, X + 130, 390 + 112 * k, 70, WHITE if v else SUB, "black", at + 0.08 * k)
     c.render(out)
 
 
@@ -222,14 +225,11 @@ def s_horse(d, dur, out, T, work, P, size, name):
     else:
         c.bar(WAKU[w], 1080, 900, 0, 0, 0.0, grow=False)
         c.text(str(h["umaban"]), CX, 220, 480, WAKU_FG[w], "black", None, shadow=False)
-    waku_tag(c, h, 90, 1000, 58, None)
-    c.text(f"{h['waku']}枠の過去{d['wrec']['n_years']}年", 400, 962, 34, WHITE, "bold", 0.05)
-    c.text(wr(d, h), 400, 1010, 56, ACC, "black", 0.1)
-    c.text(name, 76, 1100, 130, WHITE, "black", 0.05, maxw=930, rise=30)
-    c.text(h["jockey"], 80, 1260, 50, SUB, "bold", 0.1)
-    c.bar(ACC, 220, 5, 80, 1345, 0.1)
+    waku_tag(c, h, 90, 960, 58, None)
+    c.text(name, 76, 1050, 130, WHITE, "black", 0.05, maxw=930, rise=30)
     for j, ln in enumerate(d["horses"][name]["one"].split("|")):
-        c.text(ln, 80, 1375 + 100 * j, 78, ACC, "black", 0.25 + 0.1 * j, maxw=930)
+        c.text(ln, 80, 1225 + 96 * j, 78, ACC, "black", 0.25 + 0.1 * j, maxw=930)
+    c.text(f"{h['waku']}枠の過去{d['wrec']['n_years']}年　{wr(d, h)}", 80, 1470, 44, SUB, "bold", 0.4)
     credit(c, ph, 60, 1600)
     c.render(out)
 

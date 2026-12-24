@@ -65,6 +65,7 @@ class Cine:
         self.w, self.h, self.dur, self.work, self.name = w, h, dur, work, name
         self.inputs = ["-f", "lavfi", "-i", f"color=c={BASE}:s={w}x{h}:d={dur:.2f}:r={FPS}"]
         self.chains, self.cur, self.k, self.texts, self.n = [], "0:v", 1, [], 0
+        self.until: float | None = None      # 入れておくと、以後の文字と板はこの時刻で消える（1場面の中でページをめくる）
 
     def _add(self, args: list[str]) -> int:
         self.inputs += args
@@ -127,6 +128,7 @@ class Cine:
         w, h = max(int(w), 2), max(int(h), 2)
         i = self._add(["-f", "lavfi", "-i", f"color=c={color}:s={w}x{h}:d={self.dur:.2f}:r={FPS}"])
         lab = f"{i}:v"
+        on = f"gte(t,{at:.2f})" if self.until is None else f"between(t,{at:.2f},{self.until - 0.15:.2f})"
         if alpha < 1:
             self.chains.append(f"[{i}:v]format=rgba,colorchannelmixer=aa={alpha}[ba{i}]")
             lab = f"ba{i}"
@@ -134,9 +136,9 @@ class Cine:
             p = f"clip((t-{at:.2f})/0.6,0,1)"
             xx = f"'{x}-{w}+{w}*(1-pow(1-{p},3))'"
             # 伸びる前の部分は左側に隠す（板の左にある背景を上書きしないよう、x が左に出るだけ）
-            self._over(lab, xx, str(y), f":enable='gte(t,{at:.2f})'")
+            self._over(lab, xx, str(y), f":enable='{on}'")
         else:
-            self._over(lab, str(x), str(y), f":enable='gte(t,{at:.2f})'")
+            self._over(lab, str(x), str(y), f":enable='{on}'")
 
     # ---------------------------------------------------------- 文字
     def text(self, s: str, x, y, size: int, color=WHITE, font="black", at: float | None = 0.0,
@@ -152,6 +154,8 @@ class Cine:
             e = f"clip((t-{at:.2f})/0.45,0,1)"
             yy = f"{y}+{rise}*pow(1-{e},3)"
             a = f"{alpha}*{e}"
+        if self.until is not None:
+            a += f"*clip(({self.until:.2f}-t)/0.25,0,1)"
         d = (f"drawtext=fontfile='{F(font)}':textfile='{p}':x='{x}':y='{yy}':fontsize={size}:fontcolor={color}"
              f":alpha='{a}'")
         if shadow:

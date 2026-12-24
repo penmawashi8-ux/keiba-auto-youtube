@@ -712,7 +712,8 @@ GATE = []
 
 def build_gate():
     """スタートのゲート（発馬機）。各馬のスタート時の横位置の間に仕切りを立てる"""
-    fr = SPEC["frames"][0]
+    # 先頭のコマは「つかみ」でレース途中のことがあるので、必ずスタート時（tau が最小）の並びを使う
+    fr = min(SPEC["frames"], key=lambda x: x["tau"])
     lats = sorted(fr["lat"])
     s0 = C["start_s"]
     hd = heading(s0)
