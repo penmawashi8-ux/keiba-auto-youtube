@@ -227,14 +227,17 @@ jobs:
       # ニュースは明るいオリジナルBGM（長調）を合成して使う。100パターンから毎回ランダムに1曲。
       # 以前の Musopen クラシック（ノクターン等）は曲調が暗かったため置き換え。
       # リポジトリに残っているクラシック音源（bgm_*.mp3）が選ばれないよう先に消す（ランナー上のみ）。
-      - name: 明るいBGMを生成 (オリジナル合成)
+      - name: 明るいBGMを用意 (魔王魂のフリー音源、だめなら合成)
         id: download_bgm
         if: steps.check_scripts.outputs.has_scripts == 'true'
         continue-on-error: true
         run: |
           mkdir -p assets/bgm
           rm -f assets/bgm/*.mp3 assets/bgm/*.m4a
-          python scripts/make_news_bgm.py assets/bgm 2>&1 | tee /tmp/download_bgm.log
+          # 魔王魂の明るい曲（フリー音源）。取れなかったときだけ自作の合成BGM
+          set -o pipefail
+          python scripts/get_free_bgm.py assets/bgm 2>&1 | tee /tmp/download_bgm.log \
+            || python scripts/make_news_bgm.py assets/bgm 2>&1 | tee -a /tmp/download_bgm.log
 
       - name: BGMログをIssueに投稿（失敗時のみ）
         if: steps.download_bgm.outcome == 'failure' || steps.download_bgm.outcome == 'success'
