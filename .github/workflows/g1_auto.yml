@@ -194,7 +194,7 @@ jobs:
           git fetch -q origin research-output
           mkdir -p up
           for f in "${PREFIX}_cg.mp4" "${PREFIX}_cg_plan.json" "${PREFIX}_cg_thumb.jpg" \
-                   "${PREFIX}_cg_short.mp4" "${PREFIX}_cg_short_thumb.jpg" "uploaded_${PREFIX}cg.txt" "uploaded_${PREFIX}short.txt"; do
+                   "${PREFIX}_cg_short.mp4" "${PREFIX}_cg_short_plan.json" "${PREFIX}_cg_short_thumb.jpg" "uploaded_${PREFIX}cg.txt" "uploaded_${PREFIX}short.txt"; do
             bash .github/scripts/restore_big.sh "$f" "up/$f"
           done
           ls -la up

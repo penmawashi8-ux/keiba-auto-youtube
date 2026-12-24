@@ -93,6 +93,9 @@ def main():
     if short_file.exists():
         print("ショートは投稿済み:", short_file.read_text().strip())
         return
+    if not (d / f"{prefix}_cg_short.mp4").exists():
+        print("ショートはまだ無いので飛ばす")
+        return
     title = f"【{short} {year}】1万回シミュレーションした結果を3D CGで再現 #Shorts"
     desc = f"""{full}（{race['venue']} {sw}{race['distance']}m）を、出走{len(hs)}頭の過去の成績から1万回シミュレーション。その代表的な1回を3D CGで再現しました。
 
