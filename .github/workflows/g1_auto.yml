@@ -58,7 +58,15 @@ jobs:
           python-version: "3.11"
       - run: pip install requests==2.32.3 beautifulsoup4
       - id: w
-        run: python scripts/g1_watch.py "${{ github.event.inputs.race_id }}" "${{ github.event.inputs.date }}"
+        env:
+          IN_RACE: ${{ github.event.inputs.race_id }}
+          IN_DATE: ${{ github.event.inputs.date }}
+        run: |
+          # push で動かすとき、data/g1_auto/run.json に race_id と date があれば、作成済みの印があっても作り直す
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            read -r IN_RACE IN_DATE < <(python -c "import json; d=json.load(open('data/g1_auto/run.json')); print(d.get('race_id',''), d.get('date',''))") || true
+          fi
+          python scripts/g1_watch.py "$IN_RACE" "$IN_DATE"
       - name: Mark as started
         if: steps.w.outputs.found == 'true'
         run: |

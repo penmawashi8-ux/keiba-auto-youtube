@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import sim_render as sr      # noqa: E402  枠の色
 import sim_bgm as sb         # noqa: E402
 import race_names as rn      # noqa: E402
+import check_voice           # noqa: E402  同じディレクトリ
 
 W, H = 1280, 720
 SC = 1.0          # 横動画のテロップは 1280×720 で配置を書き、書き出すときに SC 倍する（1920×1080 なら 1.5）
@@ -336,6 +337,9 @@ def main():
     frames, pdir, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
     font = sys.argv[4] if len(sys.argv) > 4 else "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
     plan = json.loads((pdir / "plan.json").read_text(encoding="utf-8"))
+    bad = check_voice.problem(pdir / "plan.json")
+    if bad:
+        sys.exit(bad)
     global W, H, SC
     W, H = plan.get("res", [1280, 720])
     if W > H:

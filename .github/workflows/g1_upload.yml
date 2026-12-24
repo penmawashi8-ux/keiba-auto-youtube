@@ -1,0 +1,57 @@
+name: G1 upload only
+
+# できあがっている G1 の CG 動画（research-output の sim/<prefix>_cg.mp4 など）を投稿だけする。
+# g1_auto.yml が途中で止まり、片方だけ作り直したときに使う。data/g1_auto/upload.json の prefix を対象にする（投稿済みの分は飛ばす）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/g1_auto/upload.json
+
+env:
+  WORK_REF: claude/youtube-keiba-video-research-x6jdvw
+
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      GOOGLE_CLIENT_ID:       ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET:   ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN:   ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      GOOGLE_CLIENT_ID_2:     ${{ secrets.GOOGLE_CLIENT_ID2 }}
+      GOOGLE_CLIENT_SECRET_2: ${{ secrets.GOOGLE_CLIENT_SECRET2 }}
+      GOOGLE_REFRESH_TOKEN_2: ${{ secrets.GOOGLE_REFRESH_TOKEN_2 }}
+      GOOGLE_CLIENT_ID_3:     ${{ secrets.GOOGLE_CLIENT_ID3 }}
+      GOOGLE_CLIENT_SECRET_3: ${{ secrets.GOOGLE_CLIENT_SECRET3 }}
+      GOOGLE_REFRESH_TOKEN_3: ${{ secrets.GOOGLE_REFRESH_TOKEN3 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.WORK_REF }}
+      - run: echo "PREFIX=$(python3 -c "import json;print(json.load(open('data/g1_auto/upload.json'))['prefix'])")" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install google-api-python-client google-auth google-auth-oauthlib
+      - name: Fetch videos
+        run: |
+          git fetch -q origin research-output
+          mkdir -p up
+          for f in "${PREFIX}_cg.mp4" "${PREFIX}_cg_plan.json" "${PREFIX}_cg_thumb.jpg" \
+                   "${PREFIX}_cg_short.mp4" "${PREFIX}_cg_short_thumb.jpg" "uploaded_${PREFIX}cg.txt" "uploaded_${PREFIX}short.txt"; do
+            git show "FETCH_HEAD:sim/$f" > "up/$f" 2>/dev/null || rm -f "up/$f"
+          done
+          ls -la up
+      - name: Upload
+        run: python scripts/auto_upload.py "$PREFIX" up "public"
+      - name: Save upload record
+        if: always()
+        run: |
+          ls up/uploaded_*.txt >/dev/null 2>&1 || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          bash .github/scripts/save_sim_outputs.sh "G1自動 投稿" up/uploaded_*.txt

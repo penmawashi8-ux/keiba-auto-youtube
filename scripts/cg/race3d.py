@@ -17,11 +17,17 @@ import bmesh
 import json
 import math
 import random
+import os
 import sys
 from mathutils import Vector, Euler
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 SPEC = json.load(open(argv[0], encoding="utf-8"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_voice           # noqa: E402
+if os.environ.get("GITHUB_ACTIONS") and check_voice.problem(os.path.join(os.path.dirname(argv[0]), "plan.json")):
+    print("Error: ナレーションが途切れた台本なので描かない")
+    sys.exit(1)
 OUT = argv[1]
 if "," in argv[2]:                       # 「12,340,800」のように個別のフレームを指定（確認用）
     PICK = [int(x) for x in argv[2].split(",")]
