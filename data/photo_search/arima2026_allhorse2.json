@@ -1,0 +1,215 @@
+{
+ "max": 6,
+ "items": [
+  {
+   "key": "admireterra",
+   "name": "アドマイヤテラ",
+   "queries": [
+    "Admire Terra"
+   ],
+   "must": [
+    "アドマイヤテラ",
+    "admire terra"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse"
+   ]
+  },
+  {
+   "key": "wurttemberg",
+   "name": "ヴェルテンベルク",
+   "queries": [
+    "Wurttemberg horse racing Japan",
+    "Württemberg Japan Cup paddock",
+    "ヴェルテンベルク号"
+   ],
+   "must": [
+    "ヴェルテンベルク",
+    "wurttemberg",
+    "württemberg"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse"
+   ]
+  },
+  {
+   "key": "cosmocuranda",
+   "name": "コスモキュランダ",
+   "queries": [
+    "Cosmo Kuranda",
+    "Cosmo Curanda",
+    "コスモキュランダ号"
+   ],
+   "must": [
+    "コスモキュランダ",
+    "cosmo ku",
+    "cosmo cu"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse"
+   ]
+  },
+  {
+   "key": "goliath",
+   "name": "ゴリアット",
+   "queries": [
+    "Goliath Japan Cup",
+    "Goliath horse King George Ascot",
+    "ゴリアット号"
+   ],
+   "must": [
+    "ゴリアット",
+    "goliath"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse"
+   ]
+  },
+  {
+   "key": "juryokupierrot",
+   "name": "ジュウリョクピエロ",
+   "queries": [
+    "Juryoku Pierrot",
+    "Yushun Himba 2026",
+    "ジュウリョクピエロ号"
+   ],
+   "must": [
+    "ジュウリョクピエロ",
+    "juryoku",
+    "pierro"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse"
+   ]
+  },
+  {
+   "key": "stingerglass",
+   "name": "スティンガーグラス",
+   "queries": [
+    "Stinger Glass",
+    "スティンガーグラス号"
+   ],
+   "must": [
+    "スティンガーグラス",
+    "stinger"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse"
+   ]
+  },
+  {
+   "key": "basseterre",
+   "name": "バステール",
+   "queries": [
+    "Basse Terre Tokyo Yushun",
+    "93rd Tokyo Yushun paddock",
+    "バステール号"
+   ],
+   "must": [
+    "バステール",
+    "basse terre",
+    "basse-terre",
+    "bastel",
+    "bastaire"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse"
+   ]
+  },
+  {
+   "key": "hedentor",
+   "name": "ヘデントール",
+   "queries": [
+    "Hedentor",
+    "ヘデントール号"
+   ],
+   "must": [
+    "ヘデントール",
+    "hedentor"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse"
+   ]
+  }
+ ]
+}
