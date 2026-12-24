@@ -1,0 +1,49 @@
+name: Voice check
+
+# できあがった動画の読み上げを Whisper で文字起こしし、読みを確かめる（投稿はしない）。data/voice_check.json: {"video": [research-output のパス...]}
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/voice_check.json
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q faster-whisper
+      - env:
+          PART: ${{ matrix.part }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from faster_whisper import WhisperModel
+          from faster_whisper.audio import decode_audio
+          c = json.load(open("data/voice_check.json"))
+          part = int(os.environ["PART"])
+          model = WhisperModel("small", device="cpu", compute_type="int8")
+          for v in c["video"]:
+              ref = v.get("commit") or "origin/research-output"
+              subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", v.get("commit") or "+research-output:refs/remotes/origin/research-output"], check=True)
+              with open("v.mp4", "wb") as f:
+                  subprocess.run(["git", "show", f"{ref}:{v['path']}"], stdout=f, check=True)
+              a = decode_audio("v.mp4", sampling_rate=16000)
+              t0, t1 = v.get("range") or (0, len(a) / 16000)
+              s = t0 + (t1 - t0) * part / 4
+              e = t0 + (t1 - t0) * (part + 1) / 4 + 3
+              print(f"=== {v['path']} {v.get('commit', '')[:8]} {s:.0f}〜{e:.0f}秒", flush=True)
+              for g in model.transcribe(a[int(s * 16000):int(e * 16000)], language="ja")[0]:
+                  print(f"[{g.start + s:6.1f}] {g.text}", flush=True)
+          PY
