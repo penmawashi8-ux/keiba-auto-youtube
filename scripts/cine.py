@@ -84,12 +84,15 @@ class Cine:
             return
         w, h = self.w, self.h
         n = max(int(round(self.dur * FPS)), 1)
-        i = self._add(["-loop", "1", "-framerate", str(FPS), "-t", f"{self.dur:.2f}", "-i", str(photo)])
-        if mode == "blur":
-            self.chains.append(
-                f"[{i}:v]scale={w // 2}:{h // 2}:force_original_aspect_ratio=increase,crop={w // 2}:{h // 2},"
-                f"boxblur=18:2,scale={w}:{h},eq=brightness=-{dim:.2f}:saturation=0.7,setsar=1,format=yuv420p[bg{i}]")
+        if mode == "blur":      # 動かない背景なので、ぼかしは1枚だけ計算しておく
+            still = self.work / f"{self.name}_blur{self.k}.png"
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(photo), "-vf",
+                 f"scale={w // 2}:{h // 2}:force_original_aspect_ratio=increase,crop={w // 2}:{h // 2},"
+                 f"boxblur=18:2,scale={w}:{h},eq=brightness=-{dim:.2f}:saturation=0.7,setsar=1", "-frames:v", "1", str(still)])
+            i = self._add(["-loop", "1", "-framerate", str(FPS), "-t", f"{self.dur:.2f}", "-i", str(still)])
+            self.chains.append(f"[{i}:v]format=yuv420p[bg{i}]")
         else:
+            i = self._add(["-loop", "1", "-framerate", str(FPS), "-t", f"{self.dur:.2f}", "-i", str(photo)])
             zw, zh = w * 2, h * 2       # 2倍に広げてから寄せる（位置が1画素ずつ飛んで揺れるのを防ぐ）
             self.chains.append(
                 f"[{i}:v]scale={zw}:{zh}:force_original_aspect_ratio=increase:flags=lanczos,"

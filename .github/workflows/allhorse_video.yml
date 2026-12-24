@@ -1,0 +1,35 @@
+name: All-horse video
+
+# 有馬記念の全頭診断（横＋ショート＋サムネ）を data/story/arima_allhorse.json から作る。投稿はしない（ユーザーの確認後に data/upload/ で投稿）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/story/arima_allhorse.json
+
+jobs:
+  video:
+    runs-on: ubuntu-24.04  # ubuntu-latest の ffmpeg 8 は drawtext の改行を☒で描くため固定
+    timeout-minutes: 80
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk fonts-noto-cjk-extra
+          pip install requests==2.32.3 beautifulsoup4 edge-tts certifi
+      - name: Make videos
+        run: |
+          mkdir -p sim
+          python -u scripts/allhorse_video.py data/story/arima_allhorse.json
+      - name: Save outputs to research-output branch
+        if: always()
+        run: |
+          bash .github/scripts/save_sim_outputs.sh "有馬 全頭診断" sim/arima2026_zentou_*.mp4 sim/arima2026_zentou_*.jpg \
+            sim/arima2026_zentou_meta.json
