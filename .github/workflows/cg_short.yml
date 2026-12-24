@@ -1,0 +1,35 @@
+name: CG short only
+
+# CG のショートだけを作り直す（横の作り直しと同時に動かせる）。設定は data/cg/request_short.json の prefix・going
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/cg/request_short.json
+
+permissions:
+  contents: write
+
+jobs:
+  req:
+    runs-on: ubuntu-24.04
+    outputs:
+      prefix: ${{ steps.r.outputs.prefix }}
+      going: ${{ steps.r.outputs.going }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: |
+          python3 -c "
+          import json
+          r = json.load(open('data/cg/request_short.json'))
+          print('prefix=' + r['prefix'])
+          print('going=' + r.get('going', '良'))" >> "$GITHUB_OUTPUT"
+  short:
+    needs: req
+    uses: ./.github/workflows/sim_cg_race.yml
+    with:
+      prefix: ${{ needs.req.outputs.prefix }}
+      going: ${{ needs.req.outputs.going }}
+      short: true

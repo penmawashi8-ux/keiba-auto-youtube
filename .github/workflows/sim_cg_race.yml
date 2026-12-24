@@ -101,7 +101,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
-      fail-fast: true
+      fail-fast: false   # 1台の通信失敗で、描き終わる直前のものまで止めない
       matrix:
         chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
@@ -112,7 +112,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends blender xvfb libegl1 libgl1-mesa-dri
-          curl -sfL -o data/cg/BIZUDPGothic-Bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/BIZUDPGothic-Bold.ttf
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 5 -o data/cg/BIZUDPGothic-Bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/BIZUDPGothic-Bold.ttf
       - uses: actions/download-artifact@v4
         with:
           name: cgwork${{ needs.prep.outputs.suffix }}
@@ -162,8 +162,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends ffmpeg
           pip install -q requests          # 実写サムネ（photo_thumb.py）が使う
           mkdir -p fonts
-          curl -sfL -o fonts/BIZUDPGothic-Bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/BIZUDPGothic-Bold.ttf
-          curl -sfL -o fonts/DelaGothicOne-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 5 -o fonts/BIZUDPGothic-Bold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/bizudpgothic/BIZUDPGothic-Bold.ttf
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 5 -o fonts/DelaGothicOne-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf
       - uses: actions/download-artifact@v4
         with:
           name: cgwork${{ needs.prep.outputs.suffix }}
