@@ -174,7 +174,7 @@ def main():
         report[it["key"]] = []
         files = []
         print(f"  {it['key']}: 調べた画像 {len(titles)}件")
-        for n, c in enumerate(good[:16]):
+        for n, c in enumerate(good[:cfg.get("max", 16)]):
             p = out / f"{it['key']}_{n}.jpg"
             try:
                 b = requests.get(c["thumb"], headers=UA, timeout=60).content
@@ -198,7 +198,9 @@ def main():
             cols = min(k, 5)
             lay = "|".join(f"{(i % cols) * 400}_{(i // cols) * 300}" for i in range(k))
             fc += "".join(f"[s{i}]" for i in range(k)) + (f"xstack=inputs={k}:layout={lay}:fill=black" if k > 1 else "null")
-            subprocess.run(args + ["-filter_complex", fc, str(out / f"sheet_{it['key']}.jpg")], check=True)
+            subprocess.run(args + ["-filter_complex", fc, str(out / f"sheet_{it['key']}.jpg")], check=False)
+        # 時間切れでも残るように、1件ごとに書く
+        (out / "candidates.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "candidates.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

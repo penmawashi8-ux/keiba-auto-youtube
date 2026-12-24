@@ -32,9 +32,10 @@ jobs:
           [ -z "$files" ] && files=$(ls data/photo_search/*.json)
           for f in $files; do
             n=$(basename "$f" .json)
-            python scripts/commons_search.py "$f" "out/$n"
+            timeout 900 python scripts/commons_search.py "$f" "out/$n" || echo "::warning::$n は途中まで"
           done
       - name: Save
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

@@ -3,658 +3,106 @@
   {
    "key": "admireterra",
    "name": "アドマイヤテラ",
-   "must": [
-    "terra",
-    "アドマイヤテラ"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "アドマイヤテラ"
-    ],
-    [
-     "en",
-     "Admire Terra (horse)"
-    ]
-   ],
-   "categories": [
-    "Admire Terra",
-    "Category:Admire Terra (horse)"
-   ],
    "queries": [
-    "Admire Terra",
-    "Admire Terra horse",
-    "アドマイヤテラ",
-    "Admire Terra 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
+    "\"アドマイヤテラ\""
    ]
   },
   {
    "key": "wurttemberg",
    "name": "ヴェルテンベルク",
-   "must": [
-    "wurttemberg",
-    "ヴェルテンベルク"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "ヴェルテンベルク"
-    ],
-    [
-     "en",
-     "Wurttemberg (horse)"
-    ]
-   ],
-   "categories": [
-    "Wurttemberg",
-    "Category:Wurttemberg (horse)"
-   ],
    "queries": [
-    "Wurttemberg",
-    "Wurttemberg horse",
-    "ヴェルテンベルク",
-    "Wurttemberg 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
+    "\"ヴェルテンベルク\""
    ]
   },
   {
    "key": "ecorodinos",
    "name": "エコロディノス",
-   "must": [
-    "dinos",
-    "エコロディノス"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "エコロディノス"
-    ],
-    [
-     "en",
-     "Ecoro Dinos (horse)"
-    ]
-   ],
-   "categories": [
-    "Ecoro Dinos",
-    "Category:Ecoro Dinos (horse)"
-   ],
    "queries": [
-    "Ecoro Dinos",
-    "Ecoro Dinos horse",
-    "エコロディノス",
-    "Ecoro Dinos 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
-   ]
-  },
-  {
-   "key": "croixdunord",
-   "name": "クロワデュノール",
-   "must": [
-    "croix",
-    "クロワデュノール"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "クロワデュノール"
-    ],
-    [
-     "en",
-     "Croix du Nord (horse)"
-    ]
-   ],
-   "categories": [
-    "Croix du Nord",
-    "Category:Croix du Nord (horse)"
-   ],
-   "queries": [
-    "Croix du Nord",
-    "Croix du Nord horse",
-    "クロワデュノール",
-    "Croix du Nord 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
+    "\"エコロディノス\""
    ]
   },
   {
    "key": "cosmocuranda",
    "name": "コスモキュランダ",
-   "must": [
-    "curanda",
-    "コスモキュランダ"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "コスモキュランダ"
-    ],
-    [
-     "en",
-     "Cosmo Curanda (horse)"
-    ]
-   ],
-   "categories": [
-    "Cosmo Curanda",
-    "Category:Cosmo Curanda (horse)"
-   ],
    "queries": [
-    "Cosmo Curanda",
-    "Cosmo Curanda horse",
-    "コスモキュランダ",
-    "Cosmo Curanda 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
+    "\"コスモキュランダ\"",
+    "\"Cosmo Curanda\" (kinen OR stakes OR racecourse OR paddock OR 記念 OR 賞)"
    ]
   },
   {
    "key": "goliath",
    "name": "ゴリアット",
-   "must": [
-    "goliath",
-    "ゴリアット"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "ゴリアット"
-    ],
-    [
-     "en",
-     "Goliath (horse)"
-    ]
-   ],
-   "categories": [
-    "Goliath",
-    "Category:Goliath (horse)"
-   ],
    "queries": [
-    "Goliath",
-    "Goliath horse",
-    "ゴリアット",
-    "Goliath 2026"
+    "\"ゴリアット\"",
+    "\"Goliath\" (kinen OR stakes OR racecourse OR paddock OR 記念 OR 賞)",
+    "Goliath horse Japan Cup"
    ],
    "also": [
     "horse",
     "競馬",
-    "競走馬",
-    "racecourse",
     "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
+    "racecourse",
+    "ジャパンカップ",
+    "japan cup"
    ]
   },
   {
    "key": "juryokupierrot",
    "name": "ジュウリョクピエロ",
-   "must": [
-    "pierrot",
-    "ジュウリョクピエロ"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "ジュウリョクピエロ"
-    ],
-    [
-     "en",
-     "Juryoku Pierrot (horse)"
-    ]
-   ],
-   "categories": [
-    "Juryoku Pierrot",
-    "Category:Juryoku Pierrot (horse)"
-   ],
    "queries": [
-    "Juryoku Pierrot",
-    "Juryoku Pierrot horse",
-    "ジュウリョクピエロ",
-    "Juryoku Pierrot 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
+    "\"ジュウリョクピエロ\""
    ]
   },
   {
    "key": "stingerglass",
    "name": "スティンガーグラス",
-   "must": [
-    "stinger",
-    "スティンガーグラス"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "スティンガーグラス"
-    ],
-    [
-     "en",
-     "Stinger Glass (horse)"
-    ]
-   ],
-   "categories": [
-    "Stinger Glass",
-    "Category:Stinger Glass (horse)"
-   ],
    "queries": [
-    "Stinger Glass",
-    "Stinger Glass horse",
-    "スティンガーグラス",
-    "Stinger Glass 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
-   ]
-  },
-  {
-   "key": "danondecile",
-   "name": "ダノンデサイル",
-   "must": [
-    "decile",
-    "ダノンデサイル"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "ダノンデサイル"
-    ],
-    [
-     "en",
-     "Danon Decile (horse)"
-    ]
-   ],
-   "categories": [
-    "Danon Decile",
-    "Category:Danon Decile (horse)"
-   ],
-   "queries": [
-    "Danon Decile",
-    "Danon Decile horse",
-    "ダノンデサイル",
-    "Danon Decile 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
+    "\"スティンガーグラス\""
    ]
   },
   {
    "key": "basseterre",
    "name": "バステール",
-   "must": [
-    "basse",
-    "バステール"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "バステール"
-    ],
-    [
-     "en",
-     "Basse-Terre (horse)"
-    ]
-   ],
-   "categories": [
-    "Basse-Terre",
-    "Category:Basse-Terre (horse)"
-   ],
    "queries": [
-    "Basse-Terre",
-    "Basse-Terre horse",
-    "バステール",
-    "Basse-Terre 2026"
+    "\"バステール\""
    ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
+   "must": [
+    "バステール"
    ]
   },
   {
    "key": "familytime",
    "name": "ファミリータイム",
-   "must": [
-    "family time",
-    "ファミリータイム"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "ファミリータイム"
-    ],
-    [
-     "en",
-     "Family Time (horse)"
-    ]
-   ],
-   "categories": [
-    "Family Time",
-    "Category:Family Time (horse)"
-   ],
    "queries": [
-    "Family Time",
-    "Family Time horse",
-    "ファミリータイム",
-    "Family Time 2026"
+    "\"ファミリータイム\""
    ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
+   "must": [
+    "ファミリータイム"
    ]
   },
   {
    "key": "hedentor",
    "name": "ヘデントール",
-   "must": [
-    "hedentor",
-    "ヘデントール"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "ヘデントール"
-    ],
-    [
-     "en",
-     "Hedentor (horse)"
-    ]
-   ],
-   "categories": [
-    "Hedentor",
-    "Category:Hedentor (horse)"
-   ],
    "queries": [
-    "Hedentor",
-    "Hedentor horse",
-    "ヘデントール",
-    "Hedentor 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
+    "\"ヘデントール\"",
+    "\"Hedentor\" (kinen OR stakes OR racecourse OR paddock OR 記念 OR 賞)"
    ]
   },
   {
    "key": "masqueradeball",
    "name": "マスカレードボール",
-   "must": [
-    "masquerade",
-    "マスカレードボール"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "マスカレードボール"
-    ],
-    [
-     "en",
-     "Masquerade Ball (horse)"
-    ]
-   ],
-   "categories": [
-    "Masquerade Ball",
-    "Category:Masquerade Ball (horse)"
-   ],
    "queries": [
-    "Masquerade Ball",
-    "Masquerade Ball horse",
-    "マスカレードボール",
-    "Masquerade Ball 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
+    "\"マスカレードボール\"",
+    "\"Masquerade Ball\" (kinen OR stakes OR racecourse OR paddock OR 記念 OR 賞)"
    ]
   },
   {
    "key": "meishotabaru",
    "name": "メイショウタバル",
-   "must": [
-    "tabaru",
-    "メイショウタバル"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "メイショウタバル"
-    ],
-    [
-     "en",
-     "Meisho Tabaru (horse)"
-    ]
-   ],
-   "categories": [
-    "Meisho Tabaru",
-    "Category:Meisho Tabaru (horse)"
-   ],
    "queries": [
-    "Meisho Tabaru",
-    "Meisho Tabaru horse",
-    "メイショウタバル",
-    "Meisho Tabaru 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
-   ]
-  },
-  {
-   "key": "regaleira",
-   "name": "レガレイラ",
-   "must": [
-    "regaleira",
-    "レガレイラ"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "レガレイラ"
-    ],
-    [
-     "en",
-     "Regaleira (horse)"
-    ]
-   ],
-   "categories": [
-    "Regaleira",
-    "Category:Regaleira (horse)"
-   ],
-   "queries": [
-    "Regaleira",
-    "Regaleira horse",
-    "レガレイラ",
-    "Regaleira 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
-   ]
-  },
-  {
-   "key": "lovcen",
-   "name": "ロブチェン",
-   "must": [
-    "lovcen",
-    "ロブチェン"
-   ],
-   "wiki": [
-    [
-     "ja",
-     "ロブチェン"
-    ],
-    [
-     "en",
-     "Lovcen (horse)"
-    ]
-   ],
-   "categories": [
-    "Lovcen",
-    "Category:Lovcen (horse)"
-   ],
-   "queries": [
-    "Lovcen",
-    "Lovcen horse",
-    "ロブチェン",
-    "Lovcen 2026"
-   ],
-   "also": [
-    "horse",
-    "競馬",
-    "競走馬",
-    "racecourse",
-    "stakes",
-    "kinen",
-    "記念",
-    "賞",
-    "paddock",
-    "パドック",
-    "jra"
+    "\"メイショウタバル\""
    ]
   }
- ]
+ ],
+ "max": 7
 }
