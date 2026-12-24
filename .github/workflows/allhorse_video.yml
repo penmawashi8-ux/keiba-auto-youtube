@@ -8,6 +8,10 @@ on:
     paths:
       - data/story/arima_allhorse.json
 
+concurrency:
+  group: allhorse-video
+  cancel-in-progress: true
+
 jobs:
   video:
     runs-on: ubuntu-24.04  # ubuntu-latest の ffmpeg 8 は drawtext の改行を☒で描くため固定
@@ -16,6 +20,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}      # 順番待ちの間に直した写真・台本も反映する
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
