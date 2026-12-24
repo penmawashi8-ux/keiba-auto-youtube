@@ -111,6 +111,7 @@ jobs:
           python scripts/sim_shutuba_past.py "$(python -c "import json; print(json.load(open('sim/entries.json'))['race_id'])")" || echo "過去5走ページも取れなかった"
           # 毛色・騎手のフルネームは JRA公式にしかないので、最後に JRA公式の出馬表でそろえる（取れなければそのまま）
           python scripts/sim_jra.py "$RACE_NAME" "$RACE_DATE" || echo "JRA公式の出馬表は使わない"
+          python scripts/check_fresh.py          # 前走が抜けていたら、ここで止める
       - name: Opponents' careers and course history in parallel (time-boxed)
         run: |
           python scripts/sim_gate_effect.py 20 > gate_log.txt 2>&1 &
