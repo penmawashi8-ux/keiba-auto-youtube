@@ -1,0 +1,181 @@
+{
+ "name": "auto_353319",
+ "title": "有馬記念、クロワデュノールの枠順が決定し陣営が明かした状態",
+ "thumb": {
+  "label": "有馬記念 枠順",
+  "quote": "凱旋門賞",
+  "name": "クロワデュノール",
+  "sub": "最内1枠1番",
+  "photo": "auto_78729044.jpg",
+  "style": "A"
+ },
+ "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "第71回有馬記念の公開枠順抽選会が24日に行われ、クロワデュノールは最内の1枠1番に入りました。",
+   "card": {
+    "type": "headline",
+    "badge": "有馬記念",
+    "lines": [
+     "クロワデュノールが最内へ",
+     "1枠1番を引き当てる"
+    ],
+    "sub": "12月24日 公開枠順抽選会"
+   },
+   "photo": "auto_78729044.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "有馬記念は12月27日に中山競馬場の芝2500メートルで行われる、秋の古馬3冠目のレースです。",
+   "card": {
+    "type": "points",
+    "title": "レース概要",
+    "lines": [
+     "第71回有馬記念 G1",
+     "12月27日 中山競馬場",
+     "芝2500メートル",
+     "秋の古馬3冠目"
+    ]
+   },
+   "photo": "auto_78729044.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "自らクジを引き当てたクリスチャン・デムーロ騎手は、こう話しました。「スタートがいいので、経済コースを通って直線に向かえる。すごくいい枠だと思います」",
+   "card": {
+    "type": "quote",
+    "who": "クリスチャン・デムーロ騎手",
+    "lines": [
+     "スタートがいいので",
+     "経済コースを通って直線に向かえる",
+     "すごくいい枠だと思います"
+    ]
+   },
+   "photo": "auto_78729044.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "クリスチャン・デムーロ騎手は過去の有馬記念で上位に入った実績があり、相性のいいレースとして知られています。",
+   "card": {
+    "type": "table",
+    "title": "有馬記念の戦績",
+    "cols": [
+     400,
+     500
+    ],
+    "rows": [
+     [
+      "22年 ジェラルディーナ",
+      "3着"
+     ],
+     [
+      "24年 シャフリヤール",
+      "2着"
+     ],
+     [
+      "昨年 ミュージアムマイル",
+      "1着"
+     ]
+    ],
+    "highlight": [
+     2
+    ]
+   },
+   "photo": "auto_78729044.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "自身の連覇へ向けて、クリスチャン・デムーロ騎手は、こう話しました。「今まで日本に来させてもらって、勝ってさらに素晴らしいレースだと思った。フランスでいう凱旋門賞。特別なレースです」",
+   "card": {
+    "type": "quote",
+    "who": "クリスチャン・デムーロ騎手",
+    "lines": [
+     "フランスでいう凱旋門賞",
+     "特別なレースです"
+    ]
+   },
+   "photo": "auto_78729044.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "クロワデュノールとのコンビでは天皇賞・秋とジャパンCで5着続きとなっていますが、状態面についてこのように語られています。",
+   "card": {
+    "type": "points",
+    "title": "近走と状態",
+    "lines": [
+     "天皇賞・秋 5着",
+     "ジャパンC 5着",
+     "前回よりもフィジカル的に上向いた"
+    ]
+   },
+   "photo": "auto_78729044.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "これから",
+   "narration": "前走のジャパンCよりもフィジカル的に上向いたといい、状態面には自信をつかんでいます。自身の連覇へ向けて視界は良好です。",
+   "card": {
+    "type": "headline",
+    "badge": "連覇へ",
+    "lines": [
+     "状態面には自信をつかむ",
+     "連覇へ向けて視界は良好"
+    ],
+    "sub": "Cデムーロ騎手"
+   },
+   "photo": "auto_78729044.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "コメント募集",
+    "lines": [
+     "あなたはどう思いますか",
+     "コメントで教えてください"
+    ],
+    "sub": "有馬記念"
+   },
+   "photo": "auto_78729044.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "【有馬記念】クロワデュノールに騎乗するCデムーロ騎手は自身の連覇へ気合「フランスでいう凱旋門賞。特別なレース」",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=353319",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "【有馬記念】クロワデュノールに騎乗するCデムーロ騎手は自身の連覇へ気合「フランスでいう凱旋門賞。特別なレース」",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=353319",
+   "date": ""
+  }
+ ],
+ "photo_credit": "\"Croix du Nord-2026-4-5.jpg\" by TRJN, CC BY-SA 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Croix_du_Nord-2026-4-5.jpg",
+ "style": "A"
+}
