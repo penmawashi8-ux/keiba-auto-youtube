@@ -1,0 +1,2860 @@
+<!-- resources/views/home.blade.php -->
+
+
+<!-- resources/views/layouts/app.blade.php -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="format-detection" content="telephone=no">
+        <title>地方競馬 データ情報</title>
+    
+    <!-- CSSファイルの読み込み -->
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/reset.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_common.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_raceinfo2.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_odd.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoomTop.css?t=20260201_1" type="text/css" media="all" />
+    
+    <!-- JSファイルの読み込み -->
+            <script type="text/javascript" src="/KeibaWeb/resources/js/jquery-1.9.1.min.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/common.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/common2.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/monthltconveninfo.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/odd.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/recentButton.js?t=20260130_1"></script>
+        <link rel="shortcut icon" href="/KeibaWeb/resources/img/favicon.ico" />
+</head>
+<body>
+    <header>
+    <div class="headerInner">
+        <div class="titleArea">
+            <h1>
+                <span>地方競馬情報サイト</span>
+                <a href="/index.html">
+                    <img src="/KeibaWeb/resources/img/mainlogo.png?bld=20240319134801" alt="">
+                </a>
+            </h1>
+            <div class="vote">
+                <img id="headerbanner00" src="/KeibaWeb/resources/img/header_banner_00.png?bld=20240319134801" alt="">
+            </div>
+            <ul class="bannerArea clearfix">
+                <li>
+                    <a href="/jranet/" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_01.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_01_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                                <li>
+                    <a href="https://www.spat4.jp/keiba/pc" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_02.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_02_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://my.keiba.rakuten.co.jp/?scid=keiba_NAR_bet" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_03.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_03_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.oddspark.com/keiba/auth/VoteKeibaTop.do" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_04.png?bld=20261204135356">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_04_min.png?bld=20261204135356">
+                    </a>
+                </li>
+                            </ul>
+            <div class="topSearch clearfix">
+                <form id="cse-search-box" action="https://google.com/cse">
+                    <input type="hidden" name="cx" value="000374752549361390111:sr3uzpcoe-q" />
+                    <input type="hidden" name="ie" value="UTF-8" />
+                    <input type="text" name="q" size="31" class="searchBox"/ placeholder="サイト内検索">
+                    <input type="submit" name="sa" value="" class="searchBtn"/>
+                </form>
+                <script type="text/javascript"
+                                src="https://www.google.com/coop/cse/brand?form=cse-search-boxamp;lang=ja"></script>
+            </div>
+        </div>
+    </div>
+
+    <div class="globalNavi">
+        <ul class="gNavi clearfix">
+            <li class="gNaviitem1">
+                <a href="/KeibaWeb/TodayRaceInfo/TodayRaceInfoTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_08.png?bld=20240319134801" alt="">
+                    <p>レース情報</p>
+                </a>
+            </li>
+            <li class="gNaviitem2">
+                <a href="/KeibaWeb/MonthlyConveneInfo/MonthlyConveneInfoTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_01.png?bld=20240319134801" alt="">
+                                            <p>開催日程</p>
+                                    </a>
+            </li>
+            <li class="gNaviitem3">
+                <a href="/live/?20260804" target="_blank">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_02.png?bld=20240319134801" alt="">
+                    <p>ライブ中継</p>
+                </a>
+            </li>
+            <li class="gNaviitem4">
+                <a href="/dirtgraderace/">
+                    <img class="dart" src="/KeibaWeb/resources/img/icon_gnavi_12.png?bld=20240319134801" alt="">
+                    <p>ダートグレード競走</p>
+                </a>
+            </li>
+            <li class="gNaviitem5">
+                <a href="/gradedrace/">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_04.png?bld=20240319134801" alt="">
+                    <p>シリーズ･重賞競走</p>
+                </a>
+            </li>
+            <li class="gNaviitem6">
+                <a href="/KeibaWeb/DataRoom/DataRoomTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_05.png?bld=20240319134801" alt="">
+                    <p>データ検索</p>
+                </a>
+            </li>
+            <li class="gNaviitem7">
+                <a href="/guide/index.html">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_06.png?bld=20240319134801" alt="">
+                    <p>競馬場ガイド</p>
+                </a>
+            </li>
+            <!--<li>
+                <a href="about/">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_07.png?bld=20240319134801" alt="">
+                    <p>もっと！地方競馬</p>
+                </a>
+            </li>-->
+        </ul>
+    </div>
+</header>
+<div class="breadCrumb"></div>
+ <!-- Head部分の読み込み -->
+        <main>
+        <div id="mainContainer">
+    <article class="raceCard">
+        <div class="innerWrapper auto">
+            <div id="databasesearch">
+                <div class="odd_header">
+                    <ul class="horseinfo horse">
+                        <li>
+                            <h4 class="odd_title">ドスハーツ</h4>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="sex ">牡</span>                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                                                    抹消
+                                                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                                            </div>
+                        </li>
+                        <li>
+                            <a class="cNaviBtn"
+                                href="/KeibaWeb/DataRoom/RaceHorseInfo?k_lineageLoginCode=40010403946&amp;k_activeCode=1">馬情報</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+                    <table class="HorseMarkInfo_table">
+                <thead>
+                    <tr>
+                        <th>年月日</th>
+                        <th>競馬場</th>
+                        <th>R</th>
+                        <th>競走名</th>
+                        <th>格組</th>
+                        <th>距離</th>
+                        <th colspan="3">天候・馬場</th>
+                        <th>頭数</th>
+                        <th>枠</th>
+                        <th>馬番</th>
+                        <th>人気</th>
+                        <th>着順</th>
+                        <th>タイム</th>
+                        <th>差</th>
+                        <th>上3F</th>
+                        <th>体重</th>
+                        <th>騎手(所属)</th>
+                        <th>重量</th>
+                        <th>調教師</th>
+                        <th>収得賞金</th>
+                        <th>1着馬または(2着馬)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                            <tr>
+                            <td>2026/03/27</td>
+                            <td>名古屋</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2F03%2F27&amp;k_raceNo=10&amp;k_babaCode=24">
+                                        <p class="text-overflow">
+                                            吉法師特別Ａ１ａ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１ａ
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td>5</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>2:14.7</td>
+                            <td>3.2</td>
+                            <td>41.1</td>
+                            <td  class="dbdata2">
+                                489
+                            </td>
+                            <td>塚本征
+                                        (愛知)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>後藤佑</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    エルナーニ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2026/03/06</td>
+                            <td>笠松</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2F03%2F06&amp;k_raceNo=12&amp;k_babaCode=23">
+                                        <p class="text-overflow">
+                                            東濃オープンＡ１特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１
+                            </td>
+                            <td>1900</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>2:07.4</td>
+                            <td>0.3</td>
+                            <td>39.6</td>
+                            <td  class="dbdata2">
+                                487
+                            </td>
+                            <td>塚本征
+                                        (愛知)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>後藤佑</td>
+                            <td class="dbdata2">
+                                        300,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    スペシャルトーク
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2026/02/13</td>
+                            <td>名古屋</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2F02%2F13&amp;k_raceNo=10&amp;k_babaCode=24">
+                                        <p class="text-overflow">
+                                            アメジストオープンＡ１ａ特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１ａ
+                            </td>
+                            <td>2100</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>8</td>
+                            <td>11</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>2:19.2</td>
+                            <td>0.7</td>
+                            <td>38.4</td>
+                            <td  class="dbdata2">
+                                487
+                            </td>
+                            <td>明星晴
+                                        (笠松)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>後藤佑</td>
+                            <td class="dbdata2">
+                                        300,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    エルナーニ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2026/01/22</td>
+                            <td>笠松</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2F01%2F22&amp;k_raceNo=10&amp;k_babaCode=23">
+                                        <p class="text-overflow">
+                                            白銀争覇４歳以上・オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４歳以上
+                            </td>
+                            <td>1900</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>11</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>2:07.3</td>
+                            <td>1.2</td>
+                            <td>39.6</td>
+                            <td  class="dbdata2">
+                                493
+                            </td>
+                            <td>明星晴
+                                        (笠松)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>後藤佑</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ダグフォース
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2025/12/31</td>
+                            <td>笠松</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2025%2F12%2F31&amp;k_raceNo=11&amp;k_babaCode=23">
+                                        <p class="text-overflow">
+                                            東海ゴールドカップ３歳以上・オ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳以上
+                            </td>
+                            <td>2500</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td></td>
+                            <td  class=" gray ">
+                                取消
+                                        </td>
+                            <td></td>
+                            <td></td>
+                            <td> </td>
+                            <td  class="dbdata2">
+                                －
+                            </td>
+                            <td>細川智
+                                        (愛知)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>後藤佑</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2025/11/27</td>
+                            <td>笠松</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2025%2F11%2F27&amp;k_raceNo=10&amp;k_babaCode=23">
+                                        <p class="text-overflow">
+                                            グリーンチャンネル開局３０Ａ２
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>1400</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">7</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td>4</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:28.7</td>
+                            <td>1.1</td>
+                            <td>37.7</td>
+                            <td  class="dbdata2">
+                                489
+                            </td>
+                            <td>明星晴
+                                        (笠松)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>後藤佑</td>
+                            <td class="dbdata2">
+                                        238,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ヒストリーメイカー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2025/11/06</td>
+                            <td>門別</td>
+                            <td>12</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2025%2F11%2F06&amp;k_raceNo=12&amp;k_babaCode=36">
+                                        <p class="text-overflow">
+                                            道営記念一般オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                一般
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td>11</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>2:09.1</td>
+                            <td>2.7</td>
+                            <td>39.9</td>
+                            <td  class="dbdata2">
+                                492
+                            </td>
+                            <td>山本咲
+                                        (兵庫)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>田中淳</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ベルピット
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2025/10/08</td>
+                            <td>門別</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2025%2F10%2F08&amp;k_raceNo=12&amp;k_babaCode=36">
+                                        <p class="text-overflow">
+                                            ドレフォン・プレミアムＡ１～Ａ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>5</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:58.6</td>
+                            <td>2.6</td>
+                            <td>39.7</td>
+                            <td  class="dbdata2">
+                                498
+                            </td>
+                            <td>服部茂
+                                        (北海道)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>田中淳</td>
+                            <td class="dbdata2">
+                                        140,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    パッションクライ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2025/09/10</td>
+                            <td>門別</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2025%2F09%2F10&amp;k_raceNo=11&amp;k_babaCode=36">
+                                        <p class="text-overflow">
+                                            江差追分全国大会特別Ａ１～Ａ４
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>1:57.6</td>
+                            <td>1.0</td>
+                            <td>40.0</td>
+                            <td  class="dbdata2">
+                                494
+                            </td>
+                            <td>服部茂
+                                        (北海道)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>田中淳</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    クルードラゴン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2025/08/13</td>
+                            <td>門別</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2025%2F08%2F13&amp;k_raceNo=11&amp;k_babaCode=36">
+                                        <p class="text-overflow">
+                                            千軍万馬オープン一般
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                一般
+                            </td>
+                            <td>2600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">7</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td>5</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:56.0</td>
+                            <td>2.2</td>
+                            <td>41.5</td>
+                            <td  class="dbdata2">
+                                500
+                            </td>
+                            <td>服部茂
+                                        (北海道)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>田中淳</td>
+                            <td class="dbdata2">
+                                        700,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ケイアイパープル
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2025/05/20</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2025%2F05%2F20&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            エメラルド賞Ａ２一選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２一
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">12</td>
+                            <td>8</td>
+                            <td>11</td>
+                            <td>11</td>
+                            <td  class=" gray ">
+                                12
+                                        </td>
+                            <td>1:57.1</td>
+                            <td>3.9</td>
+                            <td>38.6</td>
+                            <td  class="dbdata2">
+                                492
+                            </td>
+                            <td>野畑凌
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ユーアオンフリーク
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2025/02/25</td>
+                            <td>浦和</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2025%2F02%2F25&amp;k_raceNo=11&amp;k_babaCode=18">
+                                        <p class="text-overflow">
+                                            早春賞Ａ２下選抜馬
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２下
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">8</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td>5</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>2:11.9</td>
+                            <td>1.3</td>
+                            <td>38.1</td>
+                            <td  class="dbdata2">
+                                489
+                            </td>
+                            <td>山本聡
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        500,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    スパルタレオニダス
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2025/02/05</td>
+                            <td>川崎</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2025%2F02%2F05&amp;k_raceNo=11&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            報知オールスターカップ【地４上
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2100</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>2:19.6</td>
+                            <td>1.9</td>
+                            <td>40.8</td>
+                            <td  class="dbdata2">
+                                490
+                            </td>
+                            <td>阿部龍
+                                        (北海道)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ヒーローコール
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2025/01/04</td>
+                            <td>川崎</td>
+                            <td>11</td>
+                            <td class="yellow">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2025%2F01%2F04&amp;k_raceNo=11&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            スパーキングオールスターＡ２下
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２下
+                            </td>
+                            <td>2100</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>2:23.3</td>
+                            <td>0.5</td>
+                            <td>39.5</td>
+                            <td  class="dbdata2">
+                                491
+                            </td>
+                            <td>阿部龍
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        1,050,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    プラセボ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2024/12/05</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2024%2F12%2F05&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ブルージルコン賞Ａ２以下選抜特
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">9</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>9</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>2:10.7</td>
+                            <td>2.3</td>
+                            <td>39.3</td>
+                            <td  class="dbdata2">
+                                485
+                            </td>
+                            <td>御神訓
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ヴィアメント
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2024/11/14</td>
+                            <td>川崎</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2024%2F11%2F14&amp;k_raceNo=11&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            富士見オープン３上
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2100</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">9</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td>6</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>2:20.4</td>
+                            <td>1.2</td>
+                            <td>38.7</td>
+                            <td  class="dbdata2">
+                                485
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        900,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ホウオウトゥルース
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2024/10/07</td>
+                            <td>川崎</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2024%2F10%2F07&amp;k_raceNo=11&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            大磯まつり２０２４特別Ａ２下選
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２下
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">9</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>7</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:15.0</td>
+                            <td>0.0</td>
+                            <td>39.8</td>
+                            <td  class="dbdata2">
+                                479
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        1,600,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ブルグミューラー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2024/09/12</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2024%2F09%2F12&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京記念３上オープン重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2400</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">9</td>
+                            <td>8</td>
+                            <td>9</td>
+                            <td>9</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>2:39.9</td>
+                            <td>2.3</td>
+                            <td>38.2</td>
+                            <td  class="dbdata2">
+                                483
+                            </td>
+                            <td>野畑凌
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ナッジ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2024/06/23</td>
+                            <td>水沢</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2024%2F06%2F23&amp;k_raceNo=11&amp;k_babaCode=11">
+                                        <p class="text-overflow">
+                                            一條記念みちのく大賞典オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td>9</td>
+                            <td  class=" gray ">
+                                11
+                                        </td>
+                            <td>2:12.1</td>
+                            <td>3.6</td>
+                            <td>40.8</td>
+                            <td  class="dbdata2">
+                                469
+                            </td>
+                            <td>鈴木祐
+                                        (岩手)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>橘友和</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ヒロシクン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2024/06/11</td>
+                            <td>水沢</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2024%2F06%2F11&amp;k_raceNo=11&amp;k_babaCode=11">
+                                        <p class="text-overflow">
+                                            桔梗特別Ａ四組
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ四組
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>1</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>1:44.5</td>
+                            <td>2.5</td>
+                            <td>38.7</td>
+                            <td  class="dbdata2">
+                                477
+                            </td>
+                            <td>山本政
+                                        (岩手)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>橘友和</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    トチノヒーロー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2024/04/12</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2024%2F04%2F12&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            エイプリル賞Ａ２一Ｂ１一選抜特
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２一Ｂ１一
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>4</td>
+                            <td  class=" gray ">
+                                12
+                                        </td>
+                            <td>2:12.6</td>
+                            <td>2.3</td>
+                            <td>41.6</td>
+                            <td  class="dbdata2">
+                                471
+                            </td>
+                            <td>笹川翼
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ラストストーリー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2024/02/13</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2024%2F02%2F13&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            品川オープン４上特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>8</td>
+                            <td>9</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>2:11.8</td>
+                            <td>1.0</td>
+                            <td>40.5</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        915,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ユアヒストリー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2024/01/24</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2024%2F01%2F24&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            金盃４上オープン重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2600</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>7</td>
+                            <td>12</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>2:53.9</td>
+                            <td>1.0</td>
+                            <td>41.1</td>
+                            <td  class="dbdata2">
+                                473
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        1,100,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ランリョウオー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2023/12/26</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2023%2F12%2F26&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            金盃トライアル３上オープン特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>8</td>
+                            <td>14</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                中止
+                                        </td>
+                            <td></td>
+                            <td></td>
+                            <td> </td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>野畑凌
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    アンタンスルフレ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2023/11/17</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2023%2F11%2F17&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            スポーツニッポン賞Ａ２以下選抜
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>不良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>6</td>
+                            <td>10</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>2:11.4</td>
+                            <td>0.7</td>
+                            <td>38.2</td>
+                            <td  class="dbdata2">
+                                477
+                            </td>
+                            <td>達城龍
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        500,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    サヨノネイチヤ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2023/06/28</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2023%2F06%2F28&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            帝王賞JpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">12</td>
+                            <td>8</td>
+                            <td>11</td>
+                            <td>12</td>
+                            <td  class=" gray ">
+                                11
+                                        </td>
+                            <td>2:05.1</td>
+                            <td>3.2</td>
+                            <td>38.5</td>
+                            <td  class="dbdata2">
+                                484
+                            </td>
+                            <td>町田直
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    メイショウハリオ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2023/06/09</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2023%2F06%2F09&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            スポーツ報知賞Ａ２二Ｂ１一選抜
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２二Ｂ１一
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>不良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">13</td>
+                            <td>4</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>2:07.7</td>
+                            <td>1.7</td>
+                            <td>39.7</td>
+                            <td  class="dbdata2">
+                                486
+                            </td>
+                            <td>町田直
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    コバルトウィング
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2023/04/21</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2023%2F04%2F21&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            エイプリル賞Ａ２一Ｂ１一選抜特
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２一Ｂ１一
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">12</td>
+                            <td>7</td>
+                            <td>9</td>
+                            <td>5</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>2:07.1</td>
+                            <td>0.7</td>
+                            <td>37.4</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>町田直
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        500,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    フラテルニテ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2023/03/08</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2023%2F03%2F08&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ブリリアントカップトライアＡ２
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                10
+                                        </td>
+                            <td>1:54.8</td>
+                            <td>0.9</td>
+                            <td>38.3</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>町田直
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ブリッグオドーン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2023/02/22</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2023%2F02%2F22&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            金盃４上オープン重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>7</td>
+                            <td>14</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>2:49.9</td>
+                            <td>0.7</td>
+                            <td>39.7</td>
+                            <td  class="dbdata2">
+                                484
+                            </td>
+                            <td>町田直
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    カイル
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2022/12/29</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2022%2F12%2F29&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京大賞典ＧＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>13</td>
+                            <td  class=" gray ">
+                                11
+                                        </td>
+                            <td>2:07.4</td>
+                            <td>2.4</td>
+                            <td>37.8</td>
+                            <td  class="dbdata2">
+                                486
+                            </td>
+                            <td>町田直
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ウシュバテソーロ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2022/11/29</td>
+                            <td>船橋</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2022%2F11%2F29&amp;k_raceNo=11&amp;k_babaCode=19">
+                                        <p class="text-overflow">
+                                            日刊ゲンダイ賞３上オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2200</td>
+                            <td>雨</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">8</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:27.7</td>
+                            <td>0.9</td>
+                            <td>40.5</td>
+                            <td  class="dbdata2">
+                                481
+                            </td>
+                            <td>町田直
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        2,400,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アトミックフォース
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2022/11/03</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2022%2F11%2F03&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            トパーズ賞Ａ２一Ｂ１一選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２一Ｂ１一
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">9</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:06.3</td>
+                            <td>0.2</td>
+                            <td>39.1</td>
+                            <td  class="dbdata2">
+                                477
+                            </td>
+                            <td>町田直
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        2,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    トーセンレビュー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2022/09/29</td>
+                            <td>船橋</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2022%2F09%2F29&amp;k_raceNo=11&amp;k_babaCode=19">
+                                        <p class="text-overflow">
+                                            長月特別Ａ２Ｂ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２Ｂ１一
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">11</td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td>5</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>1:56.6</td>
+                            <td>0.8</td>
+                            <td>39.7</td>
+                            <td  class="dbdata2">
+                                484
+                            </td>
+                            <td>町田直
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ビービーガウディ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2022/09/07</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2022%2F09%2F07&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京記念３上オープン重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2400</td>
+                            <td>雨</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>2:37.2</td>
+                            <td>1.9</td>
+                            <td>39.3</td>
+                            <td  class="dbdata2">
+                                483
+                            </td>
+                            <td>町田直
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ランリョウオー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2022/07/28</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2022%2F07%2F28&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京記念トライアル３上オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2400</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">8</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>5</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>2:38.7</td>
+                            <td>1.6</td>
+                            <td>36.7</td>
+                            <td  class="dbdata2">
+                                497
+                            </td>
+                            <td>森泰斗
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>福田真</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    マンガン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2022/06/25</td>
+                            <td>Ｊ阪神</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        天保山Ｓ３歳上オープン
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1400</td>
+                            <td>小雨</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>3</td>
+                            <td>6</td>
+                            <td>15</td>
+                            <td  class=" gray ">
+                                12
+                                        </td>
+                            <td>1:25.3</td>
+                            <td>1.7</td>
+                            <td>36.8</td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>小沢大
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ケイアイドリー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/12/23</td>
+                            <td>名古屋</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2021%2F12%2F23&amp;k_raceNo=11&amp;k_babaCode=24">
+                                        <p class="text-overflow">
+                                            名古屋グランプリJpnII
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>2500</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>5</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>2:47.1</td>
+                            <td>1.7</td>
+                            <td>40.5</td>
+                            <td  class="dbdata2">
+                                483
+                            </td>
+                            <td>小沢大
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        2,560,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ヴェルテックス
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/11/28</td>
+                            <td>Ｊ阪神</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        カノープスＳ３歳上オープン
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>11</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>2:06.1</td>
+                            <td>1.1</td>
+                            <td>36.9</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>小沢大
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ショウナンナデシコ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/10/24</td>
+                            <td>Ｊ東京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        ブラジルＣ３歳上オープン
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>2100</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>4</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>2:10.1</td>
+                            <td>0.7</td>
+                            <td>36.7</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>森一馬
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    グレートタイム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/10/16</td>
+                            <td>Ｊ阪神</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        太秦Ｓ３歳上オープン
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>4</td>
+                            <td>7</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                12
+                                        </td>
+                            <td>1:52.8</td>
+                            <td>1.5</td>
+                            <td>38.6</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>小沢大
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ライトウォーリア
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/05/22</td>
+                            <td>Ｊ中京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        平安ＳＧIII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1900</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>10</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                14
+                                        </td>
+                            <td>1:57.7</td>
+                            <td>3.0</td>
+                            <td>37.5</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>小沢大
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    オーヴェルニュ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/03/28</td>
+                            <td>Ｊ中京</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        鈴鹿Ｓ４歳上３勝クラス
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1900</td>
+                            <td>雨</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:57.3</td>
+                            <td>0.2</td>
+                            <td>36.4</td>
+                            <td  class="dbdata2">
+                                462
+                            </td>
+                            <td>小沢大
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        18,543,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （サンライズホープ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/03/06</td>
+                            <td>Ｊ阪神</td>
+                            <td>12</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ４歳上２勝クラス
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>8</td>
+                            <td>11</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:53.1</td>
+                            <td>0.4</td>
+                            <td>36.6</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>小沢大
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        11,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （モダスオペランディ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/01/17</td>
+                            <td>Ｊ中京</td>
+                            <td>8</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ４歳上２勝クラス
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td>2</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:53.1</td>
+                            <td>0.5</td>
+                            <td>36.3</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>武　豊
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        2,800,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    キャノンバローズ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/12/26</td>
+                            <td>Ｊ阪神</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        ２０２０ヤングジョッキーズシリ
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>7</td>
+                            <td>14</td>
+                            <td>2</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:54.1</td>
+                            <td>0.5</td>
+                            <td>37.0</td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>秋山稔
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        6,122,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    サンライズホープ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/12/13</td>
+                            <td>Ｊ中京</td>
+                            <td>7</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上１勝クラス
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1900</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>8</td>
+                            <td>14</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:01.9</td>
+                            <td>0.1</td>
+                            <td>36.6</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>菅原明
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        7,600,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （アメリカンフェイス）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/11/01</td>
+                            <td>Ｊ京都</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上１勝クラス
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>4</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:52.3</td>
+                            <td>1.2</td>
+                            <td>38.4</td>
+                            <td  class="dbdata2">
+                                482
+                            </td>
+                            <td>森一馬
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        1,900,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ワイドソロモン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/10/17</td>
+                            <td>Ｊ京都</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上１勝クラス
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1900</td>
+                            <td>雨</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:57.7</td>
+                            <td>0.3</td>
+                            <td>36.9</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>森一馬
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        1,900,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    サターン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/10/03</td>
+                            <td>Ｊ中京</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上１勝クラス
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td>6</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:53.2</td>
+                            <td>0.9</td>
+                            <td>36.5</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>岩田康
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        760,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    マテンロウスパーク
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/09/20</td>
+                            <td>Ｊ中京</td>
+                            <td>8</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上１勝クラス
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1900</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>7</td>
+                            <td>11</td>
+                            <td>1</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:59.9</td>
+                            <td>0.1</td>
+                            <td>37.8</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>森一馬
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        760,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    キングレイスター
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/06/20</td>
+                            <td>Ｊ阪神</td>
+                            <td>7</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上１勝クラス
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>7</td>
+                            <td>12</td>
+                            <td>5</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:05.1</td>
+                            <td>0.7</td>
+                            <td>36.8</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>森一馬
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        1,900,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アジャストザルート
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/06/06</td>
+                            <td>Ｊ阪神</td>
+                            <td>7</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上１勝クラス
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>10</td>
+                            <td>2</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:53.3</td>
+                            <td>0.1</td>
+                            <td>37.6</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>團野大
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    53.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        1,900,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ハイクアウト
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/05/16</td>
+                            <td>Ｊ京都</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳１勝クラス
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>雨</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>6</td>
+                            <td>12</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:50.9</td>
+                            <td>0.6</td>
+                            <td>35.6</td>
+                            <td  class="dbdata2">
+                                466
+                            </td>
+                            <td>森一馬
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        730,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    サンライズホープ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/05/02</td>
+                            <td>Ｊ京都</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳１勝クラス
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>4</td>
+                            <td>8</td>
+                            <td>11</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:52.9</td>
+                            <td>1.4</td>
+                            <td>36.8</td>
+                            <td  class="dbdata2">
+                                466
+                            </td>
+                            <td>幸英明
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        730,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ダイメイコリーダ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/03/07</td>
+                            <td>Ｊ中京</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳未勝利
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1900</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>5</td>
+                            <td>7</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:02.5</td>
+                            <td>0.0</td>
+                            <td>38.0</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>森一馬
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        5,100,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （スマイリースマイル）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/02/23</td>
+                            <td>Ｊ京都</td>
+                            <td>2</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳未勝利
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>7</td>
+                            <td>14</td>
+                            <td>5</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:52.3</td>
+                            <td>0.7</td>
+                            <td>37.6</td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>森一馬
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        1,300,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ワイドソロモン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/02/09</td>
+                            <td>Ｊ京都</td>
+                            <td>2</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳未勝利
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>7</td>
+                            <td>13</td>
+                            <td>13</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:57.0</td>
+                            <td>0.8</td>
+                            <td>37.9</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>森一馬
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        510,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    クールインパクト
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/01/26</td>
+                            <td>Ｊ京都</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳新馬
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝1600</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>2</td>
+                            <td>4</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                13
+                                        </td>
+                            <td>1:40.2</td>
+                            <td>2.7</td>
+                            <td>38.3</td>
+                            <td  class="dbdata2">
+                                482
+                            </td>
+                            <td>森一馬
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>松永昌</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    マートルフィールド
+                                                                </td>
+                        </tr>
+                                    </tbody>
+            </table>
+                            <p class="annotationRed">※2026/04/09 地方競馬登録抹消</p>
+                <br>
+                        </article>
+</div>
+    </main>
+</body>
+        <div class="innerWrapper2">
+    <footer>
+        <ul class="footerMenu">
+            <li>
+                <a href="/index.html">
+                    HOME
+                </a>
+            </li>
+            <li>
+                <a href="/association/">
+                    地方競馬全国協会（NAR）
+                </a>
+            </li>
+            <li>
+                <a href="/sitemap.html">
+                    サイトマップ
+                </a>
+            </li>
+            <li>
+                <a href="/link.html">
+                    関連リンク
+                </a>
+            </li>
+            <li>
+                <a href="/terms.html">
+                    利用規約
+                </a>
+            </li>
+            <li>
+                <a href="/qa.html">
+                    ご意見・ご要望／FAQ
+                </a>
+            </li>
+        </ul>
+        <div class="copyright">
+        copyright 1998-NAR (The National Association of Racing) All Rights Reserved
+        </div>
+        <!-- 言語選択 -->
+        <div class="language cp_sl01">
+            <select onChange="location.href=value;">
+                <option value="#">Language</option>
+                <option value="https://www.goracing.jp/english/">English</option>
+                <option value="https://www.goracing.jp/french/">Francais</option>
+                <option value="https://www.goracing.jp/chinese/">中文</option>
+                <option value="https://www.goracing.jp/korea/">한글</option>
+            </select>
+        </div>
+    </footer>
+</div></html>

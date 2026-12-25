@@ -1,0 +1,3241 @@
+<!-- resources/views/home.blade.php -->
+
+
+<!-- resources/views/layouts/app.blade.php -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="format-detection" content="telephone=no">
+        <title>地方競馬 データ情報</title>
+    
+    <!-- CSSファイルの読み込み -->
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/reset.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_common.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_raceinfo2.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_odd.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoomTop.css?t=20260201_1" type="text/css" media="all" />
+    
+    <!-- JSファイルの読み込み -->
+            <script type="text/javascript" src="/KeibaWeb/resources/js/jquery-1.9.1.min.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/common.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/common2.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/monthltconveninfo.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/odd.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/recentButton.js?t=20260130_1"></script>
+        <link rel="shortcut icon" href="/KeibaWeb/resources/img/favicon.ico" />
+</head>
+<body>
+    <header>
+    <div class="headerInner">
+        <div class="titleArea">
+            <h1>
+                <span>地方競馬情報サイト</span>
+                <a href="/index.html">
+                    <img src="/KeibaWeb/resources/img/mainlogo.png?bld=20240319134801" alt="">
+                </a>
+            </h1>
+            <div class="vote">
+                <img id="headerbanner00" src="/KeibaWeb/resources/img/header_banner_00.png?bld=20240319134801" alt="">
+            </div>
+            <ul class="bannerArea clearfix">
+                <li>
+                    <a href="/jranet/" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_01.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_01_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                                <li>
+                    <a href="https://www.spat4.jp/keiba/pc" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_02.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_02_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://my.keiba.rakuten.co.jp/?scid=keiba_NAR_bet" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_03.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_03_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.oddspark.com/keiba/auth/VoteKeibaTop.do" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_04.png?bld=20261204135356">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_04_min.png?bld=20261204135356">
+                    </a>
+                </li>
+                            </ul>
+            <div class="topSearch clearfix">
+                <form id="cse-search-box" action="https://google.com/cse">
+                    <input type="hidden" name="cx" value="000374752549361390111:sr3uzpcoe-q" />
+                    <input type="hidden" name="ie" value="UTF-8" />
+                    <input type="text" name="q" size="31" class="searchBox"/ placeholder="サイト内検索">
+                    <input type="submit" name="sa" value="" class="searchBtn"/>
+                </form>
+                <script type="text/javascript"
+                                src="https://www.google.com/coop/cse/brand?form=cse-search-boxamp;lang=ja"></script>
+            </div>
+        </div>
+    </div>
+
+    <div class="globalNavi">
+        <ul class="gNavi clearfix">
+            <li class="gNaviitem1">
+                <a href="/KeibaWeb/TodayRaceInfo/TodayRaceInfoTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_08.png?bld=20240319134801" alt="">
+                    <p>レース情報</p>
+                </a>
+            </li>
+            <li class="gNaviitem2">
+                <a href="/KeibaWeb/MonthlyConveneInfo/MonthlyConveneInfoTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_01.png?bld=20240319134801" alt="">
+                                            <p>開催日程</p>
+                                    </a>
+            </li>
+            <li class="gNaviitem3">
+                <a href="/live/?20260804" target="_blank">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_02.png?bld=20240319134801" alt="">
+                    <p>ライブ中継</p>
+                </a>
+            </li>
+            <li class="gNaviitem4">
+                <a href="/dirtgraderace/">
+                    <img class="dart" src="/KeibaWeb/resources/img/icon_gnavi_12.png?bld=20240319134801" alt="">
+                    <p>ダートグレード競走</p>
+                </a>
+            </li>
+            <li class="gNaviitem5">
+                <a href="/gradedrace/">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_04.png?bld=20240319134801" alt="">
+                    <p>シリーズ･重賞競走</p>
+                </a>
+            </li>
+            <li class="gNaviitem6">
+                <a href="/KeibaWeb/DataRoom/DataRoomTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_05.png?bld=20240319134801" alt="">
+                    <p>データ検索</p>
+                </a>
+            </li>
+            <li class="gNaviitem7">
+                <a href="/guide/index.html">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_06.png?bld=20240319134801" alt="">
+                    <p>競馬場ガイド</p>
+                </a>
+            </li>
+            <!--<li>
+                <a href="about/">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_07.png?bld=20240319134801" alt="">
+                    <p>もっと！地方競馬</p>
+                </a>
+            </li>-->
+        </ul>
+    </div>
+</header>
+<div class="breadCrumb"></div>
+ <!-- Head部分の読み込み -->
+        <main>
+        <div id="mainContainer">
+    <article class="raceCard">
+        <div class="innerWrapper auto">
+            <div id="databasesearch">
+                <div class="odd_header">
+                    <ul class="horseinfo horse">
+                        <li>
+                            <h4 class="odd_title">サウンドトゥルー</h4>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="sex ">セン</span>                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                                                    抹消
+                                                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                                            </div>
+                        </li>
+                        <li>
+                            <a class="cNaviBtn"
+                                href="/KeibaWeb/DataRoom/RaceHorseInfo?k_lineageLoginCode=30024401375&amp;k_activeCode=1">馬情報</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+                    <table class="HorseMarkInfo_table">
+                <thead>
+                    <tr>
+                        <th>年月日</th>
+                        <th>競馬場</th>
+                        <th>R</th>
+                        <th>競走名</th>
+                        <th>格組</th>
+                        <th>距離</th>
+                        <th colspan="3">天候・馬場</th>
+                        <th>頭数</th>
+                        <th>枠</th>
+                        <th>馬番</th>
+                        <th>人気</th>
+                        <th>着順</th>
+                        <th>タイム</th>
+                        <th>差</th>
+                        <th>上3F</th>
+                        <th>体重</th>
+                        <th>騎手(所属)</th>
+                        <th>重量</th>
+                        <th>調教師</th>
+                        <th>収得賞金</th>
+                        <th>1着馬または(2着馬)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                            <tr>
+                            <td>2021/02/17</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2021%2F02%2F17&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            金盃４上オープン重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2600</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td>1</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:48.1</td>
+                            <td>2.0</td>
+                            <td>39.6</td>
+                            <td  class="dbdata2">
+                                477
+                            </td>
+                            <td>森泰斗
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        4,400,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    マンガン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/01/03</td>
+                            <td>川崎</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2021%2F01%2F03&amp;k_raceNo=10&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            報知オールスターカップ【地４上
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2100</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">13</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>4</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:17.0</td>
+                            <td>0.4</td>
+                            <td>38.5</td>
+                            <td  class="dbdata2">
+                                481
+                            </td>
+                            <td>本田重
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    58.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        4,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    タービランス
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/12/10</td>
+                            <td>名古屋</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F12%2F10&amp;k_raceNo=11&amp;k_babaCode=24">
+                                        <p class="text-overflow">
+                                            名古屋グランプリ・指定交JpnII
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ
+                            </td>
+                            <td>2500</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>2:45.8</td>
+                            <td>1.0</td>
+                            <td>39.1</td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>森泰斗
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    58.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        3,840,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    マスターフェンサー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/11/03</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F11%2F03&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ＪＢＣクラシックJpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>2:04.3</td>
+                            <td>1.8</td>
+                            <td>37.7</td>
+                            <td  class="dbdata2">
+                                477
+                            </td>
+                            <td>森泰斗
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    クリソベリル
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/09/09</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F09%2F09&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京記念３上選定馬重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2400</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>4</td>
+                            <td>7</td>
+                            <td>3</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:33.8</td>
+                            <td>1.5</td>
+                            <td>39.1</td>
+                            <td  class="dbdata2">
+                                471
+                            </td>
+                            <td>森泰斗
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        32,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （サブノクロヒョウ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/05/20</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F05%2F20&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            大井記念４上オープン重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>不良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">13</td>
+                            <td>8</td>
+                            <td>13</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>2:08.0</td>
+                            <td>0.6</td>
+                            <td>39.3</td>
+                            <td  class="dbdata2">
+                                469
+                            </td>
+                            <td>森泰斗
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        1,600,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ストライクイーグル
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/04/07</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F04%2F07&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ブリリアントカップ４上オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:54.6</td>
+                            <td>0.6</td>
+                            <td>36.5</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>森泰斗
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    58.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        650,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ストライクイーグル
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/03/11</td>
+                            <td>船橋</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F03%2F11&amp;k_raceNo=11&amp;k_babaCode=19">
+                                        <p class="text-overflow">
+                                            ダイオライト記念JpnII
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2400</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>3</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:37.9</td>
+                            <td>1.3</td>
+                            <td>38.7</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>森泰斗
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        6,400,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アナザートゥルース
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/02/05</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F02%2F05&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            金盃４上オープン重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>7</td>
+                            <td>14</td>
+                            <td>2</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:49.2</td>
+                            <td>1.6</td>
+                            <td>39.4</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>森泰斗
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        22,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （フレアリングダイヤ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/01/03</td>
+                            <td>川崎</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F01%2F03&amp;k_raceNo=11&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            報知オールスターカップ４上オー
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2100</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>8</td>
+                            <td>14</td>
+                            <td>4</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>2:15.2</td>
+                            <td>0.5</td>
+                            <td>38.8</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    58.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        750,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    オールブラッシュ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/12/04</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F12%2F04&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            勝島王冠３上オープン重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>6</td>
+                            <td>12</td>
+                            <td>7</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:54.0</td>
+                            <td>0.5</td>
+                            <td>37.0</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>吉原寛
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    58.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        4,400,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    モジアナフレイバー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/06/26</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F06%2F26&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            帝王賞JpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>4</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>2:06.1</td>
+                            <td>1.7</td>
+                            <td>38.1</td>
+                            <td  class="dbdata2">
+                                471
+                            </td>
+                            <td>森泰斗
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    オメガパフューム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/05/22</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F05%2F22&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            大井記念４上オープン重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>7</td>
+                            <td>14</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                13
+                                        </td>
+                            <td>2:08.9</td>
+                            <td>3.9</td>
+                            <td>41.4</td>
+                            <td  class="dbdata2">
+                                484
+                            </td>
+                            <td>吉原寛
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    モジアナフレイバー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/04/09</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F04%2F09&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ブリリアントカップ４上オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>10</td>
+                            <td>1</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>1:55.2</td>
+                            <td>1.3</td>
+                            <td>37.8</td>
+                            <td  class="dbdata2">
+                                483
+                            </td>
+                            <td>御神訓
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    58.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    キャプテンキング
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/03/13</td>
+                            <td>船橋</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F03%2F13&amp;k_raceNo=11&amp;k_babaCode=19">
+                                        <p class="text-overflow">
+                                            ダイオライト記念JpnII
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2400</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">13</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>4</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>2:38.8</td>
+                            <td>1.5</td>
+                            <td>39.0</td>
+                            <td  class="dbdata2">
+                                486
+                            </td>
+                            <td>御神訓
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        1,600,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    チュウワウィザード
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/02/06</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F02%2F06&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            金盃４上オープン重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2600</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>4</td>
+                            <td>7</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:49.8</td>
+                            <td>0.1</td>
+                            <td>40.0</td>
+                            <td  class="dbdata2">
+                                482
+                            </td>
+                            <td>御神訓
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        22,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （シュテルングランツ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/12/29</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F12%2F29&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京大賞典ＧＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>4</td>
+                            <td>7</td>
+                            <td>4</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>2:06.6</td>
+                            <td>0.7</td>
+                            <td>38.8</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>御神訓
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐藤太</td>
+                            <td class="dbdata2">
+                                        8,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    オメガパフューム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/11/04</td>
+                            <td>Ｊ京都</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        ＪＢＣクラシックJpnＩ
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1900</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>4</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:57.2</td>
+                            <td>0.5</td>
+                            <td>36.8</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        9,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ケイティブレイブ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/10/03</td>
+                            <td>船橋</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F10%2F03&amp;k_raceNo=11&amp;k_babaCode=19">
+                                        <p class="text-overflow">
+                                            日本テレビ盃JpnII
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">12</td>
+                            <td>7</td>
+                            <td>9</td>
+                            <td>3</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:53.2</td>
+                            <td>0.7</td>
+                            <td>36.6</td>
+                            <td  class="dbdata2">
+                                473
+                            </td>
+                            <td>御神訓
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    58.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        6,400,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ケイティブレイブ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/06/27</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F06%2F27&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            帝王賞JpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>6</td>
+                            <td>10</td>
+                            <td>4</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:04.6</td>
+                            <td>0.4</td>
+                            <td>37.7</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        12,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ゴールドドリーム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/02/18</td>
+                            <td>Ｊ東京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        フェブラリーＳＧＩ
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>3</td>
+                            <td>5</td>
+                            <td>11</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>1:37.5</td>
+                            <td>1.5</td>
+                            <td>37.6</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>ミナリ
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ノンコノユメ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/01/31</td>
+                            <td>川崎</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F01%2F31&amp;k_raceNo=11&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            川崎記念【指定交流】JpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１下
+                            </td>
+                            <td>2100</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>4</td>
+                            <td>4</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>2:16.4</td>
+                            <td>1.5</td>
+                            <td>37.7</td>
+                            <td  class="dbdata2">
+                                481
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        3,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ケイティブレイブ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/12/29</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F12%2F29&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京大賞典ＧＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:04.8</td>
+                            <td>0.6</td>
+                            <td>36.5</td>
+                            <td  class="dbdata2">
+                                479
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        28,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    コパノリッキー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/12/03</td>
+                            <td>Ｊ中京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        チャンピオンズＣＧＩ
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>7</td>
+                            <td>14</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                11
+                                        </td>
+                            <td>1:50.7</td>
+                            <td>0.6</td>
+                            <td>35.5</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ゴールドドリーム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/11/03</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F11%2F03&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ＪＢＣクラシックJpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">13</td>
+                            <td>6</td>
+                            <td>8</td>
+                            <td>4</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:04.5</td>
+                            <td>0.2</td>
+                            <td>37.0</td>
+                            <td  class="dbdata2">
+                                477
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        80,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ケイティブレイブ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/09/27</td>
+                            <td>船橋</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F09%2F27&amp;k_raceNo=11&amp;k_babaCode=19">
+                                        <p class="text-overflow">
+                                            日本テレビ盃JpnII
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">11</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:52.9</td>
+                            <td>0.0</td>
+                            <td>37.2</td>
+                            <td  class="dbdata2">
+                                475
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    58.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        11,200,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アポロケンタッキー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/06/28</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F06%2F28&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            帝王賞JpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>8</td>
+                            <td>15</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>2:05.4</td>
+                            <td>1.0</td>
+                            <td>38.3</td>
+                            <td  class="dbdata2">
+                                473
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        6,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ケイティブレイブ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/02/19</td>
+                            <td>Ｊ東京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        フェブラリーＳＧＩ
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>1:35.7</td>
+                            <td>0.6</td>
+                            <td>35.8</td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>柴田善
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ゴールドドリーム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/02/01</td>
+                            <td>川崎</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F02%2F01&amp;k_raceNo=11&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            川崎記念【指定交流】JpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１下
+                            </td>
+                            <td>2100</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td>1</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:15.2</td>
+                            <td>0.6</td>
+                            <td>38.2</td>
+                            <td  class="dbdata2">
+                                475
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        21,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    オールブラッシュ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/12/29</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F12%2F29&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京大賞典ＧＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>8</td>
+                            <td>14</td>
+                            <td>2</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:06.1</td>
+                            <td>0.3</td>
+                            <td>36.4</td>
+                            <td  class="dbdata2">
+                                475
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        16,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アポロケンタッキー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/12/04</td>
+                            <td>Ｊ中京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        チャンピオンズＣＧＩ
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>6</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:50.1</td>
+                            <td>0.0</td>
+                            <td>35.8</td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        100,234,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （アウォーディー）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/11/03</td>
+                            <td>川崎</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F11%2F03&amp;k_raceNo=11&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            ＪＢＣクラシックJpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１下
+                            </td>
+                            <td>2100</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>4</td>
+                            <td>6</td>
+                            <td>5</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:15.6</td>
+                            <td>0.3</td>
+                            <td>38.7</td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        16,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アウォーディー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/09/28</td>
+                            <td>船橋</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F09%2F28&amp;k_raceNo=11&amp;k_babaCode=19">
+                                        <p class="text-overflow">
+                                            日本テレビ盃JpnII
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">13</td>
+                            <td>6</td>
+                            <td>9</td>
+                            <td>2</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:53.0</td>
+                            <td>1.0</td>
+                            <td>37.3</td>
+                            <td  class="dbdata2">
+                                477
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    58.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        6,400,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アウォーディー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/06/29</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F06%2F29&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            帝王賞JpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>不良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">12</td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td>2</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:05.2</td>
+                            <td>1.7</td>
+                            <td>37.6</td>
+                            <td  class="dbdata2">
+                                475
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        12,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    コパノリッキー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/05/05</td>
+                            <td>船橋</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F05%2F05&amp;k_raceNo=11&amp;k_babaCode=19">
+                                        <p class="text-overflow">
+                                            かしわ記念JpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:40.3</td>
+                            <td>1.1</td>
+                            <td>37.8</td>
+                            <td  class="dbdata2">
+                                461
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        3,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    コパノリッキー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/01/27</td>
+                            <td>川崎</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F01%2F27&amp;k_raceNo=11&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            川崎記念JpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１下
+                            </td>
+                            <td>2100</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">13</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:14.1</td>
+                            <td>0.0</td>
+                            <td>37.2</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        21,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ホッコータルマエ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/12/29</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2015%2F12%2F29&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京大賞典ＧＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>4</td>
+                            <td>5</td>
+                            <td>3</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:03.0</td>
+                            <td>0.3</td>
+                            <td>36.7</td>
+                            <td  class="dbdata2">
+                                473
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        80,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ホッコータルマエ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/12/06</td>
+                            <td>Ｊ中京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        チャンピオンズＣＧＩ
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>5</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:50.7</td>
+                            <td>0.3</td>
+                            <td>36.6</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        24,492,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    サンビスタ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/11/03</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2015%2F11%2F03&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ＪＢＣクラシックJpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>3</td>
+                            <td>5</td>
+                            <td>4</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:04.9</td>
+                            <td>0.5</td>
+                            <td>36.7</td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        28,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    コパノリッキー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/10/07</td>
+                            <td>船橋</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2015%2F10%2F07&amp;k_raceNo=11&amp;k_babaCode=19">
+                                        <p class="text-overflow">
+                                            日本テレビ盃JpnII
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">12</td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td>3</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:50.2</td>
+                            <td>0.6</td>
+                            <td>37.2</td>
+                            <td  class="dbdata2">
+                                471
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        32,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （クリソライト）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/07/19</td>
+                            <td>Ｊ中京</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        ジュライＳ３歳上オープン
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>6</td>
+                            <td>10</td>
+                            <td>5</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:51.6</td>
+                            <td>0.1</td>
+                            <td>37.2</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        21,294,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ナリタポセイドン）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/06/13</td>
+                            <td>Ｊ東京</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        アハルテケＳ３歳上オープン
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>8</td>
+                            <td>15</td>
+                            <td>1</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>1:36.3</td>
+                            <td>0.5</td>
+                            <td>35.7</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    キョウエイアシュラ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/05/23</td>
+                            <td>Ｊ京都</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        平安ＳＧIII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1900</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>3</td>
+                            <td>5</td>
+                            <td>12</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>1:55.7</td>
+                            <td>0.6</td>
+                            <td>36.3</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    インカンテーション
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/05/03</td>
+                            <td>Ｊ東京</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        オアシスＳ４歳上オープン
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td>1</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:36.1</td>
+                            <td>0.2</td>
+                            <td>35.3</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        5,344,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    カチューシャ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/02/07</td>
+                            <td>Ｊ東京</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        白嶺Ｓ４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>3</td>
+                            <td>5</td>
+                            <td>2</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:37.0</td>
+                            <td>0.1</td>
+                            <td>35.1</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        18,550,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ブラインドサイド）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/01/18</td>
+                            <td>Ｊ中山</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        初凪賞４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>10</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:53.4</td>
+                            <td>0.3</td>
+                            <td>37.9</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        15,364,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （アールプロセス）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/01/04</td>
+                            <td>Ｊ中山</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        初日の出賞４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>5</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:53.6</td>
+                            <td>0.0</td>
+                            <td>36.6</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        6,108,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ベルゲンクライ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/12/21</td>
+                            <td>Ｊ阪神</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        クリスマスキャロル賞３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1400</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>9</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:23.0</td>
+                            <td>0.3</td>
+                            <td>35.5</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>岩田康
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        1,480,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    サクセスフェイト
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/11/29</td>
+                            <td>Ｊ東京</td>
+                            <td>12</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1400</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>1</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:23.2</td>
+                            <td>0.0</td>
+                            <td>35.0</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>岩田康
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        2,600,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ビッグリバティ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/11/01</td>
+                            <td>Ｊ東京</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>小雨</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">13</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:38.2</td>
+                            <td>0.3</td>
+                            <td>35.8</td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        7,500,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （アサクサスターズ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/06/21</td>
+                            <td>Ｊ東京</td>
+                            <td>12</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td>3</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:37.6</td>
+                            <td>0.4</td>
+                            <td>35.7</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        1,900,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ハイパーチャージ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/05/11</td>
+                            <td>Ｊ東京</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        日吉特別４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>1</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>1:38.0</td>
+                            <td>0.3</td>
+                            <td>35.6</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>蛯名正
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        2,200,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    メイショウソラーレ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/04/19</td>
+                            <td>Ｊ中山</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        利根川特別４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>3</td>
+                            <td>6</td>
+                            <td>3</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:54.3</td>
+                            <td>0.0</td>
+                            <td>36.5</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>蛯名正
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        3,759,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ブラインドサイド
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/03/30</td>
+                            <td>Ｊ中山</td>
+                            <td>8</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>雨</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>4</td>
+                            <td>7</td>
+                            <td>1</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:52.2</td>
+                            <td>0.5</td>
+                            <td>38.2</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>蛯名正
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        2,600,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    キープインタッチ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/03/16</td>
+                            <td>Ｊ中山</td>
+                            <td>12</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>3</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:53.2</td>
+                            <td>0.3</td>
+                            <td>37.2</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>蛯名正
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        2,600,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ヴァンガード
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/02/24</td>
+                            <td>Ｊ東京</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        大島特別４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>1</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:38.1</td>
+                            <td>0.3</td>
+                            <td>36.9</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        1,480,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    レッドルーファス
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2013/12/08</td>
+                            <td>Ｊ阪神</td>
+                            <td>8</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1400</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>3</td>
+                            <td>5</td>
+                            <td>1</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:23.7</td>
+                            <td>0.0</td>
+                            <td>35.9</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>蛯名正
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        4,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    コスタアレグレ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2013/11/17</td>
+                            <td>Ｊ東京</td>
+                            <td>12</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>8</td>
+                            <td>11</td>
+                            <td>2</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:38.0</td>
+                            <td>0.3</td>
+                            <td>35.2</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>三浦皇
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        4,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    シグナルプロシード
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2013/10/26</td>
+                            <td>Ｊ東京</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        三峰山特別３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>曇</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>7</td>
+                            <td>12</td>
+                            <td>3</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:36.1</td>
+                            <td>0.7</td>
+                            <td>35.2</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        3,651,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    タイセイスティング
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2013/10/05</td>
+                            <td>Ｊ東京</td>
+                            <td>12</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>小雨</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>8</td>
+                            <td>16</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:36.2</td>
+                            <td>0.4</td>
+                            <td>36.1</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        990,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    コスモイーチタイム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2013/06/16</td>
+                            <td>Ｊ東京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        ユニコーンＳＧIII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>8</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:36.5</td>
+                            <td>0.5</td>
+                            <td>35.4</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        6,842,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ベストウォーリア
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2013/04/28</td>
+                            <td>Ｊ東京</td>
+                            <td>7</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>10</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:38.0</td>
+                            <td>0.5</td>
+                            <td>36.5</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>三浦皇
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        7,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ミヤジマッキー）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2013/03/10</td>
+                            <td>Ｊ阪神</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1400</td>
+                            <td>小雨</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>1</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:25.4</td>
+                            <td>0.7</td>
+                            <td>37.5</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>大野拓
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        2,800,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    レアヴェントゥーレ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2013/02/17</td>
+                            <td>Ｊ東京</td>
+                            <td>3</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1400</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>4</td>
+                            <td>6</td>
+                            <td>2</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:25.4</td>
+                            <td>0.1</td>
+                            <td>36.9</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>濱中俊
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        2,800,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    メイショウロフウ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2013/01/27</td>
+                            <td>Ｊ東京</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1400</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>8</td>
+                            <td>14</td>
+                            <td>7</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:26.4</td>
+                            <td>0.9</td>
+                            <td>36.4</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>三浦皇
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        2,800,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    コパノリッキー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2012/11/11</td>
+                            <td>Ｊ東京</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ２歳
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1400</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>1:26.8</td>
+                            <td>0.9</td>
+                            <td>37.4</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>田邊裕
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ケイアイレオーネ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2012/10/20</td>
+                            <td>Ｊ東京</td>
+                            <td>2</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ２歳未勝利
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1400</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>10</td>
+                            <td>6</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:26.7</td>
+                            <td>0.2</td>
+                            <td>36.9</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>田邊裕
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        5,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （アビスコ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2012/10/06</td>
+                            <td>Ｊ東京</td>
+                            <td>4</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ２歳新馬
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1300</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">13</td>
+                            <td>6</td>
+                            <td>8</td>
+                            <td>5</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>1:22.2</td>
+                            <td>1.7</td>
+                            <td>37.3</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>宮崎北
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>高木登</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    バイタルフォルム
+                                                                </td>
+                        </tr>
+                                    </tbody>
+            </table>
+                            <p class="annotationRed">※2021/04/01 地方競馬登録抹消</p>
+                <br>
+                        </article>
+</div>
+    </main>
+</body>
+        <div class="innerWrapper2">
+    <footer>
+        <ul class="footerMenu">
+            <li>
+                <a href="/index.html">
+                    HOME
+                </a>
+            </li>
+            <li>
+                <a href="/association/">
+                    地方競馬全国協会（NAR）
+                </a>
+            </li>
+            <li>
+                <a href="/sitemap.html">
+                    サイトマップ
+                </a>
+            </li>
+            <li>
+                <a href="/link.html">
+                    関連リンク
+                </a>
+            </li>
+            <li>
+                <a href="/terms.html">
+                    利用規約
+                </a>
+            </li>
+            <li>
+                <a href="/qa.html">
+                    ご意見・ご要望／FAQ
+                </a>
+            </li>
+        </ul>
+        <div class="copyright">
+        copyright 1998-NAR (The National Association of Racing) All Rights Reserved
+        </div>
+        <!-- 言語選択 -->
+        <div class="language cp_sl01">
+            <select onChange="location.href=value;">
+                <option value="#">Language</option>
+                <option value="https://www.goracing.jp/english/">English</option>
+                <option value="https://www.goracing.jp/french/">Francais</option>
+                <option value="https://www.goracing.jp/chinese/">中文</option>
+                <option value="https://www.goracing.jp/korea/">한글</option>
+            </select>
+        </div>
+    </footer>
+</div></html>

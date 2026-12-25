@@ -1,0 +1,2094 @@
+<!-- resources/views/home.blade.php -->
+
+
+<!-- resources/views/layouts/app.blade.php -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="format-detection" content="telephone=no">
+        <title>地方競馬 データ情報</title>
+    
+    <!-- CSSファイルの読み込み -->
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/reset.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_common.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_raceinfo2.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_odd.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoomTop.css?t=20260201_1" type="text/css" media="all" />
+    
+    <!-- JSファイルの読み込み -->
+            <script type="text/javascript" src="/KeibaWeb/resources/js/jquery-1.9.1.min.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/common.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/common2.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/monthltconveninfo.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/odd.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/recentButton.js?t=20260130_1"></script>
+        <link rel="shortcut icon" href="/KeibaWeb/resources/img/favicon.ico" />
+</head>
+<body>
+    <header>
+    <div class="headerInner">
+        <div class="titleArea">
+            <h1>
+                <span>地方競馬情報サイト</span>
+                <a href="/index.html">
+                    <img src="/KeibaWeb/resources/img/mainlogo.png?bld=20240319134801" alt="">
+                </a>
+            </h1>
+            <div class="vote">
+                <img id="headerbanner00" src="/KeibaWeb/resources/img/header_banner_00.png?bld=20240319134801" alt="">
+            </div>
+            <ul class="bannerArea clearfix">
+                <li>
+                    <a href="/jranet/" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_01.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_01_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                                <li>
+                    <a href="https://www.spat4.jp/keiba/pc" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_02.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_02_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://my.keiba.rakuten.co.jp/?scid=keiba_NAR_bet" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_03.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_03_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.oddspark.com/keiba/auth/VoteKeibaTop.do" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_04.png?bld=20261204135356">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_04_min.png?bld=20261204135356">
+                    </a>
+                </li>
+                            </ul>
+            <div class="topSearch clearfix">
+                <form id="cse-search-box" action="https://google.com/cse">
+                    <input type="hidden" name="cx" value="000374752549361390111:sr3uzpcoe-q" />
+                    <input type="hidden" name="ie" value="UTF-8" />
+                    <input type="text" name="q" size="31" class="searchBox"/ placeholder="サイト内検索">
+                    <input type="submit" name="sa" value="" class="searchBtn"/>
+                </form>
+                <script type="text/javascript"
+                                src="https://www.google.com/coop/cse/brand?form=cse-search-boxamp;lang=ja"></script>
+            </div>
+        </div>
+    </div>
+
+    <div class="globalNavi">
+        <ul class="gNavi clearfix">
+            <li class="gNaviitem1">
+                <a href="/KeibaWeb/TodayRaceInfo/TodayRaceInfoTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_08.png?bld=20240319134801" alt="">
+                    <p>レース情報</p>
+                </a>
+            </li>
+            <li class="gNaviitem2">
+                <a href="/KeibaWeb/MonthlyConveneInfo/MonthlyConveneInfoTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_01.png?bld=20240319134801" alt="">
+                                            <p>開催日程</p>
+                                    </a>
+            </li>
+            <li class="gNaviitem3">
+                <a href="/live/?20260804" target="_blank">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_02.png?bld=20240319134801" alt="">
+                    <p>ライブ中継</p>
+                </a>
+            </li>
+            <li class="gNaviitem4">
+                <a href="/dirtgraderace/">
+                    <img class="dart" src="/KeibaWeb/resources/img/icon_gnavi_12.png?bld=20240319134801" alt="">
+                    <p>ダートグレード競走</p>
+                </a>
+            </li>
+            <li class="gNaviitem5">
+                <a href="/gradedrace/">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_04.png?bld=20240319134801" alt="">
+                    <p>シリーズ･重賞競走</p>
+                </a>
+            </li>
+            <li class="gNaviitem6">
+                <a href="/KeibaWeb/DataRoom/DataRoomTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_05.png?bld=20240319134801" alt="">
+                    <p>データ検索</p>
+                </a>
+            </li>
+            <li class="gNaviitem7">
+                <a href="/guide/index.html">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_06.png?bld=20240319134801" alt="">
+                    <p>競馬場ガイド</p>
+                </a>
+            </li>
+            <!--<li>
+                <a href="about/">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_07.png?bld=20240319134801" alt="">
+                    <p>もっと！地方競馬</p>
+                </a>
+            </li>-->
+        </ul>
+    </div>
+</header>
+<div class="breadCrumb"></div>
+ <!-- Head部分の読み込み -->
+        <main>
+        <div id="mainContainer">
+    <article class="raceCard">
+        <div class="innerWrapper auto">
+            <div id="databasesearch">
+                <div class="odd_header">
+                    <ul class="horseinfo horse">
+                        <li>
+                            <h4 class="odd_title">ヤマミダンス</h4>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="sex red ">牝</span>                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                                                    抹消
+                                                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                                            </div>
+                        </li>
+                        <li>
+                            <a class="cNaviBtn"
+                                href="/KeibaWeb/DataRoom/RaceHorseInfo?k_lineageLoginCode=30013404516&amp;k_activeCode=1">馬情報</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+                    <table class="HorseMarkInfo_table">
+                <thead>
+                    <tr>
+                        <th>年月日</th>
+                        <th>競馬場</th>
+                        <th>R</th>
+                        <th>競走名</th>
+                        <th>格組</th>
+                        <th>距離</th>
+                        <th colspan="3">天候・馬場</th>
+                        <th>頭数</th>
+                        <th>枠</th>
+                        <th>馬番</th>
+                        <th>人気</th>
+                        <th>着順</th>
+                        <th>タイム</th>
+                        <th>差</th>
+                        <th>上3F</th>
+                        <th>体重</th>
+                        <th>騎手(所属)</th>
+                        <th>重量</th>
+                        <th>調教師</th>
+                        <th>収得賞金</th>
+                        <th>1着馬または(2着馬)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                            <tr>
+                            <td>2020/01/03</td>
+                            <td>川崎</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F01%2F03&amp;k_raceNo=11&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            報知オールスターカップ４上オー
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2100</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>7</td>
+                            <td>11</td>
+                            <td>13</td>
+                            <td  class=" gray ">
+                                14
+                                        </td>
+                            <td>2:19.0</td>
+                            <td>4.3</td>
+                            <td>40.6</td>
+                            <td  class="dbdata2">
+                                479
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    53.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    オールブラッシュ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/12/08</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F12%2F08&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            中日杯３歳以上オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳以上オープン
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>6</td>
+                            <td>8</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>2:11.1</td>
+                            <td>2.7</td>
+                            <td>40.9</td>
+                            <td  class="dbdata2">
+                                484
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ティモシーブルー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/11/08</td>
+                            <td>園田</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F11%2F08&amp;k_raceNo=11&amp;k_babaCode=27">
+                                        <p class="text-overflow">
+                                            兵庫クイーンカップ３歳以上牝馬
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                重賞２
+                            </td>
+                            <td>1700</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td>4</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:50.0</td>
+                            <td>0.5</td>
+                            <td>38.7</td>
+                            <td  class="dbdata2">
+                                483
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        5,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （スターリングブルス）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/10/01</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F10%2F01&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            御前が峰特別Ａ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１１
+                            </td>
+                            <td>1900</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:07.1</td>
+                            <td>0.3</td>
+                            <td>38.2</td>
+                            <td  class="dbdata2">
+                                477
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        1,100,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （フジノナデシコ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/09/03</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F09%2F03&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            クロユリ特別Ａ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１１
+                            </td>
+                            <td>1900</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">7</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:06.1</td>
+                            <td>0.6</td>
+                            <td>38.3</td>
+                            <td  class="dbdata2">
+                                475
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        1,100,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （フェイマスラブ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/08/04</td>
+                            <td>金沢</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F08%2F04&amp;k_raceNo=11&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            ポイント貯めるなら楽天競Ａ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１１
+                            </td>
+                            <td>1900</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td>3</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:04.9</td>
+                            <td>0.1</td>
+                            <td>39.1</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>兼子千
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    51.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        253,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ティモシーブルー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/07/21</td>
+                            <td>金沢</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F07%2F21&amp;k_raceNo=11&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            楽天競馬でおトクなキャンＡ１二
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１２
+                            </td>
+                            <td>1700</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>3</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:49.6</td>
+                            <td>0.6</td>
+                            <td>40.1</td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>兼子千
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    51.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        172,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ミスアンナ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/06/23</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F06%2F23&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            百万石賞３歳以上オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳以上
+                            </td>
+                            <td>2100</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>4</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>2:20.2</td>
+                            <td>2.4</td>
+                            <td>41.1</td>
+                            <td  class="dbdata2">
+                                475
+                            </td>
+                            <td>吉原寛
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ティモシーブルー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/06/11</td>
+                            <td>金沢</td>
+                            <td>8</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F06%2F11&amp;k_raceNo=8&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            徽軫賞　３歳以上牝馬
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳以上
+                            </td>
+                            <td>1500</td>
+                            <td>晴</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>1</td>
+                            <td  class=" gray ">
+                                10
+                                        </td>
+                            <td>1:40.4</td>
+                            <td>4.8</td>
+                            <td>41.8</td>
+                            <td  class="dbdata2">
+                                486
+                            </td>
+                            <td>吉原寛
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    サノラブ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/05/14</td>
+                            <td>金沢</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F05%2F14&amp;k_raceNo=11&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            おトクな楽天競馬でポＡ１一 二
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１１２
+                            </td>
+                            <td>1700</td>
+                            <td>雨</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td>4</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:52.3</td>
+                            <td>0.8</td>
+                            <td>39.0</td>
+                            <td  class="dbdata2">
+                                485
+                            </td>
+                            <td>米倉知
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        111,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    グルームアイランド
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/04/28</td>
+                            <td>金沢</td>
+                            <td>9</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F04%2F28&amp;k_raceNo=9&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            金沢スプリングカップ４歳以上
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４歳以上
+                            </td>
+                            <td>1900</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>7</td>
+                            <td>8</td>
+                            <td>6</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:05.0</td>
+                            <td>0.9</td>
+                            <td>39.6</td>
+                            <td  class="dbdata2">
+                                482
+                            </td>
+                            <td>畑中信
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        300,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ナガラオリオン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/04/03</td>
+                            <td>金沢</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F04%2F03&amp;k_raceNo=11&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            楽天競馬はスマホでも便利Ａ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１１
+                            </td>
+                            <td>1500</td>
+                            <td>曇</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">5</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>2</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:37.7</td>
+                            <td>1.2</td>
+                            <td>41.6</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>兼子千
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    51.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        132,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    トウショウプライド
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/03/21</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F03%2F21&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            楽天競馬で便利におトクにＡ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１１
+                            </td>
+                            <td>1700</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>5</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:52.0</td>
+                            <td>2.0</td>
+                            <td>40.7</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>畑中信
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    グルームアイランド
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/12/29</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F12%2F29&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京大賞典ＧＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>4</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td  class=" gray ">
+                                15
+                                        </td>
+                            <td>2:12.9</td>
+                            <td>7.0</td>
+                            <td>45.1</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    オメガパフューム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/12/16</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F12%2F16&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            中日杯３歳以上オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳以上オープン
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>4</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:09.7</td>
+                            <td>1.6</td>
+                            <td>41.4</td>
+                            <td  class="dbdata2">
+                                485
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        5,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ディアグリスター）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/11/15</td>
+                            <td>園田</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F11%2F15&amp;k_raceNo=11&amp;k_babaCode=27">
+                                        <p class="text-overflow">
+                                            兵庫クイーンカップ３歳以上牝馬
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                重賞２
+                            </td>
+                            <td>1700</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>6</td>
+                            <td>8</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:51.9</td>
+                            <td>2.2</td>
+                            <td>40.7</td>
+                            <td  class="dbdata2">
+                                477
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        280,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ナナヨンハーバー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/10/23</td>
+                            <td>金沢</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F10%2F23&amp;k_raceNo=12&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            倶利伽羅源平の郷ござっさＡ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１１
+                            </td>
+                            <td>1500</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>1:37.8</td>
+                            <td>2.7</td>
+                            <td>39.5</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    サノラブ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/10/09</td>
+                            <td>金沢</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F10%2F09&amp;k_raceNo=11&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            楽天競馬で秋の競馬を楽しＡ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１１
+                            </td>
+                            <td>1900</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>8</td>
+                            <td>8</td>
+                            <td>2</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:04.1</td>
+                            <td>1.5</td>
+                            <td>40.6</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        120,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ナガラオリオン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/09/09</td>
+                            <td>金沢</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F09%2F09&amp;k_raceNo=12&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            楽天競馬はスマホでお得！Ａ１二
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１２
+                            </td>
+                            <td>1900</td>
+                            <td>雨</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>8</td>
+                            <td>10</td>
+                            <td>5</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:03.4</td>
+                            <td>0.4</td>
+                            <td>40.0</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        700,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ジッテ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/08/28</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F08%2F28&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            平成３０年７月豪雨被災者Ａ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１１
+                            </td>
+                            <td>1500</td>
+                            <td>雨</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>7</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:37.4</td>
+                            <td>1.4</td>
+                            <td>40.2</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>鈴木太
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        120,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ジッテ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/07/18</td>
+                            <td>門別</td>
+                            <td>12</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F07%2F18&amp;k_raceNo=12&amp;k_babaCode=36">
+                                        <p class="text-overflow">
+                                            ノースクイーンカップ一般牝馬オ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                一般
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:59.6</td>
+                            <td>5.2</td>
+                            <td>45.2</td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>岩橋勇
+                                        (北海道)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>千葉津</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ジュエルクイーン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/06/21</td>
+                            <td>門別</td>
+                            <td>12</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F06%2F21&amp;k_raceNo=12&amp;k_babaCode=36">
+                                        <p class="text-overflow">
+                                            ヒダカソウカップ一般牝馬オープ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                一般
+                            </td>
+                            <td>1600</td>
+                            <td>曇</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:46.6</td>
+                            <td>3.2</td>
+                            <td>43.5</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>岩橋勇
+                                        (北海道)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>千葉津</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ディナスティーア
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/05/23</td>
+                            <td>門別</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F05%2F23&amp;k_raceNo=10&amp;k_babaCode=36">
+                                        <p class="text-overflow">
+                                            ＨＯＫＫＡＩＤＯ競馬缶発売Ａ１
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>1:59.8</td>
+                            <td>3.0</td>
+                            <td>43.4</td>
+                            <td  class="dbdata2">
+                                468
+                            </td>
+                            <td>山本咲
+                                        (北海道)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>千葉津</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ジュエルクイーン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/12/27</td>
+                            <td>金沢</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F12%2F27&amp;k_raceNo=9&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            ブナオ山観察舎ミニ観察会Ａ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１１
+                            </td>
+                            <td>1500</td>
+                            <td>雪</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">0</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td></td>
+                            <td  class=" gray ">
+                                取止
+                                        </td>
+                            <td></td>
+                            <td></td>
+                            <td> </td>
+                            <td  class="dbdata2">
+                                －
+                            </td>
+                            <td>藤田弘
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/12/10</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F12%2F10&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            中日杯３歳以上オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳以上オープン
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td>4</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>2:13.8</td>
+                            <td>2.5</td>
+                            <td>39.0</td>
+                            <td  class="dbdata2">
+                                485
+                            </td>
+                            <td>桑野等
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    52.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    メイジン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/11/08</td>
+                            <td>川崎</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F11%2F08&amp;k_raceNo=11&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            ロジータ記念３歳牝馬オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳
+                            </td>
+                            <td>2100</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>8</td>
+                            <td>13</td>
+                            <td>9</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>2:20.2</td>
+                            <td>2.4</td>
+                            <td>43.4</td>
+                            <td  class="dbdata2">
+                                479
+                            </td>
+                            <td>藤田弘
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ステップオブダンス
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/10/17</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F10%2F17&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            秋の味覚と「能登牛」肉まＡ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１１
+                            </td>
+                            <td>1500</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">7</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>1</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:37.1</td>
+                            <td>0.9</td>
+                            <td>40.9</td>
+                            <td  class="dbdata2">
+                                485
+                            </td>
+                            <td>藤田弘
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        230,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    トニーポケット
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/09/24</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="yellow">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F09%2F24&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            サンケイスポーツ杯　石川門３歳
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳
+                            </td>
+                            <td>1700</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">8</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>1</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:52.0</td>
+                            <td>0.4</td>
+                            <td>39.8</td>
+                            <td  class="dbdata2">
+                                484
+                            </td>
+                            <td>藤田弘
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        230,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ムーンファースト
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/09/10</td>
+                            <td>金沢</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F09%2F10&amp;k_raceNo=11&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            サラブレッド大賞典　３歳
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:11.7</td>
+                            <td>0.2</td>
+                            <td>40.1</td>
+                            <td  class="dbdata2">
+                                485
+                            </td>
+                            <td>藤田弘
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        2,500,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （サッキーヘラクレス）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/08/29</td>
+                            <td>金沢</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F08%2F29&amp;k_raceNo=11&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            加賀友禅賞３歳牝馬牝馬
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳牝馬
+                            </td>
+                            <td>1300</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>8</td>
+                            <td>10</td>
+                            <td>1</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:25.2</td>
+                            <td>1.0</td>
+                            <td>40.8</td>
+                            <td  class="dbdata2">
+                                488
+                            </td>
+                            <td>藤田弘
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        90,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    バンダイクブラウン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/08/01</td>
+                            <td>金沢</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F08%2F01&amp;k_raceNo=11&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            ＭＲＯ金賞３歳（東海・近畿・交
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳
+                            </td>
+                            <td>1900</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>8</td>
+                            <td>11</td>
+                            <td>2</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:06.1</td>
+                            <td>0.5</td>
+                            <td>39.9</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>藤田弘
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        575,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ムーンファースト
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/06/20</td>
+                            <td>金沢</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F06%2F20&amp;k_raceNo=11&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            石川ダービー３歳
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>2:13.9</td>
+                            <td>0.8</td>
+                            <td>42.2</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>青柳正
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        360,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ヴィーナスアロー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/05/21</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F05%2F21&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            北日本新聞杯３歳オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳オープン
+                            </td>
+                            <td>1700</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:52.2</td>
+                            <td>1.0</td>
+                            <td>40.6</td>
+                            <td  class="dbdata2">
+                                477
+                            </td>
+                            <td>青柳正
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        2,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （サッキーヘラクレス）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/04/18</td>
+                            <td>名古屋</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F04%2F18&amp;k_raceNo=10&amp;k_babaCode=24">
+                                        <p class="text-overflow">
+                                            東海クイーンカップ牝馬
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>1</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:48.5</td>
+                            <td>1.8</td>
+                            <td>41.4</td>
+                            <td  class="dbdata2">
+                                466
+                            </td>
+                            <td>青柳正
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    メモリーミラクル
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/01/31</td>
+                            <td>名古屋</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F01%2F31&amp;k_raceNo=10&amp;k_babaCode=24">
+                                        <p class="text-overflow">
+                                            梅桜賞牝馬
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>2:00.2</td>
+                            <td>1.1</td>
+                            <td>41.0</td>
+                            <td  class="dbdata2">
+                                469
+                            </td>
+                            <td>青柳正
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        2,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （スターレーン）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/12/31</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F12%2F31&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京２歳優駿牝馬選定馬重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ２歳
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                15
+                                        </td>
+                            <td>1:49.8</td>
+                            <td>7.2</td>
+                            <td>46.9</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>青柳正
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ピンクドッグウッド
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/11/27</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F11%2F27&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            Ｊ認 金沢ヤングチャンピオ２歳
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ２歳
+                            </td>
+                            <td>1700</td>
+                            <td>雨</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>7</td>
+                            <td>9</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:51.9</td>
+                            <td>0.7</td>
+                            <td>39.2</td>
+                            <td  class="dbdata2">
+                                488
+                            </td>
+                            <td>青柳正
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        3,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ヴィーナスアロー）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/11/08</td>
+                            <td>笠松</td>
+                            <td>9</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F11%2F08&amp;k_raceNo=9&amp;k_babaCode=23">
+                                        <p class="text-overflow">
+                                            ラブミーチャン記念２歳牝馬・オ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ２歳
+                            </td>
+                            <td>1600</td>
+                            <td>雨</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:43.2</td>
+                            <td>0.7</td>
+                            <td>38.3</td>
+                            <td  class="dbdata2">
+                                484
+                            </td>
+                            <td>青柳正
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        2,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ハローマイダーリン）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/10/18</td>
+                            <td>金沢</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F10%2F18&amp;k_raceNo=11&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            北國新聞社杯　金沢シンデレ２歳
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ２歳
+                            </td>
+                            <td>1500</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:36.2</td>
+                            <td>0.4</td>
+                            <td>38.4</td>
+                            <td  class="dbdata2">
+                                487
+                            </td>
+                            <td>青柳正
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        3,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （アンジュジョリー）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/10/04</td>
+                            <td>金沢</td>
+                            <td>1</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F10%2F04&amp;k_raceNo=1&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            珠洲まるかじり特別２歳１
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ２歳１
+                            </td>
+                            <td>1500</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">5</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:37.8</td>
+                            <td>1.6</td>
+                            <td>38.9</td>
+                            <td  class="dbdata2">
+                                488
+                            </td>
+                            <td>青柳正
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        450,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （サッキーヘラクレス）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/09/20</td>
+                            <td>金沢</td>
+                            <td>3</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F09%2F20&amp;k_raceNo=3&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            ２歳新馬１
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ２歳
+                            </td>
+                            <td>1400</td>
+                            <td>雨</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">6</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:33.6</td>
+                            <td>4.1</td>
+                            <td>42.1</td>
+                            <td  class="dbdata2">
+                                491
+                            </td>
+                            <td>青柳正
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>中川雅</td>
+                            <td class="dbdata2">
+                                        1,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ショウケンループ）
+                                                                </td>
+                        </tr>
+                                    </tbody>
+            </table>
+                            <p class="annotationRed">※2020/01/22 地方競馬登録抹消</p>
+                <br>
+                        </article>
+</div>
+    </main>
+</body>
+        <div class="innerWrapper2">
+    <footer>
+        <ul class="footerMenu">
+            <li>
+                <a href="/index.html">
+                    HOME
+                </a>
+            </li>
+            <li>
+                <a href="/association/">
+                    地方競馬全国協会（NAR）
+                </a>
+            </li>
+            <li>
+                <a href="/sitemap.html">
+                    サイトマップ
+                </a>
+            </li>
+            <li>
+                <a href="/link.html">
+                    関連リンク
+                </a>
+            </li>
+            <li>
+                <a href="/terms.html">
+                    利用規約
+                </a>
+            </li>
+            <li>
+                <a href="/qa.html">
+                    ご意見・ご要望／FAQ
+                </a>
+            </li>
+        </ul>
+        <div class="copyright">
+        copyright 1998-NAR (The National Association of Racing) All Rights Reserved
+        </div>
+        <!-- 言語選択 -->
+        <div class="language cp_sl01">
+            <select onChange="location.href=value;">
+                <option value="#">Language</option>
+                <option value="https://www.goracing.jp/english/">English</option>
+                <option value="https://www.goracing.jp/french/">Francais</option>
+                <option value="https://www.goracing.jp/chinese/">中文</option>
+                <option value="https://www.goracing.jp/korea/">한글</option>
+            </select>
+        </div>
+    </footer>
+</div></html>

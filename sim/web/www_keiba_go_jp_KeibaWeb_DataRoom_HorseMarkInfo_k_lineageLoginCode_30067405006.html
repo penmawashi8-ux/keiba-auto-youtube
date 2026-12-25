@@ -1,0 +1,3939 @@
+<!-- resources/views/home.blade.php -->
+
+
+<!-- resources/views/layouts/app.blade.php -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="format-detection" content="telephone=no">
+        <title>地方競馬 データ情報</title>
+    
+    <!-- CSSファイルの読み込み -->
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/reset.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_common.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_raceinfo2.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_odd.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoomTop.css?t=20260201_1" type="text/css" media="all" />
+    
+    <!-- JSファイルの読み込み -->
+            <script type="text/javascript" src="/KeibaWeb/resources/js/jquery-1.9.1.min.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/common.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/common2.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/monthltconveninfo.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/odd.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/recentButton.js?t=20260130_1"></script>
+        <link rel="shortcut icon" href="/KeibaWeb/resources/img/favicon.ico" />
+</head>
+<body>
+    <header>
+    <div class="headerInner">
+        <div class="titleArea">
+            <h1>
+                <span>地方競馬情報サイト</span>
+                <a href="/index.html">
+                    <img src="/KeibaWeb/resources/img/mainlogo.png?bld=20240319134801" alt="">
+                </a>
+            </h1>
+            <div class="vote">
+                <img id="headerbanner00" src="/KeibaWeb/resources/img/header_banner_00.png?bld=20240319134801" alt="">
+            </div>
+            <ul class="bannerArea clearfix">
+                <li>
+                    <a href="/jranet/" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_01.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_01_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                                <li>
+                    <a href="https://www.spat4.jp/keiba/pc" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_02.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_02_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://my.keiba.rakuten.co.jp/?scid=keiba_NAR_bet" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_03.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_03_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.oddspark.com/keiba/auth/VoteKeibaTop.do" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_04.png?bld=20261204135356">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_04_min.png?bld=20261204135356">
+                    </a>
+                </li>
+                            </ul>
+            <div class="topSearch clearfix">
+                <form id="cse-search-box" action="https://google.com/cse">
+                    <input type="hidden" name="cx" value="000374752549361390111:sr3uzpcoe-q" />
+                    <input type="hidden" name="ie" value="UTF-8" />
+                    <input type="text" name="q" size="31" class="searchBox"/ placeholder="サイト内検索">
+                    <input type="submit" name="sa" value="" class="searchBtn"/>
+                </form>
+                <script type="text/javascript"
+                                src="https://www.google.com/coop/cse/brand?form=cse-search-boxamp;lang=ja"></script>
+            </div>
+        </div>
+    </div>
+
+    <div class="globalNavi">
+        <ul class="gNavi clearfix">
+            <li class="gNaviitem1">
+                <a href="/KeibaWeb/TodayRaceInfo/TodayRaceInfoTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_08.png?bld=20240319134801" alt="">
+                    <p>レース情報</p>
+                </a>
+            </li>
+            <li class="gNaviitem2">
+                <a href="/KeibaWeb/MonthlyConveneInfo/MonthlyConveneInfoTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_01.png?bld=20240319134801" alt="">
+                                            <p>開催日程</p>
+                                    </a>
+            </li>
+            <li class="gNaviitem3">
+                <a href="/live/?20260804" target="_blank">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_02.png?bld=20240319134801" alt="">
+                    <p>ライブ中継</p>
+                </a>
+            </li>
+            <li class="gNaviitem4">
+                <a href="/dirtgraderace/">
+                    <img class="dart" src="/KeibaWeb/resources/img/icon_gnavi_12.png?bld=20240319134801" alt="">
+                    <p>ダートグレード競走</p>
+                </a>
+            </li>
+            <li class="gNaviitem5">
+                <a href="/gradedrace/">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_04.png?bld=20240319134801" alt="">
+                    <p>シリーズ･重賞競走</p>
+                </a>
+            </li>
+            <li class="gNaviitem6">
+                <a href="/KeibaWeb/DataRoom/DataRoomTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_05.png?bld=20240319134801" alt="">
+                    <p>データ検索</p>
+                </a>
+            </li>
+            <li class="gNaviitem7">
+                <a href="/guide/index.html">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_06.png?bld=20240319134801" alt="">
+                    <p>競馬場ガイド</p>
+                </a>
+            </li>
+            <!--<li>
+                <a href="about/">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_07.png?bld=20240319134801" alt="">
+                    <p>もっと！地方競馬</p>
+                </a>
+            </li>-->
+        </ul>
+    </div>
+</header>
+<div class="breadCrumb"></div>
+ <!-- Head部分の読み込み -->
+        <main>
+        <div id="mainContainer">
+    <article class="raceCard">
+        <div class="innerWrapper auto">
+            <div id="databasesearch">
+                <div class="odd_header">
+                    <ul class="horseinfo horse">
+                        <li>
+                            <h4 class="odd_title">サンドプラチナ</h4>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="sex ">牡</span>                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                                                    抹消
+                                                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                                            </div>
+                        </li>
+                        <li>
+                            <a class="cNaviBtn"
+                                href="/KeibaWeb/DataRoom/RaceHorseInfo?k_lineageLoginCode=30067405006&amp;k_activeCode=1">馬情報</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+                    <table class="HorseMarkInfo_table">
+                <thead>
+                    <tr>
+                        <th>年月日</th>
+                        <th>競馬場</th>
+                        <th>R</th>
+                        <th>競走名</th>
+                        <th>格組</th>
+                        <th>距離</th>
+                        <th colspan="3">天候・馬場</th>
+                        <th>頭数</th>
+                        <th>枠</th>
+                        <th>馬番</th>
+                        <th>人気</th>
+                        <th>着順</th>
+                        <th>タイム</th>
+                        <th>差</th>
+                        <th>上3F</th>
+                        <th>体重</th>
+                        <th>騎手(所属)</th>
+                        <th>重量</th>
+                        <th>調教師</th>
+                        <th>収得賞金</th>
+                        <th>1着馬または(2着馬)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                            <tr>
+                            <td>2021/06/01</td>
+                            <td>金沢</td>
+                            <td>8</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2021%2F06%2F01&amp;k_raceNo=8&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            楽天競馬で石川県特産品がＢ２六
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２６
+                            </td>
+                            <td>1500</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>1:38.1</td>
+                            <td>2.3</td>
+                            <td>40.2</td>
+                            <td  class="dbdata2">
+                                489
+                            </td>
+                            <td>藤田弘
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>金田一</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ヤマカツライデン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/05/11</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2021%2F05%2F11&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            青葉の湯涌特別Ｃ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｃ１１
+                            </td>
+                            <td>1500</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">7</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td>1</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:38.8</td>
+                            <td>0.5</td>
+                            <td>39.3</td>
+                            <td  class="dbdata2">
+                                494
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>金田一</td>
+                            <td class="dbdata2">
+                                        52,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    コウエイスパークル
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/05/03</td>
+                            <td>金沢</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2021%2F05%2F03&amp;k_raceNo=6&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            ジミー誕生日おめＣ１二特別編成
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｃ１２特別編成
+                            </td>
+                            <td>1500</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td>1</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:36.7</td>
+                            <td>0.3</td>
+                            <td>39.5</td>
+                            <td  class="dbdata2">
+                                492
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>金田一</td>
+                            <td class="dbdata2">
+                                        105,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    リチェルカータ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/04/20</td>
+                            <td>金沢</td>
+                            <td>8</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2021%2F04%2F20&amp;k_raceNo=8&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            シバザクラ特別Ｃ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｃ１１
+                            </td>
+                            <td>1500</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">8</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td>3</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:37.4</td>
+                            <td>0.8</td>
+                            <td>39.8</td>
+                            <td  class="dbdata2">
+                                494
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>金田一</td>
+                            <td class="dbdata2">
+                                        105,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    サイモンジルバ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/04/13</td>
+                            <td>金沢</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2021%2F04%2F13&amp;k_raceNo=6&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            Ｂ２七
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２７
+                            </td>
+                            <td>1400</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">7</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>6</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:31.4</td>
+                            <td>1.2</td>
+                            <td>39.1</td>
+                            <td  class="dbdata2">
+                                504
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>金田一</td>
+                            <td class="dbdata2">
+                                        54,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ケージーキンカメ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/03/28</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2021%2F03%2F28&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            ネットで買うなら楽天競馬Ｂ２六
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２６
+                            </td>
+                            <td>1400</td>
+                            <td>雨</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">8</td>
+                            <td>4</td>
+                            <td>4</td>
+                            <td>5</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>1:32.9</td>
+                            <td>2.4</td>
+                            <td>40.6</td>
+                            <td  class="dbdata2">
+                                499
+                            </td>
+                            <td>吉原寛
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>金田一</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    サンライズルーク
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/03/15</td>
+                            <td>金沢</td>
+                            <td>12</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2021%2F03%2F15&amp;k_raceNo=12&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            お家で投票！楽天競馬賞Ｂ２四
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２４
+                            </td>
+                            <td>1500</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>4</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>1:38.6</td>
+                            <td>2.2</td>
+                            <td>38.9</td>
+                            <td  class="dbdata2">
+                                504
+                            </td>
+                            <td>栗原大
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>金田一</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    デビルバローズ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/12/25</td>
+                            <td>金沢</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F12%2F25&amp;k_raceNo=11&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            令和２年ラストラン特別Ａ１二
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１２
+                            </td>
+                            <td>1500</td>
+                            <td>雨</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>1:38.8</td>
+                            <td>2.0</td>
+                            <td>39.9</td>
+                            <td  class="dbdata2">
+                                508
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>金田一</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    フェリシアルチア
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/12/14</td>
+                            <td>金沢</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F12%2F14&amp;k_raceNo=9&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            北斗七星賞Ａ２二特選
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２２特選
+                            </td>
+                            <td>1500</td>
+                            <td>雨</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>7</td>
+                            <td>9</td>
+                            <td>1</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:37.6</td>
+                            <td>0.4</td>
+                            <td>38.7</td>
+                            <td  class="dbdata2">
+                                509
+                            </td>
+                            <td>吉原寛
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>金田一</td>
+                            <td class="dbdata2">
+                                        280,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アンジュリアン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/11/30</td>
+                            <td>金沢</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F11%2F30&amp;k_raceNo=9&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            旧福浦灯台ライトアップ特Ａ２二
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２２
+                            </td>
+                            <td>1700</td>
+                            <td>曇</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:51.4</td>
+                            <td>0.8</td>
+                            <td>40.9</td>
+                            <td  class="dbdata2">
+                                514
+                            </td>
+                            <td>吉原寛
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>金田一</td>
+                            <td class="dbdata2">
+                                        48,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ネクサスエッジ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/11/15</td>
+                            <td>金沢</td>
+                            <td>8</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F11%2F15&amp;k_raceNo=8&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            楽天でポッイントもらっちＡ２二
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２２
+                            </td>
+                            <td>1700</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>6</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:52.0</td>
+                            <td>0.9</td>
+                            <td>39.1</td>
+                            <td  class="dbdata2">
+                                520
+                            </td>
+                            <td>中島龍
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>金田一</td>
+                            <td class="dbdata2">
+                                        84,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    トップロイヤル
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/08/16</td>
+                            <td>金沢</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F08%2F16&amp;k_raceNo=10&amp;k_babaCode=22">
+                                        <p class="text-overflow">
+                                            動橋ぐず焼き特別Ａ１一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ１１
+                            </td>
+                            <td>1700</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>8</td>
+                            <td>9</td>
+                            <td>4</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:53.8</td>
+                            <td>2.2</td>
+                            <td>39.3</td>
+                            <td  class="dbdata2">
+                                500
+                            </td>
+                            <td>米倉知
+                                        (金沢)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>金田一</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    メジャーシップ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/06/30</td>
+                            <td>水沢</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F06%2F30&amp;k_raceNo=12&amp;k_babaCode=11">
+                                        <p class="text-overflow">
+                                            ねむの木賞Ｂ１
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１
+                            </td>
+                            <td>1900</td>
+                            <td>雨</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">8</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:03.8</td>
+                            <td>0.2</td>
+                            <td>38.1</td>
+                            <td  class="dbdata2">
+                                513
+                            </td>
+                            <td>高橋悠
+                                        (岩手)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>新田守</td>
+                            <td class="dbdata2">
+                                        182,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アドマイヤロマン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/06/09</td>
+                            <td>盛岡</td>
+                            <td>12</td>
+                            <td class="yellow">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F06%2F09&amp;k_raceNo=12&amp;k_babaCode=10">
+                                        <p class="text-overflow">
+                                            あすなろ賞オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                10
+                                        </td>
+                            <td>1:55.6</td>
+                            <td>2.5</td>
+                            <td>39.1</td>
+                            <td  class="dbdata2">
+                                517
+                            </td>
+                            <td>坂口裕
+                                        (岩手)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>新田守</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    パンプキンズ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/05/26</td>
+                            <td>盛岡</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F05%2F26&amp;k_raceNo=11&amp;k_babaCode=10">
+                                        <p class="text-overflow">
+                                            青葉特別Ａ一組
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ一組
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>1:57.0</td>
+                            <td>2.0</td>
+                            <td>39.6</td>
+                            <td  class="dbdata2">
+                                517
+                            </td>
+                            <td>阿部英
+                                        (岩手)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>新田守</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    グランユニヴェール
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/05/11</td>
+                            <td>水沢</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F05%2F11&amp;k_raceNo=12&amp;k_babaCode=11">
+                                        <p class="text-overflow">
+                                            皐月特別Ａ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>4</td>
+                            <td>4</td>
+                            <td>3</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:44.6</td>
+                            <td>0.6</td>
+                            <td>40.2</td>
+                            <td  class="dbdata2">
+                                515
+                            </td>
+                            <td>阿部英
+                                        (岩手)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>新田守</td>
+                            <td class="dbdata2">
+                                        136,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    マイネルストラトス
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/04/07</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F04%2F07&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東風賞Ｂ１二選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>6</td>
+                            <td>10</td>
+                            <td>12</td>
+                            <td  class=" gray ">
+                                10
+                                        </td>
+                            <td>1:43.0</td>
+                            <td>1.9</td>
+                            <td>38.7</td>
+                            <td  class="dbdata2">
+                                522
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ハルディネロ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/03/15</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F03%2F15&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ブリリアントカップトライアＡ２
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">13</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>12</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>1:56.6</td>
+                            <td>0.9</td>
+                            <td>38.5</td>
+                            <td  class="dbdata2">
+                                515
+                            </td>
+                            <td>櫻井光
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ゴールデンブレイヴ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/02/27</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F02%2F27&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            スプリングタイム賞Ｂ１一Ｂ２一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１一Ｂ２一
+                            </td>
+                            <td>1400</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>10</td>
+                            <td>13</td>
+                            <td  class=" gray ">
+                                10
+                                        </td>
+                            <td>1:29.0</td>
+                            <td>0.9</td>
+                            <td>38.7</td>
+                            <td  class="dbdata2">
+                                517
+                            </td>
+                            <td>櫻井光
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    フォルベルス
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/02/03</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F02%2F03&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            節分賞Ｂ１二Ｂ２一選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二Ｂ２一
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:56.2</td>
+                            <td>2.2</td>
+                            <td>38.9</td>
+                            <td  class="dbdata2">
+                                513
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    フィアットルクス
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/01/21</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F01%2F21&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ファーストドリームＢ１二Ｂ２二
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二Ｂ２二
+                            </td>
+                            <td>1400</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">7</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>4</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:29.1</td>
+                            <td>0.8</td>
+                            <td>38.7</td>
+                            <td  class="dbdata2">
+                                513
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        925,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    クインザヒーロー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/12/29</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F12%2F29&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京大賞典ＧＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">13</td>
+                            <td>4</td>
+                            <td>4</td>
+                            <td>11</td>
+                            <td  class=" gray ">
+                                10
+                                        </td>
+                            <td>2:09.0</td>
+                            <td>4.1</td>
+                            <td>40.4</td>
+                            <td  class="dbdata2">
+                                515
+                            </td>
+                            <td>森泰斗
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    オメガパフューム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/12/03</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F12%2F03&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            冬霞賞Ａ２二Ｂ１三
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２二Ｂ１三
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>不良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">11</td>
+                            <td>7</td>
+                            <td>9</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>1:43.0</td>
+                            <td>0.6</td>
+                            <td>39.5</td>
+                            <td  class="dbdata2">
+                                519
+                            </td>
+                            <td>佐藤友
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ソロムコ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/11/12</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F11%2F12&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            豊かな心、地に緑えＡ２二Ｂ１三
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２二Ｂ１三
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">10</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>9</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>1:56.2</td>
+                            <td>1.5</td>
+                            <td>39.1</td>
+                            <td  class="dbdata2">
+                                514
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ストーンリバー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/10/16</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F10%2F16&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            リーブラ賞Ａ２以下
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>1400</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>6</td>
+                            <td>10</td>
+                            <td>13</td>
+                            <td  class=" gray ">
+                                11
+                                        </td>
+                            <td>1:29.7</td>
+                            <td>2.5</td>
+                            <td>38.4</td>
+                            <td  class="dbdata2">
+                                507
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    リコーヴィッカース
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/10/01</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F10%2F01&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京光の大祭典賞Ａ２Ｂ１一選抜
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２Ｂ１一
+                            </td>
+                            <td>1200</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">12</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td  class=" gray ">
+                                10
+                                        </td>
+                            <td>1:15.4</td>
+                            <td>2.0</td>
+                            <td>37.7</td>
+                            <td  class="dbdata2">
+                                501
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ブルーウィザード
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/08/27</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F08%2F27&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            オーガスト賞Ａ２以下選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>4</td>
+                            <td>6</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                12
+                                        </td>
+                            <td>1:57.0</td>
+                            <td>2.3</td>
+                            <td>39.2</td>
+                            <td  class="dbdata2">
+                                496
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    マルカンセンサー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/08/13</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F08%2F13&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京記念トライアル３上オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2400</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>11</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>2:37.7</td>
+                            <td>2.9</td>
+                            <td>40.2</td>
+                            <td  class="dbdata2">
+                                496
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    サブノクロヒョウ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/07/30</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F07%2F30&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            サマースターズ賞Ａ２以下選抜特
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>4</td>
+                            <td>7</td>
+                            <td>9</td>
+                            <td  class=" gray ">
+                                13
+                                        </td>
+                            <td>2:10.0</td>
+                            <td>2.7</td>
+                            <td>39.9</td>
+                            <td  class="dbdata2">
+                                491
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    マルカンセンサー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/04/22</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F04%2F22&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ケンタウルス賞Ａ２一選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２一
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">13</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>1:55.6</td>
+                            <td>0.8</td>
+                            <td>38.6</td>
+                            <td  class="dbdata2">
+                                506
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        795,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    マイネルジャスト
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/04/09</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F04%2F09&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ブリリアントカップ４上オープン
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>11</td>
+                            <td  class=" gray ">
+                                11
+                                        </td>
+                            <td>1:55.5</td>
+                            <td>1.6</td>
+                            <td>37.7</td>
+                            <td  class="dbdata2">
+                                514
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    キャプテンキング
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/03/18</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F03%2F18&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ブリリアントカップトライアＡ２
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>10</td>
+                            <td>9</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:55.7</td>
+                            <td>0.0</td>
+                            <td>37.8</td>
+                            <td  class="dbdata2">
+                                511
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        5,300,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （トルナベント）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/03/07</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F03%2F07&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            スプリングタイム賞Ｂ１二Ｂ２一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二Ｂ２一
+                            </td>
+                            <td>1400</td>
+                            <td>雨</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>7</td>
+                            <td>14</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>1:27.7</td>
+                            <td>0.8</td>
+                            <td>37.7</td>
+                            <td  class="dbdata2">
+                                513
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    フレアリングダイヤ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/02/04</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F02%2F04&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            紅梅賞Ｂ１二Ｂ２二選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二Ｂ２二
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>9</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:57.7</td>
+                            <td>0.4</td>
+                            <td>39.4</td>
+                            <td  class="dbdata2">
+                                515
+                            </td>
+                            <td>本橋孝
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        370,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ノースランドボーイ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/01/21</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2019%2F01%2F21&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ウェルカム２０１９賞Ａ２以下選
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>7</td>
+                            <td>13</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>2:11.0</td>
+                            <td>1.6</td>
+                            <td>41.0</td>
+                            <td  class="dbdata2">
+                                515
+                            </td>
+                            <td>的場文
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        795,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ワークアンドラブ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/12/25</td>
+                            <td>大井</td>
+                            <td>7</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F12%2F25&amp;k_raceNo=7&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            金盃トライアル３上オープン特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2600</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>8</td>
+                            <td>14</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>2:52.3</td>
+                            <td>1.1</td>
+                            <td>39.2</td>
+                            <td  class="dbdata2">
+                                512
+                            </td>
+                            <td>的場文
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        610,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ガヤルド
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/12/03</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F12%2F03&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ブルージルコン賞Ｂ１三Ｂ２一選
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１三Ｂ２一
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>6</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>1:56.4</td>
+                            <td>0.2</td>
+                            <td>38.9</td>
+                            <td  class="dbdata2">
+                                512
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        555,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    トミケンジョメルト
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/11/13</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F11%2F13&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ノベンバー賞Ａ２以下選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">11</td>
+                            <td>8</td>
+                            <td>10</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:57.8</td>
+                            <td>0.7</td>
+                            <td>39.8</td>
+                            <td  class="dbdata2">
+                                506
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        530,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    スギノグローアップ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/10/30</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F10%2F30&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            品川かえで賞Ｂ１二Ｂ２一選抜特
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二Ｂ２一
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>5</td>
+                            <td>7</td>
+                            <td>9</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:43.4</td>
+                            <td>0.8</td>
+                            <td>39.6</td>
+                            <td  class="dbdata2">
+                                507
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        370,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ナリチュウドラゴン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/10/08</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F10%2F08&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ＴＯＫＹＯ　ＴＷＩＢ１三Ｂ２二
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１三Ｂ２二
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">13</td>
+                            <td>4</td>
+                            <td>4</td>
+                            <td>13</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:55.9</td>
+                            <td>0.5</td>
+                            <td>39.3</td>
+                            <td  class="dbdata2">
+                                503
+                            </td>
+                            <td>石崎駿
+                                        (船橋)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        925,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    クラールハーモニー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/09/19</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F09%2F19&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            セプテンバー賞Ｂ１二Ｂ２一選抜
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二Ｂ２一
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>不良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>4</td>
+                            <td>6</td>
+                            <td>12</td>
+                            <td  class=" gray ">
+                                10
+                                        </td>
+                            <td>1:44.4</td>
+                            <td>1.4</td>
+                            <td>39.7</td>
+                            <td  class="dbdata2">
+                                504
+                            </td>
+                            <td>櫻井光
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    リンガスネオ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/06/25</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F06%2F25&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            エキサイティングリＢ１二Ｂ２一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二Ｂ２一
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">10</td>
+                            <td>4</td>
+                            <td>4</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>1:56.5</td>
+                            <td>1.4</td>
+                            <td>39.2</td>
+                            <td  class="dbdata2">
+                                495
+                            </td>
+                            <td>櫻井光
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    オーズ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/06/06</td>
+                            <td>大井</td>
+                            <td>7</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F06%2F06&amp;k_raceNo=7&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            逃げ水賞Ａ２Ｂ１一選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２Ｂ１一
+                            </td>
+                            <td>1800</td>
+                            <td>雨</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">10</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:55.1</td>
+                            <td>1.1</td>
+                            <td>40.1</td>
+                            <td  class="dbdata2">
+                                498
+                            </td>
+                            <td>櫻井光
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    リコーヴィッカース
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/05/24</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F05%2F24&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            プレアデス賞Ｂ１二Ｂ２一選抜特
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二Ｂ２一
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>9</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:55.5</td>
+                            <td>0.4</td>
+                            <td>38.4</td>
+                            <td  class="dbdata2">
+                                498
+                            </td>
+                            <td>櫻井光
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        370,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    サヴァティアーノ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/05/07</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F05%2F07&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ケンタウルス賞Ａ２以下選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>1800</td>
+                            <td>雨</td>
+                            <td>不良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>6</td>
+                            <td>10</td>
+                            <td>12</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>1:55.0</td>
+                            <td>0.8</td>
+                            <td>39.0</td>
+                            <td  class="dbdata2">
+                                500
+                            </td>
+                            <td>櫻井光
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        795,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ペイシャゴンジセ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/04/18</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F04%2F18&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            エイプリル賞Ｂ１一Ｂ２一選抜特
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１一Ｂ２一
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>不良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>8</td>
+                            <td>15</td>
+                            <td>12</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:43.1</td>
+                            <td>1.0</td>
+                            <td>40.1</td>
+                            <td  class="dbdata2">
+                                502
+                            </td>
+                            <td>櫻井光
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    オーバーカム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/03/30</td>
+                            <td>大井</td>
+                            <td>8</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F03%2F30&amp;k_raceNo=8&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ブラッドストーン賞Ｂ１二Ｂ２一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二Ｂ２一
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>6</td>
+                            <td  class=" gray ">
+                                10
+                                        </td>
+                            <td>1:57.4</td>
+                            <td>1.6</td>
+                            <td>39.9</td>
+                            <td  class="dbdata2">
+                                507
+                            </td>
+                            <td>的場文
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    オーズ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/03/09</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2018%2F03%2F09&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            アクアマリン賞Ａ２以下選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>7</td>
+                            <td>13</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:57.7</td>
+                            <td>2.1</td>
+                            <td>41.9</td>
+                            <td  class="dbdata2">
+                                514
+                            </td>
+                            <td>真島大
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    キングガンズラング
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/12/29</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F12%2F29&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京大賞典ＧＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>9</td>
+                            <td>13</td>
+                            <td  class=" gray ">
+                                13
+                                        </td>
+                            <td>2:08.6</td>
+                            <td>4.4</td>
+                            <td>39.7</td>
+                            <td  class="dbdata2">
+                                511
+                            </td>
+                            <td>真島大
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    コパノリッキー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/12/12</td>
+                            <td>川崎</td>
+                            <td>11</td>
+                            <td class="yellow">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F12%2F12&amp;k_raceNo=11&amp;k_babaCode=21">
+                                        <p class="text-overflow">
+                                            東京スポーツ師走杯Ａ２下
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２下
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">11</td>
+                            <td>8</td>
+                            <td>10</td>
+                            <td>5</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>2:13.7</td>
+                            <td>1.8</td>
+                            <td>38.6</td>
+                            <td  class="dbdata2">
+                                508
+                            </td>
+                            <td>柏木健
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    エスケイアリュール
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/11/14</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F11%2F14&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            スポーツニッポン賞Ａ２以下選抜
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ａ２
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">9</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:09.3</td>
+                            <td>1.5</td>
+                            <td>41.5</td>
+                            <td  class="dbdata2">
+                                506
+                            </td>
+                            <td>真島大
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        1,275,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アサクサスターズ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/10/30</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F10%2F30&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            いたばし二輪草特別Ｂ１二Ｂ２一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二Ｂ２一
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>不良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">12</td>
+                            <td>6</td>
+                            <td>7</td>
+                            <td>4</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:56.3</td>
+                            <td>0.3</td>
+                            <td>39.4</td>
+                            <td  class="dbdata2">
+                                502
+                            </td>
+                            <td>真島大
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        3,500,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ガヤルド）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/10/02</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F10%2F02&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            トゥインクル落語ナＢ１一Ｂ２一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１一Ｂ２一
+                            </td>
+                            <td>1600</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:42.8</td>
+                            <td>0.4</td>
+                            <td>39.9</td>
+                            <td  class="dbdata2">
+                                499
+                            </td>
+                            <td>真島大
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        350,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ポッドジョイ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/09/13</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F09%2F13&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            Ｊ交 アーバンステージＢ２Ｂ３
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２Ｂ３
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>1:56.6</td>
+                            <td>0.8</td>
+                            <td>40.2</td>
+                            <td  class="dbdata2">
+                                491
+                            </td>
+                            <td>的場文
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        645,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    カバトット
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/07/30</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F07%2F30&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            トゥインクルバースデー賞Ｂ１以
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>6</td>
+                            <td>10</td>
+                            <td>6</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:11.0</td>
+                            <td>1.4</td>
+                            <td>40.6</td>
+                            <td  class="dbdata2">
+                                493
+                            </td>
+                            <td>的場文
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        1,400,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    キングニミッツ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/07/13</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F07%2F13&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            スタールビー賞Ｂ２三Ｂ３一選抜
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２三Ｂ３一
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>7</td>
+                            <td>13</td>
+                            <td>9</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:55.6</td>
+                            <td>0.8</td>
+                            <td>39.3</td>
+                            <td  class="dbdata2">
+                                492
+                            </td>
+                            <td>的場文
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        750,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    オーズ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/06/28</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F06%2F28&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            帝王賞JpnＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>7</td>
+                            <td>13</td>
+                            <td>13</td>
+                            <td  class=" gray ">
+                                11
+                                        </td>
+                            <td>2:08.6</td>
+                            <td>4.2</td>
+                            <td>38.8</td>
+                            <td  class="dbdata2">
+                                489
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ケイティブレイブ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/06/07</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F06%2F07&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            Ｊ交 アーバンステージＢ２Ｂ３
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２Ｂ３
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                11
+                                        </td>
+                            <td>1:57.1</td>
+                            <td>2.5</td>
+                            <td>39.5</td>
+                            <td  class="dbdata2">
+                                499
+                            </td>
+                            <td>柏木健
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    クリノフウジン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/05/26</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F05%2F26&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            プレアデス賞Ｂ１二Ｂ２一選抜特
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二Ｂ２一
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">10</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>1:57.8</td>
+                            <td>0.8</td>
+                            <td>40.0</td>
+                            <td  class="dbdata2">
+                                498
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        525,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    キングニミッツ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/04/19</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F04%2F19&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ポインタース賞Ｂ２二選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２二
+                            </td>
+                            <td>1700</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>3</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:51.2</td>
+                            <td>1.1</td>
+                            <td>38.8</td>
+                            <td  class="dbdata2">
+                                503
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    デュアルフレイム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/03/09</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F03%2F09&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ゴールデンステッキ賞Ｂ２Ｂ３選
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２Ｂ３
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td>4</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:56.9</td>
+                            <td>0.6</td>
+                            <td>38.5</td>
+                            <td  class="dbdata2">
+                                501
+                            </td>
+                            <td>笹川翼
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        1,250,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ワットロンクン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/02/14</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F02%2F14&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            バレンタイン賞Ｂ１二Ｂ２二選抜
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ１二Ｂ２二
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">13</td>
+                            <td>5</td>
+                            <td>7</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>1:57.9</td>
+                            <td>0.9</td>
+                            <td>39.0</td>
+                            <td  class="dbdata2">
+                                505
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    スパイア
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/01/26</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2017%2F01%2F26&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ジャニュアリー賞Ｂ２四Ｂ３一選
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２四Ｂ３一
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>6</td>
+                            <td>12</td>
+                            <td>5</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:57.0</td>
+                            <td>0.3</td>
+                            <td>38.2</td>
+                            <td  class="dbdata2">
+                                506
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        1,200,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ステイサウンド
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/12/29</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F12%2F29&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京大賞典ＧＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>5</td>
+                            <td>7</td>
+                            <td>9</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>2:10.4</td>
+                            <td>4.6</td>
+                            <td>39.5</td>
+                            <td  class="dbdata2">
+                                511
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    アポロケンタッキー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/11/30</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F11%2F30&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            Ｊ交 アーバンステージＢ２Ｂ３
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２Ｂ３
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td>5</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:57.3</td>
+                            <td>1.0</td>
+                            <td>39.7</td>
+                            <td  class="dbdata2">
+                                502
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        1,720,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    レイディルアレナ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/10/25</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="yellow">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F10%2F25&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ’１６スターバーストカップ３歳
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">10</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:09.4</td>
+                            <td>0.6</td>
+                            <td>39.4</td>
+                            <td  class="dbdata2">
+                                500
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        1,430,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ウマノジョー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/09/22</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F09%2F22&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ニュートラック松山Ｂ２二Ｂ３一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２二Ｂ３一
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">13</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>4</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>1:57.5</td>
+                            <td>1.5</td>
+                            <td>39.1</td>
+                            <td  class="dbdata2">
+                                498
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    クインザヒーロー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/09/01</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F09%2F01&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ファンタスティックナイトＢ３四
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ３四
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td>12</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:42.5</td>
+                            <td>0.2</td>
+                            <td>38.9</td>
+                            <td  class="dbdata2">
+                                492
+                            </td>
+                            <td>町田直
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        280,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ポッドジョイ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/08/16</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F08%2F16&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            シューティングスタＢ２四Ｂ３一
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２四Ｂ３一
+                            </td>
+                            <td>1700</td>
+                            <td>雨</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>6</td>
+                            <td>10</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                10
+                                        </td>
+                            <td>1:49.4</td>
+                            <td>2.2</td>
+                            <td>39.6</td>
+                            <td  class="dbdata2">
+                                494
+                            </td>
+                            <td>町田直
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ヒトツボシ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/07/13</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F07%2F13&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            アルタイル賞Ｂ３四選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ３四
+                            </td>
+                            <td>1400</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>10</td>
+                            <td>4</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:28.0</td>
+                            <td>0.5</td>
+                            <td>37.6</td>
+                            <td  class="dbdata2">
+                                492
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        280,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ニシノラピート
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/06/28</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F06%2F28&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            Ｊ交 フォーチュネイトあじ３歳
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳
+                            </td>
+                            <td>1800</td>
+                            <td>雨</td>
+                            <td>不良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">10</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td>3</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:56.5</td>
+                            <td>0.7</td>
+                            <td>38.5</td>
+                            <td  class="dbdata2">
+                                495
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        2,700,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （レーヌベルキス）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/06/09</td>
+                            <td>大井</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F06%2F09&amp;k_raceNo=12&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            若竹賞Ｂ２Ｂ３未格付選抜特別
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                Ｂ２Ｂ３
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">9</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>7</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:56.3</td>
+                            <td>0.8</td>
+                            <td>38.6</td>
+                            <td  class="dbdata2">
+                                498
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        800,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ドンナディヴィーノ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/05/18</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F05%2F18&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            アイラブ大井賞３歳選抜
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>10</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:44.2</td>
+                            <td>0.9</td>
+                            <td>39.3</td>
+                            <td  class="dbdata2">
+                                502
+                            </td>
+                            <td>矢野貴
+                                        (大井)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>市村誠</td>
+                            <td class="dbdata2">
+                                        450,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    マホウジン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/03/15</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F03%2F15&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            つくし特別３歳選抜
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>不良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>7</td>
+                            <td>12</td>
+                            <td>10</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>2:00.4</td>
+                            <td>2.5</td>
+                            <td>40.6</td>
+                            <td  class="dbdata2">
+                                505
+                            </td>
+                            <td>増田充
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>朝倉実</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    クインザヒーロー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/02/26</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F02%2F26&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            君子蘭特別３歳選抜
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳
+                            </td>
+                            <td>1700</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>3</td>
+                            <td>5</td>
+                            <td>11</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>1:52.1</td>
+                            <td>0.8</td>
+                            <td>39.0</td>
+                            <td  class="dbdata2">
+                                501
+                            </td>
+                            <td>増田充
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>朝倉実</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ラッキーバトル
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/02/09</td>
+                            <td>大井</td>
+                            <td>11</td>
+                            <td class="yellow">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F02%2F09&amp;k_raceNo=11&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ’１６雲取賞３歳オープン準重賞
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>9</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:43.7</td>
+                            <td>1.3</td>
+                            <td>39.6</td>
+                            <td  class="dbdata2">
+                                501
+                            </td>
+                            <td>増田充
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>朝倉実</td>
+                            <td class="dbdata2">
+                                        520,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ハタノリヴィール
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/01/13</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2016%2F01%2F13&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ゆきやなぎ特別３歳選抜
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３歳
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>6</td>
+                            <td>10</td>
+                            <td>12</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>1:44.2</td>
+                            <td>1.6</td>
+                            <td>39.7</td>
+                            <td  class="dbdata2">
+                                504
+                            </td>
+                            <td>増田充
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>朝倉実</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    サブノクロヒョウ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/12/23</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2015%2F12%2F23&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            Ｊ指 白鳥特別２歳選抜
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ２歳
+                            </td>
+                            <td>1800</td>
+                            <td>雨</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>8</td>
+                            <td>9</td>
+                            <td>7</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:58.8</td>
+                            <td>2.2</td>
+                            <td>39.5</td>
+                            <td  class="dbdata2">
+                                505
+                            </td>
+                            <td>増田充
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>朝倉実</td>
+                            <td class="dbdata2">
+                                        260,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    サブノクロヒョウ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/11/27</td>
+                            <td>大井</td>
+                            <td>3</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2015%2F11%2F27&amp;k_raceNo=3&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ２歳２６５万円以下
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ２歳
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>不良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">13</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>1:45.8</td>
+                            <td>0.7</td>
+                            <td>40.3</td>
+                            <td  class="dbdata2">
+                                502
+                            </td>
+                            <td>増田充
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>朝倉実</td>
+                            <td class="dbdata2">
+                                        255,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    フジマサキング
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/10/13</td>
+                            <td>大井</td>
+                            <td>2</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2015%2F10%2F13&amp;k_raceNo=2&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ２歳９０万円以下
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ２歳
+                            </td>
+                            <td>1400</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>7</td>
+                            <td>9</td>
+                            <td>2</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:30.2</td>
+                            <td>0.5</td>
+                            <td>38.5</td>
+                            <td  class="dbdata2">
+                                494
+                            </td>
+                            <td>増田充
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>朝倉実</td>
+                            <td class="dbdata2">
+                                        1,700,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ズンバパーティー）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/09/17</td>
+                            <td>大井</td>
+                            <td>3</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2015%2F09%2F17&amp;k_raceNo=3&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ２歳５５万円以下
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ２歳
+                            </td>
+                            <td>1400</td>
+                            <td>雨</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">8</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td>2</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:30.8</td>
+                            <td>1.3</td>
+                            <td>39.0</td>
+                            <td  class="dbdata2">
+                                492
+                            </td>
+                            <td>増田充
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>朝倉実</td>
+                            <td class="dbdata2">
+                                        340,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ネオエレキング
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/08/28</td>
+                            <td>大井</td>
+                            <td>4</td>
+                            <td class="">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2015%2F08%2F28&amp;k_raceNo=4&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            ２歳新馬
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ２歳
+                            </td>
+                            <td>1400</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">4</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>3</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:31.4</td>
+                            <td>0.6</td>
+                            <td>39.4</td>
+                            <td  class="dbdata2">
+                                493
+                            </td>
+                            <td>増田充
+                                        (川崎)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>朝倉実</td>
+                            <td class="dbdata2">
+                                        500,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ノープロブレム
+                                                                </td>
+                        </tr>
+                                    </tbody>
+            </table>
+                            <p class="annotationRed">※2021/08/17 地方競馬登録抹消</p>
+                <br>
+                        </article>
+</div>
+    </main>
+</body>
+        <div class="innerWrapper2">
+    <footer>
+        <ul class="footerMenu">
+            <li>
+                <a href="/index.html">
+                    HOME
+                </a>
+            </li>
+            <li>
+                <a href="/association/">
+                    地方競馬全国協会（NAR）
+                </a>
+            </li>
+            <li>
+                <a href="/sitemap.html">
+                    サイトマップ
+                </a>
+            </li>
+            <li>
+                <a href="/link.html">
+                    関連リンク
+                </a>
+            </li>
+            <li>
+                <a href="/terms.html">
+                    利用規約
+                </a>
+            </li>
+            <li>
+                <a href="/qa.html">
+                    ご意見・ご要望／FAQ
+                </a>
+            </li>
+        </ul>
+        <div class="copyright">
+        copyright 1998-NAR (The National Association of Racing) All Rights Reserved
+        </div>
+        <!-- 言語選択 -->
+        <div class="language cp_sl01">
+            <select onChange="location.href=value;">
+                <option value="#">Language</option>
+                <option value="https://www.goracing.jp/english/">English</option>
+                <option value="https://www.goracing.jp/french/">Francais</option>
+                <option value="https://www.goracing.jp/chinese/">中文</option>
+                <option value="https://www.goracing.jp/korea/">한글</option>
+            </select>
+        </div>
+    </footer>
+</div></html>

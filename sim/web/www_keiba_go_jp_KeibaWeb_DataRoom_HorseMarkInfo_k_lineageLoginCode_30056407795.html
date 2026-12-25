@@ -1,0 +1,1893 @@
+<!-- resources/views/home.blade.php -->
+
+
+<!-- resources/views/layouts/app.blade.php -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="format-detection" content="telephone=no">
+        <title>地方競馬 データ情報</title>
+    
+    <!-- CSSファイルの読み込み -->
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/reset.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_common.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_raceinfo2.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom_odd.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoom.css?t=20260201_1" type="text/css" media="all" />
+            <link rel="stylesheet" href="/KeibaWeb/resources/css/DataRoomTop.css?t=20260201_1" type="text/css" media="all" />
+    
+    <!-- JSファイルの読み込み -->
+            <script type="text/javascript" src="/KeibaWeb/resources/js/jquery-1.9.1.min.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/common.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/common2.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/monthltconveninfo.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/odd.js?t=20260130_1"></script>
+            <script type="text/javascript" src="/KeibaWeb/resources/js/recentButton.js?t=20260130_1"></script>
+        <link rel="shortcut icon" href="/KeibaWeb/resources/img/favicon.ico" />
+</head>
+<body>
+    <header>
+    <div class="headerInner">
+        <div class="titleArea">
+            <h1>
+                <span>地方競馬情報サイト</span>
+                <a href="/index.html">
+                    <img src="/KeibaWeb/resources/img/mainlogo.png?bld=20240319134801" alt="">
+                </a>
+            </h1>
+            <div class="vote">
+                <img id="headerbanner00" src="/KeibaWeb/resources/img/header_banner_00.png?bld=20240319134801" alt="">
+            </div>
+            <ul class="bannerArea clearfix">
+                <li>
+                    <a href="/jranet/" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_01.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_01_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                                <li>
+                    <a href="https://www.spat4.jp/keiba/pc" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_02.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_02_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://my.keiba.rakuten.co.jp/?scid=keiba_NAR_bet" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_03.png?bld=20240319134801">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_03_min.png?bld=20240319134801">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.oddspark.com/keiba/auth/VoteKeibaTop.do" target="_blank">
+                        <img class="normal" src="/KeibaWeb/resources/img/header_banner_04.png?bld=20261204135356">
+                        <img class="min" src="/KeibaWeb/resources/img/header_banner_04_min.png?bld=20261204135356">
+                    </a>
+                </li>
+                            </ul>
+            <div class="topSearch clearfix">
+                <form id="cse-search-box" action="https://google.com/cse">
+                    <input type="hidden" name="cx" value="000374752549361390111:sr3uzpcoe-q" />
+                    <input type="hidden" name="ie" value="UTF-8" />
+                    <input type="text" name="q" size="31" class="searchBox"/ placeholder="サイト内検索">
+                    <input type="submit" name="sa" value="" class="searchBtn"/>
+                </form>
+                <script type="text/javascript"
+                                src="https://www.google.com/coop/cse/brand?form=cse-search-boxamp;lang=ja"></script>
+            </div>
+        </div>
+    </div>
+
+    <div class="globalNavi">
+        <ul class="gNavi clearfix">
+            <li class="gNaviitem1">
+                <a href="/KeibaWeb/TodayRaceInfo/TodayRaceInfoTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_08.png?bld=20240319134801" alt="">
+                    <p>レース情報</p>
+                </a>
+            </li>
+            <li class="gNaviitem2">
+                <a href="/KeibaWeb/MonthlyConveneInfo/MonthlyConveneInfoTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_01.png?bld=20240319134801" alt="">
+                                            <p>開催日程</p>
+                                    </a>
+            </li>
+            <li class="gNaviitem3">
+                <a href="/live/?20260804" target="_blank">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_02.png?bld=20240319134801" alt="">
+                    <p>ライブ中継</p>
+                </a>
+            </li>
+            <li class="gNaviitem4">
+                <a href="/dirtgraderace/">
+                    <img class="dart" src="/KeibaWeb/resources/img/icon_gnavi_12.png?bld=20240319134801" alt="">
+                    <p>ダートグレード競走</p>
+                </a>
+            </li>
+            <li class="gNaviitem5">
+                <a href="/gradedrace/">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_04.png?bld=20240319134801" alt="">
+                    <p>シリーズ･重賞競走</p>
+                </a>
+            </li>
+            <li class="gNaviitem6">
+                <a href="/KeibaWeb/DataRoom/DataRoomTop">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_05.png?bld=20240319134801" alt="">
+                    <p>データ検索</p>
+                </a>
+            </li>
+            <li class="gNaviitem7">
+                <a href="/guide/index.html">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_06.png?bld=20240319134801" alt="">
+                    <p>競馬場ガイド</p>
+                </a>
+            </li>
+            <!--<li>
+                <a href="about/">
+                    <img src="/KeibaWeb/resources/img/icon_gnavi_07.png?bld=20240319134801" alt="">
+                    <p>もっと！地方競馬</p>
+                </a>
+            </li>-->
+        </ul>
+    </div>
+</header>
+<div class="breadCrumb"></div>
+ <!-- Head部分の読み込み -->
+        <main>
+        <div id="mainContainer">
+    <article class="raceCard">
+        <div class="innerWrapper auto">
+            <div id="databasesearch">
+                <div class="odd_header">
+                    <ul class="horseinfo horse">
+                        <li>
+                            <h4 class="odd_title">ウェスタールンド</h4>
+                        </li>
+                        <li>
+                            <div>
+                                <span class="sex ">セン</span>                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                                                    抹消
+                                                            </div>
+                        </li>
+                        <li>
+                            <div>
+                                                            </div>
+                        </li>
+                        <li>
+                            <a class="cNaviBtn"
+                                href="/KeibaWeb/DataRoom/RaceHorseInfo?k_lineageLoginCode=30056407795&amp;k_activeCode=1">馬情報</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+                    <table class="HorseMarkInfo_table">
+                <thead>
+                    <tr>
+                        <th>年月日</th>
+                        <th>競馬場</th>
+                        <th>R</th>
+                        <th>競走名</th>
+                        <th>格組</th>
+                        <th>距離</th>
+                        <th colspan="3">天候・馬場</th>
+                        <th>頭数</th>
+                        <th>枠</th>
+                        <th>馬番</th>
+                        <th>人気</th>
+                        <th>着順</th>
+                        <th>タイム</th>
+                        <th>差</th>
+                        <th>上3F</th>
+                        <th>体重</th>
+                        <th>騎手(所属)</th>
+                        <th>重量</th>
+                        <th>調教師</th>
+                        <th>収得賞金</th>
+                        <th>1着馬または(2着馬)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                            <tr>
+                            <td>2021/12/29</td>
+                            <td>大井</td>
+                            <td>9</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2021%2F12%2F29&amp;k_raceNo=9&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京大賞典ＧＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">15</td>
+                            <td>3</td>
+                            <td>5</td>
+                            <td>7</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:04.6</td>
+                            <td>0.5</td>
+                            <td>36.7</td>
+                            <td  class="dbdata2">
+                                479
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        16,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    オメガパフューム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/11/23</td>
+                            <td>浦和</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2021%2F11%2F23&amp;k_raceNo=10&amp;k_babaCode=18">
+                                        <p class="text-overflow">
+                                            浦和記念JpnII
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>2:08.2</td>
+                            <td>0.9</td>
+                            <td>37.1</td>
+                            <td  class="dbdata2">
+                                477
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        3,500,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    メイショウカズサ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/10/02</td>
+                            <td>Ｊ中京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        シリウスＳＧIII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1900</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td>5</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:57.5</td>
+                            <td>0.1</td>
+                            <td>36.4</td>
+                            <td  class="dbdata2">
+                                484
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    58.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        14,164,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    サンライズホープ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/08/08</td>
+                            <td>Ｊ函館</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        エルムＳＧIII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1700</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>4</td>
+                            <td>6</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>1:44.9</td>
+                            <td>0.4</td>
+                            <td>37.0</td>
+                            <td  class="dbdata2">
+                                488
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        5,400,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    スワーヴアラミス
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2021/07/11</td>
+                            <td>Ｊ小倉</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        プロキオンＳＧIII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1700</td>
+                            <td>雨</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>9</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>1:41.8</td>
+                            <td>0.9</td>
+                            <td>35.6</td>
+                            <td  class="dbdata2">
+                                498
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    メイショウカズサ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/12/29</td>
+                            <td>大井</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F12%2F29&amp;k_raceNo=10&amp;k_babaCode=20">
+                                        <p class="text-overflow">
+                                            東京大賞典ＧＩ
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>9</td>
+                            <td>3</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:07.0</td>
+                            <td>0.1</td>
+                            <td>36.0</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        16,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    オメガパフューム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/11/25</td>
+                            <td>浦和</td>
+                            <td>10</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F11%2F25&amp;k_raceNo=10&amp;k_babaCode=18">
+                                        <p class="text-overflow">
+                                            浦和記念JpnII
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ３上
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:06.0</td>
+                            <td>0.0</td>
+                            <td>36.1</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        7,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ダノンファラオ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/08/09</td>
+                            <td>Ｊ札幌</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        エルムＳＧIII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1700</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>2</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:43.7</td>
+                            <td>0.3</td>
+                            <td>35.5</td>
+                            <td  class="dbdata2">
+                                488
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        14,146,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    タイムフライヤー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/04/19</td>
+                            <td>Ｊ阪神</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        アンタレスＳＧIII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>4</td>
+                            <td>8</td>
+                            <td>3</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:49.8</td>
+                            <td>0.3</td>
+                            <td>35.0</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        36,567,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （アナザートゥルース）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2020/03/11</td>
+                            <td>船橋</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <a href="/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2020%2F03%2F11&amp;k_raceNo=11&amp;k_babaCode=19">
+                                        <p class="text-overflow">
+                                            ダイオライト記念JpnII
+                                        </p>
+                                    </a>
+                                                            </td>
+                            <td>
+                                ４上
+                            </td>
+                            <td>2400</td>
+                            <td>晴</td>
+                            <td>重</td>
+                            <td>ナ</td>
+                            <td  class="dbdata2">14</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:37.0</td>
+                            <td>0.4</td>
+                            <td>37.2</td>
+                            <td  class="dbdata2">
+                                485
+                            </td>
+                            <td>川田将
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        11,200,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アナザートゥルース
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/12/01</td>
+                            <td>Ｊ中京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        チャンピオンズＣＧＩ
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>4</td>
+                            <td>8</td>
+                            <td>6</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:49.2</td>
+                            <td>0.7</td>
+                            <td>35.9</td>
+                            <td  class="dbdata2">
+                                488
+                            </td>
+                            <td>スミヨ
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    クリソベリル
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/11/03</td>
+                            <td>Ｊ京都</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        みやこＳＧIII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>7</td>
+                            <td>14</td>
+                            <td>6</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>1:49.2</td>
+                            <td>0.1</td>
+                            <td>37.1</td>
+                            <td  class="dbdata2">
+                                486
+                            </td>
+                            <td>スミヨ
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        9,580,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ヴェンジェンス
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2019/04/14</td>
+                            <td>Ｊ阪神</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        アンタレスＳＧIII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>雨</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>5</td>
+                            <td>10</td>
+                            <td>1</td>
+                            <td  class=" gray ">
+                                4
+                                        </td>
+                            <td>1:51.3</td>
+                            <td>0.5</td>
+                            <td>37.3</td>
+                            <td  class="dbdata2">
+                                484
+                            </td>
+                            <td>北村友
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        5,400,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アナザートゥルース
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/12/02</td>
+                            <td>Ｊ中京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        チャンピオンズＣＧＩ
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>7</td>
+                            <td>12</td>
+                            <td>8</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:50.5</td>
+                            <td>0.4</td>
+                            <td>34.4</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        40,960,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ルヴァンスレーヴ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/11/10</td>
+                            <td>Ｊ東京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        東京中日スポーツ杯武蔵野ＧIII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1600</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>8</td>
+                            <td>15</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                7
+                                        </td>
+                            <td>1:35.6</td>
+                            <td>0.9</td>
+                            <td>36.0</td>
+                            <td  class="dbdata2">
+                                482
+                            </td>
+                            <td>オドノ
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    サンライズノヴァ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/09/29</td>
+                            <td>Ｊ阪神</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        シリウスＳＧIII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>2000</td>
+                            <td>曇</td>
+                            <td>不良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>8</td>
+                            <td>16</td>
+                            <td>7</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:01.5</td>
+                            <td>0.0</td>
+                            <td>35.1</td>
+                            <td  class="dbdata2">
+                                484
+                            </td>
+                            <td>北村友
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        14,162,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    オメガパフューム
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/07/28</td>
+                            <td>Ｊ小倉</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        薩摩Ｓ３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1700</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>4</td>
+                            <td>4</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:43.6</td>
+                            <td>0.4</td>
+                            <td>36.1</td>
+                            <td  class="dbdata2">
+                                482
+                            </td>
+                            <td>北村友
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        18,417,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （タガノディグオ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2018/06/24</td>
+                            <td>Ｊ函館</td>
+                            <td>12</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        津軽海峡特別３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>1700</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>8</td>
+                            <td>14</td>
+                            <td>6</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:45.0</td>
+                            <td>0.3</td>
+                            <td>35.9</td>
+                            <td  class="dbdata2">
+                                488
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        15,301,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （サトノプライム）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/02/04</td>
+                            <td>Ｊ京都</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        稲荷特別４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>8</td>
+                            <td>9</td>
+                            <td>4</td>
+                            <td  class=" gray ">
+                                6
+                                        </td>
+                            <td>2:01.1</td>
+                            <td>0.5</td>
+                            <td>35.5</td>
+                            <td  class="dbdata2">
+                                482
+                            </td>
+                            <td>鮫島駿
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    サトノケンシロウ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2017/01/17</td>
+                            <td>Ｊ京都</td>
+                            <td>12</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝2000</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">9</td>
+                            <td>8</td>
+                            <td>9</td>
+                            <td>6</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:01.7</td>
+                            <td>0.4</td>
+                            <td>34.8</td>
+                            <td  class="dbdata2">
+                                482
+                            </td>
+                            <td>松若風
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        2,600,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    フロリダパンサー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/10/09</td>
+                            <td>Ｊ京都</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        清滝特別３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝1800</td>
+                            <td>晴</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">13</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>8</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:47.4</td>
+                            <td>0.5</td>
+                            <td>35.0</td>
+                            <td  class="dbdata2">
+                                476
+                            </td>
+                            <td>中谷雄
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ブレイクザポケット
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/09/18</td>
+                            <td>Ｊ阪神</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        能勢特別３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝2000</td>
+                            <td>曇</td>
+                            <td>重</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>8</td>
+                            <td>10</td>
+                            <td>6</td>
+                            <td  class=" gray ">
+                                11
+                                        </td>
+                            <td>2:04.2</td>
+                            <td>2.7</td>
+                            <td>37.5</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>鮫島駿
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    プリメラアスール
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/08/21</td>
+                            <td>Ｊ小倉</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        西部スポニチ賞３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">10</td>
+                            <td>7</td>
+                            <td>7</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>1:49.8</td>
+                            <td>1.1</td>
+                            <td>35.6</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>鮫島駿
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ブレイヴリー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/05/22</td>
+                            <td>Ｊ京都</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        伊勢志摩サミット２０１６開催記
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝2400</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>6</td>
+                            <td>10</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>2:25.4</td>
+                            <td>0.4</td>
+                            <td>33.6</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        1,820,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    グランアルマダ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/04/30</td>
+                            <td>Ｊ京都</td>
+                            <td>10</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        下鴨Ｓ４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">17</td>
+                            <td>5</td>
+                            <td>9</td>
+                            <td>6</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:59.3</td>
+                            <td>0.5</td>
+                            <td>34.2</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>藤岡佑
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        1,820,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    レッドソロモン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/03/06</td>
+                            <td>Ｊ小倉</td>
+                            <td>11</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        太宰府特別４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝1800</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>7</td>
+                            <td>13</td>
+                            <td>3</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:48.8</td>
+                            <td>0.1</td>
+                            <td>33.8</td>
+                            <td  class="dbdata2">
+                                480
+                            </td>
+                            <td>鮫島駿
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        14,378,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ジェネラルゴジップ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/02/06</td>
+                            <td>Ｊ京都</td>
+                            <td>9</td>
+                            <td class="green">
+                                                                    <p class="text-overflow nolink">
+                                        木津川特別４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝1600</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">13</td>
+                            <td>7</td>
+                            <td>11</td>
+                            <td>3</td>
+                            <td  class=" gray ">
+                                9
+                                        </td>
+                            <td>1:35.1</td>
+                            <td>0.6</td>
+                            <td>34.1</td>
+                            <td  class="dbdata2">
+                                482
+                            </td>
+                            <td>濱中俊
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    57.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    ティーエスネオ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2016/01/16</td>
+                            <td>Ｊ京都</td>
+                            <td>12</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ４歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">13</td>
+                            <td>5</td>
+                            <td>6</td>
+                            <td>3</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:47.1</td>
+                            <td>0.2</td>
+                            <td>34.6</td>
+                            <td  class="dbdata2">
+                                486
+                            </td>
+                            <td>濱中俊
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        7,500,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （マイネルプレッジ）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/10/18</td>
+                            <td>Ｊ新潟</td>
+                            <td>6</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳上
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">18</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:47.3</td>
+                            <td>0.5</td>
+                            <td>33.4</td>
+                            <td  class="dbdata2">
+                                474
+                            </td>
+                            <td>松若風
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        700,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ジョーアラタ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/05/02</td>
+                            <td>Ｊ東京</td>
+                            <td>11</td>
+                            <td class="pink">
+                                                                    <p class="text-overflow nolink">
+                                        テレビ東京杯青葉賞ＧII
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝2400</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">18</td>
+                            <td>6</td>
+                            <td>11</td>
+                            <td>14</td>
+                            <td  class=" gray ">
+                                8
+                                        </td>
+                            <td>2:27.6</td>
+                            <td>0.7</td>
+                            <td>34.1</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>三浦皇
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        0
+                                </td>
+                            <td class="dbdata3">
+                                                                    レーヴミストラル
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/03/29</td>
+                            <td>Ｊ阪神</td>
+                            <td>5</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳未勝利
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝1800</td>
+                            <td>雨</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">18</td>
+                            <td>3</td>
+                            <td>5</td>
+                            <td>1</td>
+                            <td  class=" red ">
+                                1
+                                        </td>
+                            <td>1:49.7</td>
+                            <td>0.3</td>
+                            <td>35.8</td>
+                            <td  class="dbdata2">
+                                468
+                            </td>
+                            <td>川田将
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        5,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    （ウインアーマー）
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/03/14</td>
+                            <td>Ｊ阪神</td>
+                            <td>5</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳未勝利
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝1800</td>
+                            <td>曇</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>4</td>
+                            <td>8</td>
+                            <td>1</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:49.6</td>
+                            <td>0.3</td>
+                            <td>35.2</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>濱中俊
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        2,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    ナムラアン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/01/17</td>
+                            <td>Ｊ京都</td>
+                            <td>5</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳未勝利
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝2000</td>
+                            <td>小雨</td>
+                            <td>稍重</td>
+                            <td></td>
+                            <td  class="dbdata2">15</td>
+                            <td>6</td>
+                            <td>12</td>
+                            <td>1</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:02.0</td>
+                            <td>0.2</td>
+                            <td>35.0</td>
+                            <td  class="dbdata2">
+                                468
+                            </td>
+                            <td>川田将
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        2,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    カレンラストショー
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2015/01/05</td>
+                            <td>Ｊ京都</td>
+                            <td>5</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ３歳未勝利
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">16</td>
+                            <td>4</td>
+                            <td>8</td>
+                            <td>1</td>
+                            <td  class=" yellow ">
+                                3
+                                        </td>
+                            <td>2:01.5</td>
+                            <td>0.4</td>
+                            <td>34.5</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>濱中俊
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    56.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        1,300,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    サトノラーゼン
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/12/06</td>
+                            <td>Ｊ阪神</td>
+                            <td>5</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ２歳未勝利
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝1800</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">13</td>
+                            <td>3</td>
+                            <td>3</td>
+                            <td>1</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>1:51.3</td>
+                            <td>0.0</td>
+                            <td>34.1</td>
+                            <td  class="dbdata2">
+                                472
+                            </td>
+                            <td>濱中俊
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        2,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アースライズ
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/11/08</td>
+                            <td>Ｊ京都</td>
+                            <td>3</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ２歳未勝利
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">14</td>
+                            <td>5</td>
+                            <td>7</td>
+                            <td>2</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:02.2</td>
+                            <td>0.0</td>
+                            <td>33.8</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>濱中俊
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        2,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    アルバートドック
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/10/25</td>
+                            <td>Ｊ京都</td>
+                            <td>3</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ２歳未勝利
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝2000</td>
+                            <td>晴</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">12</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>4</td>
+                            <td  class=" blue ">
+                                2
+                                        </td>
+                            <td>2:00.5</td>
+                            <td>0.2</td>
+                            <td>34.2</td>
+                            <td  class="dbdata2">
+                                470
+                            </td>
+                            <td>濱中俊
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    55.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        2,000,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    グリュイエール
+                                                                </td>
+                        </tr>
+                                            <tr>
+                            <td>2014/08/24</td>
+                            <td>Ｊ札幌</td>
+                            <td>5</td>
+                            <td class="">
+                                                                    <p class="text-overflow nolink">
+                                        ２歳新馬
+                                    </p>
+                                                            </td>
+                            <td>
+                                 
+                            </td>
+                            <td>芝1800</td>
+                            <td>曇</td>
+                            <td>良</td>
+                            <td></td>
+                            <td  class="dbdata2">11</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>2</td>
+                            <td  class=" gray ">
+                                5
+                                        </td>
+                            <td>1:53.9</td>
+                            <td>0.7</td>
+                            <td>35.4</td>
+                            <td  class="dbdata2">
+                                478
+                            </td>
+                            <td>柴山雄
+                                        (JRA)
+                                </td>
+                            <td class="dbdata2">
+                                                                    54.0
+                                                                </td>
+                            <td>佐々晶</td>
+                            <td class="dbdata2">
+                                        700,000
+                                </td>
+                            <td class="dbdata3">
+                                                                    レッツゴードンキ
+                                                                </td>
+                        </tr>
+                                    </tbody>
+            </table>
+                            <p class="annotationRed">※2022/03/30 地方競馬登録抹消</p>
+                <br>
+                        </article>
+</div>
+    </main>
+</body>
+        <div class="innerWrapper2">
+    <footer>
+        <ul class="footerMenu">
+            <li>
+                <a href="/index.html">
+                    HOME
+                </a>
+            </li>
+            <li>
+                <a href="/association/">
+                    地方競馬全国協会（NAR）
+                </a>
+            </li>
+            <li>
+                <a href="/sitemap.html">
+                    サイトマップ
+                </a>
+            </li>
+            <li>
+                <a href="/link.html">
+                    関連リンク
+                </a>
+            </li>
+            <li>
+                <a href="/terms.html">
+                    利用規約
+                </a>
+            </li>
+            <li>
+                <a href="/qa.html">
+                    ご意見・ご要望／FAQ
+                </a>
+            </li>
+        </ul>
+        <div class="copyright">
+        copyright 1998-NAR (The National Association of Racing) All Rights Reserved
+        </div>
+        <!-- 言語選択 -->
+        <div class="language cp_sl01">
+            <select onChange="location.href=value;">
+                <option value="#">Language</option>
+                <option value="https://www.goracing.jp/english/">English</option>
+                <option value="https://www.goracing.jp/french/">Francais</option>
+                <option value="https://www.goracing.jp/chinese/">中文</option>
+                <option value="https://www.goracing.jp/korea/">한글</option>
+            </select>
+        </div>
+    </footer>
+</div></html>
