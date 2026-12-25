@@ -1,0 +1,32 @@
+{
+ "max": 10,
+ "items": [
+  {
+   "key": "ohi2",
+   "name": "大井競馬場",
+   "queries": [
+    "Oi Racecourse",
+    "Ohi Racecourse paddock",
+    "大井競馬場 パドック",
+    "東京大賞典",
+    "Tokyo Daishoten",
+    "Category:Ohi Racecourse horse race"
+   ],
+   "must": [
+    "ohi race",
+    "oi race",
+    "大井競馬",
+    "東京大賞典",
+    "tokyo daishoten",
+    "tokyo city keiba"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "race",
+    "賞",
+    "racecourse"
+   ]
+  }
+ ]
+}

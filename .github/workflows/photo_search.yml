@@ -39,9 +39,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git sparse-checkout set --no-cone /sim/photos/       # 動画が何GBもあるブランチなので、写真だけを手元に出す
           for n in 1 2 3 4 5; do
-            git fetch -q --depth=1 origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            git fetch -q --depth=1 --filter=blob:none origin research-output && git checkout -q -f -B ro FETCH_HEAD
             mkdir -p sim/photos && cp -r out/* sim/photos/
-            git add -f sim/photos && git commit -qm "写真候補 (run ${GITHUB_RUN_ID}) [skip ci]" && git push -q origin ro:research-output && break
+            git add -f --sparse sim/photos && git commit -qm "写真候補 (run ${GITHUB_RUN_ID}) [skip ci]" && git push -q origin ro:research-output && break
             sleep $((n*3))
           done

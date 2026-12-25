@@ -550,5 +550,7 @@
     "surname_kana": "たかぎ",
     "given": "登",
     "given_kana": "のぼる"
-  }
+  },
+  {"surname": "荒山", "surname_kana": "あらやま", "given": "勝徳", "given_kana": "かつのり"},
+  {"surname": "栗田", "surname_kana": "くりた", "given": "徹", "given_kana": "とおる"}
 ]
