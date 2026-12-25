@@ -143,6 +143,11 @@ def P(u, off=WIDTH / 2, z=0.0, floor=True):
     return [x, y, z + (ground(x, y) if floor else 0.0)]
 
 
+def corner_cam(lead, short):
+    """3〜4コーナーを外の高い所から。先頭の先を同じ速さで進み、先頭と追う組が一緒に入る所へ向ける。戻り値は (位置, 向き, レンズ)"""
+    return P(lead + 30, WIDTH + 16, 11, floor=False), P(lead - (3 if short else 11), WIDTH / 2 - 4, 0.6), 44 if short else 42
+
+
 def jumps():
     """飛ぶ順の障害: [{"u": スタートからの距離, "no": 号, "name", "kind", "h", "w"}]"""
     out = []

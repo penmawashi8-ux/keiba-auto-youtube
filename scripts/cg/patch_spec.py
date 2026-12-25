@@ -32,6 +32,19 @@ def lerp(a, b, u):
     return [round(p + (q - p) * u, 3) for p, q in zip(a, b)]
 
 
+corner = [i for i, f in enumerate(F) if f.get("shot") == "corner34"]
+if corner:                                                               # 中山大障害: 3〜4コーナーのカメラだけを今の式にする
+    sys.path.insert(0, str(Path(__file__).parent))
+    import jump_course as jc
+    short = spec["res"][0] < spec["res"][1]
+    for i in corner:
+        c = jc.corner_cam(max(F[i]["s"]), short)
+        F[i]["cam"] = {"loc": [round(v, 3) for v in c[0]], "look": [round(v, 3) for v in c[1]], "lens": c[2]}
+    (W / "spec.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+    (W / "patch.txt").write_text(",".join(map(str, corner)))
+    print(f"描き直すコマ {corner[0]}〜{corner[-1]}（{len(corner)}枚 / 全{len(F)}枚）")
+    sys.exit()
+
 i0 = next(i for i, f in enumerate(F) if f["tau"] == 0 and not f["run"][0])
 i1 = next(i for i in range(i0, len(F)) if F[i]["run"][0])                 # ここからレース
 i2 = next(i for i in range(i1, len(F)) if F[i]["tau"] > 4.0) + 1          # ゲートを片付けるまで
