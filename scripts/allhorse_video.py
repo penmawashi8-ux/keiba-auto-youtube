@@ -340,7 +340,7 @@ def thumb(d, P, size, out, work):
     else:
         if ph:
             s.photo(ph[0], 1080, 960, 0, 0, ph[1].get("x", 0.5), ph[1].get("y", 0.4))
-        s.texts.append(T(tag, CX, 90, 72, WHITE, box="0xD7261E"))
+        s.texts.append(T(tag, CX, d["text"].get("s_tag_y", 90), 72, WHITE, box="0xD7261E"))
         big(a, CX, 900, 290, YEL, 22, maxw=1020)
         big(b, CX, 1250, 180)
         big(e, CX, 1450, 260, ORANGE, 20)
