@@ -1,66 +1,6 @@
 {
  "forever": [
   {
-   "title": "File:ForeverYoung-20231014-kyotorc.jpg",
-   "license": "CC BY 4.0",
-   "author": "Chabata k",
-   "mime": "image/jpeg",
-   "w": 4000,
-   "h": 3000,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/ForeverYoung-20231014-kyotorc.jpg/1920px-ForeverYoung-20231014-kyotorc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:ForeverYoung-20231014-kyotorc.jpg",
-   "desc": "Japanese racehorse Forever Young at Kyoto racecourse(2023-10-14). | Taken with Panasonic Lumix DC-G9|Self-published work|F-number f/6.3|Japan photographs taken on 2023-10-14|2023 at Kyoto Racecourse|Lens focal length 56 mm|Forever Young (horse)",
-   "file": "forever_0.jpg"
-  },
-  {
-   "title": "File:Forever Young 2024 Japan Dirt Classic.jpg",
-   "license": "CC BY-SA 2.0",
-   "author": "nakashi",
-   "mime": "image/jpeg",
-   "w": 4056,
-   "h": 2793,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Forever_Young_2024_Japan_Dirt_Classic.jpg/1920px-Forever_Young_2024_Japan_Dirt_Classic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Forever_Young_2024_Japan_Dirt_Classic.jpg",
-   "desc": "フォーエバーヤング/大井競馬場 | Flickr images reviewed by FlickreviewR 2|Prize horse blankets|Forever Young (horse)|26th Japan Dirt Classic",
-   "file": "forever_1.jpg"
-  },
-  {
-   "title": "File:Japan Dirt Classic 2024 Ceremony.jpg",
-   "license": "CC BY-SA 2.0",
-   "author": "nakashi",
-   "mime": "image/jpeg",
-   "w": 5184,
-   "h": 3888,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Japan_Dirt_Classic_2024_Ceremony.jpg/1920px-Japan_Dirt_Classic_2024_Ceremony.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Japan_Dirt_Classic_2024_Ceremony.jpg",
-   "desc": "ジャパンダートクラシック・優勝馬フォーエバーヤングの関係者。中央は馬主の藤田晋、向かって左は調教師の矢作芳人、右は騎手の坂井瑠星。 | Flickr images reviewed by FlickreviewR 2|Trophies of horse racing of Japan|Ryusei Sakai|Yoshito Yahagi|Susumu Fujita (businessman)|26th Japan Dirt Classic|Flickr images missing SDC published in",
-   "file": "forever_2.jpg"
-  },
-  {
-   "title": "File:Ryusei Sakai with Forever Young 2024 Japan Dirt Classic.jpg",
-   "license": "CC BY-SA 2.0",
-   "author": "nakashi",
-   "mime": "image/jpeg",
-   "w": 3467,
-   "h": 2376,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Ryusei_Sakai_with_Forever_Young_2024_Japan_Dirt_Classic.jpg/1920px-Ryusei_Sakai_with_Forever_Young_2024_Japan_Dirt_Classic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Ryusei_Sakai_with_Forever_Young_2024_Japan_Dirt_Classic.jpg",
-   "desc": "馬上の坂井瑠星/大井競馬場 | Flickr images reviewed by FlickreviewR 2|Ryusei Sakai|Forever Young (horse)|26th Japan Dirt Classic|Flickr images missing SDC published in",
-   "file": "forever_3.jpg"
-  },
-  {
-   "title": "File:フォーエバーヤング JDC１着入線時.jpg",
-   "license": "CC BY-SA 4.0",
-   "author": "Hatomizinko",
-   "mime": "image/jpeg",
-   "w": 4502,
-   "h": 3001,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/%E3%83%95%E3%82%A9%E3%83%BC%E3%82%A8%E3%83%90%E3%83%BC%E3%83%A4%E3%83%B3%E3%82%B0_JDC%EF%BC%91%E7%9D%80%E5%85%A5%E7%B7%9A%E6%99%82.jpg/1920px-%E3%83%95%E3%82%A9%E3%83%BC%E3%82%A8%E3%83%90%E3%83%BC%E3%83%A4%E3%83%B3%E3%82%B0_JDC%EF%BC%91%E7%9D%80%E5%85%A5%E7%B7%9A%E6%99%82.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:%E3%83%95%E3%82%A9%E3%83%BC%E3%82%A8%E3%83%90%E3%83%BC%E3%83%A4%E3%83%B3%E3%82%B0_JDC%EF%BC%91%E7%9D%80%E5%85%A5%E7%B7%9A%E6%99%82.jpg",
-   "desc": "タイトル通り | Self-published work|Ryusei Sakai|Forever Young (horse)|26th Japan Dirt Classic",
-   "file": "forever_4.jpg"
-  },
-  {
    "title": "File:フォーエバーヤング 東京大賞典優勝時.jpg",
    "license": "CC BY-SA 4.0",
    "author": "Hatomizinko",
@@ -70,12 +10,38 @@
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/%E3%83%95%E3%82%A9%E3%83%BC%E3%82%A8%E3%83%90%E3%83%BC%E3%83%A4%E3%83%B3%E3%82%B0_%E6%9D%B1%E4%BA%AC%E5%A4%A7%E8%B3%9E%E5%85%B8%E5%84%AA%E5%8B%9D%E6%99%82.jpg/1920px-%E3%83%95%E3%82%A9%E3%83%BC%E3%82%A8%E3%83%90%E3%83%BC%E3%83%A4%E3%83%B3%E3%82%B0_%E6%9D%B1%E4%BA%AC%E5%A4%A7%E8%B3%9E%E5%85%B8%E5%84%AA%E5%8B%9D%E6%99%82.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:%E3%83%95%E3%82%A9%E3%83%BC%E3%82%A8%E3%83%90%E3%83%BC%E3%83%A4%E3%83%B3%E3%82%B0_%E6%9D%B1%E4%BA%AC%E5%A4%A7%E8%B3%9E%E5%85%B8%E5%84%AA%E5%8B%9D%E6%99%82.jpg",
    "desc": "タイトル通り | Tokyo Daishōten|Self-published work|Prize horse blankets|2024 at Oi Racecourse|Forever Young (horse)",
-   "file": "forever_5.jpg"
+   "file": "forever_0.jpg"
   }
  ],
  "outrange": [],
- "dictaean": [],
- "finger": [],
+ "dictaean": [
+  {
+   "title": "File:Diktaean 2022.jpg",
+   "license": "CC BY-SA 2.0",
+   "author": "nakashi",
+   "mime": "image/jpeg",
+   "w": 2539,
+   "h": 1607,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Diktaean_2022.jpg/1920px-Diktaean_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Diktaean_2022.jpg",
+   "desc": "ディクテオン/東京競馬場 | Files from external sources with reviewed licenses|2022 at Tokyo Racecourse|Racehorses of Japan born in the 2010s|Kōhei Matsuyama",
+   "file": "dictaean_0.jpg"
+  }
+ ],
+ "finger": [
+  {
+   "title": "File:Finger 72nd Tokyo Derby.png",
+   "license": "CC BY 4.0",
+   "author": "mattunmattun (@mattunmattun)",
+   "mime": "image/png",
+   "w": 1175,
+   "h": 783,
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/79/Finger_72nd_Tokyo_Derby.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Finger_72nd_Tokyo_Derby.png",
+   "desc": "フィンガー/大井競馬場 | Files from external sources with reviewed licenses|Racehorses of Japan born in the 2020s|Images from YouTube|Tokyo photographs taken on 2026-06-10|Still images of YouTube videos|2026 at Oi Racecourse",
+   "file": "finger_0.jpg"
+  }
+ ],
  "serafic": [
   {
    "title": "File:Seraphic Call-2024-12-1.jpg",
@@ -90,33 +56,57 @@
    "file": "serafic_0.jpg"
   }
  ],
- "hoo": [
+ "hoo": [],
+ "itte": [
   {
-   "title": "File:Ho O Roulette-2025-9-27.jpg",
+   "title": "File:Itterasshai 58th Kozukata Sho 01.jpg",
    "license": "CC BY-SA 4.0",
-   "author": "TRJN",
+   "author": "印度孔雀",
    "mime": "image/jpeg",
-   "w": 2048,
-   "h": 1536,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Ho_O_Roulette-2025-9-27.jpg/1920px-Ho_O_Roulette-2025-9-27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Ho_O_Roulette-2025-9-27.jpg",
-   "desc": "ホウオウルーレット号　2025年シリウスステークス出走時 | Yasunari Iwata|Self-published work|Racehorses of Japan born in the 2010s|2025 at Hanshin Racecourse|Sirius Stakes",
-   "file": "hoo_0.jpg"
+   "w": 4248,
+   "h": 3186,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Itterasshai_58th_Kozukata_Sho_01.jpg/1920px-Itterasshai_58th_Kozukata_Sho_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Itterasshai_58th_Kozukata_Sho_01.jpg",
+   "desc": "イッテラッシャイ/盛岡競馬場 | Self-published work|58th Kozukata Sho|Itterasshai (horse)",
+   "file": "itte_0.jpg"
   },
   {
-   "title": "File:Ho O Roulette 2022 Seiryu Stakes.jpg",
-   "license": "CC BY-SA 2.0",
-   "author": "nakashi",
+   "title": "File:Itterasshai 58th Kozukata Sho 02.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "印度孔雀",
    "mime": "image/jpeg",
-   "w": 3173,
-   "h": 2115,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Ho_O_Roulette_2022_Seiryu_Stakes.jpg/1920px-Ho_O_Roulette_2022_Seiryu_Stakes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Ho_O_Roulette_2022_Seiryu_Stakes.jpg",
-   "desc": "ホウオウルーレット/東京競馬場 | Flickr images reviewed by FlickreviewR 2|2022 at Tokyo Racecourse|Racehorses of Japan born in the 2010s",
-   "file": "hoo_1.jpg"
+   "w": 2888,
+   "h": 3850,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Itterasshai_58th_Kozukata_Sho_02.jpg/1920px-Itterasshai_58th_Kozukata_Sho_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Itterasshai_58th_Kozukata_Sho_02.jpg",
+   "desc": "イッテラッシャイ/盛岡競馬場 | Keita Tosaki|Self-published work|58th Kozukata Sho|Itterasshai (horse)",
+   "file": "itte_1.jpg"
+  },
+  {
+   "title": "File:Itterasshai 58th Kozukata Sho 03.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "印度孔雀",
+   "mime": "image/jpeg",
+   "w": 4373,
+   "h": 2915,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Itterasshai_58th_Kozukata_Sho_03.jpg/1920px-Itterasshai_58th_Kozukata_Sho_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Itterasshai_58th_Kozukata_Sho_03.jpg",
+   "desc": "イッテラッシャイ/盛岡競馬場 | Self-published work|Prize horse blankets|58th Kozukata Sho|Itterasshai (horse)",
+   "file": "itte_2.jpg"
+  },
+  {
+   "title": "File:イッテラッシャイ.jpg",
+   "license": "CC0",
+   "author": "緑のくだもの",
+   "mime": "image/jpeg",
+   "w": 3202,
+   "h": 2801,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/%E3%82%A4%E3%83%83%E3%83%86%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A3%E3%82%A4.jpg/1920px-%E3%82%A4%E3%83%83%E3%83%86%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A3%E3%82%A4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E3%82%A4%E3%83%83%E3%83%86%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A3%E3%82%A4.jpg",
+   "desc": "不来方杯　イッテラッシャイ | CC-Zero|Self-published work|Files with coordinates missing SDC location of creation|58th Kozukata Sho|Itterasshai (horse)",
+   "file": "itte_3.jpg"
   }
  ],
- "itte": [],
  "merc": [],
  "june": [],
  "jungold": [],
@@ -127,100 +117,40 @@
  "aya": [],
  "ohi": [
   {
-   "title": "File:\"Tokyo Mega Illumi\" at Ohi Racecourse (22609).jpg",
-   "license": "CC0",
-   "author": "Syced",
+   "title": "File:大井競馬場.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "モトテツ",
    "mime": "image/jpeg",
-   "w": 4080,
-   "h": 3072,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2822609%29.jpg/1920px-%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2822609%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_(22609).jpg",
-   "desc": "Ohi Racecourse (Japanese racecourse) | CC-Zero|Lighting|Self-published work|Uploaded with Mobile/Android|Files with coordinates missing SDC location of creation|Tokyo photographs taken on 2025-01-11|Oi Racecourse at night|2025 at Oi Racecourse",
+   "w": 5760,
+   "h": 3840,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/%E5%A4%A7%E4%BA%95%E7%AB%B6%E9%A6%AC%E5%A0%B4.jpg/1920px-%E5%A4%A7%E4%BA%95%E7%AB%B6%E9%A6%AC%E5%A0%B4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E4%BA%95%E7%AB%B6%E9%A6%AC%E5%A0%B4.jpg",
+   "desc": "スタンド | Self-published work|Tokyo photographs taken on 2023-08-13|Uploaded with Mobile/Android|Grandstands of Oi Racecourse|2023 at Oi Racecourse",
    "file": "ohi_0.jpg"
   },
   {
-   "title": "File:\"Tokyo Mega Illumi\" at Ohi Racecourse (36848).jpg",
+   "title": "File:大井競馬場4号スタンド.jpg",
    "license": "CC0",
-   "author": "Syced",
+   "author": "モトテツ",
    "mime": "image/jpeg",
-   "w": 4080,
+   "w": 4096,
    "h": 3072,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2836848%29.jpg/1920px-%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2836848%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_(36848).jpg",
-   "desc": "Ohi Racecourse (Japanese racecourse) | CC-Zero|Lighting|Self-published work|Uploaded with Mobile/Android|Files with coordinates missing SDC location of creation|Tokyo photographs taken on 2025-01-11|Oi Racecourse at night|2025 at Oi Racecourse",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/%E5%A4%A7%E4%BA%95%E7%AB%B6%E9%A6%AC%E5%A0%B44%E5%8F%B7%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89.jpg/1920px-%E5%A4%A7%E4%BA%95%E7%AB%B6%E9%A6%AC%E5%A0%B44%E5%8F%B7%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E4%BA%95%E7%AB%B6%E9%A6%AC%E5%A0%B44%E5%8F%B7%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89.jpg",
+   "desc": "大井競馬場スタンド | CC-Zero|Self-published work|Tokyo photographs taken on 2023-08-13|Grandstands of Oi Racecourse|Taken with FCNT Arrows N|2023 at Oi Racecourse",
    "file": "ohi_1.jpg"
   },
   {
-   "title": "File:\"Tokyo Mega Illumi\" at Ohi Racecourse (49796).jpg",
+   "title": "File:大井競馬場4号スタンド。.jpg",
    "license": "CC0",
-   "author": "Syced",
+   "author": "モトテツ",
    "mime": "image/jpeg",
-   "w": 4080,
+   "w": 4096,
    "h": 3072,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2849796%29.jpg/1920px-%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2849796%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_(49796).jpg",
-   "desc": "Ohi Racecourse (Japanese racecourse) | CC-Zero|Self-published work|Structures in Tokyo at night|Uploaded with Mobile/Android|Files with coordinates missing SDC location of creation|Tokyo photographs taken on 2025-01-11|Oi Racecourse at night|2025 at Oi Racecourse",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/%E5%A4%A7%E4%BA%95%E7%AB%B6%E9%A6%AC%E5%A0%B44%E5%8F%B7%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89%E3%80%82.jpg/1920px-%E5%A4%A7%E4%BA%95%E7%AB%B6%E9%A6%AC%E5%A0%B44%E5%8F%B7%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89%E3%80%82.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E4%BA%95%E7%AB%B6%E9%A6%AC%E5%A0%B44%E5%8F%B7%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89%E3%80%82.jpg",
+   "desc": "大井競馬場スタンド | CC-Zero|Self-published work|Grandstands of Oi Racecourse|Taken with FCNT Arrows N|2023 at Oi Racecourse",
    "file": "ohi_2.jpg"
-  },
-  {
-   "title": "File:\"Tokyo Mega Illumi\" at Ohi Racecourse (51360).jpg",
-   "license": "CC0",
-   "author": "Syced",
-   "mime": "image/jpeg",
-   "w": 4080,
-   "h": 3072,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2851360%29.jpg/1920px-%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2851360%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_(51360).jpg",
-   "desc": "Ohi Racecourse (Japanese racecourse) | CC-Zero|Lighting|Self-published work|Uploaded with Mobile/Android|Files with coordinates missing SDC location of creation|Tokyo photographs taken on 2025-01-11|Oi Racecourse at night|2025 at Oi Racecourse",
-   "file": "ohi_3.jpg"
-  },
-  {
-   "title": "File:\"Tokyo Mega Illumi\" at Ohi Racecourse (65606).jpg",
-   "license": "CC0",
-   "author": "Syced",
-   "mime": "image/jpeg",
-   "w": 4080,
-   "h": 3072,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2865606%29.jpg/1920px-%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2865606%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_(65606).jpg",
-   "desc": "Ohi Racecourse (Japanese racecourse) | CC-Zero|Lighting|Self-published work|Uploaded with Mobile/Android|Files with coordinates missing SDC location of creation|Tokyo photographs taken on 2025-01-11|Oi Racecourse at night|Grandstands of Oi Racecourse|2025 at Oi Racecourse",
-   "file": "ohi_4.jpg"
-  },
-  {
-   "title": "File:\"Tokyo Mega Illumi\" at Ohi Racecourse (75692).jpg",
-   "license": "CC0",
-   "author": "Syced",
-   "mime": "image/jpeg",
-   "w": 4080,
-   "h": 3072,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2875692%29.jpg/1920px-%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2875692%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_(75692).jpg",
-   "desc": "Ohi Racecourse (Japanese racecourse) | CC-Zero|Lighting|Self-published work|Uploaded with Mobile/Android|Files with coordinates missing SDC location of creation|Tokyo photographs taken on 2025-01-11|Oi Racecourse at night|2025 at Oi Racecourse",
-   "file": "ohi_5.jpg"
-  },
-  {
-   "title": "File:\"Tokyo Mega Illumi\" at Ohi Racecourse (95587).jpg",
-   "license": "CC0",
-   "author": "Syced",
-   "mime": "image/jpeg",
-   "w": 4080,
-   "h": 3072,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2895587%29.jpg/1920px-%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_%2895587%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:%22Tokyo_Mega_Illumi%22_at_Ohi_Racecourse_(95587).jpg",
-   "desc": "Ohi Racecourse (Japanese racecourse) | CC-Zero|Lighting|Self-published work|Uploaded with Mobile/Android|Files with coordinates missing SDC location of creation|Tokyo photographs taken on 2025-01-11|Oi Racecourse at night|2025 at Oi Racecourse",
-   "file": "ohi_6.jpg"
-  },
-  {
-   "title": "File:Ohi Racecourse (10163).jpg",
-   "license": "CC0",
-   "author": "Syced",
-   "mime": "image/jpeg",
-   "w": 4080,
-   "h": 3072,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Ohi_Racecourse_%2810163%29.jpg/1920px-Ohi_Racecourse_%2810163%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Ohi_Racecourse_(10163).jpg",
-   "desc": "Ohi Racecourse (Japanese racecourse) | CC-Zero|Self-published work|Uploaded with Mobile/Android|Files with coordinates missing SDC location of creation|Tokyo photographs taken on 2025-01-11|Oi Racecourse at night|Starting gate in Japan|2025 at Oi Racecourse",
-   "file": "ohi_7.jpg"
   }
  ]
 }
