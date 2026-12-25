@@ -1,18 +1,10 @@
 {
  "video": [
   {
-   "path": "sim/arima2026_zentou_long.mp4"
+   "path": "sim/tokyo2026_zentou_long.mp4"
   },
   {
-   "path": "sim/arima2026_zentou_short.mp4"
-  },
-  {
-   "path": "sim/arima2026_zentou_long.mp4",
-   "commit": "8949ea0f1e83517f451465936e105f86ed51ade5",
-   "range": [
-    10,
-    36
-   ]
+   "path": "sim/tokyo2026_zentou_short.mp4"
   }
  ]
 }
