@@ -1,0 +1,41 @@
+{
+ "n_runners": 138,
+ "full": [
+  10,
+  5,
+  4,
+  22
+ ],
+ "conditions": [
+  {
+   "key": "waku",
+   "label": "3〜7枠",
+   "uns_n": 49,
+   "uns_top3": 7
+  },
+  {
+   "key": "prev6",
+   "label": "前走6着以内",
+   "uns_n": 44,
+   "uns_top3": 4
+  },
+  {
+   "key": "win2000",
+   "label": "ダート2000m以上で勝ちあり",
+   "uns_n": 41,
+   "uns_top3": 3
+  },
+  {
+   "key": "win5",
+   "label": "近5走で1着あり",
+   "uns_n": 47,
+   "uns_top3": 1
+  },
+  {
+   "key": "age7",
+   "label": "7歳以下",
+   "uns_n": 12,
+   "uns_top3": 2
+  }
+ ]
+}
