@@ -1,0 +1,443 @@
+{
+ "max": 8,
+ "items": [
+  {
+   "key": "forever",
+   "name": "フォーエバーヤング",
+   "queries": [
+    "Forever Young horse Tokyo Daishoten",
+    "Forever Young racehorse 2024",
+    "フォーエバーヤング"
+   ],
+   "must": [
+    "フォーエバーヤング",
+    "forever young",
+    "forever young"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "outrange",
+   "name": "アウトレンジ",
+   "queries": [
+    "Outrange horse",
+    "アウトレンジ"
+   ],
+   "must": [
+    "アウトレンジ",
+    "outrange"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "dictaean",
+   "name": "ディクテオン",
+   "queries": [
+    "Dictaean horse",
+    "Diktaean",
+    "ディクテオン"
+   ],
+   "must": [
+    "ディクテオン",
+    "dictaean",
+    "diktaean"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "finger",
+   "name": "フィンガー",
+   "queries": [
+    "Finger Tokyo Derby 2026",
+    "フィンガー 東京ダービー"
+   ],
+   "must": [
+    "フィンガー",
+    "finger"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "serafic",
+   "name": "セラフィックコール",
+   "queries": [
+    "Seraphic Call",
+    "セラフィックコール"
+   ],
+   "must": [
+    "セラフィックコール",
+    "seraphic call"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "hoo",
+   "name": "ホウオウルーレット",
+   "queries": [
+    "Ho O Roulette",
+    "ホウオウルーレット"
+   ],
+   "must": [
+    "ホウオウルーレット",
+    "ho o roulette"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "itte",
+   "name": "イッテラッシャイ",
+   "queries": [
+    "Itterasshai horse",
+    "イッテラッシャイ"
+   ],
+   "must": [
+    "イッテラッシャイ",
+    "itterasshai"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "merc",
+   "name": "メルカントゥール",
+   "queries": [
+    "Mercantour horse",
+    "メルカントゥール"
+   ],
+   "must": [
+    "メルカントゥール",
+    "mercantour"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "june",
+   "name": "ジューンアヲニヨシ",
+   "queries": [
+    "June Awoniyoshi",
+    "ジューンアヲニヨシ"
+   ],
+   "must": [
+    "ジューンアヲニヨシ",
+    "june awoniyoshi"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "jungold",
+   "name": "ジュンゴールド",
+   "queries": [
+    "Jun Gold horse",
+    "ジュンゴールド"
+   ],
+   "must": [
+    "ジュンゴールド",
+    "jun gold"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "nansei",
+   "name": "ナンセイホワイト",
+   "queries": [
+    "Nansei White",
+    "ナンセイホワイト"
+   ],
+   "must": [
+    "ナンセイホワイト",
+    "nansei white"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "rebake",
+   "name": "リベイクフルシティ",
+   "queries": [
+    "Rebake Full City",
+    "リベイクフルシティ"
+   ],
+   "must": [
+    "リベイクフルシティ",
+    "rebake full city"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "kenshi",
+   "name": "ケンシレインボー",
+   "queries": [
+    "Kenshi Rainbow",
+    "ケンシレインボー"
+   ],
+   "must": [
+    "ケンシレインボー",
+    "kenshi rainbow"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "notregret",
+   "name": "ノットリグレット",
+   "queries": [
+    "Not Regret horse",
+    "ノットリグレット"
+   ],
+   "must": [
+    "ノットリグレット",
+    "not regret"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "aya",
+   "name": "アヤサンジョウタロ",
+   "queries": [
+    "Ayasan Jotaro",
+    "アヤサンジョウタロ"
+   ],
+   "must": [
+    "アヤサンジョウタロ",
+    "ayasan jotaro"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  },
+  {
+   "key": "ohi",
+   "name": "大井競馬場",
+   "queries": [
+    "Ohi Racecourse night",
+    "Oi Racecourse Tokyo City Keiba",
+    "大井競馬場 スタンド"
+   ],
+   "must": [
+    "ohi",
+    "oi ",
+    "大井"
+   ],
+   "also": [
+    "horse",
+    "競馬",
+    "競走馬",
+    "paddock",
+    "kinen",
+    "stakes",
+    "sho",
+    "cup",
+    "賞",
+    "記念",
+    "racecourse",
+    "ohi",
+    "derby"
+   ]
+  }
+ ]
+}
