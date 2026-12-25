@@ -1,0 +1,190 @@
+{
+ "name": "auto_353392",
+ "title": "東京大賞典の枠順が確定 フォーエバーヤングは3枠5番に",
+ "thumb": {
+  "label": "枠順確定",
+  "quote": "有終の美",
+  "name": "フォーエバーヤング",
+  "sub": "ラストラン",
+  "photo": "auto_92808026.jpg",
+  "style": "C"
+ },
+ "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "12月25日、暮れの国内ダート頂上決戦である東京大賞典の枠順が確定しました。出走馬15頭の顔ぶれと枠番が決まり、いよいよ決戦に向けて動き出します。",
+   "card": {
+    "type": "headline",
+    "badge": "枠順確定",
+    "lines": [
+     "第72回東京大賞典",
+     "出走馬15頭の枠順決まる"
+    ],
+    "sub": "12月25日 確定"
+   },
+   "photo": "auto_92808026.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "注目馬",
+   "narration": "ラストランを迎えるダート王フォーエバーヤングは3枠5番に決まりました。東京大賞典はG1初制覇を飾った2024年以来、2年ぶりの参戦となります。",
+   "card": {
+    "type": "points",
+    "title": "フォーエバーヤングの概要",
+    "lines": [
+     "ラストランとなる一戦",
+     "3枠5番に決定",
+     "2024年以来2年ぶりの参戦"
+    ]
+   },
+   "photo": "auto_92808026.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "JRA勢",
+   "narration": "前走の浦和記念で重賞2勝目を飾ったイッテラッシャイは7枠12番です。また、JBCクラシックでJpn1初制覇を飾ったアウトレンジは5枠8番に決まりました。",
+   "card": {
+    "type": "points",
+    "title": "主なJRA所属馬の枠順",
+    "lines": [
+     "イッテラッシャイ 7枠12番",
+     "アウトレンジ 5枠8番",
+     "ホウオウルーレット 2枠3番"
+    ]
+   },
+   "photo": "auto_92808026.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "地方勢",
+   "narration": "地方勢では、昨年の覇者であるディクテオンが6枠11番に決定しました。アジュディミツオー以来となる地方所属馬としての連覇を目指します。",
+   "card": {
+    "type": "points",
+    "title": "地方所属馬の注目",
+    "lines": [
+     "ディクテオン 6枠11番",
+     "地方所属馬2頭目の連覇へ",
+     "大井競馬場所属"
+    ]
+   },
+   "photo": "auto_92808026.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "出走表",
+   "narration": "確定した枠順の一部を見ていきましょう。JRAと地方の強豪が揃い踏みとなっています。",
+   "card": {
+    "type": "table",
+    "title": "東京大賞典 枠順抜粋",
+    "cols": [
+     200,
+     500,
+     400
+    ],
+    "rows": [
+     [
+      "3枠5番",
+      "フォーエバーヤング",
+      "栗東"
+     ],
+     [
+      "5枠8番",
+      "アウトレンジ",
+      "栗東"
+     ],
+     [
+      "6枠11番",
+      "ディクテオン",
+      "大井"
+     ],
+     [
+      "7枠12番",
+      "イッテラッシャイ",
+      "美浦"
+     ]
+    ],
+    "highlight": [
+     0,
+     2
+    ]
+   },
+   "photo": "auto_92808026.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "陣営の声",
+   "narration": "イッテラッシャイに騎乗する斎藤新騎手は、こう話しました。起用してもらった。ものにしたい。",
+   "card": {
+    "type": "quote",
+    "who": "斎藤新騎手",
+    "lines": [
+     "起用してもらった。",
+     "ものにしたい。"
+    ]
+   },
+   "photo": "auto_92808026.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "これから",
+   "narration": "フォーエバーヤングは今後に社台スタリオンステーションで種牡馬入りを予定しています。有終の美を飾るか注目が集まります。",
+   "card": {
+    "type": "headline",
+    "badge": "有終の美",
+    "lines": [
+     "次走は社台スタリオン",
+     "種牡馬入りを予定"
+    ],
+    "sub": "12月29日15時40分発走"
+   },
+   "photo": "auto_92808026.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "コメント募集",
+    "lines": [
+     "あなたはどう思いますか",
+     "コメントで教えてください"
+    ],
+    "sub": "東京大賞典"
+   },
+   "photo": "auto_92808026.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "【東京大賞典・枠順確定】注目のラストラン　世界のフォーエバーヤングは3枠5番　2年ぶり制覇で有終の美となるか",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=353392",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "【東京大賞典・枠順確定】注目のラストラン　世界のフォーエバーヤングは3枠5番　2年ぶり制覇で有終の美となるか",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=353392",
+   "date": ""
+  }
+ ],
+ "photo_credit": "\"ForeverYoung-20231014-kyotorc.jpg\" by Chabata k, CC BY 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:ForeverYoung-20231014-kyotorc.jpg",
+ "style": "C"
+}
