@@ -1,12 +1,12 @@
 name: All-horse video
 
-# 有馬記念の全頭診断（横＋ショート＋サムネ）を data/story/arima_allhorse.json から作る。投稿はしない（ユーザーの確認後に data/upload/ で投稿）
+# G1 の全頭診断（横＋ショート＋サムネ）を、変わった data/story/<レース>_allhorse.json から作る。投稿はしない（ユーザーの確認後に data/upload/ で投稿）
 on:
   push:
     branches:
       - claude/youtube-keiba-video-research-x6jdvw
     paths:
-      - data/story/arima_allhorse.json
+      - data/story/*_allhorse.json
 
 concurrency:
   group: allhorse-video
@@ -21,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 30                  # 変わった台本を履歴から探す
           ref: ${{ github.ref_name }}      # 順番待ちの間に直した写真・台本も反映する
       - uses: actions/setup-python@v5
         with:
@@ -32,9 +33,10 @@ jobs:
       - name: Make videos
         run: |
           mkdir -p sim
-          python -u scripts/allhorse_video.py data/story/arima_allhorse.json
+          story=$(git log -1 --name-only --format= -- 'data/story/*_allhorse.json' | grep _allhorse.json | head -1)
+          echo "PREFIX=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['prefix'])" "$story")" >> "$GITHUB_ENV"
+          python -u scripts/allhorse_video.py "$story"
       - name: Save outputs to research-output branch
-        if: always()
         run: |
-          bash .github/scripts/save_sim_outputs.sh "有馬 全頭診断" sim/arima2026_zentou_*.mp4 sim/arima2026_zentou_*.jpg \
-            sim/arima2026_zentou_meta.json
+          bash .github/scripts/save_sim_outputs.sh "全頭診断 ${PREFIX}" sim/${PREFIX}_*.mp4 sim/${PREFIX}_*.jpg \
+            sim/${PREFIX}_meta.json

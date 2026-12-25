@@ -5,7 +5,7 @@
   "horse": "リベイクフルシティ",
   "sex": "セン",
   "age": 6,
-  "jockey": "和田譲",
+  "jockey": "和田譲治",
   "checks": [
    false,
    true,
@@ -45,7 +45,7 @@
   "horse": "ジュンゴールド",
   "sex": "牡",
   "age": 5,
-  "jockey": "見越彬",
+  "jockey": "見越彬央",
   "checks": [
    false,
    false,
@@ -85,7 +85,7 @@
   "horse": "ホウオウルーレット",
   "sex": "牡",
   "age": 7,
-  "jockey": "岩田康",
+  "jockey": "岩田康誠",
   "checks": [
    false,
    true,
@@ -125,7 +125,7 @@
   "horse": "ケンシレインボー",
   "sex": "牡",
   "age": 4,
-  "jockey": "山中悠",
+  "jockey": "山中悠希",
   "checks": [
    true,
    true,
@@ -165,7 +165,7 @@
   "horse": "フォーエバーヤング",
   "sex": "牡",
   "age": 5,
-  "jockey": "坂井瑠",
+  "jockey": "坂井瑠星",
   "checks": [
    true,
    true,
@@ -205,7 +205,7 @@
   "horse": "フィンガー",
   "sex": "牡",
   "age": 3,
-  "jockey": "戸崎圭",
+  "jockey": "戸崎圭太",
   "checks": [
    true,
    false,
@@ -245,7 +245,7 @@
   "horse": "セラフィックコール",
   "sex": "牡",
   "age": 6,
-  "jockey": "吉原寛",
+  "jockey": "吉原寛人",
   "checks": [
    true,
    true,
@@ -285,7 +285,7 @@
   "horse": "アウトレンジ",
   "sex": "牡",
   "age": 6,
-  "jockey": "松山弘",
+  "jockey": "松山弘平",
   "checks": [
    true,
    true,
@@ -365,7 +365,7 @@
   "horse": "ノットリグレット",
   "sex": "牡",
   "age": 8,
-  "jockey": "保園翔",
+  "jockey": "保園翔也",
   "checks": [
    true,
    false,
@@ -405,7 +405,7 @@
   "horse": "ディクテオン",
   "sex": "セン",
   "age": 8,
-  "jockey": "矢野貴",
+  "jockey": "矢野貴之",
   "checks": [
    true,
    true,
@@ -445,7 +445,7 @@
   "horse": "イッテラッシャイ",
   "sex": "牡",
   "age": 3,
-  "jockey": "齋藤新",
+  "jockey": "斎藤新",
   "checks": [
    true,
    true,
@@ -485,7 +485,7 @@
   "horse": "ジューンアヲニヨシ",
   "sex": "牡",
   "age": 6,
-  "jockey": "藤本現",
+  "jockey": "藤本現暉",
   "checks": [
    true,
    false,
@@ -525,7 +525,7 @@
   "horse": "メルカントゥール",
   "sex": "牡",
   "age": 3,
-  "jockey": "川田将",
+  "jockey": "川田将雅",
   "checks": [
    false,
    true,
@@ -565,7 +565,7 @@
   "horse": "アヤサンジョウタロ",
   "sex": "牡",
   "age": 3,
-  "jockey": "本田重",
+  "jockey": "本田正重",
   "checks": [
    false,
    false,
