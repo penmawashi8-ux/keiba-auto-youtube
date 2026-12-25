@@ -111,9 +111,11 @@ def upload_video(youtube, args) -> str | None:
             "selfDeclaredMadeForKids": False,
         },
     }
+    if args.publish_at:      # 予約公開: 非公開で上げておき、YouTube がこの時刻に公開する
+        body["status"].update(privacyStatus="private", publishAt=args.publish_at)
     media = MediaFileUpload(args.file, mimetype="video/mp4",
                             resumable=True, chunksize=1024 * 1024)
-    print(f"アップロード中: {body['snippet']['title']}  ({args.privacy})")
+    print(f"アップロード中: {body['snippet']['title']}  ({'予約 ' + args.publish_at if args.publish_at else args.privacy})")
     try:
         req = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
         resp = None
@@ -122,7 +124,7 @@ def upload_video(youtube, args) -> str | None:
             if status:
                 print(f"  進捗: {int(status.progress()*100)}%")
         vid = resp["id"]
-        print(f"完了! Video ID: {vid}")
+        print(f"完了! Video ID: {vid}  公開設定: {resp.get('status', {}).get('privacyStatus')} / 予約: {resp.get('status', {}).get('publishAt')}")
         print(f"URL: https://www.youtube.com/watch?v={vid}")
         return vid
     except HttpError as e:
@@ -155,6 +157,7 @@ def main():
     ap.add_argument("--thumbnail", default="")
     ap.add_argument("--privacy", default="public",
                     choices=["public", "unlisted", "private"])
+    ap.add_argument("--publish-at", default="", help="予約公開の時刻（例 2026-12-27T19:00:00+09:00）")
     ap.add_argument("--url-out", default="",
                     help="アップロード成功時に動画URLを書き出すファイル")
     args = ap.parse_args()
