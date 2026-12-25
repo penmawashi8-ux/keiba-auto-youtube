@@ -68,7 +68,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           for n in 1 2 3 4 5; do
-            git fetch -q origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            git fetch -q --depth=1 origin research-output && git checkout -q -f -B ro FETCH_HEAD
             rm -rf sim/web && mkdir -p sim/web && cp out/* sim/web/
             git add -A -f sim/web && git commit -qm "Web取得 (run ${GITHUB_RUN_ID}) [skip ci]" && git push -q origin ro:research-output && break
             sleep $((n*3))
