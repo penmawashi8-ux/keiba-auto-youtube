@@ -127,8 +127,27 @@ def main() -> None:
         return lambda lead, mid: (c, P(u + max(min(mid - u, 45), -45) * 0.8, W / 2, 1.2), lens)
 
     st0 = CP(62, W + 6, 3.0)
-    home = lambda lead, mid: (O(G - (dist - lead) * jc.K + 22, 12.5, 2.8), P(lead - 5, W / 2, 1.4), 62 if not short else 40)       # noqa: E731
-    fin_ = lambda lead, mid: (O(G - (dist - lead) * jc.K - 6, TW + 24, 7.5), O(G - (dist - lead) * jc.K - 8, 9, 1.0), 66 if not short else 52)   # noqa: E731
+
+    def ahead2(lead):
+        """先頭と、画面に入る範囲（30m以内）の次の馬の位置 (距離, 横)。直線で先頭が画面から切れないように、ここへカメラを向ける"""
+        d, la = at(tau_at(lead))
+        o = sorted(range(n), key=lambda i: -d[i])
+        b = o[1] if d[o[0]] - d[o[1]] < 30 else o[0]
+        return (d[o[0]], la[o[0]]), (d[b], la[b])
+
+    def home(lead, mid):
+        """最後の直線を斜め前から。先頭の先を同じ速さで下がっていく"""
+        (d1, l1), (d2, l2) = ahead2(lead)
+        c = O(G - (dist - lead) * jc.K + (34 if short else 30), 10.0, 2.8)
+        return c, P(d1 * 0.7 + d2 * 0.3, l1 * 0.7 + l2 * 0.3, 1.3), 68 if short else 64
+
+    def fin_(lead, mid):
+        """ゴール前を真横から。先頭と2番手の真ん中を映し、離れているほど引く"""
+        (d1, _), (d2, _) = ahead2(lead)
+        gap = (d1 - d2) * jc.K
+        x = G - (dist - lead) * jc.K - gap / 2
+        wide = max(0.0, gap - (7 if short else 22)) * (1.5 if short else 0.8)      # 縦は横幅が狭いので早めに引く
+        return O(x + 1, TW + 24 + wide, 7.5 + wide * 0.15), O(x, 9, 1.0), 52 if short else 66
     hf = {k + 1: f for k, f in enumerate(JS)}
 
     def cap(k, extra=""):
