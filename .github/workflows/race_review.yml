@@ -1,0 +1,42 @@
+name: Race review video
+
+# G1 の振り返り動画（横＋ショート＋サムネ）を、変わった data/story/<レース>_review.json から作る。投稿はしない（ユーザーの確認後に data/upload/ で投稿）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/story/*_review.json
+
+concurrency:
+  group: race-review-video
+  cancel-in-progress: true
+
+jobs:
+  video:
+    runs-on: ubuntu-24.04  # ubuntu-latest の ffmpeg 8 は drawtext の改行を☒で描くため固定
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30                  # 変わった台本を履歴から探す
+          ref: ${{ github.ref_name }}      # 順番待ちの間に直した写真・台本も反映する
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          bash .github/scripts/apt_install.sh ffmpeg fonts-noto-cjk fonts-noto-cjk-extra
+          pip install requests==2.32.3 beautifulsoup4 edge-tts certifi
+      - name: Make videos
+        run: |
+          mkdir -p sim
+          story=$(git log -1 --name-only --format= -- 'data/story/*_review.json' | grep _review.json | head -1)
+          echo "PREFIX=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['prefix'])" "$story")" >> "$GITHUB_ENV"
+          python -u scripts/race_review_video.py "$story"
+      - name: Save outputs to research-output branch
+        run: |
+          bash .github/scripts/save_sim_outputs.sh "振り返り ${PREFIX}" sim/${PREFIX}_*.mp4 sim/${PREFIX}_*.jpg \
+            sim/${PREFIX}_meta.json
