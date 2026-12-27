@@ -48,7 +48,7 @@ def scene(d, dur, out, T, work, P, size, sc, weights):
     c = Cine(*size, dur, work, out.stem)
     ph = P.get(sc.get("photo"))
     if wide:
-        c.bg(ph[0] if ph else P["bg"][0] if "bg" in P else None, mode="blur", dim=0.6)
+        c.bg(ph[0] if ph else P["bg"][0] if "bg" in P else None, mode="blur", dim=0.6 if ph else 0.36)
         x, w, top, bot = (830, 1040, 210, 1000) if ph else (110, 1700, 190, 1020)
         if ph:
             c.photo_card(ph[0], 0, 0, 760, 1080, ph[1].get("x", 0.5), ph[1].get("y", 0.5), 0.0)
@@ -96,7 +96,7 @@ def scene(d, dur, out, T, work, P, size, sc, weights):
                 a = at + 0.3 + 0.35 * j
                 last = j == m - 1
                 c.text(h, x + step * j + 4, y + 110, 34, SUB, "bold", a)
-                c.text(v, x + step * j, y + 160, 150 if wide else 120, ACC if last else WHITE, "black", a, maxw=step - 24)
+                c.text(v, x + step * j, y + 160, (150 if not ph else 124) if wide else 120, ACC if last else WHITE, "black", a, maxw=step - 44)
             for j, ln in enumerate(pg.get("sub", [])):
                 c.text(ln, x + 4, y + 390 + 62 * j, 44, WHITE, "bold", at + 0.6 + 0.35 * m, maxw=w)
         elif kind == "quote":
