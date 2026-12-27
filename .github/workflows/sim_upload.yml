@@ -2,6 +2,8 @@ name: Upload Simulation Video to YouTube
 
 # research-output 上の完成動画を YouTube に投稿する。data/upload/<名前>.json ごと（そのコミットで変わったものだけ）。
 #   {"prefix", "video": research-output 上のパス, "thumbnail": 同, "title", "description", "tags": "a,b", "privacy", "publish_at": 予約公開の時刻（省略可）}
+#   "clip": {"file","at","dur","crop"} があれば、暗号化して渡された短い映像を重ねてから投稿（scripts/private_clip.py）
+#   説明文の {URL:<prefix>} は、同じ実行で先に投稿した動画の URL になる
 # 二重投稿を防ぐため、投稿済みの印（sim/uploaded_<prefix>.txt）が research-output にあれば何もしない。
 on:
   push:
@@ -48,15 +50,28 @@ jobs:
           git fetch -q origin research-output
           for f in $(git diff --name-only HEAD~1 HEAD -- 'data/upload/*.json'); do
             [ -f "$f" ] || continue
-            g() { python -c "import json,sys; print(json.load(open(sys.argv[1])).get(sys.argv[2], ''))" "$f" "$1"; }
+            g() { python -c "import json,sys; v=json.load(open(sys.argv[1])).get(sys.argv[2], ''); print(json.dumps(v) if isinstance(v, dict) else v)" "$f" "$1"; }
             p=$(g prefix)
+            git fetch -q origin research-output
             if git cat-file -e "FETCH_HEAD:sim/uploaded_$p.txt" 2>/dev/null; then
               echo "$p は投稿済み: $(git show FETCH_HEAD:sim/uploaded_$p.txt)"; continue
             fi
             git show "FETCH_HEAD:$(g video)" > "up/$p.mp4"
             if [ -f "$(g thumbnail)" ]; then cp "$(g thumbnail)" "up/$p.jpg"      # リポジトリ内のサムネイル
             else git show "FETCH_HEAD:$(g thumbnail)" > "up/$p.jpg"; fi
+            clip=$(g clip)
+            if [ -n "$clip" ]; then
+              which ffmpeg >/dev/null || bash .github/scripts/apt_install.sh ffmpeg
+              [ -d up/clips ] || python scripts/private_clip.py wait
+              python scripts/private_clip.py overlay "up/$p.mp4" "up/$p.clip.mp4" "$clip"
+              mv "up/$p.clip.mp4" "up/$p.mp4"
+            fi
             g description > "up/$p.txt"
+            for u in up/uploaded_*.txt; do
+              [ -f "$u" ] || continue
+              n=$(basename "$u" .txt); sed -i "s#{URL:${n#uploaded_}}#$(cat "$u")#g" "up/$p.txt"
+            done
+            if grep -q '{URL:' "up/$p.txt"; then echo "説明文の URL が埋まらない"; exit 1; fi
             python scripts/upload_custom_youtube.py --file "up/$p.mp4" --title "$(g title)" \
               --description "$(cat up/$p.txt)" --tags "$(g tags)" --thumbnail "up/$p.jpg" \
               --privacy "$(g privacy)" --publish-at "$(g publish_at)" --url-out "up/uploaded_$p.txt"
