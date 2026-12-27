@@ -1,12 +1,1 @@
-{
- "video": [
-  {
-   "path": "sim/tokyo2026_zentou_long.mp4",
-   "commit": "d0db8f461e7cac3463b61734a0cebaef90163799"
-  },
-  {
-   "path": "sim/tokyo2026_zentou_short.mp4",
-   "commit": "d0db8f461e7cac3463b61734a0cebaef90163799"
-  }
- ]
-}
+{"video":[{"path":"sim/arima2026_review_long.mp4","commit":"b9b9db1aabc5e32f52550dabe77e97d1cf7f4fe4"},{"path":"sim/arima2026_review_short.mp4","commit":"b9b9db1aabc5e32f52550dabe77e97d1cf7f4fe4"}]}
