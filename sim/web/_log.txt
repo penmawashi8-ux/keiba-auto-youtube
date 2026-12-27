@@ -1,10 +1,13 @@
-200 4920 https://www.jra.go.jp/datafile/seiseki/g1/arima/result/arima2026.html
-ERR HTTPSConnectionPool(host='www.keibalab.jp', port=443): Max retries exceeded with url: /db/race/202612270611/raceresult.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.keibalab.jp', port=443) at 0x7fe17f2b6d10>, 'Connection to www.keibalab.jp timed out. (connect timeout=30)')) https://www.keibalab.jp/db/race/202612270611/raceresult.html
-200 5655 https://race.netkeiba.com/race/result.html?race_id=202606050811
-200 2617 https://news.yahoo.co.jp/articles/5d0b77a85dd6c294fbadea0ae96642b9b2b0b60e
-200 2367 https://news.yahoo.co.jp/articles/4f465f7eb57fbd23822cdf56ed81a90e2b61f399
-200 5772 https://keiba-times.com/arima-kinen-2026-kekka/
-200 3234 https://www.keiba.jp/topics/281770/
-429 740 https://ja.wikipedia.org/wiki/%E7%AC%AC71%E5%9B%9E%E6%9C%89%E9%A6%AC%E8%A8%98%E5%BF%B5
-403 2678 https://www.jra.go.jp/faq/pop04/index.html
-403 2678 https://www.jra.go.jp/kouza/enjoy/manner/
+200 2510 https://news.yahoo.co.jp/articles/9b8ee9f7f82f897b06b4978f8536c88bf103a78c
+200 3172 https://news.yahoo.co.jp/articles/edb14f60c43efa464129d1794eb8ef5e531c76f3
+200 2060 https://news.yahoo.co.jp/articles/c47e68f5b3ad94c27c8abf934cdfa7b309c5797b
+200 2814 https://news.yahoo.co.jp/articles/8e4ca04276d89b02004ad473788c833cb1155059
+200 4885 https://www.jiji.com/jc/article?k=2026122700172&g=spo
+200 2178 https://times.abema.tv/articles/-/10301122
+200 8008 https://www.jra.go.jp/facilities/informations/
+403 2678 https://www.jra.go.jp/facilities/informations/photo.html
+200 4051 https://news.netkeiba.com/?no=353754&pid=news_view
+200 1413 https://dir.netkeiba.com/keiba/news/news_preview.html?no=353761
+200 1433 https://dir.netkeiba.com/keiba/news/news_preview.html?no=353769
+200 3831 https://nlab.itmedia.co.jp/cont/articles/3341994/
+200 5125 https://www.ben54.jp/news/3209
