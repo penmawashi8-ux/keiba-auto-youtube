@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import lovcen_arima_video as lav  # noqa: E402
 from allhorse_video import credit  # noqa: E402
-from cine import ACC, RED, SUB, WHITE, Cine, F  # noqa: E402
+from cine import ACC, RED, SUB, WHITE, Cine, F, text_width  # noqa: E402
 from lovcen_arima_video import DARK, ORANGE  # noqa: E402
 from race_trend_video import Scene, speaker  # noqa: E402
 from seat_odds_video import YEL  # noqa: E402

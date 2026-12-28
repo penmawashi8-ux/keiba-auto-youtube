@@ -34,6 +34,7 @@
   "jockey": "bgm_acoustic52"
  },
  "say_fix": {
+  "三春駒特別": "みはるごま特別",
   "C.ルメール": "ルメール",
   "D.レーン": "レーン",
   "M.バルザローナ": "バルザローナ",
@@ -116,6 +117,51 @@
   }
  },
  "photos": {
+  "東京": {
+   "file": "Japan Cup tokyo racecourse (24791564018).jpg",
+   "x": 0.5,
+   "y": 0.5
+  },
+  "中山": {
+   "file": "Nakayama Racecourse 20221002a11.jpg",
+   "x": 0.5,
+   "y": 0.5
+  },
+  "京都": {
+   "file": "KyotoRacecourse Hall.jpg",
+   "x": 0.5,
+   "y": 0.4
+  },
+  "阪神": {
+   "file": "86th-oka sho.jpg",
+   "x": 0.5,
+   "y": 0.6
+  },
+  "中京": {
+   "file": "Chukyo Racetrack 01.jpg",
+   "x": 0.5,
+   "y": 0.3
+  },
+  "福島": {
+   "file": "Fukushima Keibajo Front Close.jpg",
+   "x": 0.6,
+   "y": 0.5
+  },
+  "小倉": {
+   "file": "Kokura Racecourse Main Stand 20080817.jpg",
+   "x": 0.6,
+   "y": 0.5
+  },
+  "クロワデュノール2": {
+   "file": "174th Tenno Sho (Autumn) Paddock 01 Croix du Nord.jpg",
+   "x": 0.5,
+   "y": 0.5
+  },
+  "ロブチェン2": {
+   "file": "Lovcen 93rd Tokyo Yushun.jpg",
+   "x": 0.5,
+   "y": 0.5
+  },
   "サトノレーヴ": {
    "file": "サトノレーヴ 高松宮記念2026優勝時.jpg",
    "x": 0.98,

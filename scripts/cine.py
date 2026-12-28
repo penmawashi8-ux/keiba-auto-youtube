@@ -105,10 +105,12 @@ class Cine:
     def gradient(self, start=0.35, strength=0.9, top=False, left=False) -> None:
         """下（top なら上、left なら左）に向かって黒くなる帯（文字の下敷き）"""
         w, h = self.w, self.h
-        i = self._add(["-f", "lavfi", "-i", f"color=c=black:s={w}x{h}:d={self.dur:.2f}:r={FPS}"])
+        n = max(1, round(self.dur * FPS))
+        i = self._add(["-f", "lavfi", "-i", f"color=c=black:s={w}x{h}:d={1 / FPS:.4f}:r={FPS}"])
         pos = "(W-X)/W" if left else "(H-Y)/H" if top else "Y/H"
         a = f"255*{strength}*clip(({pos}-{start})/(1-{start}),0,1)"
-        self.chains.append(f"[{i}:v]format=rgba,geq=r=0:g=0:b=0:a='{a}'[gr{i}]")
+        self.chains.append(f"[{i}:v]format=rgba,geq=r=0:g=0:b=0:a='{a}',"      # 毎フレーム同じ絵なので、1枚だけ計算して繰り返す
+                           f"loop=loop={n}:size=1:start=0,setpts=N/{FPS}/TB[gr{i}]")
         self._over(f"gr{i}")
 
     def photo_card(self, photo: Path, x: int, y: int, pw: int, ph: int, fx=0.5, fy=0.5, at=0.2) -> None:

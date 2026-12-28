@@ -18,19 +18,44 @@
    "x": 0.5,
    "y": 0.5
   },
-  "bg2": {
-   "file": "Kokura Racecourse Main Stand 20080817.jpg",
-   "x": 0.6,
-   "y": 0.5
-  },
   "thumb": {
    "file": "Kokura Racecourse Main Stand 20080817.jpg",
    "x": 0.6,
    "y": 0.5
   },
-  "win": {
-   "file": "Kokura Racecourse01.jpg",
-   "x": 0.7,
+  "東京": {
+   "file": "Japan Cup tokyo racecourse (24791564018).jpg",
+   "x": 0.5,
+   "y": 0.5
+  },
+  "中山": {
+   "file": "Nakayama Racecourse 20221002a11.jpg",
+   "x": 0.5,
+   "y": 0.5
+  },
+  "京都": {
+   "file": "KyotoRacecourse Hall.jpg",
+   "x": 0.5,
+   "y": 0.4
+  },
+  "阪神": {
+   "file": "86th-oka sho.jpg",
+   "x": 0.5,
+   "y": 0.6
+  },
+  "中京": {
+   "file": "Chukyo Racetrack 01.jpg",
+   "x": 0.5,
+   "y": 0.3
+  },
+  "福島": {
+   "file": "Fukushima Keibajo Front Close.jpg",
+   "x": 0.6,
+   "y": 0.5
+  },
+  "小倉": {
+   "file": "Kokura Racecourse Main Stand 20080817.jpg",
+   "x": 0.6,
    "y": 0.5
   },
   "ファミリータイム": {
@@ -69,7 +94,7 @@
      ]
     }
    ],
-   "bg": "bg"
+   "bg": "中山"
   },
   {
    "key": "p9",
@@ -89,7 +114,7 @@
      ]
     }
    ],
-   "bg": "bg2"
+   "bg": "阪神"
   },
   {
    "key": "p8",
@@ -109,7 +134,7 @@
      ]
     }
    ],
-   "bg": "bg"
+   "bg": "京都"
   },
   {
    "key": "p7",
@@ -129,7 +154,7 @@
      ]
     }
    ],
-   "bg": "bg2"
+   "bg": "福島"
   },
   {
    "key": "p6",
@@ -149,7 +174,7 @@
      ]
     }
    ],
-   "bg": "bg"
+   "bg": "小倉"
   },
   {
    "key": "p5",
@@ -169,7 +194,7 @@
      ]
     }
    ],
-   "bg": "bg2"
+   "bg": "中京"
   },
   {
    "key": "p4",
@@ -189,7 +214,7 @@
      ]
     }
    ],
-   "bg": "bg"
+   "bg": "中山"
   },
   {
    "key": "p3",
@@ -230,7 +255,7 @@
      "label": "単勝オッズ"
     }
    ],
-   "bg": "bg2"
+   "bg": "東京"
   },
   {
    "key": "p2",
@@ -271,7 +296,7 @@
      "label": "単勝オッズ"
     }
    ],
-   "bg": "bg"
+   "bg": "中山"
   },
   {
    "key": "p1",
@@ -324,7 +349,7 @@
      ]
     }
    ],
-   "bg": "win",
+   "bg": "小倉",
    "answer": true
   },
   {
@@ -398,7 +423,7 @@
      ]
     }
    ],
-   "bg": "bg"
+   "bg": "東京"
   },
   {
    "key": "p2",
@@ -417,7 +442,7 @@
      ]
     }
    ],
-   "bg": "bg2"
+   "bg": "中山"
   },
   {
    "key": "p1",
@@ -459,7 +484,7 @@
     }
    ],
    "answer": true,
-   "bg": "win"
+   "bg": "小倉"
   },
   {
    "key": "end",
@@ -493,6 +518,7 @@
  "bgm": "bgm_acoustic52",
  "sharp_bg": true,
  "say_fix": {
+  "三春駒特別": "みはるごま特別",
   "C.ルメール": "ルメール",
   "D.レーン": "レーン",
   "M.バルザローナ": "バルザローナ",

@@ -18,15 +18,45 @@
    "x": 0.5,
    "y": 0.5
   },
-  "bg2": {
-   "file": "Nakayama Racecourse 20221002a11.jpg",
-   "x": 0.5,
-   "y": 0.5
-  },
   "thumb": {
    "file": "Danon Decile 174th Tenno Sho (Autumn) 01.jpg",
    "x": 0.6,
    "y": 0.45
+  },
+  "東京": {
+   "file": "Japan Cup tokyo racecourse (24791564018).jpg",
+   "x": 0.5,
+   "y": 0.5
+  },
+  "中山": {
+   "file": "Nakayama Racecourse 20221002a11.jpg",
+   "x": 0.5,
+   "y": 0.5
+  },
+  "京都": {
+   "file": "KyotoRacecourse Hall.jpg",
+   "x": 0.5,
+   "y": 0.4
+  },
+  "阪神": {
+   "file": "86th-oka sho.jpg",
+   "x": 0.5,
+   "y": 0.6
+  },
+  "中京": {
+   "file": "Chukyo Racetrack 01.jpg",
+   "x": 0.5,
+   "y": 0.3
+  },
+  "福島": {
+   "file": "Fukushima Keibajo Front Close.jpg",
+   "x": 0.6,
+   "y": 0.5
+  },
+  "小倉": {
+   "file": "Kokura Racecourse Main Stand 20080817.jpg",
+   "x": 0.6,
+   "y": 0.5
   },
   "ルメール": {
    "file": "11R Tenno Sho (Autumn) (G1, 3yo and up) Turf 2000m at Tokyo racecourse winning jockey Christophe Lemaire クリストフ・ルメール (53293604702).jpg",
@@ -103,7 +133,7 @@
      ]
     }
    ],
-   "bg": "bg",
+   "bg": "京都",
    "min": 5
   },
   {
@@ -125,7 +155,7 @@
      ]
     }
    ],
-   "bg": "bg2",
+   "bg": "中山",
    "min": 5
   },
   {
@@ -147,7 +177,7 @@
      ]
     }
    ],
-   "bg": "bg",
+   "bg": "東京",
    "min": 5
   },
   {
@@ -169,7 +199,7 @@
      ]
     }
    ],
-   "bg": "bg2",
+   "bg": "小倉",
    "min": 5
   },
   {
@@ -191,7 +221,7 @@
      ]
     }
    ],
-   "bg": "bg",
+   "bg": "福島",
    "min": 5
   },
   {
@@ -213,7 +243,7 @@
      ]
     }
    ],
-   "bg": "bg2",
+   "bg": "中京",
    "min": 5
   },
   {
@@ -235,7 +265,7 @@
      ]
     }
    ],
-   "bg": "bg",
+   "bg": "阪神",
    "min": 5
   },
   {
@@ -257,7 +287,7 @@
      ]
     }
    ],
-   "bg": "bg2",
+   "bg": "京都",
    "min": 5
   },
   {
@@ -279,7 +309,7 @@
      ]
     }
    ],
-   "bg": "bg",
+   "bg": "中山",
    "min": 5
   },
   {
@@ -301,7 +331,7 @@
      ]
     }
    ],
-   "bg": "bg2",
+   "bg": "東京",
    "min": 5,
    "answer": true
   },
@@ -323,7 +353,7 @@
      "size": 170
     }
    ],
-   "bg": "bg2"
+   "bg": "小倉"
   },
   {
    "key": "gain",
@@ -353,7 +383,7 @@
      "label": "100円ずつ買い続けて増えた金額"
     }
    ],
-   "bg": "bg2"
+   "bg": "福島"
   },
   {
    "key": "mirai",
@@ -372,7 +402,7 @@
      ]
     }
    ],
-   "bg": "bg"
+   "bg": "中京"
   },
   {
    "key": "place",
@@ -402,7 +432,7 @@
      "label": "複勝の回収率"
     }
    ],
-   "bg": "bg2"
+   "bg": "阪神"
   },
   {
    "key": "end",
@@ -464,7 +494,7 @@
      ]
     }
    ],
-   "bg": "bg"
+   "bg": "京都"
   },
   {
    "key": "j2",
@@ -484,7 +514,7 @@
      ]
     }
    ],
-   "bg": "bg"
+   "bg": "中山"
   },
   {
    "key": "j1",
@@ -504,7 +534,7 @@
      ]
     }
    ],
-   "bg": "bg",
+   "bg": "東京",
    "answer": true
   },
   {
@@ -538,6 +568,7 @@
  "bgm": "bgm_acoustic52",
  "sharp_bg": true,
  "say_fix": {
+  "三春駒特別": "みはるごま特別",
   "C.ルメール": "ルメール",
   "D.レーン": "レーン",
   "M.バルザローナ": "バルザローナ",
