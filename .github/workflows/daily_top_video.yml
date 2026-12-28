@@ -1,9 +1,8 @@
 name: Daily Top Video Landscape Repost
 
 on:
-  schedule:
-    # 22:00 JST（最終ニュース投稿 20:00 JST の後）に1日1回実行
-    - cron: "0 13 * * *"
+  # 2026-12-28: 自動実行は停止（ユーザー指示）。戻すときは schedule の cron "0 13 * * *"（22:00 JST）を入れ直す。
+  # 注意: 実行が0時（JST）を過ぎると「当日の動画なし」になるので、戻すなら日付の判定も直すこと。
   workflow_dispatch:
 
 jobs:
