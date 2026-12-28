@@ -52,7 +52,8 @@ def scene(d, dur, out, T, work, P, size, sc, weights):
         if ph or not back or not d.get("sharp_bg"):
             c.bg(ph[0] if ph else back[0] if back else None, mode="blur", dim=0.6 if ph else 0.36)
         else:      # 写真の無い場面は、背景の写真を暗くして見せる
-            c.bg(back[0], back[1].get("x", 0.5), back[1].get("y", 0.5), "sharp", 0.36)
+            c.bg(back[0], back[1].get("x", 0.5), back[1].get("y", 0.5), "sharp", 0.24)
+            c.gradient(0.1, 0.95, left=True)
             credit(c, back, 110, 1040)
         x, w, top, bot = (830, 1040, 210, 1000) if ph else (110, 1700, 190, 1020)
         if ph:
@@ -126,13 +127,16 @@ def scene(d, dur, out, T, work, P, size, sc, weights):
             m = len(pg["rows"])
             step = min(150 if wide else 160, (bot - y) // m)
             fs = min(84, int(step * 0.62))
-            c1, c3 = (230, 520) if wide else (170, 260)
+            wid = [max(text_width(r[i].lstrip("*"), z) for r in pg["rows"]) for i, z in ((0, fs), (1, fs), (2, int(fs * 0.72)))]
+            c1 = int(min(wid[0] + 50, w * 0.34))      # 列の幅は中身に合わせる（馬名を小さくしない）
+            c3 = int(min(wid[2] + 10, w * 0.3)) if wid[2] else 0
+            gap = min(w - c3, c1 + wid[1] + 90)
             for j, (a, b, e) in enumerate(pg["rows"]):
                 tt = at + 0.3 + (0.25 if len(pg["rows"]) > 3 else 0.5) * j
                 hot = a.startswith("*")
                 c.text(a.lstrip("*"), x, y + step * j, fs, ACC if hot else SUB, "black", tt, maxw=c1 - 20)
                 c.text(b, x + c1, y + step * j, fs, ACC if hot else WHITE, "black", tt + 0.05, maxw=w - c1 - c3 - 20)
-                c.text(e, x + w - c3, y + step * j + int(fs * 0.2), int(fs * 0.72), ACC if hot else SUB, "bold", tt + 0.1, maxw=c3)
+                c.text(e, x + int(gap), y + step * j + int(fs * 0.2), int(fs * 0.72), ACC if hot else SUB, "bold", tt + 0.1, maxw=c3)
     c.render(out)
 
 

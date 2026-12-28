@@ -1,0 +1,81 @@
+{
+ "max": 6,
+ "items": [
+  {
+   "key": "nakayama",
+   "queries": [
+    "Nakayama Racecourse"
+   ],
+   "must": [
+    "acecourse",
+    "競馬場"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "中山競馬場"
+    ]
+   ],
+   "categories": [
+    "Nakayama Racecourse"
+   ]
+  },
+  {
+   "key": "hanshin",
+   "queries": [
+    "Hanshin Racecourse"
+   ],
+   "must": [
+    "acecourse",
+    "競馬場"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "阪神競馬場"
+    ]
+   ],
+   "categories": [
+    "Hanshin Racecourse"
+   ]
+  },
+  {
+   "key": "fukushima",
+   "queries": [
+    "Fukushima Racecourse"
+   ],
+   "must": [
+    "acecourse",
+    "競馬場"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "福島競馬場"
+    ]
+   ],
+   "categories": [
+    "Fukushima Racecourse"
+   ]
+  },
+  {
+   "key": "kokura",
+   "queries": [
+    "Kokura Racecourse"
+   ],
+   "must": [
+    "acecourse",
+    "競馬場"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "小倉競馬場"
+    ]
+   ],
+   "categories": [
+    "Kokura Racecourse"
+   ]
+  }
+ ]
+}

@@ -102,11 +102,11 @@ class Cine:
                 f"eq=brightness=-{dim:.2f}:saturation=0.9,setsar=1,format=yuv420p[bg{i}]")
         self._over(f"bg{i}")
 
-    def gradient(self, start=0.35, strength=0.9, top=False) -> None:
-        """下（top なら上）に向かって黒くなる帯（文字の下敷き）"""
+    def gradient(self, start=0.35, strength=0.9, top=False, left=False) -> None:
+        """下（top なら上、left なら左）に向かって黒くなる帯（文字の下敷き）"""
         w, h = self.w, self.h
         i = self._add(["-f", "lavfi", "-i", f"color=c=black:s={w}x{h}:d={self.dur:.2f}:r={FPS}"])
-        pos = f"(H-Y)/H" if top else "Y/H"
+        pos = "(W-X)/W" if left else "(H-Y)/H" if top else "Y/H"
         a = f"255*{strength}*clip(({pos}-{start})/(1-{start}),0,1)"
         self.chains.append(f"[{i}:v]format=rgba,geq=r=0:g=0:b=0:a='{a}'[gr{i}]")
         self._over(f"gr{i}")
