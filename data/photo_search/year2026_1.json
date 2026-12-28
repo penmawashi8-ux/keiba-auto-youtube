@@ -1,0 +1,59 @@
+{
+ "max": 6,
+ "items": [
+  {
+   "key": "satonoreve",
+   "queries": [
+    "Satono Reve horse",
+    "サトノレーヴ"
+   ]
+  },
+  {
+   "key": "embroidery",
+   "queries": [
+    "Embroidery horse 2025 Oka Sho",
+    "エンブロイダリー 競走馬"
+   ]
+  },
+  {
+   "key": "tabaru",
+   "queries": [
+    "Meisho Tabaru 2026 Takarazuka"
+   ]
+  },
+  {
+   "key": "gointothesky",
+   "queries": [
+    "Go Into the Sky horse 2026",
+    "ゴーイントゥスカイ"
+   ]
+  },
+  {
+   "key": "mikkifight",
+   "queries": [
+    "Mikki Fight horse",
+    "ミッキーファイト"
+   ]
+  },
+  {
+   "key": "chef",
+   "queries": [
+    "シェフザーデ"
+   ]
+  },
+  {
+   "key": "tosaki",
+   "queries": [
+    "戸崎圭太",
+    "Keita Tosaki"
+   ]
+  },
+  {
+   "key": "kokura",
+   "queries": [
+    "Kokura Racecourse",
+    "小倉競馬場"
+   ]
+  }
+ ]
+}
