@@ -47,8 +47,13 @@ def scene(d, dur, out, T, work, P, size, sc, weights):
     wide = size[0] > size[1]
     c = Cine(*size, dur, work, out.stem)
     ph = P.get(sc.get("photo"))
+    back = P.get(sc.get("bg")) or P.get("bg")
     if wide:
-        c.bg(ph[0] if ph else P["bg"][0] if "bg" in P else None, mode="blur", dim=0.6 if ph else 0.36)
+        if ph or not back or not d.get("sharp_bg"):
+            c.bg(ph[0] if ph else back[0] if back else None, mode="blur", dim=0.6 if ph else 0.36)
+        else:      # 写真の無い場面は、背景の写真を暗くして見せる
+            c.bg(back[0], back[1].get("x", 0.5), back[1].get("y", 0.5), "sharp", 0.36)
+            credit(c, back, 110, 1040)
         x, w, top, bot = (830, 1040, 210, 1000) if ph else (110, 1700, 190, 1020)
         if ph:
             c.photo_card(ph[0], 0, 0, 760, 1080, ph[1].get("x", 0.5), ph[1].get("y", 0.5), 0.0)
@@ -64,8 +69,14 @@ def scene(d, dur, out, T, work, P, size, sc, weights):
             top, bot = 960, 1560
             credit(c, ph, x, 1600)
         else:
-            c.bg(P["bg"][0] if "bg" in P else None, mode="blur", dim=0.6)
-            top, bot = 460, 1560
+            if back and d.get("sharp_bg"):
+                c.bg(back[0], back[1].get("x", 0.5), back[1].get("y", 0.5), "sharp", 0.3)
+                c.gradient(0.0, 0.75)
+                credit(c, back, x, 1600)
+                top, bot = 760, 1560
+            else:
+                c.bg(back[0] if back else None, mode="blur", dim=0.36)
+                top, bot = 560, 1560
         c.text(sc["head"], x, top - 110, 50, ACC, "bold", None, maxw=w)
         c.bar(ACC, 140, 4, x, top - 34, 0.1)
     total, t = sum(weights), 0.35
@@ -75,7 +86,7 @@ def scene(d, dur, out, T, work, P, size, sc, weights):
         c.until = t - 0.05 if k < len(weights) - 1 else None
         kind = pg["type"]
         if kind == "big":
-            fs = pg.get("size", 124 if wide else 112)
+            fs = pg.get("size", 124 if wide else 112 if ph else 136)
             lh = int(fs * 1.25)
             y = top + 40 + (0 if not wide else max(0, (bot - top - lh * len(pg["lines"]) - 260) // 3))
             if pg.get("label"):

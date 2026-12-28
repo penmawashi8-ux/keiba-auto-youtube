@@ -13,16 +13,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs:
+      stories: ${{ steps.s.outputs.stories }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: s
+        run: |      # このコミットで変わった台本を、並行して作る
+          l=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'data/story/*_review.json' | jq -Rnc '[inputs | select(. != "")]')
+          echo "$l"; echo "stories=$l" >> "$GITHUB_OUTPUT"
   video:
+    needs: list
+    if: needs.list.outputs.stories != '[]'
     runs-on: ubuntu-24.04  # ubuntu-latest の ffmpeg 8 は drawtext の改行を☒で描くため固定
     timeout-minutes: 60
     permissions:
       contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        story: ${{ fromJSON(needs.list.outputs.stories) }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 30                  # 変わった台本を履歴から探す
-          ref: ${{ github.ref_name }}      # 順番待ちの間に直した写真・台本も反映する
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -31,11 +46,12 @@ jobs:
           bash .github/scripts/apt_install.sh ffmpeg fonts-noto-cjk fonts-noto-cjk-extra
           pip install requests==2.32.3 beautifulsoup4 edge-tts certifi
       - name: Make videos
+        env:
+          STORY: ${{ matrix.story }}
         run: |
           mkdir -p sim
-          story=$(git log -1 --name-only --format= -- 'data/story/*_review.json' | grep _review.json | head -1)
-          echo "PREFIX=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['prefix'])" "$story")" >> "$GITHUB_ENV"
-          python -u scripts/race_review_video.py "$story"
+          echo "PREFIX=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['prefix'])" "$STORY")" >> "$GITHUB_ENV"
+          python -u scripts/race_review_video.py "$STORY"
       - name: Save outputs to research-output branch
         run: |
           bash .github/scripts/save_sim_outputs.sh "振り返り ${PREFIX}" sim/${PREFIX}_*.mp4 sim/${PREFIX}_*.jpg \
