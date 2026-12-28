@@ -1,0 +1,59 @@
+{
+ "max": 6,
+ "items": [
+  {
+   "key": "staranis",
+   "queries": [
+    "Star Anis horse 2026",
+    "スターアニス"
+   ]
+  },
+  {
+   "key": "pierrot",
+   "queries": [
+    "Juryoku Pierrot",
+    "ジュウリョクピエロ"
+   ]
+  },
+  {
+   "key": "puromagic",
+   "queries": [
+    "Puro Magic horse",
+    "ピューロマジック"
+   ]
+  },
+  {
+   "key": "rafterlines",
+   "queries": [
+    "Rafter Lines horse",
+    "ラフターラインズ"
+   ]
+  },
+  {
+   "key": "elder",
+   "queries": [
+    "エルデナリ"
+   ]
+  },
+  {
+   "key": "lemaire",
+   "queries": [
+    "Christophe Lemaire jockey 2025",
+    "クリストフ・ルメール"
+   ]
+  },
+  {
+   "key": "iwata",
+   "queries": [
+    "岩田望来",
+    "Mirai Iwata jockey"
+   ]
+  },
+  {
+   "key": "nakayama",
+   "queries": [
+    "Nakayama Racecourse stand race"
+   ]
+  }
+ ]
+}
