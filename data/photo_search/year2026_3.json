@@ -1,0 +1,264 @@
+{
+ "max": 6,
+ "items": [
+  {
+   "key": "costanova",
+   "queries": [
+    "Costa Nova horse February Stakes",
+    "コスタノヴァ"
+   ],
+   "must": [
+    "costa nova",
+    "コスタノヴァ"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "コスタノヴァ"
+    ]
+   ]
+  },
+  {
+   "key": "satonoreve",
+   "queries": [
+    "Satono Reve",
+    "サトノレーヴ"
+   ],
+   "must": [
+    "satono reve",
+    "サトノレーヴ"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "サトノレーヴ"
+    ]
+   ]
+  },
+  {
+   "key": "staranis",
+   "queries": [
+    "Star Anis Oka Sho 2026",
+    "スターアニス"
+   ],
+   "must": [
+    "star anis-",
+    "スターアニス"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "スターアニス (競走馬)"
+    ]
+   ]
+  },
+  {
+   "key": "embroidery",
+   "queries": [
+    "Embroidery Oka Sho horse",
+    "エンブロイダリー"
+   ],
+   "must": [
+    "embroidery-",
+    "エンブロイダリー"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "エンブロイダリー (競走馬)"
+    ]
+   ]
+  },
+  {
+   "key": "pierrot",
+   "queries": [
+    "Juryoku Pierrot",
+    "ジュウリョクピエロ"
+   ],
+   "must": [
+    "pierrot",
+    "ピエロ"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "ジュウリョクピエロ"
+    ]
+   ]
+  },
+  {
+   "key": "sixpence",
+   "queries": [
+    "Sixpence-2026",
+    "シックスペンス"
+   ],
+   "must": [
+    "sixpence",
+    "six pence",
+    "シックスペンス"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "シックスペンス (競走馬)"
+    ]
+   ]
+  },
+  {
+   "key": "puromagic",
+   "queries": [
+    "Puro Magic",
+    "ピューロマジック"
+   ],
+   "must": [
+    "puro magic",
+    "ピューロマジック"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "ピューロマジック"
+    ]
+   ]
+  },
+  {
+   "key": "rafterlines",
+   "queries": [
+    "Rafter Lines",
+    "ラフターラインズ"
+   ],
+   "must": [
+    "rafter",
+    "ラフターラインズ"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "ラフターラインズ"
+    ]
+   ]
+  },
+  {
+   "key": "ombudsman",
+   "queries": [
+    "Ombudsman Japan Cup",
+    "Ombudsman horse"
+   ],
+   "must": [
+    "ombudsman"
+   ],
+   "categories": [
+    "Ombudsman (horse)"
+   ]
+  },
+  {
+   "key": "mikkifight",
+   "queries": [
+    "Mikki Fight",
+    "ミッキーファイト"
+   ],
+   "must": [
+    "mikki fight",
+    "ミッキーファイト"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "ミッキーファイト"
+    ]
+   ]
+  },
+  {
+   "key": "gtmaika",
+   "queries": [
+    "ジーティーマイカ"
+   ],
+   "must": [
+    "ジーティーマイカ"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "ジーティーマイカ"
+    ]
+   ]
+  },
+  {
+   "key": "starspot",
+   "queries": [
+    "Star Spot-2026",
+    "スタースポット"
+   ],
+   "must": [
+    "スタースポット",
+    "star spot"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "スタースポット"
+    ]
+   ]
+  },
+  {
+   "key": "lemaire",
+   "queries": [
+    "Christophe Lemaire",
+    "クリストフ・ルメール"
+   ],
+   "must": [
+    "lemaire",
+    "ルメール"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "クリストフ・ルメール"
+    ]
+   ],
+   "categories": [
+    "Christophe Lemaire"
+   ]
+  },
+  {
+   "key": "take",
+   "queries": [
+    "Yutaka Take",
+    "武豊"
+   ],
+   "must": [
+    "take",
+    "武豊"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "武豊"
+    ]
+   ],
+   "categories": [
+    "Yutaka Take"
+   ]
+  },
+  {
+   "key": "kokura",
+   "queries": [
+    "Kokura Racecourse",
+    "小倉競馬場"
+   ],
+   "must": [
+    "kokura",
+    "小倉"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "小倉競馬場"
+    ]
+   ],
+   "categories": [
+    "Kokura Racecourse"
+   ]
+  }
+ ]
+}
