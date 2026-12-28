@@ -44,7 +44,10 @@ def main():
     for it in cfg["items"]:
         vid = it["video"].rstrip("/").split("/")[-1].split("=")[-1]
         if cfg.get("check_only"):                     # 付け直さず、今のサムネイルの状態だけ見る
-            th = youtube.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]["thumbnails"]
+            v = youtube.videos().list(part="snippet,status,statistics,processingDetails", id=vid).execute()["items"][0]
+            th, st = v["snippet"]["thumbnails"], v["status"]
+            print(f"状態 {vid}: {v['snippet']['title']} / {st['privacyStatus']} / 予約 {st.get('publishAt')} / 公開 {v['snippet']['publishedAt']}"
+                  f" / {st.get('uploadStatus')} {st.get('rejectionReason', '')} / 再生 {v.get('statistics', {}).get('viewCount')}")
             print(f"{vid}: {', '.join(sorted(th))}" + (f"  9:16 → {th['shortsAspectRatio']}" if "shortsAspectRatio" in th else "  （9:16 なし）"))
             continue
         if it.get("delete"):                          # 動画を削除（元に戻せない）
