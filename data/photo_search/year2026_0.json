@@ -1,0 +1,61 @@
+{
+ "max": 6,
+ "items": [
+  {
+   "key": "costanova",
+   "queries": [
+    "Costa Nova horse racing",
+    "コスタノヴァ"
+   ]
+  },
+  {
+   "key": "rodeodrive",
+   "queries": [
+    "Rodeo Drive horse NHK Mile Cup 2026",
+    "ロデオドライブ 競走馬"
+   ]
+  },
+  {
+   "key": "sixpence",
+   "queries": [
+    "Six Pence horse 2024",
+    "シックスペンス 競走馬"
+   ]
+  },
+  {
+   "key": "monroewalk",
+   "queries": [
+    "Monroe Walk horse",
+    "モンローウォーク"
+   ]
+  },
+  {
+   "key": "ombudsman",
+   "queries": [
+    "Ombudsman horse 2026 Japan Cup",
+    "Ombudsman racehorse"
+   ]
+  },
+  {
+   "key": "gtmaika",
+   "queries": [
+    "ジーティーマイカ"
+   ]
+  },
+  {
+   "key": "matsuyama",
+   "queries": [
+    "松山弘平",
+    "Kohei Matsuyama jockey"
+   ]
+  },
+  {
+   "key": "take",
+   "queries": [
+    "Yutaka Take 2026",
+    "Yutaka Take 2025",
+    "武豊"
+   ]
+  }
+ ]
+}
