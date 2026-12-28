@@ -1,0 +1,179 @@
+{
+ "name": "auto_353881",
+ "title": "フォーエバーヤング引退レースへ、陣営が明かしたラストランへの思い",
+ "thumb": {
+  "label": "東京大賞典",
+  "quote": "みんなを笑顔に",
+  "name": "フォーエバーヤング",
+  "sub": "引退レース",
+  "photo": "auto_51237859.jpg",
+  "style": "C"
+ },
+ "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "引退レースとなるフォーエバーヤングがラスト決戦の地の大井競馬場に到着しました。今回は東京大賞典に向けた陣営の様子と、これまでの数多くの偉業をお伝えします。",
+   "card": {
+    "type": "headline",
+    "badge": "東京大賞典",
+    "lines": [
+     "フォーエバーヤングが到着",
+     "いよいよ引退レースへ"
+    ],
+    "sub": "大井競馬場"
+   },
+   "photo": "auto_51237859.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "28日午前6時頃、栗東トレセンから出発しました。「ウマ娘」のフォーエバーヤングがラッピングされた馬運車に乗り込む際も、終始落ち着いた様子で、貫禄を感じさせるたたずまいでした。",
+   "card": {
+    "type": "points",
+    "title": "大井到着の様子",
+    "lines": [
+     "28日午前6時頃に栗東を出発",
+     "ラッピング馬運車に乗り込む",
+     "終始落ち着いた様子と貫禄"
+    ]
+   },
+   "photo": "auto_51237859.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "状態",
+   "narration": "渋田助手は、愛馬の様子について、こう話しました。「食べているけど体もしっかり締まってくる。馬がレースへ向かうと分かっていますからね」",
+   "card": {
+    "type": "quote",
+    "who": "渋田助手",
+    "lines": [
+     "食べているけど体もしっかり締まる",
+     "馬がレースへ向かうと分かっている"
+    ]
+   },
+   "photo": "auto_51237859.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "これまでに数多くの偉業を打ち立ててきました。これまでの主な実績や総獲得賞金は、次のようになっています。",
+   "card": {
+    "type": "table",
+    "title": "これまでの主な実績と記録",
+    "cols": [
+     300,
+     400
+    ],
+    "rows": [
+     [
+      "G1級勝利数",
+      "7勝"
+     ],
+     [
+      "海外G1勝利数",
+      "4勝"
+     ],
+     [
+      "総獲得賞金",
+      "50億5611万600円"
+     ]
+    ],
+    "highlight": [
+     2
+    ]
+   },
+   "photo": "auto_51237859.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "さらに詳しい海外での主なレース実績は、こちらのようになっています。世界に衝撃を与えるレースを続けてきました。",
+   "card": {
+    "type": "table",
+    "title": "海外での主な実績",
+    "cols": [
+     350,
+     350
+    ],
+    "rows": [
+     [
+      "BCクラシック",
+      "日本調教馬初制覇"
+     ],
+     [
+      "サウジC",
+      "史上初の連覇達成"
+     ],
+     [
+      "ジョッキークラブゴールドC",
+      "3馬身1/4差で圧勝"
+     ]
+    ],
+    "highlight": [
+     0,
+     1
+    ]
+   },
+   "photo": "auto_51237859.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "ついに目前に迫ったラストランについて、渋田助手は、こう話しました。「決めてほしい。(勝って)みんなを笑顔にしたいね」",
+   "card": {
+    "type": "quote",
+    "who": "渋田助手",
+    "lines": [
+     "決めてほしい",
+     "みんなを笑顔にしたいね"
+    ]
+   },
+   "photo": "auto_51237859.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "国内外で無類の強さを誇った王者の花道は、やはり勝利で飾るのか。あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "ラストラン",
+    "lines": [
+     "王者の花道は勝利で飾れるか",
+     "東京大賞典は29日発走"
+    ],
+    "sub": "大井競馬場"
+   },
+   "photo": "auto_51237859.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "【東京大賞典】フォーエバーヤングがG1級8勝目で有終の美だ!陣営「決めてほしい。(勝って)みんなを笑顔にしたい」",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=353881",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "【東京大賞典】フォーエバーヤングがG1級8勝目で有終の美だ!陣営「決めてほしい。(勝って)みんなを笑顔にしたい」",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=353881",
+   "date": ""
+  }
+ ],
+ "photo_credit": "\"ForeverYoung-20231014-kyotorc.jpg\" by Chabata k, CC BY 4.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:ForeverYoung-20231014-kyotorc.jpg",
+ "style": "C"
+}
