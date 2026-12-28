@@ -51,6 +51,12 @@ def main():
             youtube.videos().delete(id=vid).execute()
             print(f"削除 {vid}")
             continue
+        if it.get("title"):                           # タイトルだけ変更（説明・タグなどは今のまま）
+            sn = youtube.videos().list(part="snippet", id=vid).execute()["items"][0]["snippet"]
+            old, sn["title"] = sn["title"], it["title"]
+            body = {k: sn[k] for k in ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in sn}
+            new = youtube.videos().update(part="snippet", body={"id": vid, "snippet": body}).execute()["snippet"]
+            print(f"タイトル {vid}: {old} → {new['title']}（タグ{len(new.get('tags', []))}個・説明{len(new['description'])}字）")
         if it.get("privacy"):                         # 公開設定の変更（public / unlisted / private）
             v = youtube.videos().list(part="status", id=vid).execute()["items"][0]
             st = v["status"]
