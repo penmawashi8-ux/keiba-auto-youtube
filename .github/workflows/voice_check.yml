@@ -38,7 +38,8 @@ jobs:
               ref = v.get("commit") or "origin/research-output"
               subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", v.get("commit") or "+research-output:refs/remotes/origin/research-output"], check=True)
               with open("v.mp4", "wb") as f:
-                  subprocess.run(["git", "show", f"{ref}:{v['path']}"], stdout=f, check=True)
+                  for p in v.get("parts") or [v["path"]]:      # 100MB を超えて分割された動画は parts に並べる
+                      subprocess.run(["git", "show", f"{ref}:{p}"], stdout=f, check=True)
               a = decode_audio("v.mp4", sampling_rate=16000)
               t0, t1 = v.get("range") or (0, len(a) / 16000)
               s = t0 + (t1 - t0) * part / 4

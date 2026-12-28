@@ -1,0 +1,81 @@
+{
+ "max": 6,
+ "items": [
+  {
+   "key": "tokyo",
+   "queries": [
+    "Tokyo Racecourse"
+   ],
+   "must": [
+    "acecourse",
+    "競馬場"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "東京競馬場"
+    ]
+   ],
+   "categories": [
+    "Tokyo Racecourse"
+   ]
+  },
+  {
+   "key": "kyoto",
+   "queries": [
+    "Kyoto Racecourse"
+   ],
+   "must": [
+    "acecourse",
+    "競馬場"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "京都競馬場"
+    ]
+   ],
+   "categories": [
+    "Kyoto Racecourse"
+   ]
+  },
+  {
+   "key": "chukyo",
+   "queries": [
+    "Chukyo Racecourse"
+   ],
+   "must": [
+    "acecourse",
+    "競馬場"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "中京競馬場"
+    ]
+   ],
+   "categories": [
+    "Chukyo Racecourse"
+   ]
+  },
+  {
+   "key": "niigata",
+   "queries": [
+    "Niigata Racecourse"
+   ],
+   "must": [
+    "acecourse",
+    "競馬場"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "新潟競馬場"
+    ]
+   ],
+   "categories": [
+    "Niigata Racecourse"
+   ]
+  }
+ ]
+}

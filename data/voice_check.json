@@ -1,1 +1,40 @@
-{"video":[{"path":"sim/arima2026_review_short.mp4","commit":"fa56cf9972d9028e203295183cb4e2710addeeae"}]}
+{
+ "video": [
+  {
+   "path": "sim/year2026_g1_long.mp4",
+   "commit": "20b9b7bbcddcc54940633bff0b3d40e8a6065660"
+  },
+  {
+   "path": "sim/year2026_g1_short.mp4",
+   "commit": "20b9b7bbcddcc54940633bff0b3d40e8a6065660"
+  },
+  {
+   "path": "sim/year2026_take_long.mp4",
+   "commit": "20b9b7bbcddcc54940633bff0b3d40e8a6065660"
+  },
+  {
+   "path": "sim/year2026_take_short.mp4",
+   "commit": "20b9b7bbcddcc54940633bff0b3d40e8a6065660"
+  },
+  {
+   "path": "sim/year2026_payout_long.mp4",
+   "commit": "20b9b7bbcddcc54940633bff0b3d40e8a6065660"
+  },
+  {
+   "path": "sim/year2026_payout_short.mp4",
+   "commit": "20b9b7bbcddcc54940633bff0b3d40e8a6065660"
+  },
+  {
+   "path": "sim/year2026_jockey_long.mp4",
+   "commit": "20b9b7bbcddcc54940633bff0b3d40e8a6065660",
+   "parts": [
+    "sim/year2026_jockey_long.mp4.part00",
+    "sim/year2026_jockey_long.mp4.part01"
+   ]
+  },
+  {
+   "path": "sim/year2026_jockey_short.mp4",
+   "commit": "20b9b7bbcddcc54940633bff0b3d40e8a6065660"
+  }
+ ]
+}
