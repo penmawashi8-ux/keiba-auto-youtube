@@ -1,8 +1,9 @@
-date: 2026-12-28T04:06:19.551512Z
+date: 2026-12-28T07:08:54.716374Z
 projects_loaded: 2
-uploaded: 1
+uploaded: 2
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=zUSQNzhdsdU title=泉谷楓真、亀田温心騎手が12月31日付で引退
+OK project=1 video_id=-kPMlhP0350 title=亀田温心騎手と泉谷楓真騎手が年内で電撃引退　亀田通算１５５勝＆泉谷通算１０３勝　
+OK project=1 video_id=9g29wDXHu70 title=有馬記念を制したクロワデュノールは一夜明けて馬房で元気な姿　陣営「競馬の後は疲れ
