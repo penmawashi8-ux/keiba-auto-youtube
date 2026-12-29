@@ -1,137 +1,111 @@
   [GNews] 取得失敗 ('JRA 重賞 競走馬'): 429 Client Error: Too Many Requests for url: https://gnews.io/api/v4/search?q=JRA%20%E9%87%8D%E8%B3%9E%20%E7%AB%B6%E8%B5%B0%E9%A6%AC&lang=ja&country=jp&max=10&apikey=bfafaf17044691c41268e7da2d1792ba
-  [警告] HTTP取得失敗 (https://rss.netkeiba.com/?pid=rss_netkeiba&site=netkeiba): 403 Client Error: Forbidden for url: https://rss.netkeiba.com/?pid=rss_netkeiba&site=netkeiba
-  [警告] HTTP取得失敗 (https://www.keiba.jp/rss/): HTTPSConnectionPool(host='www.keiba.jp', port=443): Max retries exceeded with url: /rss/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.keiba.jp', port=443) at 0x7f0bb6ebb990>, 'Connection to www.keiba.jp timed out. (connect timeout=20)'))
 === 競馬ニュース取得開始 ===
-投稿済みID数: 4293
+投稿済みID数: 4295
 === GNews API ===
   [GNews] query='競馬 レース 騎手' status=200
   [GNews] query='JRA 重賞 競走馬' status=429
   [GNews] 計 3 件取得
 === RSS フィード ===
 フィード取得中: https://rss.netkeiba.com/?pid=rss_netkeiba&site=netkeiba
-  [HTTP] 403 919 bytes
-フィード取得中: https://www.keiba.jp/rss/
+  [HTTP] 200 30609 bytes
+  [RSS#1] raw_link='https://news.netkeiba.com/?pid=news_view&no=353758'
+  [RSS#1] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1115098" /><br />\u30002026年も幾多の名勝負が繰り広げられたJRA・GI。ここでは秋GIの開幕を告げたスプリンターズSから、最終日を飾った有馬記念までを振り返る。\n\n■9月27日 スプリンターズS\n優勝馬：ピューロマジック(牝5、栗東・安田翔伍厩舎)\n\u3000中山競馬場で行われた第60回スプリンターズステークス(3歳上・GI・芝1200m)は、ハナに立って直線でも最後まで粘り切った岩田望来騎手騎乗の9番人気ピューロマジック(牝5、栗東・安田翔伍厩舎)が、...'
+  [RSS#2] raw_link='https://news.netkeiba.com/?pid=news_view&no=353913'
+  [RSS#2] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1115364" /><br />\u30001月4日に中山競馬場で行われる、第76回中山金杯(4歳上・GIII・芝2000m)に21頭が登録。競馬ファンの予想などを元にnetkeibaが独自に開発したAIによる予想オッズは29日時点で以下のようになっている。\n\n\u3000連覇のかかるカラマティアノス(牡5、美浦・奥村武厩舎)が単勝3.1倍で1番人気に推されており、天皇賞・秋4着、ジャパンC7着とGI戦線を歩んできたタガノデュード(牡6、栗東・宮徹厩舎)、きさらぎ賞の勝ち馬サトノシャイニン...'
+  [RSS#3] raw_link='https://news.netkeiba.com/?pid=news_view&no=353914'
+  [RSS#3] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1115366" /><br />\u30001月4日に京都競馬場で行われる、第65回京都金杯(4歳上・GIII・芝1600m)に20頭が登録。競馬ファンの予想などを元にnetkeibaが独自に開発したAIによる予想オッズは29日時点で以下のようになっている。\n\n\u3000前走の元町Sを制して3連勝中のアクセス(牡4、栗東・上村洋行厩舎)が単勝3.9倍で1番人気に推されており、皐月賞2着の実績馬リアライズシリウス(牡4、美浦・手塚貴久厩舎)、前走のカシオペアSを制したディールメーカー(牡4...'
+  [RSS#4] raw_link='https://news.netkeiba.com/?pid=news_view&no=353961'
+  [RSS#4] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1115743" /><br />\u3000「東京大賞典・Ｇ１」（２９日、大井）\n\n\u3000東京大賞典でラストランを迎えたフォーエバーヤングは、単勝１・７倍の圧倒的な支持を集めるも４着に敗れた。史上初となるサウジＣ連覇、ＢＣクラシックを日本調教馬史上初制覇など、数々の偉業を成し遂げた世界ナンバー１ホースの全戦で手綱を取ったのが、坂井瑠星騎手＝栗東・矢作＝だ。\n\n\u3000史上２頭目となるブリーダーズカップクラシック連覇に挑む同馬を見たくて、プライベート...'
+  [RSS#5] raw_link='https://news.netkeiba.com/?pid=news_view&no=353960'
+  [RSS#5] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1115728" /><br />◆第72回東京大賞典・G1(12月29日、大井競馬場・ダート2000メートル、重)\n\n\t\t\t\t\u3000暮れの国内ダート頂上決戦が15頭立て(JRA6、南関東9)で行われた。引退レースとなるフォーエバーヤング(牡5歳、栗東・矢作芳人厩舎、父リアルスティール)は4着に終わり、有終の美を飾ることはできなかった。坂井瑠星騎手が騎乗し、単勝1・7倍の断然1番人気に応えられず、レースは道中3番手で運び、直線で懸命に追い上げたが、及ばなかった。\n\n\t\t\t\t...'
+  [RSS#6] raw_link='https://news.netkeiba.com/?pid=news_view&no=353959'
+  [RSS#6] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1115717" /><br />\u300029日(火)、大井競馬場で行われたダートグレード競走、第72回東京大賞典(GI\u3000ダート2000m)は、6番人気だった3歳馬フィンガー(JRA)が勝利した。馬体重プラス31キロもものともせず、道中は逃げるイッテラッシャイの2番手を追走し、4コーナーで先頭に立つとそのまま後続を寄せ付けずに押し切った。勝ちタイムは2分3秒3、勝利騎手は戸崎圭太。\n\n\u30004コーナーから進出した7番人気セラフィックコール(川崎)が1馬身4分の3差の2着、さ...'
+  [RSS#7] raw_link='https://news.netkeiba.com/?pid=column_view&cid=60148'
+  [RSS#7] desc='<img src="https://cdnv2.netkeiba.com/img.news/style/netkeiba.ja/image/column/varietybox/261229_1.jpg" alt="馬ラエティBOX" style="width:100%">ラストラン前に、渋田助手に思いを綴っていただきました(撮影：大恵陽子)\n 東京大賞典でラストランを迎えたフォーエバーヤング。ダート競馬の最高峰とも言われるBCクラシック制覇、史上初のサウジC連覇など数々の偉業を達成し、最後は国内の大井競馬場で競走馬生活に終止符を打ちました。\n\nデビューから3年強、一番近くで寄り添い続けたのは担当の渋田康弘調教助手。海外遠征に行くたび、現地の馬具屋でフォーエバーヤングに...'
+  [RSS#8] raw_link='https://news.netkeiba.com/?pid=column_view&cid=60149'
+  [RSS#8] desc='<img src="https://cdnv2.netkeiba.com/img.news/style/netkeiba.ja/image/column/mahmoud/261229_1.jpg" alt="mahmoud" style="width:100%">▲和田調教師が近況を報告！(提供：和田調教師)\n約1カ月間にわたり、同期・福永祐一厩舎でみっちり研修を受けた和田竜二調教師。3年目で40勝を挙げる厩舎のド派手な忘年会に驚きつつ、リーダー気質あふれる福永調教師の仕事ぶりから、自分なりの厩舎運営のヒントを得たといいます。\n\nさらに東京で3日間の人材教育セミナーにも参加し、プレイヤーから経営者へと大きく思考をアップデート。開業へ向けた準備が着々と進む一方、...'
+  [RSS#9] raw_link='https://news.netkeiba.com/?pid=column_view&cid=60131'
+  [RSS#9] desc='<img src="https://cdnv2.netkeiba.com/img.news/style/netkeiba.ja/image/column/face/261229_1.jpg" alt="今週のFace" style="width:100%">▲復活を期すリアライズシリウス(撮影：下野雄規)\n共同通信杯を制し、皐月賞2着と3歳春のクラシック戦線を沸かせたリアライズシリウス。秋は毎日王冠7着、天皇賞(秋)15着と悔しい結果に終わりましたが、明け4歳の初戦となる京都金杯で約1年ぶりのマイル戦に挑み、反撃の狼煙を上げます。\n\nアイドルホースオーディション優勝でぬいぐるみ化も決まり、「シリシリ」の愛称で親しまれる人気馬。担当するのは、手塚貴久厩舎に約17...'
+  [RSS#10] raw_link='https://news.netkeiba.com/?pid=news_view&no=353958'
+  [RSS#10] desc='<img src="https://cdnv2.netkeiba.com/img.news/?pid=news_img&amp;id=1115710" /><br />\u3000国内ダート戦の総決算、第72回東京大賞典・G1が12月29日、大井競馬場で行われ、3歳馬で6番人気のフィンガー(牡3歳、美浦・田中博康厩舎、父ガンランナー)が制覇した。\n\n\t\t\t\t\u3000表彰式にはTCKイメージキャラクターで俳優の横浜流星がプレゼンターとして登場した。\n\n\t\t\t\t\u3000シックな装いで、ファンの声援に応えた人気俳優は「会場の熱気に圧倒された」と熱戦を振り返り、フィンガーの手綱を執った戸崎圭太騎手を称えてグータッチ...'
+  有効エントリー: 30 件
+フィード取得中: https://www.keiba.jp/rss/  [警告] HTTP取得失敗 (https://www.keiba.jp/rss/): 404 Client Error: Not Found for url: https://www.keiba.jp/rss/
+
+  [HTTP] 404 42639 bytes
 フィード取得中: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC&hl=ja&gl=JP&ceid=JP:ja
-  [HTTP] 200 129799 bytes
-  [RSS#1] raw_link='https://news.google.com/rss/articles/CBMibEFVX3lxTFB1cm5xT2FaeDEyb3NJOTdUM0JHZGxMaVU1TU9hcnd2YlZCUXRzOTdsVHBhN01HcmxwZHZxT0ZhWmhRU3drX2J5MUFRSkxxMGNEd2VfQWhGc2RnUkVQaGx0cmhNVkNKb29RQmdUV9IBdEFVX3lxTE5TRlJkOEFwU3QwZUVpbWE4eGtaRjZlNUVqWXdsMGlVOGFaQmtqaUF4TUpCQ3NVX3FLMkQwT0dWVkpsNmdkS1E0alZhZUJYb0hjUmUtRVF3WEQ3bFY3TmRoUVlRaXJSLWR4X2RoWGI1dUpFMUo4?oc=5'
-  [RSS#1] desc='<a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFB1cm5xT2FaeDEyb3NJOTdUM0JHZGxMaVU1TU9hcnd2YlZCUXRzOTdsVHBhN01HcmxwZHZxT0ZhWmhRU3drX2J5MUFRSkxxMGNEd2VfQWhGc2RnUkVQaGx0cmhNVkNKb29RQmdUV9IBdEFVX3lxTE5TRlJkOEFwU3QwZUVpbWE4eGtaRjZlNUVqWXdsMGlVOGFaQmtqaUF4TUpCQ3NVX3FLMkQwT0dWVkpsNmdkS1E0alZhZUJYb0hjUmUtRVF3WEQ3bFY3TmRoUVlRaXJSLWR4X2RoWGI1dUpFMUo4?oc=5" target="_blank">どの新聞で予想していますか？\u3000有馬記念当日、中山競馬場で100人に聞いたところ…</a>&nbsp;&nbsp;<font color="#6f6f6f">日刊スポーツ</font>'
-  [RSS#2] raw_link='https://news.google.com/rss/articles/CBMiTkFVX3lxTFB3RDlkUW9TTHVFVDRTQ0RKanBCUHpJOEFYeTAyQUNYZ2VrMjRWc09IX3RXY3dfYlg0dkpxc3ZheGZsaVdIN2tUWFV4cDRGZw?oc=5'
-  [RSS#2] desc='<a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFB3RDlkUW9TTHVFVDRTQ0RKanBCUHpJOEFYeTAyQUNYZ2VrMjRWc09IX3RXY3dfYlg0dkpxc3ZheGZsaVdIN2tUWFV4cDRGZw?oc=5" target="_blank">【東京大賞典】表彰台の頂点へイッテラッシャイ！初G1制覇へ陣営の感触は…</a>&nbsp;&nbsp;<font color="#6f6f6f">競馬ラボ</font>'
-  [RSS#3] raw_link='https://news.google.com/rss/articles/CBMiX0FVX3lxTFA2OXdMRS1tZHdzMTlpN0xIS0c1TDRvNkFtbklaeWhqbXp6SFNUTHQzalFXaFgtdnVpaUtuV0VITHItRm5WdEVDMGpKNTExMWlDZnFoTzBOcEtqWU5LTDA4?oc=5'
-  [RSS#3] desc='<a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFA2OXdMRS1tZHdzMTlpN0xIS0c1TDRvNkFtbklaeWhqbXp6SFNUTHQzalFXaFgtdnVpaUtuV0VITHItRm5WdEVDMGpKNTExMWlDZnFoTzBOcEtqWU5LTDA4?oc=5" target="_blank">【大井・東京大賞典速報】フィンガーが優勝!フォーエバーヤングは4番手入線</a>&nbsp;&nbsp;<font color="#6f6f6f">netkeiba</font>'
-  [RSS#4] raw_link='https://news.google.com/rss/articles/CBMiVEFVX3lxTFBiR2ZOaU1WcmVxU09QM0M3Q1FUa0pEbl9FNmxlLWpJQS0yc29RZ1BtbDdIc2hDRGpJNFExN2o5ZUVvR1gtSURScXh4TVVmZFhJNEhxUw?oc=5'
-  [RSS#4] desc='<a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTFBiR2ZOaU1WcmVxU09QM0M3Q1FUa0pEbl9FNmxlLWpJQS0yc29RZ1BtbDdIc2hDRGpJNFExN2o5ZUVvR1gtSURScXh4TVVmZFhJNEhxUw?oc=5" target="_blank">「幻の3000勝」「栗東にキツネ」「おっさんずラブ？」2026年のさまざまな競馬シーンを写真で回顧</a>&nbsp;&nbsp;<font color="#6f6f6f">東スポ競馬</font>'
-  [RSS#5] raw_link='https://news.google.com/rss/articles/CBMif0FVX3lxTE0tNko1ZnRZcnJhTG4waXdZVG0tbUNra2RDWnIxM3ZpUVhmQnZreU5MeW9Ua2JlcWZvTFFKcE9pX3RjQ0I3TFBWMTBMRzdtWEVVQWhPTEtibWNLMjg3Q1dOZnhRSnExYVRlYnFYb3VTNUFqcnBaUnA0Mlo2UU5hZmc?oc=5'
-  [RSS#5] desc='<a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE0tNko1ZnRZcnJhTG4waXdZVG0tbUNra2RDWnIxM3ZpUVhmQnZreU5MeW9Ua2JlcWZvTFFKcE9pX3RjQ0I3TFBWMTBMRzdtWEVVQWhPTEtibWNLMjg3Q1dOZnhRSnExYVRlYnFYb3VTNUFqcnBaUnA0Mlo2UU5hZmc?oc=5" target="_blank">２５歳の亀田温心騎手が引退決断の理由を率直に明かす「どんどん乗り鞍も減って…」 今後は競馬サークルを離れる予定</a>&nbsp;&nbsp;<font color="#6f6f6f">Yahoo!ニュース</font>'
-  [RSS#6] raw_link='https://news.google.com/rss/articles/CBMicEFVX3lxTE1pM2pFMnEwcEVzMzZxenNiZzJ4RUxhSEZJc09PSWEtR0JyMEtVY1Vjb3N4dU9WUm1JOElnNVllMExiRmRWV3ZJNEhhN1lWUWc1cngxcE1OMzkwdDFtUVY0LWh3WnZWb1lxdDNyMjlSSWPSAXZBVV95cUxPSGxkaUVtemlZTm91blBiSjBUa29MVWNZWlBSdlNtaFpfX3NQSjNTUnZKbV84UVRacGNtclh1T3p2N2R2OThRMjhTdHItRS1tQWxRci1NM0hvVHl4TkZCamlob0NxNU5VUFJLNmgwUTB3SElUT2FB?oc=5'
-  [RSS#6] desc='<a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1pM2pFMnEwcEVzMzZxenNiZzJ4RUxhSEZJc09PSWEtR0JyMEtVY1Vjb3N4dU9WUm1JOElnNVllMExiRmRWV3ZJNEhhN1lWUWc1cngxcE1OMzkwdDFtUVY0LWh3WnZWb1lxdDNyMjlSSWPSAXZBVV95cUxPSGxkaUVtemlZTm91blBiSjBUa29MVWNZWlBSdlNtaFpfX3NQSjNTUnZKbV84UVRacGNtclh1T3p2N2R2OThRMjhTdHItRS1tQWxRci1NM0hvVHl4TkZCamlob0NxNU5VUFJLNmgwUTB3SElUT2FB?oc=5" target="_blank">25歳で引退の泉谷楓真騎手は海外で馬づくりを学ぶ予定「いろんな経験をしていい馬をつくりたい」 | 競馬ニュース - netkeiba</a>&nbsp;&nbsp;<font color="#6f6f6f">netkeiba</font>'
-  [RSS#7] raw_link='https://news.google.com/rss/articles/CBMiT0FVX3lxTFBQZTVKZnoxaW9KMGN6cjllaU90dk1RS2Q3OTJoTVIyanJHOUxObldzcXRndFQ4RE05QW1UelVpcUZuSlJEQnNDa241eTJXTFE?oc=5'
-  [RSS#7] desc='<a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBQZTVKZnoxaW9KMGN6cjllaU90dk1RS2Q3OTJoTVIyanJHOUxObldzcXRndFQ4RE05QW1UelVpcUZuSlJEQnNDa241eTJXTFE?oc=5" target="_blank">競馬短信 ●泉谷、亀田騎手が引退</a>&nbsp;&nbsp;<font color="#6f6f6f">福島民報デジタル</font>'
-  [RSS#8] raw_link='https://news.google.com/rss/articles/CBMib0FVX3lxTFA0MXhFcjZub0ZIMFZma05zQzdkSE5FWGxyZmZDdmFNMHRMMVpKZzNpM1RQOXUwZDdnOTlxSU5nYXBXSnZKTEZ4Nl9INzc1YmFORXFmSjBKRDBnanFwVlI5YUNTeUxYa1FOQnlVbktaTQ?oc=5'
-  [RSS#8] desc='<a href="https://news.google.com/rss/articles/CBMib0FVX3lxTFA0MXhFcjZub0ZIMFZma05zQzdkSE5FWGxyZmZDdmFNMHRMMVpKZzNpM1RQOXUwZDdnOTlxSU5nYXBXSnZKTEZ4Nl9INzc1YmFORXFmSjBKRDBnanFwVlI5YUNTeUxYa1FOQnlVbktaTQ?oc=5" target="_blank">第72回東京大賞典（GI）枠順</a>&nbsp;&nbsp;<font color="#6f6f6f">www.tv-tokyo.co.jp</font>'
-  [RSS#9] raw_link='https://news.google.com/rss/articles/CBMibkFVX3lxTE1mX1ZnZ3hMMFV1YkVYTE5QWk81NnVvSGJhdWdwUTFaeXpDeF9POEpwdnBtT25fS0doOXZCTThtUFUxS3dxRWpCNmlacXRkR2lyOEU0NU1veUIzZ25CWDY0WjFOTVplNGlPTmozVDJB0gFzQVVfeXFMUE9iVU1IVlJyNWJwNllxWXpFUjBBc2VTSmdHc29oeC1zdGdISGtXNEFCQ2pMSk1lRWI5SXdJU0dxWWNsQmNwWHRZSmoxVDVCQkU5dHRET2E3ZFI4cXh2X0EydEpUR3ZZOFJMMFhPdW85UG96bw?oc=5'
-  [RSS#9] desc='<a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE1mX1ZnZ3hMMFV1YkVYTE5QWk81NnVvSGJhdWdwUTFaeXpDeF9POEpwdnBtT25fS0doOXZCTThtUFUxS3dxRWpCNmlacXRkR2lyOEU0NU1veUIzZ25CWDY0WjFOTVplNGlPTmozVDJB0gFzQVVfeXFMUE9iVU1IVlJyNWJwNllxWXpFUjBBc2VTSmdHc29oeC1zdGdISGtXNEFCQ2pMSk1lRWI5SXdJU0dxWWNsQmNwWHRZSmoxVDVCQkU5dHRET2E3ZFI4cXh2X0EydEpUR3ZZOFJMMFhPdW85UG96bw?oc=5" target="_blank">有馬記念で手元見ない“職人技”に衝撃\u3000競馬ファン称賛「これだけでレース展開が鮮明に…」実況アナの仕事ぶり</a>&nbsp;&nbsp;<font color="#6f6f6f">ｄメニューニュース</font>'
-  [RSS#10] raw_link='https://news.google.com/rss/articles/CBMihgFBVV95cUxQZHo2dGZ0Q2FsY3BRNmplaXVyNC1QUXVGa1V0NVpRcHc2elNqZVVIQ0gtck42N213RWtEZHhGYTllZGdRaGtGNVlQdV9vRVlsRmpEd2RicFExRlRzTW9IY09adS1hTEoxQWxHQlZoejhBQXpCZGc1Z1VWeW1BX3hVUEJlc0ZFdw?oc=5'
-  [RSS#10] desc='<a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxQZHo2dGZ0Q2FsY3BRNmplaXVyNC1QUXVGa1V0NVpRcHc2elNqZVVIQ0gtck42N213RWtEZHhGYTllZGdRaGtGNVlQdV9vRVlsRmpEd2RicFExRlRzTW9IY09adS1hTEoxQWxHQlZoejhBQXpCZGc1Z1VWeW1BX3hVUEJlc0ZFdw?oc=5" target="_blank">レース結果</a>&nbsp;&nbsp;<font color="#6f6f6f">JRA日本中央競馬会</font>'
-  有効エントリー: 105 件
+  [HTTP] 200 127122 bytes
+  有効エントリー: 103 件
 フィード取得中: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%83%AC%E3%83%BC%E3%82
-  [HTTP] 200 120317 bytes
-  有効エントリー: 102 件
+  [HTTP] 200 119290 bytes
+  有効エントリー: 100 件
 フィード取得中: https://news.google.com/rss/search?q=%E9%87%8D%E8%B3%9E+%E7%AB%B6%E9%A6%AC+%E5%8
-  [HTTP] 200 127681 bytes
+  [HTTP] 200 128923 bytes
   有効エントリー: 100 件
 フィード取得中: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+%E3%83%AC%E3%83%BC%E3%82
-  [HTTP] 200 128232 bytes
+  [HTTP] 200 128765 bytes
   有効エントリー: 100 件
 フィード取得中: https://news.google.com/rss/search?q=JRA+%E7%AB%B6%E9%A6%AC+%E9%A8%8E%E6%89%8B&h
-  [HTTP] 200 123018 bytes
-  有効エントリー: 100 件  [警告] HTTP取得失敗 (https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+news): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+news.yahoo.co.jp&hl=ja&gl=JP&ceid=JP:ja
-
+  [HTTP] 200 124035 bytes
+  有効エントリー: 100 件
 フィード取得中: https://news.google.com/rss/search?q=%E7%AB%B6%E9%A6%AC+news.yahoo.co.jp&hl=ja&g
-  [HTTP] 429 1103 bytes
+  [HTTP] 200 128367 bytes
+  有効エントリー: 100 件
 JRA公式ニュースをスクレイピング中...
   [HTTP] 200 117481 bytes
   [JRA] 1 件スクレイプ
-未投稿エントリー: 485 件
+未投稿エントリー: 596 件
+  [除外:retrospective] （プレイバック）【2026年GIプレイバック(下半期)】オンブズマンの有終V、クロワデュノールの復活劇など
+  [除外:retrospective] （振り返）落合博満氏 今村聖奈騎手 武豊騎手の記録は「すごいことだよ」【26年振り返り】（スポニチアネックス） - Yahoo!ニ
+  [除外:deny_keyword] （競輪）矢作芳人調教師が語る「KEIRINグランプリ」の魅力 「推し選手」と楽しむ4分間のドラマ
   [除外:retrospective] （回顧）「幻の3000勝」「栗東にキツネ」「おっさんずラブ？」2026年のさまざまな競馬シーンを写真で回顧 - 東スポ競馬
-  [除外:retrospective] （振り返）【東京大賞典】総賞金50億円超・海外G1歴代最多4勝！日本競馬の歴史を変えたフォーエバーヤング 数々の偉業を振り返る -
   [除外:retrospective] （回顧）武豊「距離はちょっと長い…」 有馬記念でメイショウタバルのハイペース逃げ…レース回顧「悔いはない」 - netkeiba
-  [除外:retrospective] （回顧）武豊「距離はちょっと長い…」 有馬記念でメイショウタバルのハイペース逃げ…レース回顧「悔いはない」（スポニチアネックス）
-  [除外:daily_column] （今日の世麗）【阪神アーバン競馬・今日の世麗】園田競馬２９日は４鞍に騎乗 １２Ｒの３連勝の懸かるクレスコユウシャに期待を寄せる - a
-  [除外:retrospective] （振り返）【沢田康文の欧州競馬リポート】種牡馬リーディングを振り返る フランスはシーザスターズ 英愛はナイトオブサンダー - サン
-  [除外:retrospective] （振り返）断然1位は“レジェンド”武豊騎手のあのフレーズ! 26年競馬界を名言で振り返る - netkeiba
+  [除外:retrospective] （回顧）武豊「距離はちょっと長い…」 有馬記念でメイショウタバルのハイペース逃げ…レース回顧「悔いはない」 - スポニチ Spo
   [除外:retrospective] （回顧）【有馬記念回顧】近年の GIでは珍しいタフな一戦 クロワデュノールの強さが際立った理由 - netkeiba
   [除外:retrospective] （回顧）【ホープフルS回顧】スタースポットが無敗でGⅠ制覇 「魔境」で輝いた母父サクラバクシンオー譲りの粘り（SPAIA競馬） 
-  [除外:retrospective] （回顧）【有馬記念・レース回顧】相当なタフさが求められた一戦 年度代表馬はクロワデュノールかそれとも…（東スポ競馬） - Yah
+  [除外:retrospective] （回顧）【有馬記念回顧】クロワデュノールを勝利に導いたC.デムーロ騎手の嗅覚 バステールにも大きな収穫があった名勝負 - Yah
+  [除外:retrospective] （回顧）【阪神C回顧】ダイヤモンドノットが示した距離延長への手応え 群雄割拠のマイル戦線へ視界良好（SPAIA競馬） - Yah
   [除外:retrospective] （回顧）【有馬記念2026】重賞回顧 クロワデュノール、勝利を呼び込んだ3つのポイントとは｜競馬サプリ - 競馬予想のウマニティ
+  [除外:retrospective] （秘話）世界一キュートなラッピング馬運車「フォーエバーヤング号」が背負う使命 矢作調教師との制作秘話も（東スポ競馬） - Yah
   [除外:retrospective] （回顧）【有馬記念・レース回顧】相当なタフさが求められた一戦 年度代表馬はクロワデュノールかそれとも… - 東スポ競馬
   [除外:deny_keyword] （プレゼントキャンペーン）有馬記念ウィーク！SPプレゼントキャンペーン #競馬 #競馬BEAT #カンテレ #田口貫太 - ktv.jp
+  [除外:retrospective] （振り返）「パドックで叫び声」「SNSでの誹謗中傷」競馬ファンの“マナー問題”なぜ頻発？ 2026年“競馬界の重大ニュース”を振り
   [除外:retrospective] （思い出）【名古屋大賞典】3歳牝馬のロンギングフォユーが重賞連勝　JRA勢は23連勝　荻野極騎手「いい思い出となりました」 | 競
   [除外:retrospective] （回顧）【チャンピオンズC2026】重賞回顧 勝利のルートは先行、インだけ！枠順が演出したスローに近い流れ｜競馬サプリ - 競馬
-競馬関連フィルタ後: 470 件
-  [除外:low_value] （展望・予想）有馬記念で1893万円的中のYouTuber、オッズは「多くの方の購入が本当に集中した結果」 “本気予想”も明かす（EN
+  [除外:retrospective] （80周年）港区ホームページ／港区政80周年記念「芝大門賞」を開催します - 港区
+競馬関連フィルタ後: 578 件
+  [除外:low_value] （展望・予想）【中山金杯予想オッズ】カラマティアノスが予想1番人気
+  [除外:low_value] （展望・予想）【京都金杯予想オッズ】アクセスが予想1番人気
+  [除外:low_value] （展望・予想）【中山金杯2027】データで見る有力ステップレース 大混戦模様のなか浮かび上がってきた期待の3頭 - 競馬予想のウマニテ
   [除外:low_value] （展望・予想）【中山金杯2027】勝ち馬予想の金言録「中山金杯は、4,7の嵐を待て」 - 競馬予想のウマニティ
   [除外:low_value] （地方競馬）ばんえい競馬30年ぶりベルジャン種導入 血統の偏り解消し競技レベル向上へ - 北海道新聞デジタル
-  [除外:low_value] （展望・予想）ハギノビジョウフ - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）ブライトアベニュー - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）ペプチドホクシー - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）クシュラモクリ - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）テンスペースワン - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）ブライトサンライズ - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）ワッチャン - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）ラスカルパフェ - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）キャルトーチ - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）プラージュミネット - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）ランランランアスク - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）カニオル - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）イージーデイ - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）ターンズホワイト - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）ヴィアマネンス - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）マグナムトルネード - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）モアトゥカム - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）ココブランシュ - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）タニセンダンサー - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）ダンツサバンナ - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）スピーダーヴィオレ - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）ルダイヤ - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）キッスミー - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）アンボヌール - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）ハイアーセルフ - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）シーシーズザシー - 競走馬 - ＴＯＰ - 競馬予想のウマニティ
-  [除外:low_value] （展望・予想）【中山金杯予想】高齢馬の多い中山金杯 | 競馬コラム - netkeiba - netkeiba
+  [除外:low_value] （地方競馬）ばんえい競馬30年ぶりベルジャン種導入 血統の偏り解消し競技レベル向上へ - 47NEWS
   [除外:low_value] （展望・予想）【京都金杯2027】過去データの傾向と対策 断然内枠有利！1～4枠と5～8枠の成績はダブルスコア以上の差が開く - 競馬
-  [除外:low_value] （地方競馬）令和8年度 第10回水沢競馬 後半 走路状況について - 岩手競馬
-  [除外:low_value] （地方競馬）【阪神アーバン競馬・人気ジョッキーは語る】フライトリーダー（１Ｒ）に手応えを感じる土方颯太騎手「追い切りの動きはよかった
   [除外:low_value] （地方競馬）【阪神アーバン競馬・人気ジョッキーは語る】フライトリーダー(1R)に手応えを感じる土方颯太騎手「追い切りの動きはよかった
   [除外:low_value] （地方競馬）【阪神アーバン競馬】有馬記念は終わったけど…「まだ俺たちには有馬温泉記念がありまっせ！」ＳＮＳが熱いお湯のように沸く -
-  [除外:low_value] （地方競馬）【阪神アーバン競馬】有馬記念は終わったけど…「まだ俺たちには有馬温泉記念がありまっせ！」ＳＮＳが熱いお湯のように沸く -
-  [除外:low_value] （地方競馬）【数字でみる北区】 なぜ品川区にある大井競馬場から北区に6億円？｜東京都北区 - 選挙ドットコム
-  [除外:low_value] （地方競馬）地方競馬 - 2026年12月28日（月）大井競馬場 レース一覧 日程・結果 - スポーツナビ
-  [除外:low_value] （展望・予想）どの新聞で予想していますか？　有馬記念当日、中山競馬場で100人に聞いたところ… - 日刊スポーツ
   [除外:low_value] （地方競馬）【中島記念・佐賀】ミッキークレストが２連勝で重賞初勝利 単勝１・２倍のテイエムサンレーヴをゴール前で差し切る - スポー
   [除外:low_value] （地方競馬）【中島記念・佐賀】ミッキークレストが２連勝で重賞初勝利 単勝１・２倍のテイエムサンレーヴをゴール前で差し切る - 馬トク
   [除外:low_value] （地方競馬）【金杯・水沢】マカヒキ産駒のセイカールトンが逃げ切って重賞３勝目 笠松から参戦の筒井勇介騎手「騎手冥利に尽きます」 - 
+  [除外:low_value] （展望・予想）「意味不明だ！」 なぜ有馬記念で8番人気“伏兵”バステールが2着に入った3連単の払戻金が1番人気「5150円」と低くなる
   [除外:low_value] （地方競馬）【水沢競馬 金杯】セイカールトン重賞3勝目 筒井勇介「岩手の馬での勝利は騎手冥利に尽きる」 - ライブドアニュース
   [除外:low_value] （地方競馬）【水沢競馬 金杯】セイカールトン重賞3勝目 筒井勇介「岩手の馬での勝利は騎手冥利に尽きる」 - スポニチ Sponich
   [除外:low_value] （展望・予想）【今週の予想結果】アンカツ大的中！お祭りレースで競馬ラボが大活躍！ - 競馬ラボ
-  [除外:low_value] （レース後コメント）【カウントダウンSレース後コメント】シカゴスティング吉田隼人騎手ら | 競馬ニュース - netkeiba - netk
-  [除外:low_value] （レース後コメント）【サンクフルSレース後コメント】ゴッドエスパーダ角田大和騎手ら | 競馬ニュース - netkeiba - netkei
-  [除外:low_value] （展望・予想）【12/27 有馬記念ほか】中山ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkei
   [除外:low_value] （展望・予想）【12/27 ギャラクシーSほか】阪神ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - net
-  [除外:low_value] （レース後コメント）【ギャラクシーSレース後コメント】スリーピース酒井学騎手ら | 競馬ニュース - netkeiba - netkeiba
   [除外:low_value] （レース後コメント）【ギャラクシーSレース後コメント】スリーピース酒井学騎手ら - netkeiba
   [除外:low_value] （地方競馬）【３１日 園田１１Ｒ 園田ジュニアカップ】ジューンスピークが重賞初勝利へ - デイリースポーツ
-  [除外:low_value] （展望・予想）【有馬記念2026】入線速報（中山競馬場） - 競馬予想のウマニティ
   [除外:low_value] （地方競馬）岩手競馬の売り上げが過去最高 盛岡と水沢に競馬場、好調の理由は（朝日新聞） - Yahoo!ニュース
   [除外:low_value] （展望・予想）【競馬予想】昨年の有馬記念をズバリ的中させた美人勝負師 人気薄にも目をつけた大胆予想で再び高配当ゲットを狙う - web
   [除外:low_value] （展望・予想）シリウスS2027特集 - 出馬表・レース結果 - 競馬予想のウマニティ
   [除外:low_value] （展望・予想）【12/26 阪神Cほか】阪神ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeib
+  [除外:low_value] （展望・予想）【有馬記念】終わり良ければ総て良し。逆転を告げる穴馬2頭！ | 3つ星穴馬 - 競馬ラボ
   [除外:low_value] （地方競馬）有馬記念の資金稼ぎは佐賀最終レース！半数以上で万馬券、鍵は差し馬／佐賀競馬・大恵総合研究所佐賀支部 - スポーツナビ
-  [除外:low_value] （地方競馬）【兵庫ゴールドトロフィー】ベルジュロネットが重賞初V　園田ゆかりの西村淳也騎手「そのたんと一緒に写れてよかった」 | 競
+  [除外:low_value] （展望・予想）【有馬記念】レース展望（サンケイスポーツ） - Yahoo!ニュース
   [除外:low_value] （地方競馬）近走不振馬たちのレースは普段以上に前有利！？昨夜からスタートの極選14頭立て／佐賀競馬・大恵総合研究所佐賀支部 - スポ
+  [除外:low_value] （展望・予想）【netSAGAkeiba】佐賀競馬 全レース無料予想 - netkeiba
+  [除外:low_value] （地方競馬）大井競馬場で恒例のイルミネーションイベント（ABEMA TIMES） - Yahoo!ニュース
   [除外:low_value] （展望・予想）【カペラS予想】JRA唯一のダート1200m重賞 急坂待つタフな中山スピード勝負 | 競馬ニュース - netkeiba
   [除外:low_value] （展望・予想）【12/13 阪神JFほか】阪神ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkei
   [除外:low_value] （展望・予想）【12/13 知立Sほか】中京ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeib
+  [除外:low_value] （地方競馬）月曜夜も佐賀競馬！最終レースは万馬券続出の多頭数14頭立て／佐賀競馬・大恵総合研究所佐賀支部 - スポーツナビ
   [除外:low_value] （展望・予想）【12/6 りんくうSほか】阪神ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkei
   [除外:low_value] （展望・予想）【佐賀・フォーマルハウト賞2026】地方競馬重賞展望 ブリーズホープで長谷川蓮騎手が重賞初勝利を狙う - 競馬予想のウマ
   [除外:low_value] （展望・予想）【12/6 チャンピオンズCほか】中京ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - net
@@ -151,24 +125,7 @@ JRA公式ニュースをスクレイピング中...
   [除外:low_value] （展望・予想）【11/23 奥羽Sほか】福島ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeib
   [除外:low_value] （展望・予想）【11/22 マイルCSほか】京都ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netke
   [除外:low_value] （展望・予想）【11/22 霜月Sほか】東京ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeib
-  [除外:low_value] （地方競馬）【仁淀川特別・高知】単勝１．７倍のメイショウミカワが準重賞初勝利 岡遼太郎騎手「馬が頑張ってくれたおかげです」（馬トク報  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"\x7fAU_yqLMjVBmQCc1cLI3wvPj70PF7NhcyDY1wYFe566q9gx-w-oVtK12g'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTE1q'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTE1qVkJtUUN'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTE1qVkJtUUN'
-  [スキップ] URL解決失敗 → 次の候補へ (1件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"PAU_yqLP29ysNVxhfl3JQy1qeY7IpvmHBvg7IMV4AdmcoZLY3H2HQ-dtL'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMiUEFVX3lxTFAy'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMiUEFVX3lxTFAyOXlzTlZ'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMiUEFVX3lxTFAyOXlzTlZ'
-  [スキップ] URL解決失敗 → 次の候補へ (2件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"\x7fAU_yqLMyi5JeT_yRzuXqw-bLzT2E0hTkp4Le47AespHDPRfG8lCbPE_t'
-
+  [除外:low_value] （地方競馬）【仁淀川特別・高知】単勝１．７倍のメイショウミカワが準重賞初勝利 岡遼太郎騎手「馬が頑張ってくれたおかげです」（馬トク報
   [除外:low_value] （展望・予想）【11/21 シトリンSほか】京都ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netke
   [除外:low_value] （地方競馬）元JRA騎手・永野猛蔵が約2年ぶりに騎手復帰へ！佐賀で免許試験に合格、12月から再出発（競馬のおはなし） - Yahoo
   [除外:low_value] （地方競馬）元JRAの永野猛蔵氏が佐賀競馬で騎手試験合格!調整ルームでのスマホ使用で引退から約2年ぶり復帰　矢部美穂の夫・山林堂信彦
@@ -191,216 +148,54 @@ JRA公式ニュースをスクレイピング中...
   [除外:low_value] （展望・予想）【10/10 御陵Sほか】京都ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeib
   [除外:low_value] （展望・予想）【重賞見どころ・アイルランドT】オークス馬カムニャック登場、得意の東京で約1年ぶり勝利なるか - スポーツナビ
   [除外:low_value] （展望・予想）【毎日王冠2026】実績上位馬を最優先 重賞未勝利馬の評価は大きく下げた方が良い根拠 - 競馬予想のウマニティ
+  [除外:low_value] （地方競馬）船橋競馬にて冠レース 「帰還者の魔法は特別です デジール杯」開催決定︕ | ニュース | アニプレックス オフィシャルサ
   [除外:low_value] （地方競馬）【阪神アーバンナイター】エコロガイアが逃げ切って重賞初勝利　小牧太騎手「いいスピードを持っている」園田チャレンジC | 
+  [除外:low_value] （地方競馬）浦和競馬 新たなレース発走前映像を放映開始 - PR TIMES
   [除外:low_value] （地方競馬）【地方競馬】バドラが園田プリンセスカップで重賞初勝利 単勝１・０倍の断然人気に応えて逃走劇 - netkeiba
   [除外:low_value] （展望・予想）【9/13 セントライト記念ほか】中山ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - net
   [除外:low_value] （展望・予想）【9/13 ローズSほか】阪神ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeib
   [除外:low_value] （展望・予想）【9/12 チャレンジCほか】阪神ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netke
+  [除外:low_value] （展望・予想）【9/12 ラジオ日本賞ほか】中山ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netke
   [除外:low_value] （展望・予想）【9/6 セントウルSほか】阪神ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkei
   [除外:low_value] （展望・予想）【中京2歳S予想】JRA2歳重賞第3弾 今回も未勝利馬の取捨がカギ | 競馬ニュース - netkeiba - netk
   [除外:low_value] （展望・予想）【8/29 BSN賞ほか】新潟ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeib
   [除外:low_value] （展望・予想）【8/29 長篠Sほか】中京ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeiba
+  [除外:low_value] （地方競馬）浦和競馬場で新座市協賛レースを開催します - 新座市
   [除外:low_value] （展望・予想）【新潟2歳S予想】世代最初のマイル重賞 新潟の長い直線勝負と未勝利馬の取捨がカギ | 競馬ニュース - netkeiba
   [除外:low_value] （展望・予想）【8/16 NST賞ほか】新潟ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeib
   [除外:low_value] （展望・予想）【8/16 中京記念ほか】中京ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeib
+  [除外:low_value] （地方競馬）【地方競馬】オマツリオトコが園田・摂津盃で重賞２勝目　吉原寛は兵庫所属馬で２日連続重賞Ｖ | 競馬ニュース - netk
   [除外:low_value] （展望・予想）【7/26 関屋記念ほか】新潟ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeib
   [除外:low_value] （展望・予想）【7/12 七夕賞ほか】福島ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeiba
   [除外:low_value] （展望・予想）【7/12 巴賞ほか】函館ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeiba
   [除外:low_value] （展望・予想）【6/28 函館記念ほか】函館ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeib
   [除外:low_value] （展望・予想）【6/21 府中牝馬Sほか】東京ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkei
+  [除外:low_value] （展望・予想）【6/20 スレイプニルSほか】東京ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netk
   [除外:low_value] （展望・予想）【6/14 宝塚記念ほか】阪神ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeib
   [除外:low_value] （展望・予想）【6/7 安田記念ほか】東京ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netkeiba
   [除外:low_value] （展望・予想）【5/31 日本ダービーほか】東京ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - netke
   [除外:low_value] （展望・予想）【5/17 ヴィクトリアマイルほか】東京ダイジェスト/JRAレース結果 | 競馬予想動画 - netkeiba - ne
-見られない種類の記事を除いた後: 344 件
-フィルタ「24時間以内」: 直接ニュース 0件 / 直接コラム 0件 / GoogleNews 106件 → 候補プール 20件
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTE1qVkJtUUNjMWNMSTN3dlBqNzBQRjdOaGN5RFkxd1lGZTU2NnE5Z3gtdy1vVnRLMTJnOXRFbkFZTHhhVUNRbWkyZTJvNjU4eWNOeHRnRFV2R25iVEVydDZHZUppTlJlSG5iczFtR0hzb3o0al9uUHBiMWpPMzY1VGM'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMiUEFVX3lxTFAyOXlzTlZ4aGZsM0pReTFxZVk3SXB2bUhCdmc3SU1WNEFkbWNvWkxZM0gySFEtZHRMb2lBd0lDWnFHSWVxZk1tU1VqLWs0SG40'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTE15aTVKZVRfeVJ6dVhxdy1iTHpUMkUwaFRrcDRMZTQ3QWVzcEhEUFJmRzhsQ2JQRV90Yi1lTWhSMnpBRkVtUVd0T0ZvWk1rLUVfQVFHX3BVVjZGTE1KYjJ4TzNmTTFVZE5aenlSQVVlOFRBbncxWksyWm1BQXNERTQ'  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTE15'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTE15aTVKZVR'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTE15aTVKZVR'
-  [スキップ] URL解決失敗 → 次の候補へ (3件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"\x8c\x01AU_yqLPB-IqYFRnah0eyvVGUTIYQ0ZfiDkKCRrjMaR9NXs_AzPIhplt'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=429 final='https://news.google.com/__i/rss/rd/articles/CBMijAFBVV95cUxQ'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMijAFBVV95cUxQQi1JcVl'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMijAFBVV95cUxQQi1JcVl'
-  [スキップ] URL解決失敗 → 次の候補へ (4件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"\x7fAU_yqLMUqL9GQ1bh9FYXEX-U0a7D_LcJ1KFdeHUmfNiQsTh2q8HwWFpp'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTE1V'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTE1VcUw5R1E'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTE1VcUw5R1E'
-  [スキップ] URL解決失敗 → 次の候補へ (5件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"\x7fAU_yqLP44qOrcGyTZpoGJy4-DJyPjotqBpDolPR7XzjmAXd57VKJw-3k'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTFA0'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTFA0NHFPcmN'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTFA0NHFPcmN'
-  [スキップ] URL解決失敗 → 次の候補へ (6件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"\x7fAU_yqLNR_Xq-bAcwWZZPXsb1RKhMokLgSpB1mkulQylROEua2j_RFs_K'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTE5S'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTE5SX1hxLWJ'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTE5SX1hxLWJ'
-  [スキップ] URL解決失敗 → 次の候補へ (7件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"cAU_yqLN5er5rJYwENR_mTX60-sMNVbrZGk6m9mVWC87l4TBo3lseaA8h'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMiY0FVX3lxTE41'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMiY0FVX3lxTE41ZXI1ckp'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMiY0FVX3lxTE41ZXI1ckp'
-  [スキップ] URL解決失敗 → 次の候補へ (8件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"pAU_yqLO5kbIaFlW4bkn5bNmTjPtTDCY6PM14FK5DN5P9fS1pZ-iZnY0X'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMicEFVX3lxTE81'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMicEFVX3lxTE81a2JJYUZ'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMicEFVX3lxTE81a2JJYUZ'
-  [スキップ] URL解決失敗 → 次の候補へ (9件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"_AU_yqLPhrmHA_OzfqI9O7fg6EfbAIl6G4fbrHD1ByXmyTR3dWlSSMG_A'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMiX0FVX3lxTFBo'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMiX0FVX3lxTFBocm1IQV9'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMiX0FVX3lxTFBocm1IQV9'
-  [スキップ] URL解決失敗 → 次の候補へ (10件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"\x7fAU_yqLMcOLUxcQozit-6qx-_Hn4usvaTrgsJjRBO9ybryAwIx7MtIFjP'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=429 final='https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTE1j'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTE1jT0xVeGN'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTE1jT0xVeGN'
-  [スキップ] URL解決失敗 → 次の候補へ (11件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"TAU_yqLN4hJJESkai8dHWqyYEMyccE5tXk9_Xf2ermiSAqusSiHBc2Ycs'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMiVEFVX3lxTE40'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=429 final='https://news.google.com/rss/articles/CBMiVEFVX3lxTE40aEpKRVN'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMiVEFVX3lxTE40aEpKRVN'
-  [スキップ] URL解決失敗 → 次の候補へ (12件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"_AU_yqLMgPggxYc00bUIK6Y0uK6k7b2RSz-Yc_vnVsVf1UFT0rau5ofrc'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMiX0FVX3lxTE1n'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMiX0FVX3lxTE1nUGdneFl'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMiX0FVX3lxTE1nUGdneFl'
-  [スキップ] URL解決失敗 → 次の候補へ (13件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"zAU_yqLPZsWLHbLohA40fAeN1O7tE09iXW5dvuemkhQ2H3950DETRYJuk'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMiekFVX3lxTFBa'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMiekFVX3lxTFBac1dMSGJ'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMiekFVX3lxTFBac1dMSGJ'
-  [スキップ] URL解決失敗 → 次の候補へ (14件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"FAU_yqLMOzLbEmT_VLJsmXOVgL8uLPdFSg7or06-JkUYJJZCSpPXPkXyl'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMiRkFVX3lxTE1P'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMiRkFVX3lxTE1PekxiRW1'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMiRkFVX3lxTE1PekxiRW1'
-  [スキップ] URL解決失敗 → 次の候補へ (15件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"\x7fAU_yqLPZfUqk3mppeJeU7dt1Kl758I1pdEI-c6stKPbhctOEyKZIMGxq'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTFBa'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTFBaZlVxazN'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTFBaZlVxazN'
-  [スキップ] URL解決失敗 → 次の候補へ (16件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"cAU_yqLNzrd9k9jdRSrFtnFmhyuKQ6LEOUsAXLiLhJz1TYt2hqKs4vCW6'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMiY0FVX3lxTE56'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMiY0FVX3lxTE56cmQ5azl'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMiY0FVX3lxTE56cmQ5azl'
-  [スキップ] URL解決失敗 → 次の候補へ (17件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"sAU_yqLNErjFknOxDdEycfoavTFGrvHaKCNQa_QAewLNt7YXupad-rma0'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMic0FVX3lxTE5F'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMic0FVX3lxTE5FcmpGa25'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=429 final='https://news.google.com/rss/articles/CBMic0FVX3lxTE5FcmpGa25'
-  [スキップ] URL解決失敗 → 次の候補へ (18件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"\x7fAU_yqLMmLAypEuf1H_sdPUDXOSipjxaYK59ngK0UPTlB_m_gcJZzBG2k'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTE1t'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTE1tTEF5cEV'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTE1tTEF5cEV'
-  [スキップ] URL解決失敗 → 次の候補へ (19件スキップ済)
-  [GNews] base64デコード成功だがURL抽出失敗。decoded='\x08\x13"\x7fAU_yqLPYhqRpqOaPb04LF-pbmsM5DUMXelyKWQwn9pbRfRhl04QWaQ4h'
-  [GNews resolve] 全パターン失敗
-  [GNews] __i/rss/rd 失敗 (step1/desktop): status=200 final='https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTFBZ'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (desktop): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTFBZaHFScHF'
-  [GNews resolve] 全パターン失敗
-  [GNews] rss/articles direct 失敗 (mobile): status=200 final='https://news.google.com/rss/articles/CBMif0FVX3lxTFBZaHFScHF'
-  [スキップ] URL解決失敗 → 次の候補へ (20件スキップ済)
-
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): ''
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTE1VcUw5R1ExYmg5RllYRVgtVTBhN0RfTGNKMUtGZGVIVW1mTmlRc1RoMnE4SHdXRnBwWjU2ZG5zX0hZdGRpYWF0TkUxV1dRdms0Z1daS2U1aF9DTUc0UUxVdFZmcWs2ekxMMl9KM3YxVkE3c1B3Zm9kTDhuUDFmdUE'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTFA0NHFPcmNHeVRacG9HSnk0LURKeVBqb3RxQnBEb2xQUjdYemptQVhkNTdWS0p3LTNrR0NxUU1FeERQSEhUUF82ZzlQbTNBeWRjU2x0dU1hd1ZEblVwSExFa1NhQjl3bU9RRkZvQUVxRkhIRE9xZ1M5eWVsRmRxSW8'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTE5SX1hxLWJBY3dXWlpQWHNiMVJLaE1va0xnU3BCMW1rdWxReWxST0V1YTJqX1JGc19LWTVISGVZcGlScjJoWUxvVUJnTzJGNi1nUlFMZlpzVUthclNrSTJyTm1wT1NFelFNZzczZDRhMC1QdW5XRU1heDdDM200ZHM'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMiY0FVX3lxTE41ZXI1ckpZd0VOUl9tVFg2MC1zTU5WYnJaR2s2bTltVldDODdsNFRCbzNsc2VhQThoZng5SU1tdHNQU3JzdFhlUkE5LUxZVHpFVHNYc3BpRG5aVmFrbGJqUjdaZw'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMicEFVX3lxTE81a2JJYUZsVzRia241Yk5tVGpQdFREQ1k2UE0xNEZLNURONVA5ZlMxcFotaVpuWTBYOHVqRXV3bGhudXAybUc4MXR4LTlBNjhhTUFsVVZUZG5OZndkZzNqdTA0bkdNSGFHdkp6QlUyY1LSAXZBVV95cUxNUkFBelhBX19QSmdCMkdqMl9VOE9fTmtndVp1VzNxSmQtUWJrWHJTN284VnBBWDVvSDNHUl9jdTNCTkJlam1GWG1CM2ZSRFJhQ2JUU3lqQklpeTNId2RvTDlFeVdZLUF1QVluYXpxSnhoVk1HdWhR'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMiX0FVX3lxTFBocm1IQV9PemZxSTlPN2ZnNkVmYkFJbDZHNGZickhEMUJ5WG15VFIzZFdsU1NNR19BRWo5WDlJd2VCQ3Bwd0dsc0hDYUxqUXl0aDZIVEp5UzVlQ1lHSDNB'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): ''
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMiVEFVX3lxTE40aEpKRVNrYWk4ZEhXcXlZRU15Y2NFNXRYazlfWGYyZXJtaVNBcXVzU2lIQmMyWWNzcGNmVzhzVVBSWW1mdG90S3Z3cWZuSkNwOVBHXw'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMiX0FVX3lxTE1nUGdneFljMDBiVUlLNlkwdUs2azdiMlJTei1ZY192blZzVmYxVUZUMHJhdTVvZnJjeWd4bFM1c1NXem1WdG11SmVHTGxUWEFVNU5xSGI2QVl4ZzE1V004'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMiekFVX3lxTFBac1dMSGJMb2hBNDBmQWVOMU83dEUwOWlYVzVkdnVlbWtoUTJIMzk1MERFVFJZSnVrTkdsQ3psM0kxOXVpWG5oa19WYjhPS3ZfcWhOVm51Y0tZRDB1anBUcmR6aTNXZDFkMnJUdk1JeVlCMHdDUFByVnNB0gF_QVVfeXFMTmJjUlFrR3NHT1hGN3hPRW5TN21Ga1FOVENtd2lnbW55cTBCUHpMdDMzbDJJbUVLSGxUN29mVkhNUWNDUXRRdV9KcFU5NlJieWtaOWM1TUpTVERqb1dGbV9uMmZaY0kwWW5PYkdwei1ZSTRLNVlhQzBtNlhRNGJjMA'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMiRkFVX3lxTE1PekxiRW1UX1ZMSnNtWE9WZ0w4dUxQZEZTZzdvcjA2LUprVVlKSlpDU3BQWFBrWHlsSzhhOWVJLXc0OXN2M2c'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTFBaZlVxazNtcHBlSmVVN2R0MUtsNzU4STFwZEVJLWM2c3RLUGJoY3RPRXlLWklNR3hxRXZ0LVlOWTFkaG1XV0lyTlNLdV9zdFJ3MUFFYzE4TF8wR2NhTktZUndsX1c2VFZ1VmJBN2lSZGpDYllTdU1YR2xZUm5vSWc'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMiY0FVX3lxTE56cmQ5azlqZFJTckZ0bkZtaHl1S1E2TEVPVXNBWExpTGhKejFUWXQyaHFLczR2Q1c2Ym1laElLSTBJOG9pY2VJVjFhVlFEOF85RWpMb2dLRk9GbnFvN001ZmFTWQ'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMic0FVX3lxTE5FcmpGa25PeERkRXljZm9hdlRGR3J2SGFLQ05RYV9RQWV3TE50N1lYdXBhZC1ybWEwYWtyajVsSlNvRDlLWnRjRjROcnREd21LdmdVdWVNZnJLU1A2QUhMbGJFYWZyYUZVeGFac3Z6a2NnbEE'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTE1tTEF5cEV1ZjFIX3NkUFVEWE9TaXBqeGFZSzU5bmdLMFVQVGxCX21fZ2NKWnpCRzJrbzEwVjFNNmhIREhnV1dTOFdUOXVaWDlyNlVsb09Ndnl1WUQyRUFwWkRNWDYyTmFCdjA0WWMyOVZYejVSaVJYUE00X0t3RnM'
-  [GNews] URL解決試行中...
-  [GNews] __i/rss/rd canonical (step1/desktop): 'https://news.google.com/__i/rss/rd/articles/CBMif0FVX3lxTFBZaHFScHFPYVBiMDRMRi1wYm1zTTVEVU1YZWx5S1dRd245cGJSZlJobDA0UVdhUTRoek5MaGJ2YmRqd24zYlBPR3Q5YkpqLUNGbkNPd0h2b2RLNFlpR1p1TnFUNEUtWkpTX3ZEQ2RTNlUxYVRyQXl6aVRyNkRsM3c'
-フォールバック補完: 2件をRSSサマリーのみで追加 (スキップ済 20件中)
-  取得(RSS): 【東京大賞典】6番人気の3歳馬フィンガーが快勝！フォーエバーヤングはラストランで国内初黒星…4着に敗れる - Yahoo [2026-12-29T07:27:35]
-  取得(RSS): フォーエバーヤング黒星 現役に幕 - Yahoo!ニュース [2026-12-29T07:27:32]
+見られない種類の記事を除いた後: 476 件
+フィルタ「24時間以内」: 直接ニュース 23件 / 直接コラム 3件 / GoogleNews 138件 → 候補プール 20件
+  [HTTP] 200 75868 bytes (attempt 1)
+  [DEBUG] フェッチURL: https://news.netkeiba.com/?pid=news_view&no=353961
+  [DEBUG] HTML長: 66800文字
+  [DEBUG] RSS元サマリー(202文字): '「東京大賞典・Ｇ１」（２９日、大井）\n\n\u3000東京大賞典でラストランを迎えたフォーエバーヤングは、単勝１・７倍の圧倒的な支持を集めるも４着に敗れた。史上初となるサウジＣ連覇、ＢＣクラシックを日本調教馬史上'
+  [DEBUG] 抽出方法: netkeiba本文 / og:desc(130文字)
+  [DEBUG] 最終本文全文(1082文字):
+「東京大賞典・Ｇ１」（２９日、大井） 東京大賞典でラストランを迎えたフォーエバーヤングは、単勝１・７倍の圧倒的な支持を集めるも４着に敗れた。史上初となるサウジＣ連覇、ＢＣクラシックを日本調教馬史上初制覇など、数々の偉業を成し遂げた世界ナンバー１ホースの全戦で手綱を取ったのが、坂井瑠星騎手＝栗東・矢作＝だ。 史上２頭目となるブリーダーズカップクラシック連覇に挑む同馬を見たくて、プライベートで渡米した。しかし、願いは届かず…。道中２番手から伸び切れず、５着に敗れる姿を見届けた。記者としては、引き揚げてきた坂井の心境が心配だった。ところが、矢作師と言葉を交わした後の彼は、穏やかな表情を浮かべていた。なぜ？見間違えたのか？沈痛な面持ちの矢作師とは対照的だったのが印象に残っている。 その夜、私の携帯が鳴った。声の主は坂井。取材の中で、少し前から同馬の走りに違和感を覚えていたと聞いた。同馬の大ファンでもある記者が「私はフォーエバーヤングの活躍に間に合わなかったのかもしれないですね…」と漏らすと、こう返ってきたのだ。 「それは違うよ、フォーエバーヤングのラストランに間に合ったんだよ」と力強い声。「ずっとトップを維持できる馬はいない。でも１０年後、２０年後もあの馬をブリーダーズカップで見られたこと、あのアメリカで大歓声を迎えられた中で走っていた名馬を見た経験は、絶対一生自慢できる」と言い切った。 あの穏やかな目は、きっとやり切ったから-。常に勝つことを求められ続けた人馬の長い旅が、終わりに近づいていることを意味する表情だったのかもしれない。 そして迎えた東京大賞典。世界一の馬にまたがった主戦騎手は、優しい笑みを浮かべていた。「みんなが撮りやすいようにパドックを回ったよ。世界一の馬を日本の皆さんに見てもらえた」と柔和な顔。相棒との最後のレースを終え、「無事に馬が止まった時はうれしかったというか、ホッとした気持ちが大きかった」と安どし、大井競馬場をあとにした。 「この馬が勝ってきたレース、この馬が残してきた道のりは全く色あせることはないですし、昨年のサウジＣ、ＢＣの走りは『紛れもなく世界一のダートホースだった』と思います」と最高の相棒をねぎらった。 だから、きょうのレースを見た皆さんも、世界一の名馬に間に合ったのです。いつか、この馬が走る姿を見たことを、誰かに自慢できる日が来るでしょう。取材の最後、「夢みたいな３年間でした」と話した坂井。フォーエバーヤングと坂井瑠星が残してくれた夢は、これからも私たちの胸の中に-。 （デイリースポーツ・野里美央）
+  [DEBUG] ---END---
+  取得: 【地方競馬】東京大賞典　フォーエバーヤングに「間に合った」あなたへ　坂井瑠星が米国で記者に伝えた言葉 [2026-12-29T18:34:00]
+  [HTTP] 200 72473 bytes (attempt 1)
+  [DEBUG] フェッチURL: https://news.netkeiba.com/?pid=news_view&no=353960
+  [DEBUG] HTML長: 65135文字
+  [DEBUG] RSS元サマリー(223文字): '◆第72回東京大賞典・G1(12月29日、大井競馬場・ダート2000メートル、重)\n\n\t\t\t\t\u3000暮れの国内ダート頂上決戦が15頭立て(JRA6、南関東9)で行われた。引退レースとなるフォーエバーヤング'
+  [DEBUG] 抽出方法: netkeiba本文 / og:desc(131文字)
+  [DEBUG] 最終本文全文(325文字):
+◆第72回東京大賞典・G1(12月29日、大井競馬場・ダート2000メートル、重) 暮れの国内ダート頂上決戦が15頭立て(JRA6、南関東9)で行われた。引退レースとなるフォーエバーヤング(牡5歳、栗東・矢作芳人厩舎、父リアルスティール)は4着に終わり、有終の美を飾ることはできなかった。坂井瑠星騎手が騎乗し、単勝1・7倍の断然1番人気に応えられず、レースは道中3番手で運び、直線で懸命に追い上げたが、及ばなかった。 レース売得金は122億80万2200円で前年比122・6％。これまでの最高は昨年の99億5017万1600円で、初の100億円を突破した。1日の売得金も166億3345万7130円で前年比119・4％。こちらもレコード更新となった。
+  [DEBUG] ---END---
+  取得: フォーエバーヤング効果!東京大賞典売り上げ爆増!122億円超えでレコード更新　初の100億円突破 [2026-12-29T18:20:00]
 
 2 件のニュースを news.json に保存しました。
-  - 【東京大賞典】6番人気の3歳馬フィンガーが快勝！フォーエバーヤングはラストランで国内初黒星…4着に敗 [画像: なし] [2026-12-29T07:27:35]
-  - フォーエバーヤング黒星 現役に幕 - Yahoo!ニュース [画像: なし] [2026-12-29T07:27:32]
+  - 【地方競馬】東京大賞典　フォーエバーヤングに「間に合った」あなたへ　坂井瑠星が米国で記者に伝えた言葉 [画像: あり] [2026-12-29T18:34:00]
+  - フォーエバーヤング効果!東京大賞典売り上げ爆増!122億円超えでレコード更新　初の100億円突破 [画像: あり] [2026-12-29T18:20:00]
