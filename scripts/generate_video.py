@@ -779,7 +779,7 @@ def make_clip(
                     Path(top_file).write_text(thumb_top, encoding="utf-8")
                     tpf = top_file.replace("'", "\\'")
                     chain += (
-                        f",drawtext=textfile='{tpf}':fontfile='{fp}':"
+                        f",drawtext=expansion=none:textfile='{tpf}':fontfile='{fp}':"
                         f"fontsize=78:fontcolor=0xFFFFFF:"
                         f"x=60:y=160:"
                         f"borderw=4:bordercolor=0x000000:"
@@ -788,28 +788,28 @@ def make_clip(
 
                 # 「大逃げ」グロー外層（赤・広め・低透明）
                 chain += (
-                    f",drawtext=textfile='{mf}':fontfile='{fp}':"
+                    f",drawtext=expansion=none:textfile='{mf}':fontfile='{fp}':"
                     f"fontsize={thumb_main_fs}:fontcolor=0xFF2200@0.22:"
                     f"x=60:y=760:"
                     f"borderw=32:bordercolor=0xFF2200@0.18"
                 )
                 # 「大逃げ」グロー中層
                 chain += (
-                    f",drawtext=textfile='{mf}':fontfile='{fp}':"
+                    f",drawtext=expansion=none:textfile='{mf}':fontfile='{fp}':"
                     f"fontsize={thumb_main_fs}:fontcolor=0xFF3300@0.38:"
                     f"x=60:y=760:"
                     f"borderw=16:bordercolor=0xFF3300@0.40"
                 )
                 # 「大逃げ」グロー内層（鮮明赤）
                 chain += (
-                    f",drawtext=textfile='{mf}':fontfile='{fp}':"
+                    f",drawtext=expansion=none:textfile='{mf}':fontfile='{fp}':"
                     f"fontsize={thumb_main_fs}:fontcolor=0xFF4400@0.52:"
                     f"x=60:y=760:"
                     f"borderw=7:bordercolor=0xFF4400@0.62"
                 )
                 # 「大逃げ」本体（白・黒縁・ドロップシャドウ）
                 chain += (
-                    f",drawtext=textfile='{mf}':fontfile='{fp}':"
+                    f",drawtext=expansion=none:textfile='{mf}':fontfile='{fp}':"
                     f"fontsize={thumb_main_fs}:fontcolor=0xFFFFFF:"
                     f"x=60:y=760:"
                     f"borderw=5:bordercolor=0x000000:"
@@ -818,7 +818,7 @@ def make_clip(
 
                 # 「馬名」（中サイズ・影付き）
                 chain += (
-                    f",drawtext=textfile='{tf}':fontfile='{fp}':"
+                    f",drawtext=expansion=none:textfile='{tf}':fontfile='{fp}':"
                     f"fontsize=84:fontcolor=0xFFFFFF:"
                     f"x=60:y=1070:"
                     f"borderw=4:bordercolor=0x000000:"
@@ -833,12 +833,12 @@ def make_clip(
                     Path(top_file).write_text(thumb_top, encoding="utf-8")
                     tpf = top_file.replace("'", "\\'")
                     chain += (
-                        f",drawtext=textfile='{tpf}':fontfile='{fp}':"
+                        f",drawtext=expansion=none:textfile='{tpf}':fontfile='{fp}':"
                         f"fontsize=80:fontcolor=0xFFFFFF:"
                         f"x=60:y=900:borderw=7:bordercolor=0x000000"
                     )
                 chain += (
-                    f",drawtext=textfile='{tf}':fontfile='{fp}':"
+                    f",drawtext=expansion=none:textfile='{tf}':fontfile='{fp}':"
                     f"fontsize=130:fontcolor=0xFFFFFF:"
                     f"x=60:y=1050:borderw=8:bordercolor=0x000000"
                 )
@@ -854,7 +854,7 @@ def make_clip(
 
                 # バッジ（左上）
                 chain += (
-                    f",drawtext=textfile='{bf}':fontfile='{fp}':"
+                    f",drawtext=expansion=none:textfile='{bf}':fontfile='{fp}':"
                     f"fontsize=54:fontcolor=0xFFFFFF:"
                     f"x=44:y=70:"
                     f"box=1:boxcolor={badge_col}@0.95:boxborderw=22"
@@ -873,7 +873,7 @@ def make_clip(
                     _lfe = _lf.replace("'", "\\'")
                     _y = 720 + _li * _line_h
                     chain += (
-                        f",drawtext=textfile='{_lfe}':fontfile='{fp}':"
+                        f",drawtext=expansion=none:textfile='{_lfe}':fontfile='{fp}':"
                         f"fontsize={_tfs}:fontcolor={_color_base}:"
                         f"x=(w-text_w)/2:y={_y}:"
                         f"{_box_style}"
@@ -892,7 +892,7 @@ def make_clip(
             e_op  = s.get("ending_box_opacity", 0.75)
             e_ls  = s.get("ending_line_spacing", 24)
             chain += (
-                f",drawtext=textfile='{ef}':fontfile='{fp}':"
+                f",drawtext=expansion=none:textfile='{ef}':fontfile='{fp}':"
                 f"fontsize={e_fs}:fontcolor={e_col}:"
                 f"x=(w-text_w)/2:y=760:"
                 f"line_spacing={e_ls}:"
@@ -928,7 +928,7 @@ def make_clip(
             if sub_type == "no_box":
                 # ボックスなし：縁取り＋シャドウ
                 chain += (
-                    f",drawtext=textfile='{tf}':fontfile='{fp}':"
+                    f",drawtext=expansion=none:textfile='{tf}':fontfile='{fp}':"
                     f"fontsize={sub_fs}:fontcolor={sub_col}:"
                     f"x='{ax}':y='{ay}':alpha='{aa}':"
                     f"line_spacing={sub_ls}:"
@@ -945,7 +945,7 @@ def make_clip(
             else:
                 # ボックスあり
                 chain += (
-                    f",drawtext=textfile='{tf}':fontfile='{fp}':"
+                    f",drawtext=expansion=none:textfile='{tf}':fontfile='{fp}':"
                     f"fontsize={sub_fs}:fontcolor={sub_col}:"
                     f"x='{ax}':y='{ay}':alpha='{aa}':"
                     f"line_spacing={sub_ls}:"
@@ -958,7 +958,7 @@ def make_clip(
         chain += (
             f"[bg];"
             f"nullsrc=size={VIDEO_WIDTH}x{VIDEO_HEIGHT}:rate={FPS},format=rgba[canvas];"
-            f"[canvas]drawtext=textfile='{d['tf']}':fontfile='{d['fp']}':"
+            f"[canvas]drawtext=expansion=none:textfile='{d['tf']}':fontfile='{d['fp']}':"
             f"fontsize={d['sub_fs']}:fontcolor={d['sub_col']}:"
             f"x=(w-text_w)/2:y=(h-text_h)/2:"
             f"line_spacing={d['sub_ls']}:"

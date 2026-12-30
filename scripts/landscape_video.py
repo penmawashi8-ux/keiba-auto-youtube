@@ -318,7 +318,7 @@ def ass_to_drawtext_filters(ass_path: str, font: str | None, tmp_dir: str) -> li
         tf = f"{tmp_dir}/s{len(filters)}.txt"
         Path(tf).write_text(text, encoding="utf-8")
 
-        base = f"drawtext=textfile='{_esc(tf)}'"
+        base = f"drawtext=expansion=none:textfile='{_esc(tf)}'"
         if fp:
             base += f":fontfile='{fp}'"
         base += (
@@ -588,7 +588,7 @@ def generate_thumbnail(meta: dict, font: str | None, bg_img: str | None,
             gf = f"{tmp_dir}/tg.txt"
             Path(gf).write_text(grade, encoding="utf-8")
             filters.append(
-                f"drawtext=textfile='{_esc(gf)}':fontfile='{fp}':fontsize=42:fontcolor=0xFFFFFF"
+                f"drawtext=expansion=none:textfile='{_esc(gf)}':fontfile='{fp}':fontsize=42:fontcolor=0xFFFFFF"
                 f":x=40:y=40:box=1:boxcolor=0xCC0000@0.95:boxborderw=18"
             )
 
@@ -600,7 +600,7 @@ def generate_thumbnail(meta: dict, font: str | None, bg_img: str | None,
             mf = f"{tmp_dir}/tm.txt"
             Path(mf).write_text(wrap_text(main_text, 14), encoding="utf-8")
             filters.append(
-                f"drawtext=textfile='{_esc(mf)}':fontfile='{fp}':fontsize={main_fs}:fontcolor={main_col}"
+                f"drawtext=expansion=none:textfile='{_esc(mf)}':fontfile='{fp}':fontsize={main_fs}:fontcolor={main_col}"
                 f":x=(w-text_w)/2:y=(h-text_h)/2-20"
                 f":box=1:boxcolor=0x000000@0.88:boxborderw=30"
                 f":borderw=5:bordercolor={main_border_col}"
@@ -611,7 +611,7 @@ def generate_thumbnail(meta: dict, font: str | None, bg_img: str | None,
             nf = f"{tmp_dir}/tn.txt"
             Path(nf).write_text(wrap_text(race_name, 16), encoding="utf-8")
             filters.append(
-                f"drawtext=textfile='{_esc(nf)}':fontfile='{fp}':fontsize=40:fontcolor=0xFFFFFF"
+                f"drawtext=expansion=none:textfile='{_esc(nf)}':fontfile='{fp}':fontsize=40:fontcolor=0xFFFFFF"
                 f":x=(w-text_w)/2:y=h-text_h-50"
                 f":box=1:boxcolor=0x000000@0.80:boxborderw=16"
             )
@@ -660,7 +660,7 @@ def generate_news_thumbnail(meta: dict, font: str | None, bg_img: str | None,
         tagf = f"{tmp_dir}/nt_tag.txt"
         Path(tagf).write_text("話題のニュース", encoding="utf-8")
         filters.append(
-            f"drawtext=textfile='{_esc(tagf)}':fontfile='{fb}':fontsize=42:fontcolor=0xFFFFFF"
+            f"drawtext=expansion=none:textfile='{_esc(tagf)}':fontfile='{fb}':fontsize=42:fontcolor=0xFFFFFF"
             f":x=36:y=36:box=1:boxcolor={NEWS_RED}@0.96:boxborderw=16"
         )
 
@@ -670,7 +670,7 @@ def generate_news_thumbnail(meta: dict, font: str | None, bg_img: str | None,
             vf = f"{tmp_dir}/nt_views.txt"
             Path(vf).write_text(views_str, encoding="utf-8")
             filters.append(
-                f"drawtext=textfile='{_esc(vf)}':fontfile='{fb}':fontsize=38:fontcolor=0x111111"
+                f"drawtext=expansion=none:textfile='{_esc(vf)}':fontfile='{fb}':fontsize=38:fontcolor=0x111111"
                 f":x=w-text_w-36:y=40:box=1:boxcolor=0xFFD700@0.96:boxborderw=14"
             )
 
@@ -689,7 +689,7 @@ def generate_news_thumbnail(meta: dict, font: str | None, bg_img: str | None,
         hf = f"{tmp_dir}/nt_hook.txt"
         Path(hf).write_text(hook_text, encoding="utf-8")
         filters.append(
-            f"drawtext=textfile='{_esc(hf)}':fontfile='{fb}':fontsize={hook_fs}:fontcolor=0xFFE600"
+            f"drawtext=expansion=none:textfile='{_esc(hf)}':fontfile='{fb}':fontsize={hook_fs}:fontcolor=0xFFE600"
             f":x=(w-text_w)/2:y=(h-text_h)/2+16"
             f":box=1:boxcolor=0x000000@0.78:boxborderw=28"
             f":borderw=4:bordercolor=0x000000"
@@ -701,7 +701,7 @@ def generate_news_thumbnail(meta: dict, font: str | None, bg_img: str | None,
             sf = f"{tmp_dir}/nt_sub.txt"
             Path(sf).write_text(sub, encoding="utf-8")
             filters.append(
-                f"drawtext=textfile='{_esc(sf)}':fontfile='{fb}':fontsize=36:fontcolor=0xFFFFFF"
+                f"drawtext=expansion=none:textfile='{_esc(sf)}':fontfile='{fb}':fontsize=36:fontcolor=0xFFFFFF"
                 f":x=(w-text_w)/2:y=h-text_h-44"
                 f":box=1:boxcolor=0x000000@0.72:boxborderw=14"
             )
@@ -844,7 +844,7 @@ def generate_video(idx: int, meta: dict, font: str | None, bg_imgs: list[str]) -
             tf = f"{tmp_dir}/nv_tag.txt"
             Path(tf).write_text("競馬ニュース", encoding="utf-8")
             video_filters.append(
-                f"drawtext=textfile='{_esc(tf)}':fontfile='{fbold}':fontsize=40:fontcolor=0xFFFFFF"
+                f"drawtext=expansion=none:textfile='{_esc(tf)}':fontfile='{fbold}':fontsize=40:fontcolor=0xFFFFFF"
                 f":x=40:y=40:box=1:boxcolor={NEWS_RED}@0.96:boxborderw=14"
                 f":enable='between(t,0,{OPEN_DUR})'"
             )
@@ -853,7 +853,7 @@ def generate_video(idx: int, meta: dict, font: str | None, bg_imgs: list[str]) -
             inf = f"{tmp_dir}/nv_info.txt"
             Path(inf).write_text(info, encoding="utf-8")
             video_filters.append(
-                f"drawtext=textfile='{_esc(inf)}':fontfile='{fp}':fontsize=30:fontcolor=0xFFFFFF"
+                f"drawtext=expansion=none:textfile='{_esc(inf)}':fontfile='{fp}':fontsize=30:fontcolor=0xFFFFFF"
                 f":x=40:y=118:box=1:boxcolor=0x000000@0.6:boxborderw=10"
                 f":enable='between(t,0,{OPEN_DUR})'"
             )
@@ -863,7 +863,7 @@ def generate_video(idx: int, meta: dict, font: str | None, bg_imgs: list[str]) -
                 hf = f"{tmp_dir}/nv_head.txt"
                 Path(hf).write_text(head_wrapped, encoding="utf-8")
                 video_filters.append(
-                    f"drawtext=textfile='{_esc(hf)}':fontfile='{fbold}':fontsize={head_fs}"
+                    f"drawtext=expansion=none:textfile='{_esc(hf)}':fontfile='{fbold}':fontsize={head_fs}"
                     f":fontcolor=0xFFFFFF:line_spacing=14"
                     f":x=(w-text_w)/2:y=(h-text_h)/2+16"
                     f":box=1:boxcolor=0x000000@0.82:boxborderw=28"
@@ -874,7 +874,7 @@ def generate_video(idx: int, meta: dict, font: str | None, bg_imgs: list[str]) -
             st = f"{tmp_dir}/nv_stag.txt"
             Path(st).write_text("競馬ニュース", encoding="utf-8")
             video_filters.append(
-                f"drawtext=textfile='{_esc(st)}':fontfile='{fbold}':fontsize=26:fontcolor=0xFFFFFF"
+                f"drawtext=expansion=none:textfile='{_esc(st)}':fontfile='{fbold}':fontsize=26:fontcolor=0xFFFFFF"
                 f":x=24:y=26:box=1:boxcolor={NEWS_RED}@0.92:boxborderw=10"
                 f":enable='between(t,{OPEN_DUR},{aud_dur:.2f})'"
             )
@@ -882,7 +882,7 @@ def generate_video(idx: int, meta: dict, font: str | None, bg_imgs: list[str]) -
             sf = f"{tmp_dir}/nv_strip.txt"
             Path(sf).write_text(strip, encoding="utf-8")
             video_filters.append(
-                f"drawtext=textfile='{_esc(sf)}':fontfile='{fp}':fontsize=26:fontcolor=0xFFFFFF"
+                f"drawtext=expansion=none:textfile='{_esc(sf)}':fontfile='{fp}':fontsize=26:fontcolor=0xFFFFFF"
                 f":x=224:y=26:box=1:boxcolor=0x000000@0.6:boxborderw=10"
                 f":enable='between(t,{OPEN_DUR},{aud_dur:.2f})'"
             )
@@ -891,7 +891,7 @@ def generate_video(idx: int, meta: dict, font: str | None, bg_imgs: list[str]) -
             e1 = f"{tmp_dir}/nv_end1.txt"
             Path(e1).write_text("ご視聴ありがとうございました", encoding="utf-8")
             video_filters.append(
-                f"drawtext=textfile='{_esc(e1)}':fontfile='{fbold}':fontsize=50:fontcolor=0xFFFFFF"
+                f"drawtext=expansion=none:textfile='{_esc(e1)}':fontfile='{fbold}':fontsize=50:fontcolor=0xFFFFFF"
                 f":x=(w-text_w)/2:y=h/2-text_h-16"
                 f":box=1:boxcolor=0x000000@0.85:boxborderw=26"
                 f":enable='between(t,{aud_dur:.2f},{total_dur + 1:.2f})'"
@@ -899,7 +899,7 @@ def generate_video(idx: int, meta: dict, font: str | None, bg_imgs: list[str]) -
             e2 = f"{tmp_dir}/nv_end2.txt"
             Path(e2).write_text("チャンネル登録・高評価で応援お願いします", encoding="utf-8")
             video_filters.append(
-                f"drawtext=textfile='{_esc(e2)}':fontfile='{fp}':fontsize=34:fontcolor=0xFFD700"
+                f"drawtext=expansion=none:textfile='{_esc(e2)}':fontfile='{fp}':fontsize=34:fontcolor=0xFFD700"
                 f":x=(w-text_w)/2:y=h/2+34"
                 f":box=1:boxcolor=0x000000@0.85:boxborderw=18"
                 f":enable='between(t,{aud_dur:.2f},{total_dur + 1:.2f})'"
@@ -917,7 +917,7 @@ def generate_video(idx: int, meta: dict, font: str | None, bg_imgs: list[str]) -
                 gf = f"{tmp_dir}/g.txt"
                 Path(gf).write_text(grade, encoding="utf-8")
                 video_filters.append(
-                    f"drawtext=textfile='{_esc(gf)}':fontfile='{fp}':fontsize=48:fontcolor=0xFFFFFF"
+                    f"drawtext=expansion=none:textfile='{_esc(gf)}':fontfile='{fp}':fontsize=48:fontcolor=0xFFFFFF"
                     f":x=30:y=30:box=1:boxcolor=0xCC0000@0.95:boxborderw=18"
                     f":enable='between(t,0,{OPEN_DUR})'"
                 )
@@ -925,7 +925,7 @@ def generate_video(idx: int, meta: dict, font: str | None, bg_imgs: list[str]) -
                 nf = f"{tmp_dir}/n.txt"
                 Path(nf).write_text(wrap_text(rn_text, 12), encoding="utf-8")
                 video_filters.append(
-                    f"drawtext=textfile='{_esc(nf)}':fontfile='{fp}':fontsize=80:fontcolor=0xFFD700"
+                    f"drawtext=expansion=none:textfile='{_esc(nf)}':fontfile='{fp}':fontsize=80:fontcolor=0xFFD700"
                     f":x=(w-text_w)/2:y=(h-text_h)/2-30"
                     f":box=1:boxcolor=0x000000@0.82:boxborderw=32"
                     f":borderw=3:bordercolor=0x000000"
@@ -935,7 +935,7 @@ def generate_video(idx: int, meta: dict, font: str | None, bg_imgs: list[str]) -
                 df = f"{tmp_dir}/d.txt"
                 Path(df).write_text(date_str, encoding="utf-8")
                 video_filters.append(
-                    f"drawtext=textfile='{_esc(df)}':fontfile='{fp}':fontsize=36:fontcolor=0xFFFFFF"
+                    f"drawtext=expansion=none:textfile='{_esc(df)}':fontfile='{fp}':fontsize=36:fontcolor=0xFFFFFF"
                     f":x=(w-text_w)/2:y=h/2+60"
                     f":borderw=2:bordercolor=0x000000"
                     f":enable='between(t,0,{OPEN_DUR})'"
@@ -951,7 +951,7 @@ def generate_video(idx: int, meta: dict, font: str | None, bg_imgs: list[str]) -
                 cf = f"{tmp_dir}/c{ci}.txt"
                 Path(cf).write_text(wrap_text(ch_title, 12), encoding="utf-8")
                 video_filters.append(
-                    f"drawtext=textfile='{_esc(cf)}':fontfile='{fp}':fontsize=52:fontcolor=0xFFD700"
+                    f"drawtext=expansion=none:textfile='{_esc(cf)}':fontfile='{fp}':fontsize=52:fontcolor=0xFFD700"
                     f":x=(w-text_w)/2:y=(h-text_h)/2"
                     f":box=1:boxcolor=0x000000@0.85:boxborderw=40"
                     f":borderw=4:bordercolor=0x000000"
