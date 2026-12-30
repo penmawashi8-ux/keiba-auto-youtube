@@ -64,6 +64,8 @@ def main():
             v = youtube.videos().list(part="status", id=vid).execute()["items"][0]
             st = v["status"]
             st["privacyStatus"] = it["privacy"]
+            if it["privacy"] != "private":
+                st.pop("publishAt", None)             # 予約を外して今すぐ公開（予約時刻は private のときしか付けられない）
             youtube.videos().update(part="status", body={"id": vid, "status": st}).execute()
             print(f"公開設定 {vid} → {it['privacy']}")
             if not it.get("thumbnail") and not it.get("frame_at"):
