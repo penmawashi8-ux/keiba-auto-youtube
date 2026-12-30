@@ -1,0 +1,81 @@
+{
+ "max": 8,
+ "items": [
+  {
+   "key": "camnyaku",
+   "must": [
+    "camnyac",
+    "kamunyak",
+    "カムニャック",
+    "kamnyak"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "カムニャック"
+    ],
+    [
+     "en",
+     "Kamunyak"
+    ]
+   ],
+   "categories": [
+    "Kamunyak",
+    "Kamunyak (horse)"
+   ],
+   "queries": [
+    "カムニャック",
+    "Kamunyak",
+    "Kamunyak horse Oaks"
+   ],
+   "openverse": [],
+   "also": [
+    "horse",
+    "racehorse",
+    "race",
+    "cup",
+    "stakes",
+    "競走馬",
+    "競馬",
+    "川田",
+    "paddock"
+   ]
+  },
+  {
+   "key": "wilson",
+   "must": [
+    "wilson",
+    "ウィルソン"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "ウィルソンテソーロ"
+    ],
+    [
+     "en",
+     "Wilson Tesoro"
+    ]
+   ],
+   "categories": [
+    "Wilson Tesoro"
+   ],
+   "queries": [
+    "Wilson Tesoro",
+    "ウィルソンテソーロ"
+   ],
+   "openverse": [],
+   "also": [
+    "horse",
+    "racehorse",
+    "race",
+    "cup",
+    "stakes",
+    "競走馬",
+    "競馬",
+    "川田",
+    "paddock"
+   ]
+  }
+ ]
+}

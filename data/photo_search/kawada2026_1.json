@@ -1,0 +1,80 @@
+{
+ "max": 8,
+ "items": [
+  {
+   "key": "basteel",
+   "must": [
+    "basteel",
+    "bastille",
+    "bastir",
+    "バステール",
+    "bastear"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "バステール"
+    ]
+   ],
+   "categories": [
+    "Basteel",
+    "Bastille (horse)"
+   ],
+   "queries": [
+    "バステール",
+    "Basteel horse 2026",
+    "Kikuka Sho 2026",
+    "Arima Kinen 2026"
+   ],
+   "openverse": [],
+   "also": [
+    "horse",
+    "racehorse",
+    "race",
+    "cup",
+    "stakes",
+    "競走馬",
+    "競馬",
+    "川田",
+    "paddock"
+   ]
+  },
+  {
+   "key": "nebula",
+   "must": [
+    "nebula",
+    "ネブラ"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "ネブラディスク"
+    ],
+    [
+     "en",
+     "Nebula Disk"
+    ]
+   ],
+   "categories": [
+    "Nebra Disk",
+    "Nebula Disk"
+   ],
+   "queries": [
+    "ネブラディスク",
+    "Nebra Disk horse"
+   ],
+   "openverse": [],
+   "also": [
+    "horse",
+    "racehorse",
+    "race",
+    "cup",
+    "stakes",
+    "競走馬",
+    "競馬",
+    "川田",
+    "paddock"
+   ]
+  }
+ ]
+}

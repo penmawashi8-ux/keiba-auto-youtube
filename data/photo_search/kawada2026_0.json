@@ -1,0 +1,43 @@
+{
+ "max": 12,
+ "items": [
+  {
+   "key": "kawada",
+   "must": [
+    "kawada",
+    "川田"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "川田将雅"
+    ],
+    [
+     "en",
+     "Yuga Kawada"
+    ]
+   ],
+   "categories": [
+    "Yuga Kawada",
+    "Yūga Kawada"
+   ],
+   "queries": [
+    "Yuga Kawada",
+    "Yuga Kawada jockey",
+    "川田将雅"
+   ],
+   "openverse": [],
+   "also": [
+    "horse",
+    "racehorse",
+    "race",
+    "cup",
+    "stakes",
+    "競走馬",
+    "競馬",
+    "川田",
+    "paddock"
+   ]
+  }
+ ]
+}
