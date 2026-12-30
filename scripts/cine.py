@@ -2,12 +2,13 @@
 """ドキュメンタリー風（シネマ風）の場面を ffmpeg だけで描く部品。
 
 見た目の決まりごと（2026年12月に動画の作り方を調べてまとめたもの）:
-- 背景は真っ黒や無地にしない。馬の写真をぼかして暗くした背景か、写真そのものをゆっくり寄せる（ケン・バーンズ）
+- 画面は明るく（2026年12月30日、ユーザー指摘「全体的に暗い」）。写真は暗くせず、文字は濃紺のふちどりで読ませる。文字の下敷きは黒でなく紺を薄く敷く
+- 背景は真っ黒や無地にしない。馬の写真をぼかした背景か、写真そのものをゆっくり寄せる（ケン・バーンズ）
 - 色は白＋アクセント1色（金）。赤は「負け・警告」だけに使う
 - 文字は2書体だけ: 見出し・数字は極太ゴシック、引用（人の言葉）は明朝。文字には薄い影
 - 文字は下から少しだけ上がりながらフェードイン（0.45秒・最後にゆっくり止まる）。1行ずつ時間をずらす
 - 見出しの前に「01」のような章番号と、伸びていく細い金の線（下三分の一の名前表示も同じ線）
-- 仕上げに周辺減光（ビネット）、場面の頭と終わりに短い暗転（粒子ノイズは動画が重くなりすぎるので入れない）
+- 周辺減光は使わない。場面の頭と終わりはごく短い暗転だけ（粒子ノイズは動画が重くなりすぎるので入れない）
 - 1画面に言うことは1つ。読む時間は「1秒4文字」を目安に（ナレーションの長さで場面の長さが決まる）
 Pillow / numpy / drawbox は使わない（板は color 入力の overlay、グラデーションは geq）。
 """
@@ -18,8 +19,11 @@ from pathlib import Path
 from sire_ranking_video import run
 
 FPS = 30
-WHITE, SUB, ACC, RED = "0xF5F3EE", "0xB9B6AE", "0xE8B84A", "0xE5483B"
-BASE = "0x0D0F14"
+WHITE, SUB, ACC, RED = "0xFFFFFF", "0xF3F1EA", "0xFFD23C", "0xFF4B3A"
+BASE = "0x1B3F86"
+NAVY, NAVY_RGB = "0x0A1A3C", (10, 32, 84)
+DIM = 0.15          # 呼び出し側の dim（減光の強さ）に掛ける。1 にすると以前の暗い見た目に戻る
+SHADE = 0.72        # 呼び出し側のグラデーションの濃さに掛ける
 
 
 def font_path(kind: str) -> str:
@@ -89,7 +93,8 @@ class Cine:
             still = self.work / f"{self.name}_blur{self.k}.png"
             run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(photo), "-vf",
                  f"scale={w // 2}:{h // 2}:force_original_aspect_ratio=increase,crop={w // 2}:{h // 2},"
-                 f"boxblur=18:2,scale={w}:{h},eq=brightness=-{dim:.2f}:saturation=0.7,setsar=1", "-frames:v", "1", str(still)])
+                 f"boxblur=22:2,scale={w}:{h},eq=brightness=-{dim * DIM:.3f}:saturation=1.1,"
+                 f"colorchannelmixer=rr=.42:gg=.5:bb=.62:ba=0,lutrgb=r=val+14:g=val+46:b=val+104,setsar=1", "-frames:v", "1", str(still)])
             i = self._add(["-loop", "1", "-framerate", str(FPS), "-t", f"{self.dur:.2f}", "-i", str(still)])
             self.chains.append(f"[{i}:v]format=yuv420p[bg{i}]")
         else:
@@ -99,7 +104,7 @@ class Cine:
                 f"[{i}:v]scale={zw}:{zh}:force_original_aspect_ratio=increase:flags=lanczos,"
                 f"crop={zw}:{zh}:x='(iw-{zw})*{fx}':y='(ih-{zh})*{fy}',"
                 f"zoompan=z='1+{zoom}*on/{n}':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}':d={n}:s={w}x{h}:fps={FPS},"
-                f"eq=brightness=-{dim:.2f}:saturation=0.9,setsar=1,format=yuv420p[bg{i}]")
+                f"eq=brightness={0.03 - dim * DIM:.3f}:contrast=1.04:saturation=1.12,setsar=1,format=yuv420p[bg{i}]")
         self._over(f"bg{i}")
 
     def gradient(self, start=0.35, strength=0.9, top=False, left=False) -> None:
@@ -108,8 +113,8 @@ class Cine:
         n = max(1, round(self.dur * FPS))
         i = self._add(["-f", "lavfi", "-i", f"color=c=black:s={w}x{h}:d={1 / FPS:.4f}:r={FPS}"])
         pos = "(W-X)/W" if left else "(H-Y)/H" if top else "Y/H"
-        a = f"255*{strength}*clip(({pos}-{start})/(1-{start}),0,1)"
-        self.chains.append(f"[{i}:v]format=rgba,geq=r=0:g=0:b=0:a='{a}',"      # 毎フレーム同じ絵なので、1枚だけ計算して繰り返す
+        a = f"255*{strength * SHADE:.3f}*clip(({pos}-{start})/(1-{start}),0,1)"
+        self.chains.append(f"[{i}:v]format=rgba,geq=r={NAVY_RGB[0]}:g={NAVY_RGB[1]}:b={NAVY_RGB[2]}:a='{a}',"      # 毎フレーム同じ絵なので、1枚だけ計算して繰り返す
                            f"loop=loop={n}:size=1:start=0,setpts=N/{FPS}/TB[gr{i}]")
         self._over(f"gr{i}")
 
@@ -162,8 +167,8 @@ class Cine:
              f":alpha='{a}'")
         if shadow:
             d += ":shadowx=0:shadowy=4:shadowcolor=black@0.55"
-        if stroke:
-            d += f":borderw={stroke}:bordercolor=black"
+        if not box:         # 明るい写真の上でも読めるように、いつもふちどる
+            d += f":borderw={stroke or max(2, round(size * 0.075))}:bordercolor={NAVY}"
         if box:
             d += f":box=1:boxcolor={box}:boxborderw=20"
         self.texts.append(d)
@@ -186,10 +191,9 @@ class Cine:
 
     def render(self, out: Path) -> None:
         chains = list(self.chains)
-        end = max(self.dur - 0.3, 0)
+        end = max(self.dur - 0.15, 0)
         tail = ",".join(self.texts + [
-            "vignette=PI/5",
-            "fade=t=in:st=0:d=0.3", f"fade=t=out:st={end:.2f}:d=0.3", "format=yuv420p"])
+            "fade=t=in:st=0:d=0.15", f"fade=t=out:st={end:.2f}:d=0.15", "format=yuv420p"])
         chains.append(f"[{self.cur}]{tail}[out]")
         script = self.work / f"{out.stem}_f.txt"
         script.write_text(";\n".join(chains), encoding="utf-8")
