@@ -1,0 +1,30 @@
+{
+ "max": 8,
+ "items": [
+  {
+   "key": "bt",
+   "must": [
+    "basse terre 9",
+    "basse terre 2",
+    "basse terre (h",
+    "バステール"
+   ],
+   "wiki": [],
+   "categories": [
+    "Basse Terre (horse)"
+   ],
+   "queries": [
+    "Basse Terre 93rd Tokyo Yushun",
+    "Basse Terre 2026.03.08",
+    "Basse Terre horse Yayoi Sho 2026"
+   ],
+   "openverse": [],
+   "also": [
+    "yushun",
+    "2026",
+    "horse",
+    "バステール"
+   ]
+  }
+ ]
+}
