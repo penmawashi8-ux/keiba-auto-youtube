@@ -25,6 +25,7 @@ from yutaka_arima_video import fetch_photos  # noqa: E402
 
 SIM = Path("sim")
 CX = "(w-text_w)/2"
+SAFE = 850      # ショートの文字の幅。右端 160px は高評価・コメントなどのボタンが重なるので空ける
 
 
 def title(d, dur, out, T, work, P, size, sc):
@@ -38,7 +39,7 @@ def title(d, dur, out, T, work, P, size, sc):
     c.text(sc["head"], x + 4, y, 50, ACC, "bold", 0.1, maxw=size[0] - 2 * x)
     c.bar(ACC, 140, 4, x + 4, y + 72, 0.2)
     for k, ln in enumerate(sc["lines"]):
-        c.text(ln, x, y + 104 + int(big * 1.22) * k, big, WHITE, "black", 0.3 + 0.2 * k, maxw=size[0] - 2 * x, rise=40)
+        c.text(ln, x, y + 104 + int(big * 1.22) * k, big, WHITE, "black", 0.3 + 0.2 * k, maxw=size[0] - 2 * x if wide else SAFE, rise=40)
     credit(c, ph, x + 4, 1036 if wide else 1600)
     c.render(out)
 
@@ -63,7 +64,7 @@ def scene(d, dur, out, T, work, P, size, sc, weights):
         c.text(sc["head"], x, 84, 50, ACC, "bold", 0.1, maxw=w)
         c.bar(ACC, 140, 4, x, 160, 0.2)
     else:
-        x, w = 70, 940
+        x, w = 70, SAFE
         if ph:
             c.bg(ph[0], ph[1].get("x", 0.5), ph[1].get("y", 0.5), "sharp", 0.1)
             c.gradient(0.34, 0.97)
