@@ -1,0 +1,33 @@
+{
+ "max": 12,
+ "items": [
+  {
+   "key": "kw",
+   "must": [
+    "yuga kawada",
+    "川田将雅"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "川田将雅"
+    ]
+   ],
+   "categories": [
+    "Yuga Kawada"
+   ],
+   "queries": [
+    "Yuga Kawada 20250427",
+    "Yuga Kawada 2023 Tokyo Daishoten",
+    "Yuga Kawada 2018",
+    "Yuga Kawada 31st Cluster Cup",
+    "2015年の第51回七夕賞で表彰される川田将雅"
+   ],
+   "openverse": [],
+   "also": [
+    "kawada",
+    "川田"
+   ]
+  }
+ ]
+}
