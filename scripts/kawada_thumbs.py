@@ -30,7 +30,7 @@ def make(w, h):
         L.shade("(X/W-0.36)*1.4")
         plate(L, "有馬記念2着の裏で", 760, 34, 122, 1120)
         L.text("川田将雅に", 760, 262, 190, W, edge="0x12063A", ew=20, rim="0xE01B22", rw=9, skew=.05, maxw=1110)
-        L.text("40年で初", 740, 502, 390, G, edge="0x240C00", ew=30, rim="white", rw=10, glow="0xFFB000@0.9", skew=.05, maxw=1130)
+        L.text("史上初", 760, 480, 400, G, edge="0x240C00", ew=30, rim="white", rw=10, glow="0xFFB000@0.9", skew=.05, maxw=1130)
         L.text("その記録とは？", 760, 850, 175, R, edge="white", ew=16, rim="black", rw=12, skew=.05, maxw=880)
     else:
         L.rays((10, 6, 30), (92, 30, 150), 0.5, 0.27, 24)
@@ -38,7 +38,7 @@ def make(w, h):
         L.shade("(Y/H-0.42)*5")
         plate(L, "有馬記念2着の裏で", w // 2, 70, 104, 980, True)
         L.text("川田将雅に", w // 2, 885, 200, W, "c", edge="0x12063A", ew=20, rim="0xE01B22", rw=9, maxw=960)
-        L.text("40年で初", w // 2, 1110, 360, G, "c", edge="0x240C00", ew=28, rim="white", rw=10, glow="0xFFB000@0.9", maxw=970)
+        L.text("史上初", w // 2, 1110, 360, G, "c", edge="0x240C00", ew=28, rim="white", rw=10, glow="0xFFB000@0.9", maxw=970)
         L.text("その記録とは？", w // 2, 1470, 200, R, "c", edge="white", ew=16, rim="black", rw=12, maxw=950)
     return L
 

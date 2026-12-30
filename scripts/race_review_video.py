@@ -129,7 +129,7 @@ def scene(d, dur, out, T, work, P, size, sc, weights):
             step = min(150 if wide else 160, (bot - y) // m)
             fs = min(84, int(step * 0.62))
             wid = [max(text_width(r[i].lstrip("*"), z) for r in pg["rows"]) for i, z in ((0, fs), (1, fs), (2, int(fs * 0.72)))]
-            c1 = int(min(wid[0] + 50, w * 0.34))      # 列の幅は中身に合わせる（馬名を小さくしない）
+            c1 = int(min(wid[0] + 50, w * (0.34 if wide else 0.4)))      # 列の幅は中身に合わせる（馬名を小さくしない）
             c3 = int(min(wid[2] + 10, w * 0.3)) if wid[2] else 0
             gap = min(w - c3, c1 + wid[1] + 90)
             for j, (a, b, e) in enumerate(pg["rows"]):
