@@ -17,9 +17,9 @@ jobs:
       contents: write
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 2
       matrix:
-        range: ["1986 1991", "1992 1997", "1998 2003", "2004 2009", "2010 2015", "2016 2021"]
+        range: ["1984 1995", "1996 2007"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,5 +28,5 @@ jobs:
       - run: pip install -q requests beautifulsoup4
       - run: |
           set -- ${{ matrix.range }}
-          python -u scripts/g1_history_fetch.py $1 $2 "g1hist_$1.jsonl" | tee "g1hist_$1.txt"
-          bash .github/scripts/save_sim_outputs.sh "G1全着順 $1-$2" "g1hist_$1.jsonl" "g1hist_$1.txt"
+          python -u scripts/g1_history_fetch.py $1 $2 "g1guide_$1.jsonl" | tee "g1guide_$1.txt"
+          bash .github/scripts/save_sim_outputs.sh "G1全着順 $1-$2" "g1guide_$1.jsonl" "g1guide_$1.txt"
