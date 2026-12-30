@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""川田騎手のG1・2着記録の動画のサムネイル。使い方: kawada_thumbs.py <写真フォルダ> <フォント> <出力フォルダ>"""
+"""川田騎手のG1・2着記録の動画のサムネイル（記録の中身「2着7回」は書かない＝ユーザー指定）。使い方: kawada_thumbs.py <写真フォルダ> <フォント> <出力フォルダ>"""
 import sys
 from pathlib import Path
 
@@ -29,17 +29,17 @@ def make(w, h):
         L.cut(P / "kawada_6.jpg", KAWADA, 1.31, -806, -92, glow="0xFFC933")
         L.shade("(X/W-0.36)*1.4")
         plate(L, "有馬記念2着の裏で", 760, 34, 122, 1120)
-        L.text("川田将雅 G1 0勝", 760, 262, 190, W, edge="0x12063A", ew=20, rim="0xE01B22", rw=9, skew=.05, maxw=1110)
-        L.text("2着7回", 740, 470, 390, G, edge="0x240C00", ew=40, rim="white", rw=10, glow="0xFFB000@0.9", skew=.05, maxw=1130)
-        L.text("1986年以降で初", 760, 850, 150, R, edge="white", ew=15, rim="black", rw=11, skew=.05, maxw=800)
+        L.text("川田将雅に", 760, 262, 190, W, edge="0x12063A", ew=20, rim="0xE01B22", rw=9, skew=.05, maxw=1110)
+        L.text("40年で初", 740, 502, 390, G, edge="0x240C00", ew=30, rim="white", rw=10, glow="0xFFB000@0.9", skew=.05, maxw=1130)
+        L.text("その記録とは？", 760, 850, 175, R, edge="white", ew=16, rim="black", rw=12, skew=.05, maxw=880)
     else:
         L.rays((10, 6, 30), (92, 30, 150), 0.5, 0.27, 24)
         L.cut(P / "kawada_6.jpg", KAWADA, 1.10, -485, 190, glow="0xFFC933")
         L.shade("(Y/H-0.42)*5")
         plate(L, "有馬記念2着の裏で", w // 2, 70, 104, 980, True)
-        L.text("川田将雅 G1 0勝", w // 2, 905, 180, W, "c", edge="0x12063A", ew=20, rim="0xE01B22", rw=9, maxw=960)
-        L.text("2着7回", w // 2, 1110, 360, G, "c", edge="0x240C00", ew=36, rim="white", rw=10, glow="0xFFB000@0.9", maxw=970)
-        L.text("1986年以降で初", w // 2, 1480, 180, R, "c", edge="white", ew=15, rim="black", rw=11, maxw=940)
+        L.text("川田将雅に", w // 2, 885, 200, W, "c", edge="0x12063A", ew=20, rim="0xE01B22", rw=9, maxw=960)
+        L.text("40年で初", w // 2, 1110, 360, G, "c", edge="0x240C00", ew=28, rim="white", rw=10, glow="0xFFB000@0.9", maxw=970)
+        L.text("その記録とは？", w // 2, 1470, 200, R, "c", edge="white", ew=16, rim="black", rw=12, maxw=950)
     return L
 
 
