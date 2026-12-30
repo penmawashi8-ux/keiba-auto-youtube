@@ -1,0 +1,32 @@
+name: G1 history (jockeys)
+
+# JRA 平地G1の全着順を1986年から集める（騎手の歴代記録の確認用。投稿はしない）
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - scripts/g1_history_fetch.py
+      - .github/workflows/g1_history.yml
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        range: ["1986 1991", "1992 1997", "1998 2003", "2004 2009", "2010 2015", "2016 2021"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests beautifulsoup4
+      - run: |
+          set -- ${{ matrix.range }}
+          python -u scripts/g1_history_fetch.py $1 $2 "g1hist_$1.jsonl" | tee "g1hist_$1.txt"
+          bash .github/scripts/save_sim_outputs.sh "G1全着順 $1-$2" "g1hist_$1.jsonl" "g1hist_$1.txt"
