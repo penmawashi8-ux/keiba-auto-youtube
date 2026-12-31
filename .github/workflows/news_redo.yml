@@ -1,0 +1,77 @@
+name: News redo
+
+# 投稿済みのニュースショートを、同じ脚本・音声・写真のまま main の最新プログラムで作り直す（投稿はしない）。
+# data/news_redo.json: {name, run_id: 元の実行, idx: 何本目か, ends: 文ごとの終わりの秒（元のログの尺から）, images: Pixabay の写真番号}
+# 出力は research-output の sim/<name>.mp4 / .jpg / _meta.json / _frames.jpg。素材（artifact）は2日で消える
+on:
+  push:
+    branches:
+      - claude/youtube-keiba-video-research-x6jdvw
+    paths:
+      - data/news_redo.json
+
+jobs:
+  redo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          git fetch -q --depth=1 origin ${{ github.sha }}
+          git show ${{ github.sha }}:data/news_redo.json > /tmp/redo.json
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk libfontconfig1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -q -r requirements.txt
+          mkdir -p assets/fonts assets/bgm output
+          python scripts/download_fonts.py || true
+          rm -f assets/bgm/*.mp3 assets/bgm/*.m4a
+          python scripts/get_free_bgm.py assets/bgm || python scripts/make_news_bgm.py assets/bgm
+          gh run download "$(jq -r .run_id /tmp/redo.json)" -D /tmp/src
+          rm -f output/video_* output/script_* output/audio_* output/timings_* assets/ai_*
+          python - <<'PY'
+          import glob, json, os, shutil, sys, unicodedata, re, urllib.request
+          c = json.load(open("/tmp/redo.json")); i = c["idx"]
+          find = lambda n: glob.glob(f"/tmp/src/**/{n}", recursive=True)[0]
+          item = next(r for r in json.load(open(find("upload_results.json"))) if r["idx"] == i)["news_item"]
+          json.dump([item], open("news.json", "w"), ensure_ascii=False)
+          shutil.copy(find(f"script_{i}.txt"), "output/script_0.txt"); shutil.copy(find(f"audio_{i}.mp3"), "output/audio_0.mp3")
+          script = open("output/script_0.txt", encoding="utf-8").read().strip()
+          sents = [s.strip() for s in re.split(r"[。\n]+", unicodedata.normalize("NFKC", script)) if s.strip()]
+          assert len(sents) + 1 == len(c["ends"]), sents
+          t = [dict(text=s, start=a, end=b) for s, a, b in zip([item["title"]] + sents, [0] + c["ends"], c["ends"])]
+          json.dump(dict(has_title=True, duration=c["ends"][-1], sentences=t), open("output/timings_0.json", "w"), ensure_ascii=False)
+          for n, p in enumerate(c["images"], 1):
+              u = f"https://pixabay.com/api/?key={os.environ['PIXABAY_API_KEY']}&id={p}"
+              h = json.load(urllib.request.urlopen(u, timeout=30))["hits"][0]
+              rq = urllib.request.Request(h["largeImageURL"], headers={"User-Agent": "Mozilla/5.0"})
+              open(f"assets/ai_{n}.jpg", "wb").write(urllib.request.urlopen(rq, timeout=60).read())
+          sys.path.insert(0, "scripts")
+          import upload_youtube as U
+          kw = U.extract_seo_keywords(item["title"], script)
+          json.dump(dict(news_title=item["title"], script=script, description=U.build_description(script, kw), tags=",".join(U.build_tags(kw))),
+                    open("/tmp/meta.json", "w"), ensure_ascii=False, indent=1)
+          PY
+          python scripts/generate_video.py
+          ffmpeg -y -loglevel error -ss 0.5 -i output/video_0.mp4 -vframes 1 -q:v 2 /tmp/t.jpg
+          ffmpeg -y -loglevel error -i output/video_0.mp4 -vf "fps=1/5,scale=270:-1,tile=11x1" -frames:v 1 /tmp/f.jpg
+      - run: |
+          N=$(jq -r .name /tmp/redo.json); cp output/video_0.mp4 /tmp/v.mp4
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q --depth=1 origin research-output && git checkout -q -f -B ro FETCH_HEAD
+            mkdir -p sim; cp /tmp/v.mp4 sim/$N.mp4; cp /tmp/t.jpg sim/$N.jpg; cp /tmp/f.jpg sim/${N}_frames.jpg; cp /tmp/meta.json sim/${N}_meta.json
+            git add sim/$N* && git commit -qm "ニュース作り直し $N [skip ci]" && git push -q origin ro:research-output && break
+            sleep $((n*3))
+          done
