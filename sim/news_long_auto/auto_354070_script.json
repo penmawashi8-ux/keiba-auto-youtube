@@ -1,0 +1,174 @@
+{
+ "name": "auto_354070",
+ "title": "デアリングタクトの当歳牡馬、セリで飛び出した驚きの評価額",
+ "thumb": {
+  "label": "セレクトセール",
+  "quote": "3億円でも買う",
+  "name": "デアリングタクト",
+  "sub": "当歳牡馬",
+  "photo": "auto_96625676.jpg",
+  "style": "A"
+ },
+ "photo_note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+ "segments": [
+  {
+   "chapter": "速報",
+   "narration": "北海道新ひだか町の岡田スタッドで取材された、母デアリングタクトのイクイノックス産駒の当歳牡馬が、セリで3億3000万円で落札されました。",
+   "card": {
+    "type": "headline",
+    "badge": "速報",
+    "lines": [
+     "デアリングタクトの2番子",
+     "3億3000万円で落札"
+    ],
+    "sub": "岡田スタッド"
+   },
+   "photo": "auto_96625676.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "経緯",
+   "narration": "岡田スタッドからセリに出した馬で、これまでに1億円を超える馬は0頭でした。そのため当初は目指せ1億円という目標が明かされていました。",
+   "card": {
+    "type": "points",
+    "title": "セリまでの経緯",
+    "lines": [
+     "岡田スタッドからセリに出した馬で1億円は0頭",
+     "目指せ1億円という目標が明かされていた"
+    ]
+   },
+   "photo": "auto_96625676.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "実際の評価について質問された岡田牧雄氏は、こう話しました。「私なら3億円でも買う」",
+   "card": {
+    "type": "quote",
+    "who": "岡田牧雄代表",
+    "lines": [
+     "実際のところはいくらくらいの評価ですか？",
+     "私なら3億円でも買う"
+    ]
+   },
+   "photo": "auto_96625676.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "父イクイノックスから引き継ぐ良質な筋肉や、母デアリングタクトの教育熱心な母親ぶりから得られる運動量による成長が理由でした。",
+   "card": {
+    "type": "points",
+    "title": "評価の理由",
+    "lines": [
+     "父イクイノックスから引き継ぐ良質な筋肉",
+     "母からの教育で得られる運動量による成長"
+    ]
+   },
+   "photo": "auto_96625676.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "データ",
+   "narration": "セリ当日の経過と結果は次の通りです。",
+   "card": {
+    "type": "table",
+    "title": "セリの経過と結果",
+    "cols": [
+     600,
+     600
+    ],
+    "rows": [
+     [
+      "登場時",
+      "次から次へと声がかかりあっさり1億円突破"
+     ],
+     [
+      "最終結果",
+      "3億3000万円で落札"
+     ]
+    ],
+    "highlight": [
+     1
+    ]
+   },
+   "photo": "auto_96625676.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  },
+  {
+   "chapter": "ひと言",
+   "narration": "セリ終了後に電話で話した岡田牧雄氏は、こう話しました。「私が3億出すというのを見てくれたそうで、4億まで用意していたんですと実際にオーナーが言ってくれてね。取り上げてくれた効果を感じた。ありがとう」",
+   "card": {
+    "type": "quote",
+    "who": "岡田牧雄代表",
+    "lines": [
+     "私が3億出すというのを見てくれたそうで",
+     "4億まで用意していたんですとオーナーが",
+     "取り上げてくれた効果を感じた。ありがとう"
+    ]
+   },
+   "photo": "auto_96625676.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "up",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "競馬界に多大な影響力がある岡田牧雄氏からの感謝の言葉は、今後の記者人生において大切にしていきたいことを確信する取材となりました。",
+   "card": {
+    "type": "headline",
+    "badge": "取材の感想",
+    "lines": [
+     "今後の記者人生において",
+     "大切にしていきたい取材"
+    ],
+    "sub": "スポーツ報知"
+   },
+   "photo": "auto_96625676.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "right",
+   "dark": 0.3
+  },
+  {
+   "chapter": "おわりに",
+   "narration": "あなたはどう思いますか。コメントで教えてください。",
+   "card": {
+    "type": "headline",
+    "badge": "視聴者へ",
+    "lines": [
+     "あなたはどう思いますか",
+     "コメントで教えてください"
+    ],
+    "sub": "ご意見募集中"
+   },
+   "photo": "auto_96625676.jpg",
+   "note": "写真：Wikimedia Commons（作者・ライセンスは概要欄）",
+   "pan": "left",
+   "dark": 0.3
+  }
+ ],
+ "source": {
+  "title": "【26年・衝撃取材】「3億円でも買う」母デアリングタクトの当歳牡馬の取材で聞いた忘れられない岡田牧雄氏の言葉",
+  "url": "https://news.netkeiba.com/?pid=news_view&no=354070",
+  "date": ""
+ },
+ "sources": [
+  {
+   "title": "【26年・衝撃取材】「3億円でも買う」母デアリングタクトの当歳牡馬の取材で聞いた忘れられない岡田牧雄氏の言葉",
+   "url": "https://news.netkeiba.com/?pid=news_view&no=354070",
+   "date": ""
+  }
+ ],
+ "photo_credit": "\"Daring Tact Victoria Mile 2022.jpg\" by Nadaraikon, CC BY-SA 3.0, Wikimedia Commons https://commons.wikimedia.org/wiki/File:Daring_Tact_Victoria_Mile_2022.jpg",
+ "style": "A"
+}
