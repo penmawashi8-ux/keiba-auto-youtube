@@ -40,7 +40,7 @@ jobs:
           gh run download "$(jq -r .run_id /tmp/redo.json)" -D /tmp/src
           rm -f output/video_* output/script_* output/audio_* output/timings_* assets/ai_*
           python - <<'PY'
-          import glob, json, os, shutil, sys, unicodedata, re, urllib.request
+          import glob, json, os, shutil, sys, unicodedata, re, requests
           c = json.load(open("/tmp/redo.json")); i = c["idx"]
           find = lambda n: glob.glob(f"/tmp/src/**/{n}", recursive=True)[0]
           item = next(r for r in json.load(open(find("upload_results.json"))) if r["idx"] == i)["news_item"]
@@ -52,10 +52,12 @@ jobs:
           t = [dict(text=s, start=a, end=b) for s, a, b in zip([item["title"]] + sents, [0] + c["ends"], c["ends"])]
           json.dump(dict(has_title=True, duration=c["ends"][-1], sentences=t), open("output/timings_0.json", "w"), ensure_ascii=False)
           for n, p in enumerate(c["images"], 1):
-              u = f"https://pixabay.com/api/?key={os.environ['PIXABAY_API_KEY']}&id={p}"
-              h = json.load(urllib.request.urlopen(u, timeout=30))["hits"][0]
-              rq = urllib.request.Request(h["largeImageURL"], headers={"User-Agent": "Mozilla/5.0"})
-              open(f"assets/ai_{n}.jpg", "wb").write(urllib.request.urlopen(rq, timeout=60).read())
+              r = requests.get("https://pixabay.com/api/", params={"key": os.environ["PIXABAY_API_KEY"], "id": p}, timeout=30)
+              print("Pixabay", p, r.status_code)
+              h = r.json()["hits"][0]
+              g = requests.get(h["webformatURL"], timeout=60)
+              print("写真", p, g.status_code, len(g.content)); assert g.ok
+              open(f"assets/ai_{n}.jpg", "wb").write(g.content)
           sys.path.insert(0, "scripts")
           import upload_youtube as U
           kw = U.extract_seo_keywords(item["title"], script)
