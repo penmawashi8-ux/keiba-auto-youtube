@@ -1,10 +1,143 @@
-{"max": 6, "items": [
- {"key": "sirius", "must": ["realize sirius", "リアライズシリウス"], "wiki": [], "categories": ["Realize Sirius (horse)", "Realize Sirius"], "queries": ["Realize Sirius horse", "リアライズシリウス"]},
- {"key": "blackmoon", "must": ["black moon", "ブラックムーン"], "wiki": ["ブラックムーン (競走馬)"], "categories": [], "queries": ["ブラックムーン 競走馬", "Black Moon horse Kyoto Kimpai"]},
- {"key": "airspinel", "must": ["air spinel", "エアスピネル"], "wiki": ["エアスピネル"], "categories": ["Air Spinel (horse)", "Air Spinel"], "queries": ["Air Spinel horse", "エアスピネル"]},
- {"key": "hattrick", "must": ["hat trick", "ハットトリック"], "wiki": ["ハットトリック (競走馬)"], "categories": ["Hat Trick (horse)"], "queries": ["Hat Trick horse Mile Championship 2005", "ハットトリック 競走馬"]},
- {"key": "cleva", "must": ["daitaku riva", "daitaku", "ダイタクリーヴァ"], "wiki": ["ダイタクリーヴァ"], "categories": [], "queries": ["ダイタクリーヴァ"]},
- {"key": "take", "must": ["yutaka take", "take yutaka", "武豊"], "wiki": ["武豊"], "categories": ["Yutaka Take"], "queries": ["Yutaka Take 2026", "Yutaka Take 2025", "武豊 騎手"]},
- {"key": "iwata", "must": ["iwata", "岩田康誠"], "wiki": ["岩田康誠"], "categories": ["Yasunari Iwata"], "queries": ["Yasunari Iwata jockey"]},
- {"key": "kyoto", "must": ["kyoto racecourse", "京都競馬場"], "wiki": ["京都競馬場"], "categories": ["Kyoto Racecourse"], "queries": ["Kyoto Racecourse 2024", "京都競馬場 芝 直線"]}
-]}
+{
+ "max": 6,
+ "items": [
+  {
+   "key": "blackmoon",
+   "must": [
+    "black moon",
+    "ブラックムーン"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "ブラックムーン (競走馬)"
+    ]
+   ],
+   "categories": [],
+   "queries": [
+    "ブラックムーン 競走馬",
+    "Black Moon horse Kyoto Kimpai"
+   ]
+  },
+  {
+   "key": "airspinel",
+   "must": [
+    "air spinel",
+    "エアスピネル"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "エアスピネル"
+    ]
+   ],
+   "categories": [
+    "Air Spinel (horse)",
+    "Air Spinel"
+   ],
+   "queries": [
+    "Air Spinel horse",
+    "エアスピネル"
+   ]
+  },
+  {
+   "key": "hattrick",
+   "must": [
+    "hat trick",
+    "ハットトリック"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "ハットトリック (競走馬)"
+    ]
+   ],
+   "categories": [
+    "Hat Trick (horse)"
+   ],
+   "queries": [
+    "Hat Trick horse Mile Championship 2005",
+    "ハットトリック 競走馬"
+   ]
+  },
+  {
+   "key": "cleva",
+   "must": [
+    "daitaku riva",
+    "daitaku",
+    "ダイタクリーヴァ"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "ダイタクリーヴァ"
+    ]
+   ],
+   "categories": [],
+   "queries": [
+    "ダイタクリーヴァ"
+   ]
+  },
+  {
+   "key": "take",
+   "must": [
+    "yutaka take",
+    "take yutaka",
+    "武豊"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "武豊"
+    ]
+   ],
+   "categories": [
+    "Yutaka Take"
+   ],
+   "queries": [
+    "Yutaka Take 2026",
+    "Yutaka Take 2025",
+    "武豊 騎手"
+   ]
+  },
+  {
+   "key": "iwata",
+   "must": [
+    "iwata",
+    "岩田康誠"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "岩田康誠"
+    ]
+   ],
+   "categories": [
+    "Yasunari Iwata"
+   ],
+   "queries": [
+    "Yasunari Iwata jockey"
+   ]
+  },
+  {
+   "key": "kyoto",
+   "must": [
+    "kyoto racecourse",
+    "京都競馬場"
+   ],
+   "wiki": [
+    [
+     "ja",
+     "京都競馬場"
+    ]
+   ],
+   "categories": [
+    "Kyoto Racecourse"
+   ],
+   "queries": [
+    "Kyoto Racecourse 2024",
+    "京都競馬場 芝 直線"
+   ]
+  }
+ ]
+}
