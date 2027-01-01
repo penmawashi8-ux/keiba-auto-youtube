@@ -45,12 +45,7 @@
   },
   "シリウス": {
    "file": "174th Tenno Sho (Autumn) Paddock 13 Realize Sirius.jpg",
-   "x": 0.3,
-   "y": 0.5
-  },
-  "シリウス2": {
-   "file": "Realize Sirius 93rd Tokyo Yushun.jpg",
-   "x": 0.3,
+   "x": 0.0,
    "y": 0.5
   },
   "京都": {
@@ -183,7 +178,7 @@
   {
    "key": "g1",
    "head": "4勝目　2018年",
-   "photo": "武豊2",
+   "photo": "take",
    "pages": [
     {
      "type": "big",
@@ -203,7 +198,7 @@
   {
    "key": "g1",
    "head": "実は、父も",
-   "photo": null,
+   "photo": "武豊3",
    "pages": [
     {
      "type": "big",
@@ -224,7 +219,7 @@
   {
    "key": "g1",
    "head": "2018年を最後に",
-   "photo": null,
+   "photo": "take",
    "pages": [
     {
      "type": "big",
@@ -256,7 +251,7 @@
        "4勝・2着4回"
       ],
       [
-       "10番から外",
+       "10番〜",
        "8回騎乗",
        "3着以内なし"
       ]
@@ -303,7 +298,7 @@
   {
    "key": "g1",
    "head": "今年の馬番は？",
-   "photo": "シリウス2",
+   "photo": "武豊2",
    "pages": [
     {
      "type": "big",
@@ -378,7 +373,7 @@
        "2着4回"
       ],
       [
-       "10番から外",
+       "10番〜",
        "0勝",
        "3着以内なし"
       ]
@@ -392,7 +387,7 @@
   {
    "key": "g1",
    "head": "今年の馬番は？",
-   "photo": "シリウス2",
+   "photo": "武豊2",
    "pages": [
     {
      "type": "big",
