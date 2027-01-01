@@ -1,0 +1,62 @@
+{
+ "title": {
+  "file": "Yutaka Take 2024.jpg",
+  "x": 0.5,
+  "y": 0.25
+ },
+ "end": {
+  "file": "Yutaka Take 2022.jpg",
+  "x": 0.5,
+  "y": 0.2
+ },
+ "take": {
+  "file": "Yutaka Take 2024.jpg",
+  "x": 0.5,
+  "y": 0.25
+ },
+ "thumb": {
+  "file": "Yutaka Take 2024.jpg",
+  "x": 0.5,
+  "y": 0.2
+ },
+ "武豊2": {
+  "file": "Yutaka Take 172nd Tenno Sho (Autumn).jpg",
+  "x": 0.5,
+  "y": 0.25
+ },
+ "武豊3": {
+  "file": "Yutaka Take 2022.jpg",
+  "x": 0.5,
+  "y": 0.2
+ },
+ "ハットトリック": {
+  "file": "Hattrick 20051009P1.jpg",
+  "x": 0.62,
+  "y": 0.3
+ },
+ "エアスピネル": {
+  "file": "Air Spinel Daily Hai Nisai Stakes 2015(IMG1).jpg",
+  "x": 0.3,
+  "y": 0.4
+ },
+ "シリウス": {
+  "file": "174th Tenno Sho (Autumn) Paddock 13 Realize Sirius.jpg",
+  "x": 0.3,
+  "y": 0.5
+ },
+ "シリウス2": {
+  "file": "Realize Sirius 93rd Tokyo Yushun.jpg",
+  "x": 0.3,
+  "y": 0.5
+ },
+ "京都": {
+  "file": "KyotoRacecourse Hall.jpg",
+  "x": 0.5,
+  "y": 0.4
+ },
+ "bg": {
+  "file": "KyotoRacecourse Hall.jpg",
+  "x": 0.5,
+  "y": 0.4
+ }
+}
