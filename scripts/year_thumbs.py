@@ -141,5 +141,6 @@ def run(j):
     globals()[e](w, h).save(OUT / f"year2026_{e}_{'long' if w > h else 'short'}.jpg")
 
 
-with ThreadPoolExecutor(3) as ex:
-    list(ex.map(run, jobs))
+if __name__ == "__main__":
+    with ThreadPoolExecutor(3) as ex:
+        list(ex.map(run, jobs))

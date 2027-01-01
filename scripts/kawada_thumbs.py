@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from thumb_lux import Lux
+from thumb_plate import plate
 
 P, FONT, OUT = Path(sys.argv[1]).resolve(), sys.argv[2], Path(sys.argv[3])
 W, G, R = Lux.WHITE, Lux.GOLD, Lux.RED
@@ -12,14 +13,6 @@ KAWADA = [(x + 560, y + 60) for x, y in [
     (523, 250), (510, 266), (511, 290), (508, 308), (497, 319), (491, 350), (479, 374), (455, 391), (442, 400), (470, 418), (496, 441), (504, 480), (514, 520), (522, 590), (539, 680), (549, 740), (561, 798),
     (500, 833), (478, 812), (467, 797), (443, 822), (434, 847), (400, 848), (379, 855), (370, 905), (362, 929), (300, 905), (200, 879), (120, 840), (70, 808), (65, 780), (68, 720), (82, 650), (106, 560), (109, 500), (141, 450),
     (191, 401), (271, 368), (286, 330), (300, 315), (298, 262), (284, 250), (263, 215)]]
-
-
-def plate(L, txt, x, y, s, wid, center=False):
-    h = s * 1.45
-    x = x - wid / 2 if center else x
-    k = h * .2
-    L.plate([(x + k, y), (x + wid, y), (x + wid - k, y + h), (x, y + h)], "0xC80D18", "0xFFD54A", 8)
-    L.text(txt, x + wid / 2, y + s * .27, s, W, "c", edge="0x3A0004", ew=max(6, int(s * .07)), maxw=wid - s)
 
 
 def make(w, h):
