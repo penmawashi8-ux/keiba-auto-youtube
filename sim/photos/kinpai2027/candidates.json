@@ -1,64 +1,242 @@
 {
- "sirius": [
+ "blackmoon": [],
+ "airspinel": [
   {
-   "title": "File:174th Tenno Sho (Autumn) Paddock 13 Realize Sirius.jpg",
-   "license": "CC BY-SA 4.0",
+   "title": "File:Air Spinel (23242459714).jpg",
+   "license": "CC BY-SA 2.0",
+   "author": "nakashi from Chofu, Tokyo, JAPAN",
+   "mime": "image/jpeg",
+   "w": 4608,
+   "h": 3456,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Air_Spinel_%2823242459714%29.jpg/1920px-Air_Spinel_%2823242459714%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Air_Spinel_(23242459714).jpg",
+   "desc": "Air Spinel | Air Spinel|Flickr images reviewed by FlickreviewR 2|Photographs by Naoki Nakashima|67th Asahi Hai Futurity Stakes",
+   "file": "airspinel_1.jpg"
+  },
+  {
+   "title": "File:Air Spinel (23242744073).jpg",
+   "license": "CC BY-SA 2.0",
+   "author": "nakashi from Chofu, Tokyo, JAPAN",
+   "mime": "image/jpeg",
+   "w": 4608,
+   "h": 3456,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Air_Spinel_%2823242744073%29.jpg/1920px-Air_Spinel_%2823242744073%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Air_Spinel_(23242744073).jpg",
+   "desc": "Air Spinel | Air Spinel|Flickr images reviewed by FlickreviewR 2|Photographs by Naoki Nakashima|67th Asahi Hai Futurity Stakes",
+   "file": "airspinel_2.jpg"
+  },
+  {
+   "title": "File:Air Spinel (23243408334).jpg",
+   "license": "CC BY-SA 2.0",
+   "author": "nakashi from Chofu, Tokyo, JAPAN",
+   "mime": "image/jpeg",
+   "w": 4608,
+   "h": 3456,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Air_Spinel_%2823243408334%29.jpg/1920px-Air_Spinel_%2823243408334%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Air_Spinel_(23243408334).jpg",
+   "desc": "Air Spinel | Air Spinel|Flickr images reviewed by FlickreviewR 2|Photographs by Naoki Nakashima|67th Asahi Hai Futurity Stakes",
+   "file": "airspinel_3.jpg"
+  },
+  {
+   "title": "File:Air Spinel (23244082293).jpg",
+   "license": "CC BY-SA 2.0",
+   "author": "nakashi from Chofu, Tokyo, JAPAN",
+   "mime": "image/jpeg",
+   "w": 4608,
+   "h": 3456,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Air_Spinel_%2823244082293%29.jpg/1920px-Air_Spinel_%2823244082293%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Air_Spinel_(23244082293).jpg",
+   "desc": "Air Spinel | Air Spinel|Flickr images reviewed by FlickreviewR 2|Photographs by Naoki Nakashima|67th Asahi Hai Futurity Stakes",
+   "file": "airspinel_4.jpg"
+  },
+  {
+   "title": "File:Air Spinel Daily Hai Nisai Stakes 2015(IMG1).jpg",
+   "license": "CC BY-SA 3.0",
+   "author": "Nadaraikon",
+   "mime": "image/jpeg",
+   "w": 5780,
+   "h": 3251,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Air_Spinel_Daily_Hai_Nisai_Stakes_2015%28IMG1%29.jpg/1920px-Air_Spinel_Daily_Hai_Nisai_Stakes_2015%28IMG1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Air_Spinel_Daily_Hai_Nisai_Stakes_2015(IMG1).jpg",
+   "desc": "Japanese race horse Air Spinel at Kyoto racecourse. | Yutaka Take|Air Spinel|Self-published work|2015 at Kyoto Racecourse|Daily Hai Nisai Stakes",
+   "file": "airspinel_5.jpg"
+  }
+ ],
+ "hattrick": [
+  {
+   "title": "File:Hattrick 20051009P1.jpg",
+   "license": "CC BY-SA 3.0",
+   "author": "Goki",
+   "mime": "image/jpeg",
+   "w": 2581,
+   "h": 1629,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Hattrick_20051009P1.jpg/1920px-Hattrick_20051009P1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hattrick_20051009P1.jpg",
+   "desc": "ハットトリック（東京競馬場、パドック） | GFDL|Black horses|CC-BY-SA-3.0,2.5,2.0,1.0|License migration redundant|Self-published work|Photographs taken on 2005-10-09|Racehorses of Japan born in the 2000s|56th Mainichi Ōkan",
+   "file": "hattrick_0.jpg"
+  }
+ ],
+ "cleva": [],
+ "take": [
+  {
+   "title": "File:Admire Terra 2025 Meguro Kinen.jpg",
+   "license": "CC BY-SA 2.0",
    "author": "nakashi",
    "mime": "image/jpeg",
-   "w": 5184,
-   "h": 3888,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/174th_Tenno_Sho_%28Autumn%29_Paddock_13_Realize_Sirius.jpg/1920px-174th_Tenno_Sho_%28Autumn%29_Paddock_13_Realize_Sirius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:174th_Tenno_Sho_(Autumn)_Paddock_13_Realize_Sirius.jpg",
-   "desc": "リアライズシリウス/東京競馬場 | Creative Commons Attribution-Share Alike missing SDC copyright status|Creative Commons Attribution-Share Alike 4.0 missing SDC copyright license|Flickr images missing SDC copyright status|Flickr images reviewed by FlickreviewR 2|Realize Sirius|174th Tenno Sho (Autumn)",
-   "file": "sirius_0.jpg"
+   "w": 2460,
+   "h": 1238,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Admire_Terra_2025_Meguro_Kinen.jpg/1920px-Admire_Terra_2025_Meguro_Kinen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Admire_Terra_2025_Meguro_Kinen.jpg",
+   "desc": "アドマイヤテラ/東京競馬場 | Yutaka Take|Flickr images reviewed by FlickreviewR 2|Admire Terra|139th Meguro Kinen",
+   "file": "take_1.jpg"
   },
   {
-   "title": "File:RealizeSirius.jpg",
-   "license": "CC BY 4.0",
-   "author": "Ogoma Flash",
-   "mime": "image/jpeg",
-   "w": 6000,
-   "h": 4000,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/RealizeSirius.jpg/1920px-RealizeSirius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:RealizeSirius.jpg",
-   "desc": "2026年共同通信杯 | Self-published work|2026 at Tokyo Racecourse|Akihide Tsumura|Kyodo Tsushin Hai|Realize Sirius",
-   "file": "sirius_1.jpg"
-  },
-  {
-   "title": "File:Realize Sirius 2025.06.15.jpg",
+   "title": "File:Satono Shining 2025.10.05.jpg",
    "license": "CC0",
    "author": "馬三浪",
    "mime": "image/jpeg",
-   "w": 3852,
-   "h": 3092,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Realize_Sirius_2025.06.15.jpg/1920px-Realize_Sirius_2025.06.15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Realize_Sirius_2025.06.15.jpg",
-   "desc": "リアライズシリウス | CC-Zero|Self-published work|2025 at Tokyo Racecourse|Akihide Tsumura|Realize Sirius",
-   "file": "sirius_2.jpg"
+   "w": 3967,
+   "h": 3197,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Satono_Shining_2025.10.05.jpg/1920px-Satono_Shining_2025.10.05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Satono_Shining_2025.10.05.jpg",
+   "desc": "サトノシャイニング　毎日王冠2025 | CC-Zero|Yutaka Take|Self-published work|2025 at Tokyo Racecourse|Mainichi Ōkan|Satono Shining",
+   "file": "take_3.jpg"
   },
   {
-   "title": "File:Realize Sirius 93rd Tokyo Yushun.jpg",
+   "title": "File:Yamanin Ours 2025-07-27.jpg",
+   "license": "CC0",
+   "author": "千本今出川",
+   "mime": "image/jpeg",
+   "w": 2700,
+   "h": 1800,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Yamanin_Ours_2025-07-27.jpg/1920px-Yamanin_Ours_2025-07-27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Yamanin_Ours_2025-07-27.jpg",
+   "desc": "ヤマニンウルス 東海ステークス | CC-Zero|Yutaka Take|Self-published work|2025 in horse racing in Japan|Tokai Stakes",
+   "file": "take_4.jpg"
+  },
+  {
+   "title": "File:Yutaka Take 172nd Tenno Sho (Autumn).jpg",
    "license": "CC BY-SA 4.0",
    "author": "nakashi",
    "mime": "image/jpeg",
-   "w": 5184,
-   "h": 3888,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Realize_Sirius_93rd_Tokyo_Yushun.jpg/1920px-Realize_Sirius_93rd_Tokyo_Yushun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Realize_Sirius_93rd_Tokyo_Yushun.jpg",
-   "desc": "リアライズシリウス/東京競馬場 | Flickr images reviewed by FlickreviewR 2|93rd Tokyo Yūshun|Realize Sirius",
-   "file": "sirius_3.jpg"
-  },
+   "w": 2598,
+   "h": 3464,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Yutaka_Take_172nd_Tenno_Sho_%28Autumn%29.jpg/1920px-Yutaka_Take_172nd_Tenno_Sho_%28Autumn%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Yutaka_Take_172nd_Tenno_Sho_(Autumn).jpg",
+   "desc": "武豊/東京競馬場 | Yutaka Take|Flickr images reviewed by FlickreviewR 2|Meisho Tabaru|Flickr images missing SDC published in|172nd Tenno Sho (Autumn)",
+   "file": "take_5.jpg"
+  }
+ ],
+ "iwata": [
   {
-   "title": "File:Team Realize Sirius at 174th Tenno Sho (Autumn).jpg",
-   "license": "CC BY-SA 4.0",
-   "author": "nakashi",
+   "title": "File:11R Tokyo Yushun (Japanese Derby) (G1, 3yo) Turf 2400m at Tokyo racecourse (53747220768).jpg",
+   "license": "CC BY-SA 2.0",
+   "author": "nakashi from Chofu, Tokyo, JAPAN",
    "mime": "image/jpeg",
    "w": 5184,
    "h": 3888,
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Team_Realize_Sirius_at_174th_Tenno_Sho_%28Autumn%29.jpg/1920px-Team_Realize_Sirius_at_174th_Tenno_Sho_%28Autumn%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "page": "https://commons.wikimedia.org/wiki/File:Team_Realize_Sirius_at_174th_Tenno_Sho_(Autumn).jpg",
-   "desc": "向かって左でタオルを掲げているのが馬主・今福洋介/東京競馬場 | Flickr images reviewed by FlickreviewR 2|Racehorse owners from Japan|Realize Sirius|174th Tenno Sho (Autumn)",
-   "file": "sirius_4.jpg"
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/11R_Tokyo_Yushun_%28Japanese_Derby%29_%28G1%2C_3yo%29_Turf_2400m_at_Tokyo_racecourse_%2853747220768%29.jpg/1920px-11R_Tokyo_Yushun_%28Japanese_Derby%29_%28G1%2C_3yo%29_Turf_2400m_at_Tokyo_racecourse_%2853747220768%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:11R_Tokyo_Yushun_(Japanese_Derby)_(G1,_3yo)_Turf_2400m_at_Tokyo_racecourse_(53747220768).jpg",
+   "desc": "東京優駿(日本ダービー) G1 3歳 芝2400m\n\n5/26/2024 東京競馬場 | Yasunari Iwata|Flickr images reviewed by FlickreviewR 2|91st Tokyo Yūshun",
+   "file": "iwata_0.jpg"
+  },
+  {
+   "title": "File:20240428 G1 QEII Cup North Bridge.jpg",
+   "license": "CC BY 4.0",
+   "author": "MinusRT",
+   "mime": "image/jpeg",
+   "w": 2722,
+   "h": 1702,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/20240428_G1_QEII_Cup_North_Bridge.jpg/1920px-20240428_G1_QEII_Cup_North_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:20240428_G1_QEII_Cup_North_Bridge.jpg",
+   "desc": "​北橋出戰2024年的富衛保險女皇盃，鞍上人為岩田康誠。 | Yasunari Iwata|Self-published work|North Bridge (horse)",
+   "file": "iwata_3.jpg"
+  },
+  {
+   "title": "File:5th Funabashi 1st Day; 2013 (16).jpg",
+   "license": "CC BY-SA 2.0",
+   "author": "masaminh",
+   "mime": "image/jpeg",
+   "w": 3888,
+   "h": 2592,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/5th_Funabashi_1st_Day%3B_2013_%2816%29.jpg/1920px-5th_Funabashi_1st_Day%3B_2013_%2816%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:5th_Funabashi_1st_Day;_2013_(16).jpg",
+   "desc": "5th Funabashi 1st Day. Horse race in Chiba, Japan. | Roman Legend|Yasunari Iwata|Flickr images reviewed by FlickreviewR 2|25th Kashiwa Kinen|Flickr images missing SDC published in",
+   "file": "iwata_5.jpg"
+  }
+ ],
+ "kyoto": [
+  {
+   "title": "File:Brown Ratchet-2024-12-8.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "TRJN",
+   "mime": "image/jpeg",
+   "w": 2048,
+   "h": 1536,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Brown_Ratchet-2024-12-8.jpg/1920px-Brown_Ratchet-2024-12-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Brown_Ratchet-2024-12-8.jpg",
+   "desc": "ブラウンラチェット号 | Hanshin Juvenile Fillies|Self-published work|2024 at Kyoto Racecourse|Racehorses of Japan born in the 2020s",
+   "file": "kyoto_0.jpg"
+  },
+  {
+   "title": "File:Charyn-2024-11-17.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "TRJN",
+   "mime": "image/jpeg",
+   "w": 2048,
+   "h": 1536,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Charyn-2024-11-17.jpg/1920px-Charyn-2024-11-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Charyn-2024-11-17.jpg",
+   "desc": "チャリン(Charyn)号　2024年マイルチャンピオンシップ出走時 | Mile Championship|Racehorses of Ireland|Self-published work|2024 at Kyoto Racecourse",
+   "file": "kyoto_1.jpg"
+  },
+  {
+   "title": "File:Invincible Papa-2024-11-17.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "TRJN",
+   "mime": "image/jpeg",
+   "w": 2048,
+   "h": 1536,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Invincible_Papa-2024-11-17.jpg/1920px-Invincible_Papa-2024-11-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Invincible_Papa-2024-11-17.jpg",
+   "desc": "インビンシブルパパ号　2024年グランアレグリアC出走時 | Self-published work|2024 at Kyoto Racecourse|Racehorses of Japan born in the 2020s",
+   "file": "kyoto_2.jpg"
+  },
+  {
+   "title": "File:Lachesis 2015 Kyoto Daishoten.jpg",
+   "license": "CC BY-SA 2.0",
+   "author": "BOLTandK2",
+   "mime": "image/jpeg",
+   "w": 2919,
+   "h": 2159,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Lachesis_2015_Kyoto_Daishoten.jpg/1920px-Lachesis_2015_Kyoto_Daishoten.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lachesis_2015_Kyoto_Daishoten.jpg",
+   "desc": "ラキシス/京都競馬場 | Yutaka Take|Lachesis (Horse)|Files from external sources with reviewed licenses|2015 at Kyoto Racecourse|Kyoto Daishōten",
+   "file": "kyoto_3.jpg"
+  },
+  {
+   "title": "File:Maruka Rapid-2024-12-15.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "TRJN",
+   "mime": "image/jpeg",
+   "w": 2048,
+   "h": 1536,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Maruka_Rapid-2024-12-15.jpg/1920px-Maruka_Rapid-2024-12-15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Maruka_Rapid-2024-12-15.jpg",
+   "desc": "マルカラピッド号 | Self-published work|2024 at Kyoto Racecourse|Racehorses of Japan born in the 2020s",
+   "file": "kyoto_4.jpg"
+  },
+  {
+   "title": "File:Meiner Emperor-2024-12-8.jpg",
+   "license": "CC BY-SA 4.0",
+   "author": "TRJN",
+   "mime": "image/jpeg",
+   "w": 2048,
+   "h": 1536,
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Meiner_Emperor-2024-12-8.jpg/1920px-Meiner_Emperor-2024-12-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Meiner_Emperor-2024-12-8.jpg",
+   "desc": "マイネルエンペラー号　2024年オリオンＳ出走時 | Frankie Dettori|Self-published work|2024 at Kyoto Racecourse|Racehorses of Japan born in the 2020s",
+   "file": "kyoto_5.jpg"
   }
  ]
 }
