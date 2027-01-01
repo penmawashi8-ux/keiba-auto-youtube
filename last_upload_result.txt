@@ -1,8 +1,9 @@
-date: 2026-12-31T10:06:08.313015Z
+date: 2027-01-01T01:08:06.391661Z
 projects_loaded: 2
-uploaded: 1
+uploaded: 2
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=BWizAIWT7a0 title=【中山金杯】史上最高齢の戴冠なるか 明け8歳のリカンカブールが復活狙う
+OK project=1 video_id=Ytuw7TW7Wmw title=22歳の塚本征吾騎手が史上最年少で地方リーディング獲得　26年に年間359勝　名
+OK project=1 video_id=zXlw5h7pScA title=【27年・初夢ホース】武豊騎手と初コンビ!相当な奥の深さを感じさせるアウダチェ　
