@@ -1,12 +1,12 @@
 {
- "video": [
-  {
-   "path": "sim/kinpai2027_long.mp4",
-   "commit": "cb7cc422cf0aeafef37da684f675258516b2120c"
-  },
-  {
-   "path": "sim/kinpai2027_short.mp4",
-   "commit": "cb7cc422cf0aeafef37da684f675258516b2120c"
-  }
- ]
+  "video": [
+    {
+      "path": "sim/kinpai2027_long.mp4",
+      "commit": "cb7cc422cf0aeafef37da684f675258516b2120c"
+    },
+    {
+      "path": "sim/kinpai2027_short.mp4",
+      "commit": "cb7cc422cf0aeafef37da684f675258516b2120c"
+    }
+  ]
 }

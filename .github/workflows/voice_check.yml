@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -q faster-whisper
+      - run: pip install -q faster-whisper "av<15"
       - env:
           PART: ${{ matrix.part }}
         run: |
