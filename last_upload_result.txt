@@ -1,8 +1,9 @@
-date: 2027-01-02T01:05:54.462457Z
+date: 2027-01-02T04:10:21.251582Z
 projects_loaded: 2
-uploaded: 1
+uploaded: 2
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=2idTTIwbvTc title=【27年・初夢ホース】まるで「打ち出の小づち」!?パドックに熱視線を　京都金杯の
+OK project=1 video_id=n9RLKGpMmV4 title=【27年・3歳注目馬】ラムジェットが脳裏に浮かぶ逸材　無傷2連勝のデザートキャン
+OK project=1 video_id=OmrIfchT91c title=【調教師リーディング】杉山晴紀調教師が2年連続3回目の首位 矢作芳人調教師が2位
