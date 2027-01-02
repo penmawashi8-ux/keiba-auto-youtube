@@ -1,9 +1,8 @@
-date: 2027-01-01T10:07:18.829984Z
+date: 2027-01-02T01:05:54.462457Z
 projects_loaded: 2
-uploaded: 2
+uploaded: 1
 quota_exceeded: False
 p1: GOOGLE_CLIENT_ID=OK GOOGLE_CLIENT_SECRET=OK GOOGLE_REFRESH_TOKEN=OK => LOADED
 p2: GOOGLE_CLIENT_ID_2=OK GOOGLE_CLIENT_SECRET_2=OK GOOGLE_REFRESH_TOKEN_2=OK => LOADED
 p3: GOOGLE_CLIENT_ID_3=OK GOOGLE_CLIENT_SECRET_3=OK GOOGLE_REFRESH_TOKEN_3=OK => FAILED
-OK project=1 video_id=-wPzwoDwKzc title=【27年クラシック注目馬】クロワデュノール超えの最速V　7馬身差圧勝のヴァルカモ
-OK project=1 video_id=DlkZ2chcX2I title=【地方競馬】2026年の売得金額がレコード更新　1兆1600億円オーバー
+OK project=1 video_id=2idTTIwbvTc title=【27年・初夢ホース】まるで「打ち出の小づち」!?パドックに熱視線を　京都金杯の
